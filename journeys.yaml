@@ -104,7 +104,7 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
-        notes: "The only step that still needs expert knowledge. A deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and hand-build base58 metadata holding the LEZ account's public key. Pasting the LEZ address instead loses the deposit. Nothing says it arrives only at finality, about 10 hours on testnet. The module already has a simple amount-based deposit that the app doesn't use. (Checked from the app's form; a full deposit on 0.4.0 is running next.)"
+        notes: "The only step that still needs expert knowledge in the released app. A deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and paste base58 metadata (01 00 00 + the LEZ account's key commitment since LEZ v0.4.0); the field is labelled optional, and a deposit without it is never credited. Nothing says it arrives only at finality, about 9-10 hours on testnet. A prototype of #112 (fork xAlisher/logos-blockchain-ui, branch feat/bridge-to-lez) did it in three fields on 2026-12-01: the LEZ wallet picked the account through an intent and a 1 TestToken deposit was submitted; LEZ credit is pending finality."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)"}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent"}
