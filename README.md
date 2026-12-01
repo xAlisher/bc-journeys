@@ -41,3 +41,7 @@ python3 build.py --refresh      # re-render; --refresh updates issue/PR states v
 
 Data: `journeys.yaml` (hand-edited).
 Corrections and new journeys are welcome as issues or PRs.
+
+## History
+
+`history.json` keeps a dated record per step: a row is added whenever a step's status changes, dated by the step's own `checked` date. Pages show "<status> since <date>" and the transitions. It was backfilled from git on 2026-12-01; never edit past rows.

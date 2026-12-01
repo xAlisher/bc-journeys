@@ -1,0 +1,113 @@
+{
+ "j1-first-chat/bridge": [
+  {
+   "date": "2026-12-01",
+   "status": "unknown",
+   "version": ""
+  },
+  {
+   "date": "2026-12-01",
+   "status": "red",
+   "version": "0.4.0"
+  }
+ ],
+ "j1-first-chat/empowering": [
+  {
+   "date": "2026-12-01",
+   "status": "red",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/find-someone": [
+  {
+   "date": "2026-12-01",
+   "status": "red",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/first-message": [
+  {
+   "date": "2026-12-01",
+   "status": "partial",
+   "version": ""
+  },
+  {
+   "date": "2026-12-01",
+   "status": "yellow",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/get-basecamp": [
+  {
+   "date": "2026-12-01",
+   "status": "unknown",
+   "version": ""
+  },
+  {
+   "date": "2026-12-01",
+   "status": "partial",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/keep-talking": [
+  {
+   "date": "2026-12-01",
+   "status": "yellow",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/orientation": [
+  {
+   "date": "2026-12-01",
+   "status": "yellow",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/rln-membership": [
+  {
+   "date": "2026-12-01",
+   "status": "yellow",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/run-node": [
+  {
+   "date": "2026-12-01",
+   "status": "partial",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/stake": [
+  {
+   "date": "2026-12-01",
+   "status": "unknown",
+   "version": ""
+  },
+  {
+   "date": "2026-12-01",
+   "status": "partial",
+   "version": ""
+  }
+ ],
+ "j2-store-share/install-over-storage": [
+  {
+   "date": "2026-12-01",
+   "status": "red",
+   "version": "0.4.0"
+  }
+ ],
+ "j2-store-share/storage-start": [
+  {
+   "date": "2026-12-01",
+   "status": "red",
+   "version": "0.4.0"
+  }
+ ],
+ "j2-store-share/upload-share": [
+  {
+   "date": "2026-12-01",
+   "status": "unknown",
+   "version": ""
+  }
+ ]
+}

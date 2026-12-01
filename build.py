@@ -41,6 +41,33 @@ def step_status(checks):
     return "unknown"
 
 
+def load_history():
+    f = HERE / "history.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def update_history(cfg, hist, today):
+    """Appends a dated entry whenever a step's status differs from its last recorded one.
+    The date is the step's own check date when it has one, so the record says when it was
+    observed, not when the page was rebuilt."""
+    changed = False
+    for j in cfg["journeys"]:
+        for s in j["steps"]:
+            key = f'{j["id"]}/{s["id"]}'
+            st = step_status(s["checks"])
+            rows = hist.setdefault(key, [])
+            if not rows or rows[-1]["status"] != st:
+                rows.append({"date": str(s.get("checked") or today), "status": st,
+                             "version": s.get("version") or ""})
+                changed = True
+    return changed
+
+
+def since(hist, key):
+    rows = hist.get(key) or []
+    return rows[-1]["date"] if rows else ""
+
+
 def e(s): return html.escape(str(s if s is not None else ""))
 
 
@@ -188,7 +215,7 @@ LEGEND = """<table class="small"><tr><th>Status</th><th>Meaning</th></tr>
     f"<tr><td><b>{c}</b></td><td>{e(h)}</td></tr>" for c, h in CHECK_HELP.items()) + "</table>"
 
 
-def render_step(s, cfg, cache, wstate):
+def render_step(s, cfg, cache, wstate, hist=None, jid=""):
     st = step_status(s["checks"])
     stage = {x["id"]: x["name"] for x in cfg["stages"]}.get(s.get("stage"), s.get("stage"))
     checks = "".join(
@@ -196,6 +223,12 @@ def render_step(s, cfg, cache, wstate):
         for c in CHECKS)
     teams = "".join(f'<span class="team">{e(t)}</span>' for t in s.get("teams", []))
     checked = f'checked {e(s["checked"])}' + (f' on {e(s["version"])}' if s.get("version") else "") if s.get("checked") else "not checked yet"
+    rows = (hist or {}).get(f"{jid}/{s['id']}") or []
+    since_html = f'<span>{LABEL[st]} since {e(rows[-1]["date"])}</span>' if rows else ""
+    hist_html = ""
+    if len(rows) > 1:
+        hist_html = '<div class="small muted" style="margin-top:6px">History: ' + " → ".join(
+            f'{e(r["date"])} {e(LABEL[r["status"]])}' for r in rows) + "</div>"
     rc = recheck(s, cfg, wstate)
     rc_html = f'<span class="recheck">⟳ recheck: {e(", ".join(rc[:3]))} shipped since</span>' if rc else ""
     asks = s.get("asks")
@@ -214,16 +247,17 @@ def render_step(s, cfg, cache, wstate):
     return f"""<section class="card step" id="{e(s['id'])}">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
 <h3><a href="#{e(s['id'])}" style="color:inherit;text-decoration:none">{e(s['name'])}</a></h3>{chip(st)}</div>
-<div class="meta"><span>{e(stage)}</span><span>{checked}</span><span>{teams}</span>{rc_html}</div>
+<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
 <div class="checks">{checks}</div>
 <p>{e(s.get('notes', ''))}</p>
 <div class="small"><b>What turns it green</b></div>{ask_html}
 {f'<div class="small muted" style="margin-top:6px">Evidence: {links}</div>' if links else ''}
 {f'<div class="ev">{imgs}</div>' if imgs else ''}
+{hist_html}
 </section>"""
 
 
-def render_journey(j, cfg, cache, wstate, built):
+def render_journey(j, cfg, cache, wstate, built, hist=None):
     w = worst(j)
     up = j.get("upstream") or []
     up_html = ""
@@ -234,7 +268,7 @@ def render_journey(j, cfg, cache, wstate, built):
         up_html = f"""<h2>On journeys.logos.co</h2><p class="small muted">The R&amp;D and docs tracker for the
 capabilities this path uses. "Closed" there means built and documented; this page checks whether a person
 can do it end to end.</p><ul class="asks small">{rows}</ul>"""
-    steps = "".join(render_step(s, cfg, cache, wstate) for s in j["steps"])
+    steps = "".join(render_step(s, cfg, cache, wstate, hist, j["id"]) for s in j["steps"])
     crit = '<span class="chip red" style="margin-left:6px">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
     body = f"""<div class="small"><a href="index.html">← All journeys</a></div>
 <h1>{e(j['name'])}</h1>
@@ -342,9 +376,12 @@ def main():
     if errors and "--strict" in sys.argv:
         sys.exit(1)
     built = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    hist = load_history()
+    if update_history(cfg, hist, datetime.now(timezone.utc).strftime("%Y-%m-%d")):
+        (HERE / "history.json").write_text(json.dumps(hist, indent=1, sort_keys=True) + "\n")
     (HERE / "index.html").write_text(render_index(cfg, cache, built))
     for j in cfg["journeys"]:
-        (HERE / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built))
+        (HERE / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built, hist))
         print(f"{worst(j):8} {j['id']}.html")
     print(HERE / "index.html")
 
