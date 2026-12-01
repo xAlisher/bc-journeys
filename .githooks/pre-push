@@ -1,0 +1,8 @@
+#!/bin/sh
+# Private pre-publish check, then the global push guard (core.hooksPath is overridden here).
+G="$HOME/.config/bc-journeys/guard.py"
+[ -f "$G" ] || { echo "pre-publish check missing: $G" >&2; exit 1; }
+python3 "$G" || exit 1
+F="$HOME/fieldcraft/git-hooks/pre-push"
+[ -x "$F" ] && exec "$F" "$@"
+exit 0

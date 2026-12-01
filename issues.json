@@ -1,0 +1,145 @@
+{
+ "logos-blockchain/logos-blockchain-ui#101": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "LEZ testnet preset in Channel Deposit points at retired channel 0303\u202603; deposits are never credited"
+ },
+ "logos-blockchain/logos-blockchain-ui#112": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Bridge to LEZ from Transfer: amount-based deposit, recipient picked in the LEZ wallet"
+ },
+ "logos-blockchain/logos-execution-zone-wallet-ui#69": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Answer a 'deposit target' intent so the Blockchain app can bridge into a LEZ account"
+ },
+ "logos-co/ecosystem#269": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "[Basecamp] Onboarding experiments for different cohorts and phases"
+ },
+ "logos-co/journeys.logos.co#15": {
+  "kind": "issue",
+  "labels": [
+   "testnet v0.1",
+   "gui user",
+   "status:completed"
+  ],
+  "state": "closed",
+  "title": "Use the Chat App to send 1:1 messages"
+ },
+ "logos-co/journeys.logos.co#21": {
+  "kind": "issue",
+  "labels": [
+   "node operator",
+   "testnet v0.2",
+   "status:completed"
+  ],
+  "state": "closed",
+  "title": "Register an RLN membership on the LEZ testnet"
+ },
+ "logos-co/journeys.logos.co#24": {
+  "kind": "issue",
+  "labels": [
+   "gui user",
+   "testnet v0.2",
+   "status:completed"
+  ],
+  "state": "closed",
+  "title": "Bridge assets from base layer to LEZ using the blockchain dashboard"
+ },
+ "logos-co/journeys.logos.co#36": {
+  "kind": "issue",
+  "labels": [
+   "gui user",
+   "testnet v0.3",
+   "blocked-by:rnd-blockchain",
+   "status:confirm-date"
+  ],
+  "state": "open",
+  "title": "Onboard by minting stake via PoW"
+ },
+ "logos-co/journeys.logos.co#41": {
+  "kind": "issue",
+  "labels": [
+   "gui user",
+   "testnet v0.2",
+   "blocked-by:rnd-blockchain",
+   "status:confirm-date"
+  ],
+  "state": "open",
+  "title": "Use the LEZ wallet to bridge asset back to the blockchain"
+ },
+ "logos-co/journeys.logos.co#47": {
+  "kind": "issue",
+  "labels": [
+   "gui user",
+   "testnet v0.2",
+   "status:completed",
+   "driver:quest"
+  ],
+  "state": "closed",
+  "title": "Start a Logos blockchain node via UI"
+ },
+ "logos-co/journeys.logos.co#66": {
+  "kind": "issue",
+  "labels": [
+   "node operator",
+   "testnet v0.2",
+   "status:completed"
+  ],
+  "state": "closed",
+  "title": "Start the Storage core module using core headless"
+ },
+ "logos-co/journeys.logos.co#8": {
+  "kind": "issue",
+  "labels": [
+   "testnet v0.1",
+   "developer",
+   "status:completed"
+  ],
+  "state": "closed",
+  "title": "Use the Logos Storage module API from an app"
+ },
+ "logos-co/logos-basecamp#602": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "bug: PoW claim fails with \"no claim address given...\" and Auto-claim cannot be toggled on (0.4.0-rc.3)"
+ },
+ "logos-co/logos-basecamp#603": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "bug: app settings live outside the profile, so a reset isn't a reset and test profiles share state"
+ },
+ "logos-co/logos-docs#656": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them"
+ },
+ "logos-co/logos-docs#657": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "docs(messaging): say Chat gets its RLN membership automatically on v0.4.0"
+ },
+ "logos-co/logos-modules-release-action#34": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "No catalog package can be downloaded over Logos Storage: every `logos:` URL answers \"Key doesn't exist\" on logos.dev and logos.test"
+ },
+ "logos-co/logos-storage-module#126": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "3.1.0 migration can't move data across filesystems, so Storage never starts (\"Invalid cross-device link\")"
+ }
+}

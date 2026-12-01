@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Render journeys.yaml into a static site (index.html + one page per journey).
+
+    python3 build.py              # render with cached issue states (issues.json)
+    python3 build.py --refresh    # also refresh issue/PR states via `gh` first
+    python3 build.py --state PATH # add RECHECK flags from a watcher's state.json
+
+Every step has a stable anchor: <journey>.html#<step-id>.
+"""
+import html
+import json
+import subprocess
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+CHECKS = ["findable", "installs", "works", "understandable", "documented", "leads-on"]
+RANK = {"red": 0, "yellow": 1, "partial": 2, "unknown": 3, "green": 4}
+LABEL = {"red": "Blocked", "yellow": "Friction", "partial": "Partly checked",
+         "unknown": "Not checked", "green": "Works"}
+CHECK_HELP = {
+    "findable": "A new user reaches it from a fresh Basecamp, without pasting a URL",
+    "installs": "Installs from the default catalog, dependencies resolve, in reasonable time",
+    "works": "The outcome actually happens",
+    "understandable": "States and errors say what happened and what to do, in user terms",
+    "documented": "The docs match what shipped",
+    "leads-on": "The next step of the journey is reachable from here",
+}
+JOURNEYS_SITE = "https://github.com/logos-co/journeys.logos.co/issues/"
+
+
+def step_status(checks):
+    vals = [checks.get(c, "unchecked") for c in CHECKS]
+    if "block" in vals: return "red"
+    if "friction" in vals: return "yellow"
+    if all(v == "pass" for v in vals): return "green"
+    if "pass" in vals: return "partial"
+    return "unknown"
+
+
+def e(s): return html.escape(str(s if s is not None else ""))
+
+
+# ---- issue / PR states (cached so a build works offline) -------------------------------------
+
+def issue_key(url):
+    p = url.replace("https://github.com/", "").split("/")
+    return f"{p[0]}/{p[1]}#{p[3]}" if len(p) >= 4 and p[2] in ("issues", "pull") else None
+
+
+def refresh_states(cfg, cache):
+    urls = set()
+    for j in cfg["journeys"]:
+        for n in j.get("upstream", []):
+            urls.add(f"{JOURNEYS_SITE}{n}")
+        for s in j["steps"]:
+            urls.update(a["url"] for a in s.get("asks") or [])
+    urls.update(c["url"] for c in cfg.get("crosscutting", []))
+    for url in sorted(urls):
+        k = issue_key(url)
+        if not k: continue
+        repo, num = k.split("#")
+        kind = "pr" if "/pull/" in url else "issue"
+        try:
+            out = subprocess.run(["gh", kind, "view", num, "--repo", repo, "--json", "state,title,labels"],
+                                 capture_output=True, text=True, timeout=30, check=True).stdout
+            d = json.loads(out)
+            cache[k] = {"state": d["state"].lower(), "title": d["title"], "kind": kind,
+                        "labels": [l["name"] for l in d.get("labels", [])]}
+        except Exception as ex:  # keep the last known state
+            print("state fetch failed:", k, ex, file=sys.stderr)
+    return cache
+
+
+def state_chip(url, cache):
+    k = issue_key(url)
+    st = (cache.get(k) or {}).get("state")
+    if not st: return ""
+    cls = {"open": "s-open", "closed": "s-closed", "merged": "s-merged"}.get(st, "")
+    return f'<span class="st {cls}">{e(st)}</span>'
+
+
+def short(url):
+    k = issue_key(url)
+    return k if k else url.replace("https://", "")
+
+
+# ---- recheck flags from a watcher state.json (optional) --------------------------------------
+
+def recheck(step, cfg, wstate):
+    if not wstate: return []
+    since = str(step.get("checked") or "")
+    hits = []
+    for cid in step["components"]:
+        comp = cfg["components"][cid]
+        for pkg in comp.get("catalog", []):
+            c = wstate.get("catalog", {}).get(pkg)
+            if c and c.get("at") and since and c["at"][:10] > since:
+                hits.append(f"{pkg} {c['version']}")
+        for repo in comp.get("repos", []):
+            r = (wstate.get("repos", {}).get(repo) or {}).get("release")
+            if r and r.get("at") and since and r["at"][:10] > since:
+                hits.append(f"{repo.split('/')[1]} {r['tag']}")
+    return hits
+
+
+# ---- rendering --------------------------------------------------------------------------------
+
+CSS = """
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#6b6b66;--line:#e3e2dd;--accent:#e8622c;
+--red:#c93b31;--red-bg:#fbe9e7;--yel:#a86b00;--yel-bg:#fdf3dc;--grn:#2c7a3f;--grn-bg:#e5f3e8;
+--gry:#77756f;--gry-bg:#eeede9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1e1c;--fg:#ecebe6;
+--muted:#9c9a93;--line:#33322f;--accent:#f08050;--red:#f2867c;--red-bg:#3a1f1c;--yel:#f0c060;--yel-bg:#352c16;
+--grn:#7fcf92;--grn-bg:#1b3222;--gry:#a9a79f;--gry-bg:#2a2a27}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--fg:#ecebe6;--muted:#9c9a93;--line:#33322f;--accent:#f08050;
+--red:#f2867c;--red-bg:#3a1f1c;--yel:#f0c060;--yel-bg:#352c16;--grn:#7fcf92;--grn-bg:#1b3222;--gry:#a9a79f;--gry-bg:#2a2a27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--accent)} h1{font-size:28px;margin:8px 0 4px} h2{font-size:20px;margin:32px 0 10px}
+h3{font-size:17px;margin:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.red{background:var(--red-bg);color:var(--red)} .yellow{background:var(--yel-bg);color:var(--yel)}
+.green{background:var(--grn-bg);color:var(--grn)} .unknown{background:var(--gry-bg);color:var(--gry)}
+.partial{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.strip a{text-decoration:none;font-size:13px;border-radius:8px;padding:6px 10px;font-weight:500}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0}
+.check{border-radius:8px;padding:6px 8px;font-size:13px}
+.check b{display:block;font-weight:600}
+.c-pass{background:var(--grn-bg);color:var(--grn)} .c-friction{background:var(--yel-bg);color:var(--yel)}
+.c-block{background:var(--red-bg);color:var(--red)} .c-unchecked{background:var(--gry-bg);color:var(--gry)}
+.asks{margin:8px 0 0;padding-left:18px} .asks li{margin:4px 0}
+.st{font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:600;text-transform:uppercase}
+.s-open{background:var(--yel-bg);color:var(--yel)} .s-closed,.s-merged{background:var(--grn-bg);color:var(--grn)}
+.none{color:var(--red);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:6px 0}
+.team{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;margin-right:4px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .ev img{height:96px;border-radius:6px;border:1px solid var(--line)}
+.step:target{outline:2px solid var(--accent)}
+.recheck{color:var(--yel);font-weight:600}
+.note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+"""
+
+
+def page(title, body, desc=""):
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
+<meta name="description" content="{e(desc)}"><style>{CSS}</style></head><body><main>{body}</main></body></html>
+"""
+
+
+def chip(st): return f'<span class="chip {st}">{LABEL[st]}</span>'
+
+
+def worst(j): return min((step_status(s["checks"]) for s in j["steps"]), key=RANK.get)
+
+
+def strip(j, href=""):
+    out = []
+    for s in j["steps"]:
+        st = step_status(s["checks"])
+        out.append(f'<a class="{st}" href="{href}#{e(s["id"])}" title="{LABEL[st]}">{e(s["name"])}</a>')
+    return f'<div class="strip">{"".join(out)}</div>'
+
+
+INTRO = """<p><b>Can a person do this in Basecamp today?</b> Each journey is a goal a real user has, split
+into steps, and each step gets six user-experience checks. A journey is as good as its worst step.</p>
+<div class="note small"><b>Red means a person can't get past this step today</b>, not that a team did
+something wrong: many parts move at once, and most reds sit where two teams' work meets. Every step
+names the issue or PR that would turn it green.</div>"""
+
+LEGEND = """<table class="small"><tr><th>Status</th><th>Meaning</th></tr>
+<tr><td><span class="chip red">Blocked</span></td><td>A check fails: a person can't continue</td></tr>
+<tr><td><span class="chip yellow">Friction</span></td><td>Works, but costs the user: a wait, a workaround, a confusing state</td></tr>
+<tr><td><span class="chip green">Works</span></td><td>All six checks pass</td></tr>
+<tr><td><span class="chip partial">Partly checked</span></td><td>What was checked passes; the rest isn't checked yet</td></tr>
+<tr><td><span class="chip unknown">Not checked</span></td><td>Nothing checked yet</td></tr></table>
+<table class="small" style="margin-top:10px"><tr><th>Check</th><th>Passes when</th></tr>""" + "".join(
+    f"<tr><td><b>{c}</b></td><td>{e(h)}</td></tr>" for c, h in CHECK_HELP.items()) + "</table>"
+
+
+def render_step(s, cfg, cache, wstate):
+    st = step_status(s["checks"])
+    stage = {x["id"]: x["name"] for x in cfg["stages"]}.get(s.get("stage"), s.get("stage"))
+    checks = "".join(
+        f'<div class="check c-{e(s["checks"].get(c, "unchecked"))}" title="{e(CHECK_HELP[c])}"><b>{c}</b>{e(s["checks"].get(c, "unchecked"))}</div>'
+        for c in CHECKS)
+    teams = "".join(f'<span class="team">{e(t)}</span>' for t in s.get("teams", []))
+    checked = f'checked {e(s["checked"])}' + (f' on {e(s["version"])}' if s.get("version") else "") if s.get("checked") else "not checked yet"
+    rc = recheck(s, cfg, wstate)
+    rc_html = f'<span class="recheck">⟳ recheck: {e(", ".join(rc[:3]))} shipped since</span>' if rc else ""
+    asks = s.get("asks")
+    if asks:
+        ask_html = "<ul class='asks'>" + "".join(
+            f'<li><a href="{e(a["url"])}">{e(short(a["url"]))}</a> {e(a.get("label", ""))}{state_chip(a["url"], cache)}</li>'
+            for a in asks) + "</ul>"
+    elif st in ("red", "yellow"):
+        ask_html = '<div class="small none">No issue filed yet.</div>'
+    else:
+        ask_html = '<div class="small muted">Nothing open.</div>'
+    ev = s.get("evidence") or []
+    imgs = "".join(f'<a href="{e(x)}"><img src="{e(x)}" alt="evidence screenshot" loading="lazy"></a>'
+                   for x in ev if str(x).endswith(".png"))
+    links = " · ".join(f'<a href="{e(x)}">{e(short(x))}</a>' for x in ev if str(x).startswith("http"))
+    return f"""<section class="card step" id="{e(s['id'])}">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#{e(s['id'])}" style="color:inherit;text-decoration:none">{e(s['name'])}</a></h3>{chip(st)}</div>
+<div class="meta"><span>{e(stage)}</span><span>{checked}</span><span>{teams}</span>{rc_html}</div>
+<div class="checks">{checks}</div>
+<p>{e(s.get('notes', ''))}</p>
+<div class="small"><b>What turns it green</b></div>{ask_html}
+{f'<div class="small muted" style="margin-top:6px">Evidence: {links}</div>' if links else ''}
+{f'<div class="ev">{imgs}</div>' if imgs else ''}
+</section>"""
+
+
+def render_journey(j, cfg, cache, wstate, built):
+    w = worst(j)
+    up = j.get("upstream") or []
+    up_html = ""
+    if up:
+        rows = "".join(
+            f'<li><a href="{JOURNEYS_SITE}{n}">#{n}</a> {e((cache.get(f"logos-co/journeys.logos.co#{n}") or {}).get("title", ""))}'
+            f'{state_chip(f"{JOURNEYS_SITE}{n}", cache)}</li>' for n in up)
+        up_html = f"""<h2>On journeys.logos.co</h2><p class="small muted">The R&amp;D and docs tracker for the
+capabilities this path uses. "Closed" there means built and documented; this page checks whether a person
+can do it end to end.</p><ul class="asks small">{rows}</ul>"""
+    steps = "".join(render_step(s, cfg, cache, wstate) for s in j["steps"])
+    crit = '<span class="chip red" style="margin-left:6px">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
+    body = f"""<div class="small"><a href="index.html">← All journeys</a></div>
+<h1>{e(j['name'])}</h1>
+<div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{chip(w)}{crit}</div>
+<p>{e(j.get('why', ''))}</p>
+{strip(j)}
+<p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
+<h2>Steps</h2>{steps}{up_html}
+<p class="small muted" style="margin-top:40px">Built {built}. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p>"""
+    return page(j["name"], body, j.get("why", ""))
+
+
+def render_index(cfg, cache, built):
+    rows = ""
+    for j in cfg["journeys"]:
+        w = worst(j)
+        reds = sum(step_status(s["checks"]) == "red" for s in j["steps"])
+        crit = ' <span class="chip red">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
+        rows += f"""<section class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+<h3><a href="{e(j['id'])}.html">{e(j['name'])}</a>{crit}</h3>{chip(w)}</div>
+<p class="small">{e(j.get('why', ''))}</p>{strip(j, e(j['id']) + '.html')}
+<div class="small muted">{len(j['steps'])} steps · {reds} blocked</div></section>"""
+    cc = cfg.get("crosscutting") or []
+    cc_html = ""
+    if cc:
+        cc_html = "<h2>Across journeys</h2><ul class='asks'>" + "".join(
+            f'<li><a href="{e(c["url"])}">{e(short(c["url"]))}</a> {e(c["label"])}{state_chip(c["url"], cache)}</li>'
+            for c in cc) + "</ul>"
+    body = f"""<h1>Basecamp journeys</h1>{INTRO}<h2>Journeys</h2>{rows}{cc_html}
+<h2>How to read it</h2>{LEGEND}
+<h2>How this relates to journeys.logos.co</h2>
+<p><a href="https://journeys.logos.co">journeys.logos.co</a> tracks whether R&amp;D shipped and documented a
+capability. This site checks whether a person can actually get through a whole path in Basecamp today,
+step by step, and links each step to the journeys.logos.co issues it builds on.</p>
+<p class="small muted" style="margin-top:40px">Built {built}. Source and data: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p>"""
+    return page("Basecamp journeys", body, "Can a person do this in Basecamp today?")
+
+
+# ---- grounding lint + status summary -----------------------------------------------------------
+
+STALE_DAYS = 21
+
+
+def lint(cfg):
+    """Errors break grounding (a status nobody can trace); warnings are things to act on."""
+    errors, warns = [], []
+    today = date.today()
+    for j in cfg["journeys"]:
+        for s in j["steps"]:
+            where = f"{j['id']}#{s['id']}"
+            checked_any = any(v != "unchecked" for v in s["checks"].values())
+            if checked_any and not (s.get("checked") and s.get("version")):
+                errors.append(f"{where}: has results but no checked date + version")
+            st = step_status(s["checks"])
+            if st in ("red", "yellow") and not s.get("notes"):
+                errors.append(f"{where}: {st} without notes saying what fails")
+            for x in s.get("evidence") or []:
+                if not str(x).startswith("http") and not (HERE / x).exists():
+                    errors.append(f"{where}: evidence file missing: {x}")
+            if st == "red" and not s.get("asks"):
+                warns.append(f"{where}: red with no issue filed")
+            if s.get("checked"):
+                age = (today - date.fromisoformat(str(s["checked"]))).days
+                if age > STALE_DAYS:
+                    warns.append(f"{where}: checked {age} days ago")
+    return errors, warns
+
+
+def status(cfg, wstate):
+    """Short state of every journey, for session start: what's red, unchecked, stale or due a recheck."""
+    lines = []
+    today = date.today()
+    for j in cfg["journeys"]:
+        sts = [(s, step_status(s["checks"])) for s in j["steps"]]
+        w = min((x for _, x in sts), key=RANK.get)
+        crit = " [launch-critical]" if j.get("launch_critical") else ""
+        lines.append(f"{j['id']} ({LABEL[w]}){crit}: " + ", ".join(f"{s['id']}={LABEL[x]}" for s, x in sts))
+        for s, x in sts:
+            why = []
+            rc = recheck(s, cfg, wstate)
+            if rc: why.append("recheck: " + ", ".join(rc[:2]) + " shipped since")
+            if s.get("checked") and (today - date.fromisoformat(str(s["checked"]))).days > STALE_DAYS:
+                why.append("stale")
+            if x == "unknown": why.append("never checked")
+            if x == "red" and not s.get("asks"): why.append("red, no issue filed")
+            if why: lines.append(f"  - {s['id']}: " + "; ".join(why))
+    return "\n".join(lines)
+
+
+def main():
+    cfg = yaml.safe_load((HERE / "journeys.yaml").read_text())
+    cf = HERE / "issues.json"
+    cache = json.loads(cf.read_text()) if cf.exists() else {}
+    if "--refresh" in sys.argv:
+        cache = refresh_states(cfg, cache)
+        cf.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
+    wstate = None
+    if "--state" in sys.argv:
+        wstate = json.loads(Path(sys.argv[sys.argv.index("--state") + 1]).read_text())
+    if "--status" in sys.argv:
+        print(status(cfg, wstate)); return
+    errors, warns = lint(cfg)
+    for x in warns: print("warn:", x, file=sys.stderr)
+    for x in errors: print("ERROR:", x, file=sys.stderr)
+    if errors and "--strict" in sys.argv:
+        sys.exit(1)
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    (HERE / "index.html").write_text(render_index(cfg, cache, built))
+    for j in cfg["journeys"]:
+        (HERE / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built))
+        print(f"{worst(j):8} {j['id']}.html")
+    print(HERE / "index.html")
+
+
+if __name__ == "__main__":
+    main()

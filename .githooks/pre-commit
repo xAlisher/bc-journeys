@@ -1,0 +1,5 @@
+#!/bin/sh
+# Private pre-publish check, kept outside this repo. Fails closed if it is missing.
+G="$HOME/.config/bc-journeys/guard.py"
+[ -f "$G" ] || { echo "pre-publish check missing: $G" >&2; exit 1; }
+exec python3 "$G"

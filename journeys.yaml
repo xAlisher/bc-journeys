@@ -1,0 +1,196 @@
+# Basecamp user journeys: can a person do this today?
+# journeys → steps → components → six UX checks. Edit by hand, then `python3 build.py`.
+#
+# check values: pass | friction | block | unchecked      (definitions: README.md)
+# step status is computed: any block → red · any friction → yellow · all pass → green
+#                          pass + unchecked, no failures → partial · nothing checked → unknown
+# A journey is as good as its worst step.
+
+stages:
+  - {id: install,     name: Install}
+  - {id: orientation, name: First launch}
+  - {id: explore,     name: Find apps}
+  - {id: first-app,   name: Use an app}
+  - {id: network,     name: Run the network}
+  - {id: value,       name: Move value}
+  - {id: data,        name: Store data}
+
+components:
+  # catalog: package names in the official index.json · repos: where releases are watched
+  basecamp:       {name: Basecamp shell,      repos: [logos-co/logos-basecamp]}
+  website:        {name: logos.co download path, repos: []}
+  blockchain:     {name: Blockchain app + module, catalog: [blockchain_ui, blockchain_module],
+                   repos: [logos-blockchain/logos-blockchain-ui, logos-blockchain/logos-blockchain-module, logos-blockchain/logos-blockchain]}
+  lez:            {name: LEZ wallet + core, catalog: [lez_wallet_ui, lez_core],
+                   repos: [logos-blockchain/logos-execution-zone-wallet-ui, logos-blockchain/logos-execution-zone-module, logos-blockchain/logos-execution-zone]}
+  rln:            {name: RLN membership, catalog: [rln_module, rln_lez_module, membership_allocation_client_module],
+                   repos: [logos-co/logos-rln-module, logos-co/logos-rln-lez-module, logos-co/logos-membership-allocation-client-module]}
+  delivery:       {name: Delivery, catalog: [delivery_module, delivery_demo],
+                   repos: [logos-co/logos-delivery-module, logos-co/logos-delivery-demo]}
+  chat:           {name: Chat app + module, catalog: [chat_ui, chat_module],
+                   repos: [logos-co/logos-chat-ui, logos-co/logos-chat-module]}
+  storage:        {name: Storage app + module, catalog: [storage_ui, storage_module],
+                   repos: [logos-co/logos-storage-ui, logos-co/logos-storage-module]}
+  catalog-infra:  {name: Catalog publishing, repos: [logos-co/logos-modules-release, logos-co/logos-modules-release-action]}
+  docs:           {name: docs.logos.co, repos: [logos-co/logos-docs]}
+
+journeys:
+  - id: j1-first-chat
+    name: "From install to a first chat message"
+    persona: non-technical
+    launch_critical: true      # proposed
+    why: >-
+      The default-catalog path a newcomer takes: install Basecamp, run a node, earn tokens, move them
+      where apps can use them, and talk to someone. It's the first time the stack has to work as one
+      product. Every step depends on a different team.
+    upstream: [47, 36, 24, 41, 21, 15]   # journeys.logos.co issues covering parts of this path
+    steps:
+      - id: get-basecamp
+        stage: install
+        name: Download and install Basecamp from the website
+        components: [website, basecamp]
+        teams: [basecamp, website]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned. The page also deep-links apps (basecamp://app/chat_ui). Not yet checked: running the downloaded binary on a clean machine."
+        evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
+      - id: orientation
+        stage: orientation
+        name: First launch, know what to do next
+        components: [basecamp]
+        teams: [basecamp]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        notes: "After first launch there is no path or guide to what to do next."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/269", label: "Onboarding experiments for different cohorts and phases"}
+      - id: run-node
+        stage: network
+        name: Run a Logos Blockchain node (Quick start)
+        components: [blockchain]
+        teams: [blockchain]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: pass, understandable: unchecked, documented: unchecked, leads-on: pass}
+        notes: "The Blockchain app is in the default catalog. Quick start reaches Online and syncs."
+      - id: empowering
+        stage: network
+        name: Earn test tokens (Empowering claim)
+        components: [blockchain]
+        teams: [blockchain]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: unchecked, leads-on: unchecked}
+        notes: "The claim box shows one account but pays another (the auto-selected claim target), so the account the user chose stays empty."
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim"}
+      - id: stake
+        stage: network
+        name: Stake (automatic, no user action)
+        components: [blockchain]
+        teams: [blockchain]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: unchecked}
+        notes: "Staking happens on its own. The Node tab shows a stage track (Started, Online, Funded, Aged, Proposing, Earning) and Stake/Earned tiles; the Stake info explains why a freshly funded node stakes nothing for a while. Nit: the Aging stage gives no time estimate (up to two epochs)."
+        evidence: [evidence/2026-12-01/s2-node.png]
+      - id: bridge
+        stage: value
+        name: Bridge to LEZ and back
+        components: [lez, blockchain]
+        teams: [blockchain, zones]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
+        notes: "The only step that still needs expert knowledge. A deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and hand-build base58 metadata holding the LEZ account's public key. Pasting the LEZ address instead loses the deposit. Nothing says it arrives only at finality, about 10 hours on testnet. The module already has a simple amount-based deposit that the app doesn't use. (Checked from the app's form; a full deposit on 0.4.0 is running next.)"
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)"}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101", label: "LEZ channel preset went stale (related)"}
+      - id: rln-membership
+        stage: network
+        name: Get a messaging membership (RLN, automatic)
+        components: [rln, delivery]
+        teams: [messaging, zones]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        notes: "The membership allocator gave a membership 1 min 51 s after the node started, with nothing funded. The membership event is stamped 1970-01-01. Design rule: invisible when it works, say what failed and what to do when it doesn't."
+      - id: find-someone
+        stage: first-app
+        name: Find someone to talk to
+        components: [chat]
+        teams: [messaging, basecamp]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: block, installs: pass, works: unchecked, understandable: friction, documented: friction, leads-on: unchecked}
+        notes: "A new user has nobody to message. A direct message needs the other person's 64-character address, obtained outside Basecamp. There's no directory, invite link, QR code or address book: the chat registry is keyed by address, and display names go from address to name only. The docs assume you run both sides yourself. Ideas: a share-my-address link (Basecamp already handles basecamp:// links), a default help contact, a QR code, a shared contacts module."
+        asks: []
+      - id: first-message
+        stage: first-app
+        name: Send a first chat message
+        components: [chat, delivery, rln]
+        teams: [messaging, docs, core]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: friction}
+        notes: "On two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (temporary: a signing infrastructure outage; recheck once signed). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
+        evidence: [evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does"}
+          - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite"}
+      - id: keep-talking
+        stage: first-app
+        name: Keep a conversation going after a restart
+        components: [chat]
+        teams: [messaging]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: friction, understandable: pass, documented: pass, leads-on: friction}
+        notes: "The address and name survive a restart. Old conversations become read-only under Previous sessions ('restoring is being worked on'). The documented workaround is a new conversation with the same address, which the old conversation's Details panel still shows with Copy, but there's no 'Message again' action."
+        evidence: [evidence/2026-12-01/c9-prev.png]
+
+  - id: j2-store-share
+    name: "Store and share a file"
+    persona: non-technical
+    launch_critical: false
+    why: >-
+      Keep your files on Logos Storage and share them, and install apps over Storage rather than
+      from GitHub.
+    upstream: [8, 66]
+    steps:
+      - id: storage-start
+        stage: data
+        name: Storage starts
+        components: [storage]
+        teams: [storage]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: unchecked}
+        notes: "Storage never starts when the Basecamp profile is on a different disk from the home folder (a migration can't cross filesystems). With a profile in the home folder it starts in about 10 s."
+        asks:
+          - {url: "https://github.com/logos-co/logos-storage-module/issues/126", label: "Storage migration can't cross filesystems"}
+      - id: install-over-storage
+        stage: explore
+        name: Install apps over Logos Storage
+        components: [storage, catalog-infra]
+        teams: [storage, core]
+        version: "0.4.0"
+        checked: 2026-12-01
+        checks: {findable: pass, installs: friction, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+        notes: "All 22 Storage links in the catalog answer 'Key doesn't exist', so each package falls back to GitHub after about 30 s."
+        asks:
+          - {url: "https://github.com/logos-co/logos-modules-release-action/issues/34", label: "Catalog Storage links don't resolve"}
+      - id: upload-share
+        stage: data
+        name: Upload a file and share it
+        components: [storage]
+        teams: [storage]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+# Issues that cut across journeys.
+crosscutting:
+  - {url: "https://github.com/logos-co/logos-basecamp/issues/603", label: "App settings live outside the profile: a reset isn't a reset", teams: [basecamp]}
