@@ -39,6 +39,7 @@ journeys:
     name: "From install to a first chat message"
     persona: non-technical
     launch_critical: true      # proposed
+    value: "Talk privately with someone, on a network you help run, with no account and no company in the middle."
     why: >-
       The default-catalog path a newcomer takes: install Basecamp, run a node, earn tokens, move them
       where apps can use them, and talk to someone. It's the first time the stack has to work as one
@@ -157,6 +158,7 @@ journeys:
     name: "Store and share a file"
     persona: non-technical
     launch_critical: false
+    value: "Your files stay available and shareable from your own node, with no cloud account."
     why: >-
       Keep your files on Logos Storage and share them, and install apps over Storage rather than
       from GitHub.
@@ -193,5 +195,69 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
 
 # Issues that cut across journeys.
+
+  - id: j3-sequence-lez
+    name: "Earn by sequencing LEZ"
+    persona: operator
+    launch_critical: false
+    value: "Earn producer rewards for sequencing LEZ blocks with tokens your node earned, and get the stake back when you leave."
+    why: >-
+      The operator's path: earn tokens on the Logos Blockchain, move enough of them to LEZ to stake, and
+      join the committee that takes turns producing LEZ blocks. Anyone with the minimum stake can join;
+      membership is granted automatically. Today it's command-line only.
+    steps:
+      - id: seq-hold-stake
+        stage: network
+        name: Earn the minimum stake (25 TestToken)
+        components: [blockchain]
+        teams: [blockchain]
+        version: "0.4.0"
+        checked: 2026-12-02
+        checks: {findable: unchecked, installs: unchecked, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "The public testnet's minimum sequencer stake is 25000000000 (25 TestToken). Mining stops at the auto-claim threshold, 2 TestToken per target by default, so reaching 25 means raising it; the Mining tab sets it as a fixed amount (a stake-share cap and schedule are proposed). Nothing in the app says how much a sequencer seat needs."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule"}
+      - id: seq-bridge-stake
+        stage: value
+        name: Move the stake to a LEZ public account
+        components: [blockchain, lez]
+        teams: [blockchain, zones]
+        version: "0.4.0"
+        checked: 2026-12-02
+        checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
+        notes: "Same bridge as the first-chat journey (see its bridge step): in the released app a deposit is the expert-only Channel Deposit form, and the amount-based deposit in the 0.4.0 C API is never included. The stake must land in a public LEZ account the sequencer's wallet controls."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included"}
+      - id: seq-run
+        stage: network
+        name: Run a LEZ sequencer
+        components: [lez, docs]
+        teams: [zones, docs]
+        version: "0.4.0"
+        checked: 2026-12-02
+        checks: {findable: friction, installs: friction, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+        notes: "There's no Basecamp app for it: the guide 'Run a decentralised LEZ sequencer' builds sequencer_service and submit_stake from source with cargo. The guide targets the v0.3.2 release, while testnet runs 0.4; its testnet channel ID is 0101…01, but the live sequencer reports 0404…04."
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/blob/main/docs/lez/sequencing/run-decentralised-lez-sequencer.md", label: "Guide: Run a decentralised LEZ sequencer"}
+      - id: seq-join
+        stage: network
+        name: Stake and join the committee
+        components: [lez, docs]
+        teams: [zones]
+        version: "0.4.0"
+        checked: 2026-12-02
+        checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
+        notes: "The guide says the joining config for the public testnet isn't published yet and to ask the LEZ team for it; every node on the channel must agree on genesis and channel parameters, so it can't be guessed. With it, submit_stake stakes the key and accreditation is automatic within minutes. Invalid or misplaced blocks burn the whole stake; being offline doesn't."
+      - id: seq-earn
+        stage: value
+        name: Earn producer rewards
+        components: [lez]
+        teams: [zones]
+        version: "0.4.0"
+        checked: 2026-12-02
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+        notes: "Rewards go to the stake's ownership account. The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned; a missed turn earns nothing. Leaving takes an unstake request and an exit delay before the stake returns."
+
 crosscutting:
   - {url: "https://github.com/logos-co/logos-basecamp/issues/603", label: "App settings live outside the profile: a reset isn't a reset", teams: [basecamp]}

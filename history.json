@@ -109,5 +109,40 @@
    "status": "unknown",
    "version": ""
   }
+ ],
+ "j3-sequence-lez/seq-bridge-stake": [
+  {
+   "date": "2026-12-02",
+   "status": "red",
+   "version": "0.4.0"
+  }
+ ],
+ "j3-sequence-lez/seq-earn": [
+  {
+   "date": "2026-12-02",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j3-sequence-lez/seq-hold-stake": [
+  {
+   "date": "2026-12-02",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j3-sequence-lez/seq-join": [
+  {
+   "date": "2026-12-02",
+   "status": "red",
+   "version": "0.4.0"
+  }
+ ],
+ "j3-sequence-lez/seq-run": [
+  {
+   "date": "2026-12-02",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
  ]
 }

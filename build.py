@@ -273,6 +273,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
     body = f"""<div class="small"><a href="index.html">← All journeys</a></div>
 <h1>{e(j['name'])}</h1>
 <div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{chip(w)}{crit}</div>
+<p><b>Value:</b> {e(j.get('value', ''))}</p>
 <p>{e(j.get('why', ''))}</p>
 {strip(j)}
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
@@ -289,6 +290,7 @@ def render_index(cfg, cache, built):
         crit = ' <span class="chip red">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
         rows += f"""<section class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
 <h3><a href="{e(j['id'])}.html">{e(j['name'])}</a>{crit}</h3>{chip(w)}</div>
+<p class="small"><b>Value:</b> {e(j.get('value', ''))}</p>
 <p class="small">{e(j.get('why', ''))}</p>{strip(j, e(j['id']) + '.html')}
 <div class="small muted">{len(j['steps'])} steps · {reds} blocked</div></section>"""
     cc = cfg.get("crosscutting") or []
@@ -317,6 +319,9 @@ def lint(cfg):
     errors, warns = [], []
     today = date.today()
     for j in cfg["journeys"]:
+        # Every journey ends in something a person values; a path to nowhere isn't a journey.
+        if not str(j.get("value", "")).strip():
+            errors.append(f"{j['id']}: no value (what the person gets at the end)")
         for s in j["steps"]:
             where = f"{j['id']}#{s['id']}"
             checked_any = any(v != "unchecked" for v in s["checks"].values())
