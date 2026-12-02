@@ -240,6 +240,7 @@ journeys:
         notes: "There's no Basecamp app for it: the guide 'Run a decentralised LEZ sequencer' builds sequencer_service and submit_stake from source with cargo. The guide targets the v0.3.2 release, while testnet runs 0.4; its testnet channel ID is 0101…01, but the live sequencer reports 0404…04."
         asks:
           - {url: "https://github.com/logos-co/logos-docs/blob/main/docs/lez/sequencing/run-decentralised-lez-sequencer.md", label: "Guide: Run a decentralised LEZ sequencer"}
+          - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel"}
       - id: seq-join
         stage: network
         name: Stake and join the committee
@@ -249,6 +250,8 @@ journeys:
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
         notes: "The guide says the joining config for the public testnet isn't published yet and to ask the LEZ team for it; every node on the channel must agree on genesis and channel parameters, so it can't be guessed. With it, submit_stake stakes the key and accreditation is automatic within minutes. Invalid or misplaced blocks burn the whole stake; being offline doesn't."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config"}
       - id: seq-earn
         stage: value
         name: Earn producer rewards
