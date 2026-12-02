@@ -56,6 +56,10 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
         notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned; the page also deep-links apps (basecamp://app/chat_ui). On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release matched SHA256SUMS and started with the core modules up. Friction: Linux needs chmod +x before the AppImage runs, and the unsigned macOS app reports it is damaged until the xattr commands; the install guide (accurate for v0.4.0) explains both, the download itself doesn't."
         evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux AppImage in a .tar.gz so it runs without chmod"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS: 0.4.0 shipped unsigned instead of the notarized DMG"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
       - id: orientation
         stage: orientation
         name: First launch, know what to do next
@@ -130,6 +134,10 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
         notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned; the page also deep-links apps (basecamp://app/chat_ui). On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release matched SHA256SUMS and started with the core modules up. Friction: Linux needs chmod +x before the AppImage runs, and the unsigned macOS app reports it is damaged until the xattr commands; the install guide (accurate for v0.4.0) explains both, the download itself doesn't."
         evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux AppImage in a .tar.gz so it runs without chmod"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS: 0.4.0 shipped unsigned instead of the notarized DMG"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
       - id: run-node
         stage: network
         name: Run a Logos Blockchain node (Quick start)
