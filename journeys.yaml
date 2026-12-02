@@ -155,9 +155,9 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: pass, leads-on: friction}
-        notes: "The claim box shows one account but pays another (the auto-selected claim target), so the account the user chose stays empty. The run-a-node and claim-rewards guides (v0.4.0) describe mining and automatic claiming. Leads on with friction: each claim is its own tiny note, so a mined balance soon exceeds what one transfer can spend (255 notes): 4,795 notes held 18.32 TestToken but one transfer could carry 9.35."
+        notes: "The claim box shows one account but pays another (the auto-selected claim target), so the account the user chose stays empty. Fixed upstream but not released: logos-basecamp#602 was closed by blockchain-ui#113 (merged 2026-12-01 16:51 UTC), while the default catalog's blockchain_ui 0.4.0 was published 2026-11-30 21:05 UTC, so installs from the catalog still behave this way. Recheck when the catalog publishes a newer blockchain_ui. The run-a-node and claim-rewards guides (v0.4.0) describe mining and automatic claiming. Leads on with friction: each claim is its own tiny note, so a mined balance soon exceeds what one transfer can spend (255 notes): 4,795 notes held 18.32 TestToken but one transfer could carry 9.35."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (closed; fix in blockchain-ui#113, not in catalog 0.4.0)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow the 255-input cap"}
 
       - id: stake
