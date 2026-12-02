@@ -109,7 +109,7 @@
  "logos-co/logos-basecamp#602": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "bug: PoW claim fails with \"no claim address given...\" and Auto-claim cannot be toggled on (0.4.0-rc.3)"
  },
  "logos-co/logos-basecamp#603": {
@@ -121,13 +121,13 @@
  "logos-co/logos-docs#656": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them"
  },
  "logos-co/logos-docs#657": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "docs(messaging): say Chat gets its RLN membership automatically on v0.4.0"
  },
  "logos-co/logos-modules-release-action#34": {
