@@ -1,8 +1,20 @@
 {
- "logos-blockchain/logos-blockchain-ui#101": {
+ "logos-blockchain/logos-blockchain#4337": {
   "kind": "issue",
   "labels": [],
   "state": "open",
+  "title": "Amount-based `channel_deposit` (C API) builds `[transfer, deposit]` txs that sit in mempools but are never included in a block"
+ },
+ "logos-blockchain/logos-blockchain#4344": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Mined balances outgrow the 255-input cap: 18.3 TestToken held, 9.35 sendable in one transfer (follow-up to #3782)"
+ },
+ "logos-blockchain/logos-blockchain-ui#101": {
+  "kind": "issue",
+  "labels": [],
+  "state": "closed",
   "title": "LEZ testnet preset in Channel Deposit points at retired channel 0303\u202603; deposits are never credited"
  },
  "logos-blockchain/logos-blockchain-ui#112": {
@@ -10,6 +22,24 @@
   "labels": [],
   "state": "open",
   "title": "Bridge to LEZ from Transfer: amount-based deposit, recipient picked in the LEZ wallet"
+ },
+ "logos-blockchain/logos-blockchain-ui#116": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Mining: cap as a share of total active stake (slider) + a mining schedule"
+ },
+ "logos-blockchain/logos-blockchain-ui#121": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Wallet: Bridge to LEZ, recipient pickers for Transfer, testnet info line"
+ },
+ "logos-blockchain/logos-execution-zone#1183": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Publish the public testnet's sequencer joining config; `networks/testnet.json` in v0.4.1 points at an inactive channel"
  },
  "logos-blockchain/logos-execution-zone-wallet-ui#69": {
   "kind": "issue",
@@ -106,6 +136,22 @@
   "state": "closed",
   "title": "Use the Logos Storage module API from an app"
  },
+ "logos-co/logos-basecamp#27": {
+  "kind": "issue",
+  "labels": [
+   "infra"
+  ],
+  "state": "closed",
+  "title": "Add macOS code signing & notarization for DMG releases"
+ },
+ "logos-co/logos-basecamp#28": {
+  "kind": "issue",
+  "labels": [
+   "infra"
+  ],
+  "state": "open",
+  "title": "Windows code-signing certificate"
+ },
  "logos-co/logos-basecamp#602": {
   "kind": "issue",
   "labels": [],
@@ -117,6 +163,12 @@
   "labels": [],
   "state": "open",
   "title": "bug: app settings live outside the profile, so a reset isn't a reset and test profiles share state"
+ },
+ "logos-co/logos-basecamp#613": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"
  },
  "logos-co/logos-docs#656": {
   "kind": "issue",
@@ -130,6 +182,12 @@
   "state": "merged",
   "title": "docs(messaging): say Chat gets its RLN membership automatically on v0.4.0"
  },
+ "logos-co/logos-docs#679": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "\"Run a decentralised LEZ sequencer\" targets v0.3.2 and the inactive testnet channel `0101\u202601`"
+ },
  "logos-co/logos-modules-release-action#34": {
   "kind": "issue",
   "labels": [],
@@ -139,7 +197,7 @@
  "logos-co/logos-storage-module#126": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "3.1.0 migration can't move data across filesystems, so Storage never starts (\"Invalid cross-device link\")"
  }
 }
