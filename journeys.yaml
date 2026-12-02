@@ -52,9 +52,9 @@ journeys:
         components: [website, basecamp]
         teams: [basecamp, website]
         version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned. The page also deep-links apps (basecamp://app/chat_ui). Not yet checked: running the downloaded binary on a clean machine."
+        checked: 2026-12-02
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned; the page also deep-links apps (basecamp://app/chat_ui). On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release matched SHA256SUMS and started with the core modules up. Friction: Linux needs chmod +x before the AppImage runs, and the unsigned macOS app reports it is damaged until the xattr commands; the install guide (accurate for v0.4.0) explains both, the download itself doesn't."
         evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
       - id: orientation
         stage: orientation
@@ -126,9 +126,9 @@ journeys:
         components: [website, basecamp]
         teams: [basecamp, website]
         version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned. The page also deep-links apps (basecamp://app/chat_ui). Not yet checked: running the downloaded binary on a clean machine."
+        checked: 2026-12-02
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned; the page also deep-links apps (basecamp://app/chat_ui). On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release matched SHA256SUMS and started with the core modules up. Friction: Linux needs chmod +x before the AppImage runs, and the unsigned macOS app reports it is damaged until the xattr commands; the install guide (accurate for v0.4.0) explains both, the download itself doesn't."
         evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
       - id: run-node
         stage: network
@@ -136,8 +136,8 @@ journeys:
         components: [blockchain]
         teams: [blockchain]
         version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: pass, works: pass, understandable: unchecked, documented: unchecked, leads-on: pass}
+        checked: 2026-12-02
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
         notes: "The Blockchain app is in the default catalog. Quick start reaches Online and syncs."
       - id: empowering
         stage: network
@@ -145,20 +145,22 @@ journeys:
         components: [blockchain]
         teams: [blockchain]
         version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: unchecked, leads-on: unchecked}
-        notes: "The claim box shows one account but pays another (the auto-selected claim target), so the account the user chose stays empty."
+        checked: 2026-12-02
+        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: pass, leads-on: friction}
+        notes: "The claim box shows one account but pays another (the auto-selected claim target), so the account the user chose stays empty. The run-a-node and claim-rewards guides (v0.4.0) describe mining and automatic claiming. Leads on with friction: each claim is its own tiny note, so a mined balance soon exceeds what one transfer can spend (255 notes): 4,795 notes held 18.32 TestToken but one transfer could carry 9.35."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow the 255-input cap"}
+
       - id: stake
         stage: network
         name: Stake (automatic, no user action)
         components: [blockchain]
         teams: [blockchain]
         version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: unchecked}
-        notes: "Staking happens on its own. The Node tab shows a stage track (Started, Online, Funded, Aged, Proposing, Earning) and Stake/Earned tiles; the Stake info explains why a freshly funded node stakes nothing for a while. Nit: the Aging stage gives no time estimate (up to two epochs)."
+        checked: 2026-12-02
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        notes: "Staking happens on its own. The Node tab shows a stage track (Started, Online, Funded, Aged, Proposing, Earning) and Stake/Earned tiles; the Stake info explains why a freshly funded node stakes nothing for a while, and the claim-rewards guide (v0.4.0) describes the track. Leads on: Wallet is one tab away. Nit: the Aging stage gives no time estimate (up to two epochs)."
         evidence: [evidence/2026-12-01/s2-node.png]
       - id: bridge
         stage: value
@@ -167,8 +169,8 @@ journeys:
         teams: [blockchain, zones]
         version: "0.4.0"
         checked: 2026-12-02
-        checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
-        notes: "The only step that still needs expert knowledge in the released app. A deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and paste base58 metadata (01 00 00 + the LEZ account's key commitment since LEZ v0.4.0); the field is labelled optional, and a deposit without it is never credited. Nothing says it arrives only at finality, about 9-10 hours on testnet. The amount-based deposit in the 0.4.0 C API builds transactions that are accepted but never included in a block (logos-blockchain#4337): two such deposits waited for hours while other deposits landed. The #112 prototype (fork xAlisher/logos-blockchain-ui, branch feat/bridge-to-lez) now deposits whole notes instead, making an exact-value note first when needed; on 2026-12-02 a 1 TestToken deposit went into a block that way within two minutes. LEZ credit is pending finality."
+        checks: {findable: friction, installs: pass, works: friction, understandable: block, documented: block, leads-on: pass}
+        notes: "The only step that still needs expert knowledge in the released app. A deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and paste base58 metadata (01 00 00 + the LEZ account's key commitment since LEZ v0.4.0); the field is labelled optional, and a deposit without it is never credited. Nothing says it arrives only at finality, about 9-10 hours on testnet. The amount-based deposit in the 0.4.0 C API builds transactions that are accepted but never included in a block (logos-blockchain#4337): two such deposits waited for hours while other deposits landed. The #112 prototype (fork xAlisher/logos-blockchain-ui, branch feat/bridge-to-lez) now deposits whole notes instead, making an exact-value note first when needed; on 2026-12-02 a 1 TestToken deposit went into a block that way within two minutes. LEZ credit is pending finality. Both apps it needs (Blockchain, LEZ Wallet) are in the default catalog. Works with friction: a deposit is credited only at L1 finality, about 10 hours (a 2026-11-25 deposit made through the form was credited; once credited, LEZ transfers work). Documented: block. The bridge guide targets Basecamp 0.3.2 and says to paste the LEZ account ID into Metadata, but since LEZ v0.4.0 the metadata is the deposit code (01 00 00 + key commitment); a deposit made by following it is never credited. It also names the old 0303… channel."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)"}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent"}
