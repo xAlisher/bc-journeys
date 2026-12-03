@@ -160,6 +160,7 @@ journeys:
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (fixed in blockchain_ui 0.4.1)"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Warn before updating an open app (Blockchain update stops the node)"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", label: "Ready to Claim means vouchers on one tab, tickets on another"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow the 255-input cap"}
 
       - id: stake
