@@ -35,6 +35,12 @@
   "state": "open",
   "title": "Wallet: Bridge to LEZ, recipient pickers for Transfer, testnet info line"
  },
+ "logos-blockchain/logos-blockchain-ui#122": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "\"Ready to Claim\" counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree"
+ },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
   "labels": [],
@@ -46,6 +52,12 @@
   "labels": [],
   "state": "open",
   "title": "Answer a 'deposit target' intent so the Blockchain app can bridge into a LEZ account"
+ },
+ "logos-blockchain/logos-execution-zone-wallet-ui#70": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Answer lez.deposit_target so the Blockchain app can bridge into a LEZ account"
  },
  "logos-co/ecosystem#269": {
   "kind": "issue",
@@ -169,6 +181,12 @@
   "labels": [],
   "state": "open",
   "title": "bug: app settings live outside the profile, so a reset isn't a reset and test profiles share state"
+ },
+ "logos-co/logos-basecamp#605": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"
  },
  "logos-co/logos-basecamp#613": {
   "kind": "issue",
