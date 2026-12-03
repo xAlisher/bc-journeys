@@ -53,6 +53,12 @@
   "state": "open",
   "title": "[Basecamp] Onboarding experiments for different cohorts and phases"
  },
+ "logos-co/ecosystem#299": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Dogfood: install Basecamp on Linux, macOS and Windows"
+ },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",
   "labels": [

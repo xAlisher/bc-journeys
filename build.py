@@ -6,6 +6,10 @@
     python3 build.py --state PATH # add RECHECK flags from a watcher's state.json
 
 Every step has a stable anchor: <journey>.html#<step-id>.
+
+A step can differ per operating system: its optional `os:` map (linux, macos, windows) holds
+per-OS checks, notes, evidence, asks, checked and version, each falling back to the step's own
+field when absent. A journey with such steps is rolled up per OS and gets an OS switcher.
 """
 import html
 import json
@@ -30,6 +34,30 @@ CHECK_HELP = {
     "leads-on": "The next step of the journey is reachable from here",
 }
 JOURNEYS_SITE = "https://github.com/logos-co/journeys.logos.co/issues/"
+OSES = {"linux": "Linux", "macos": "macOS", "windows": "Windows"}
+OS_FIELDS = {"checks", "notes", "evidence", "asks", "checked", "version"}
+
+
+def on_os(s, o):
+    """The step as seen on one OS: the OS's own fields, falling back to the step's own."""
+    if not o: return s
+    v = {k: x for k, x in s.items() if k != "os"}
+    v.update((s.get("os") or {}).get(o) or {})
+    return v
+
+
+def journey_oses(j):
+    """The OSes a journey is checked on: every OS one of its steps names. Empty when it doesn't vary."""
+    named = {o for s in j["steps"] for o in (s.get("os") or {})}
+    return [o for o in OSES if o in named]
+
+
+def views(j):
+    """(os, step, step-as-seen-on-that-os, history key) for every step; os is None for a journey
+    that doesn't vary by OS, so those keep their old keys."""
+    for o in journey_oses(j) or [None]:
+        for s in j["steps"]:
+            yield o, s, on_os(s, o), f'{j["id"]}/{s["id"]}' + (f"/{o}" if o else "")
 
 
 def step_status(checks):
@@ -52,8 +80,7 @@ def update_history(cfg, hist, today):
     observed, not when the page was rebuilt."""
     changed = False
     for j in cfg["journeys"]:
-        for s in j["steps"]:
-            key = f'{j["id"]}/{s["id"]}'
+        for _, _, s, key in views(j):
             st = step_status(s["checks"])
             rows = hist.setdefault(key, [])
             if not rows or rows[-1]["status"] != st:
@@ -83,7 +110,7 @@ def refresh_states(cfg, cache):
     for j in cfg["journeys"]:
         for n in j.get("upstream", []):
             urls.add(f"{JOURNEYS_SITE}{n}")
-        for s in j["steps"]:
+        for _, _, s, _ in views(j):
             urls.update(a["url"] for a in s.get("asks") or [])
     urls.update(c["url"] for c in cfg.get("crosscutting", []))
     for url in sorted(urls):
@@ -112,6 +139,8 @@ def state_chip(url, cache):
 
 def short(url):
     k = issue_key(url)
+    if not k and "://" not in url and url.endswith(".html"):
+        return url[:-5]  # another journey on this site
     return k if k else url.replace("https://", "")
 
 
@@ -177,26 +206,69 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 @media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
 """
 
+# OS switcher, only on pages with a journey that varies by OS. No script: radio buttons pick the OS,
+# and :has() hides the other OSes' panes. Without :has() (or without CSS) every OS shows, stacked
+# under its name, and the switcher stays hidden.
+OS_CSS = """
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+""" + "".join(
+    f'.osj:has(.os-seg input[value="{o}"]:checked) .osp:not(.os-{o}){{display:none}}\n' for o in OSES) + """
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
+"""
 
-def page(title, body, desc=""):
+
+def page(title, body, desc="", css=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
-<meta name="description" content="{e(desc)}"><style>{CSS}</style></head><body><main>{body}</main></body></html>
+<meta name="description" content="{e(desc)}"><style>{CSS}{css}</style></head><body><main>{body}</main></body></html>
 """
 
 
 def chip(st): return f'<span class="chip {st}">{LABEL[st]}</span>'
 
 
-def worst(j): return min((step_status(s["checks"]) for s in j["steps"]), key=RANK.get)
+def worst(j, o=None):
+    """A journey is as good as its worst step: on one OS, or across all of them when o is None."""
+    return min((step_status(v["checks"]) for x, _, v, _ in views(j) if not o or x == o), key=RANK.get)
 
 
-def strip(j, href=""):
+def strip(j, href="", o=None):
     out = []
     for s in j["steps"]:
-        st = step_status(s["checks"])
+        st = step_status(on_os(s, o)["checks"])
         out.append(f'<a class="{st}" href="{href}#{e(s["id"])}" title="{LABEL[st]}">{e(s["name"])}</a>')
     return f'<div class="strip">{"".join(out)}</div>'
+
+
+def os_chips(j, oses):
+    return '<span class="oss">' + "".join(
+        f'<span class="osc">{OSES[o]} {chip(worst(j, o))}</span>' for o in oses) + "</span>"
+
+
+def os_switcher(jid, oses):
+    """Radio buttons styled as a segmented control: Tab reaches it, arrow keys switch OS."""
+    items = "".join(
+        f'<input type="radio" name="os-{e(jid)}" id="os-{e(jid)}-{o}" value="{o}"{" checked" if i == 0 else ""}>'
+        f'<label for="os-{e(jid)}-{o}">{OSES[o]}</label>' for i, o in enumerate(oses))
+    return f'<fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg">{items}</div></fieldset>'
+
+
+def os_strips(j, oses, href=""):
+    return "".join(f'<div class="osp os-{o}"><span class="os-tag">{OSES[o]}</span>{strip(j, href, o)}</div>'
+                   for o in oses)
 
 
 INTRO = """<p><b>Can a person do this in Basecamp today?</b> Each journey is a goal a real user has, split
@@ -215,15 +287,35 @@ LEGEND = """<table class="small"><tr><th>Status</th><th>Meaning</th></tr>
     f"<tr><td><b>{c}</b></td><td>{e(h)}</td></tr>" for c, h in CHECK_HELP.items()) + "</table>"
 
 
-def render_step(s, cfg, cache, wstate, hist=None, jid=""):
+def render_step(s, cfg, cache, wstate, hist=None, jid="", oses=()):
+    hist = hist or {}
+    key = f"{jid}/{s['id']}"
+    if oses:  # one pane per OS under the shared title; the switcher shows one at a time
+        vs = [(o, on_os(s, o)) for o in oses]
+        badge = '<span class="oss">' + "".join(f'<span class="osp os-{o}"><span class="os-tag">{OSES[o]}</span>'
+                                               f'{chip(step_status(v["checks"]))}</span>' for o, v in vs) + "</span>"
+        detail = "".join(f'<div class="osp os-{o}"><div class="os-tag">{OSES[o]}</div>'
+                         f'{step_detail(v, cfg, cache, wstate, hist.get(key + "/" + o))}</div>' for o, v in vs)
+    else:
+        badge = chip(step_status(s["checks"]))
+        detail = step_detail(s, cfg, cache, wstate, hist.get(key))
+    return f"""<section class="card step" id="{e(s['id'])}">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#{e(s['id'])}" style="color:inherit;text-decoration:none">{e(s['name'])}</a></h3>{badge}</div>
+{detail}
+</section>"""
+
+
+def step_detail(s, cfg, cache, wstate, rows):
+    """Everything under a step's title: meta, checks, notes, asks, evidence, history."""
     st = step_status(s["checks"])
+    rows = rows or []
     stage = {x["id"]: x["name"] for x in cfg["stages"]}.get(s.get("stage"), s.get("stage"))
     checks = "".join(
         f'<div class="check c-{e(s["checks"].get(c, "unchecked"))}" title="{e(CHECK_HELP[c])}"><b>{c}</b>{e(s["checks"].get(c, "unchecked"))}</div>'
         for c in CHECKS)
     teams = "".join(f'<span class="team">{e(t)}</span>' for t in s.get("teams", []))
     checked = f'checked {e(s["checked"])}' + (f' on {e(s["version"])}' if s.get("version") else "") if s.get("checked") else "not checked yet"
-    rows = (hist or {}).get(f"{jid}/{s['id']}") or []
     since_html = f'<span>{LABEL[st]} since {e(rows[-1]["date"])}</span>' if rows else ""
     hist_html = ""
     if len(rows) > 1:
@@ -244,17 +336,13 @@ def render_step(s, cfg, cache, wstate, hist=None, jid=""):
     imgs = "".join(f'<a href="{e(x)}"><img src="{e(x)}" alt="evidence screenshot" loading="lazy"></a>'
                    for x in ev if str(x).endswith(".png"))
     links = " · ".join(f'<a href="{e(x)}">{e(short(x))}</a>' for x in ev if str(x).startswith("http"))
-    return f"""<section class="card step" id="{e(s['id'])}">
-<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#{e(s['id'])}" style="color:inherit;text-decoration:none">{e(s['name'])}</a></h3>{chip(st)}</div>
-<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
+    return f"""<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
 <div class="checks">{checks}</div>
 <p>{e(s.get('notes', ''))}</p>
 <div class="small"><b>What turns it green</b></div>{ask_html}
 {f'<div class="small muted" style="margin-top:6px">Evidence: {links}</div>' if links else ''}
 {f'<div class="ev">{imgs}</div>' if imgs else ''}
-{hist_html}
-</section>"""
+{hist_html}"""
 
 
 def render_journey(j, cfg, cache, wstate, built, hist=None):
@@ -268,30 +356,45 @@ def render_journey(j, cfg, cache, wstate, built, hist=None):
         up_html = f"""<h2>On journeys.logos.co</h2><p class="small muted">The R&amp;D and docs tracker for the
 capabilities this path uses. "Closed" there means built and documented; this page checks whether a person
 can do it end to end.</p><ul class="asks small">{rows}</ul>"""
-    steps = "".join(render_step(s, cfg, cache, wstate, hist, j["id"]) for s in j["steps"])
+    oses = journey_oses(j)
+    steps = "".join(render_step(s, cfg, cache, wstate, hist, j["id"], oses) for s in j["steps"])
     crit = '<span class="chip red" style="margin-left:6px">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
+    if oses:  # per-OS status up top; the switcher drives the strip and every step below it
+        status_html, strip_html, open_, close_ = os_chips(j, oses), os_strips(j, oses), \
+            f'<div class="osj">{os_switcher(j["id"], oses)}', "</div>"
+    else:
+        status_html, strip_html, open_, close_ = chip(w), strip(j), "", ""
     body = f"""<div class="small"><a href="index.html">← All journeys</a></div>
 <h1>{e(j['name'])}</h1>
-<div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{chip(w)}{crit}</div>
+<div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{status_html}{crit}</div>
 <p><b>Value:</b> {e(j.get('value', ''))}</p>
 <p>{e(j.get('why', ''))}</p>
-{strip(j)}
+{open_}{strip_html}
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
-<h2>Steps</h2>{steps}{up_html}
+<h2>Steps</h2>{steps}{close_}{up_html}
 <p class="small muted" style="margin-top:40px">Built {built}. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p>"""
-    return page(j["name"], body, j.get("why", ""))
+    return page(j["name"], body, j.get("why", ""), OS_CSS if oses else "")
 
 
 def render_index(cfg, cache, built):
     rows = ""
+    any_os = False
     for j in cfg["journeys"]:
         w = worst(j)
-        reds = sum(step_status(s["checks"]) == "red" for s in j["steps"])
+        oses = journey_oses(j)
+        any_os = any_os or bool(oses)
+        reds = len({s["id"] for _, s, v, _ in views(j) if step_status(v["checks"]) == "red"})  # on any OS
         crit = ' <span class="chip red">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
+        href = e(j['id']) + '.html'
+        if oses:
+            status_html = os_chips(j, oses)
+            strip_html = f'<div class="osj">{os_switcher(j["id"], oses)}{os_strips(j, oses, href)}</div>'
+        else:
+            status_html, strip_html = chip(w), strip(j, href)
         rows += f"""<section class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<h3><a href="{e(j['id'])}.html">{e(j['name'])}</a>{crit}</h3>{chip(w)}</div>
+<h3><a href="{e(j['id'])}.html">{e(j['name'])}</a>{crit}</h3>{status_html}</div>
 <p class="small"><b>Value:</b> {e(j.get('value', ''))}</p>
-<p class="small">{e(j.get('why', ''))}</p>{strip(j, e(j['id']) + '.html')}
+<p class="small">{e(j.get('why', ''))}</p>{strip_html}
 <div class="small muted">{len(j['steps'])} steps · {reds} blocked</div></section>"""
     cc = cfg.get("crosscutting") or []
     cc_html = ""
@@ -306,7 +409,7 @@ def render_index(cfg, cache, built):
 capability. This site checks whether a person can actually get through a whole path in Basecamp today,
 step by step, and links each step to the journeys.logos.co issues it builds on.</p>
 <p class="small muted" style="margin-top:40px">Built {built}. Source and data: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p>"""
-    return page("Basecamp journeys", body, "Can a person do this in Basecamp today?")
+    return page("Basecamp journeys", body, "Can a person do this in Basecamp today?", OS_CSS if any_os else "")
 
 
 # ---- grounding lint + status summary -----------------------------------------------------------
@@ -318,12 +421,22 @@ def lint(cfg):
     """Errors break grounding (a status nobody can trace); warnings are things to act on."""
     errors, warns = [], []
     today = date.today()
+    journeys = {f"{x['id']}.html" for x in cfg["journeys"]}
     for j in cfg["journeys"]:
         # Every journey ends in something a person values; a path to nowhere isn't a journey.
         if not str(j.get("value", "")).strip():
             errors.append(f"{j['id']}: no value (what the person gets at the end)")
         for s in j["steps"]:
-            where = f"{j['id']}#{s['id']}"
+            for o, v in (s.get("os") or {}).items():
+                if o not in OSES:
+                    errors.append(f"{j['id']}#{s['id']}: unknown OS {o!r} (use {', '.join(OSES)})")
+                for k in set(v or {}) - OS_FIELDS:
+                    errors.append(f"{j['id']}#{s['id']}: {o}.{k} can't vary by OS (only {', '.join(sorted(OS_FIELDS))})")
+        for o, _, s, _ in views(j):
+            where = f"{j['id']}#{s['id']}" + (f" on {o}" if o else "")
+            for a in s.get("asks") or []:
+                if "://" not in a["url"] and a["url"] not in journeys:
+                    errors.append(f"{where}: ask links to no journey: {a['url']}")
             checked_any = any(v != "unchecked" for v in s["checks"].values())
             if checked_any and not (s.get("checked") and s.get("version")):
                 errors.append(f"{where}: has results but no checked date + version")
@@ -347,19 +460,25 @@ def status(cfg, wstate):
     lines = []
     today = date.today()
     for j in cfg["journeys"]:
-        sts = [(s, step_status(s["checks"])) for s in j["steps"]]
-        w = min((x for _, x in sts), key=RANK.get)
         crit = " [launch-critical]" if j.get("launch_critical") else ""
-        lines.append(f"{j['id']} ({LABEL[w]}){crit}: " + ", ".join(f"{s['id']}={LABEL[x]}" for s, x in sts))
-        for s, x in sts:
-            why = []
-            rc = recheck(s, cfg, wstate)
-            if rc: why.append("recheck: " + ", ".join(rc[:2]) + " shipped since")
-            if s.get("checked") and (today - date.fromisoformat(str(s["checked"]))).days > STALE_DAYS:
-                why.append("stale")
-            if x == "unknown": why.append("never checked")
-            if x == "red" and not s.get("asks"): why.append("red, no issue filed")
-            if why: lines.append(f"  - {s['id']}: " + "; ".join(why))
+        for o in journey_oses(j) or [None]:  # one line per OS for a journey that varies by OS
+            sts = [(s, step_status(s["checks"])) for x, _, s, _ in views(j) if x == o]
+            w = min((x for _, x in sts), key=RANK.get)
+            name = j["id"] + (f" on {o}" if o else "")
+            lines.append(f"{name} ({LABEL[w]}){crit}: " + ", ".join(f"{s['id']}={LABEL[x]}" for s, x in sts))
+            flags = []
+            for s, x in sts:
+                why = []
+                rc = recheck(s, cfg, wstate)
+                if rc: why.append("recheck: " + ", ".join(rc[:2]) + " shipped since")
+                if s.get("checked") and (today - date.fromisoformat(str(s["checked"]))).days > STALE_DAYS:
+                    why.append("stale")
+                if x == "unknown": why.append("never checked")
+                if x == "red" and not s.get("asks"): why.append("red, no issue filed")
+                if why: flags.append((s["id"], why))
+            if o and len(flags) > 1 and all(why == ["never checked"] for _, why in flags) and len(flags) == len(sts):
+                flags = [("all steps", ["never checked"])]
+            lines += [f"  - {sid}: " + "; ".join(why) for sid, why in flags]
     return "\n".join(lines)
 
 

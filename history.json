@@ -1,4 +1,151 @@
 {
+ "j0-install-basecamp/app-menu/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j0-install-basecamp/app-menu/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/app-menu/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/download-file/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j0-install-basecamp/download-file/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/download-file/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/find-download/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j0-install-basecamp/find-download/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/find-download/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/first-launch/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j0-install-basecamp/first-launch/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/first-launch/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/install-app/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j0-install-basecamp/install-app/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/install-app/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/upgrade/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/upgrade/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/upgrade/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/verify-file/linux": [
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.0"
+  }
+ ],
+ "j0-install-basecamp/verify-file/macos": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j0-install-basecamp/verify-file/windows": [
+  {
+   "date": "2026-12-03",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j1-first-chat/find-someone": [
   {
    "date": "2026-12-01",

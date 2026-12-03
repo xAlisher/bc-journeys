@@ -5,6 +5,10 @@
 # step status is computed: any block → red · any friction → yellow · all pass → green
 #                          pass + unchecked, no failures → partial · nothing checked → unknown
 # A journey is as good as its worst step.
+#
+# A step that differs per operating system adds `os:` with any of linux / macos / windows. Each OS
+# can carry its own checks, notes, evidence, asks, checked and version; a field it leaves out falls
+# back to the step's own. Such a journey rolls up per OS (worst step on that OS) and gets an OS switcher.
 
 stages:
   - {id: install,     name: Install}
@@ -35,6 +39,160 @@ components:
   docs:           {name: docs.logos.co, repos: [logos-co/logos-docs]}
 
 journeys:
+  - id: j0-install-basecamp
+    name: "Install Basecamp"
+    persona: non-technical
+    launch_critical: true      # proposed
+    value: "Basecamp on your computer, opening from the app menu like any other app, and upgradable when a new release comes out."
+    why: >-
+      Every other journey starts here: from logos.co to a Basecamp that opens like any other app.
+      The friction differs per system, so each step is checked on Linux, macOS and Windows
+      separately. The checklist is logos-co/ecosystem#299, part of the website-to-Basecamp
+      journey (logos-co/ecosystem#249).
+    steps:
+      - id: find-download
+        stage: install
+        name: Find the download on logos.co
+        components: [website]
+        teams: [website]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-03
+            checks: {findable: friction, installs: unchecked, works: pass, understandable: unchecked, documented: unchecked, leads-on: pass}
+            notes: "logos.co/basecamp links the latest release, 0.4.0 (2026-12-02). Two clicks to a download (2026-12-03): every Install Basecamp button on the home page goes to /basecamp, which has its own Install button. Firefox's home page starts the download from its own button."
+            evidence: [https://logos.co/basecamp]
+          macos:
+            notes: "Not checked on a Mac yet. Per ecosystem#299 (website checked 2026-12-03), the site sends macOS to the GitHub release page, where the files sit under Assets below the release notes."
+      - id: download-file
+        stage: install
+        name: Download the right file
+        components: [website, basecamp]
+        teams: [website, basecamp]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-03
+            checks: {findable: pass, installs: pass, works: pass, understandable: unchecked, documented: unchecked, leads-on: friction}
+            notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release. Nothing after the download says what to do next (2026-12-03); Firefox opens a thanks page with the next step for your system."
+            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
+          macos:
+            notes: "From the release notes, not yet checked: the macOS build (Apple silicon) is logos-basecamp-aarch64-unsigned.app.tar.gz, an unsigned archive instead of a DMG."
+            asks:
+              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 shipped unsigned)"}
+          windows:
+            notes: "From the release notes, not yet checked: Windows (Intel/AMD) gets logos-basecamp-0.4.0-x86_64-setup.exe."
+      - id: verify-file
+        stage: install
+        name: Verify the download
+        components: [website, basecamp]
+        teams: [website, basecamp]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-03
+            checks: {findable: friction, installs: unchecked, works: pass, understandable: unchecked, documented: pass, leads-on: unchecked}
+            notes: "On 2026-12-02 the 0.4.0 x86_64 AppImage matched SHA256SUMS.txt. The checksum is only in the GitHub release, not on the site (2026-12-03); KeePassXC, Signal, Electrum and Sparrow put the SHA-256 or signature, with a how-to-verify link, next to each download. The install guide (v0.4.0) gives the sha256sum command."
+            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0, https://docs.logos.co/basecamp/install-logos-basecamp]
+          macos:
+            notes: "From the install guide, not yet checked: run shasum -a 256 on the archive in Terminal and compare the result by eye with its line in SHA256SUMS.txt. The release notes ask for this before the command that opens the unsigned app."
+          windows:
+            notes: "From the install guide, not yet checked: run Get-FileHash on the installer in PowerShell and compare the result by eye with its line in SHA256SUMS.txt."
+      - id: install-app
+        stage: install
+        name: "Install it: executable, in a stable place"
+        components: [basecamp, docs]
+        teams: [basecamp, docs]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-03
+            checks: {findable: unchecked, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: unchecked}
+            notes: "The AppImage won't run until it is made executable (chmod +x). The install guide (v0.4.0) says so; the download page doesn't. Nothing moves the file out of the Downloads folder, so that is where Basecamp lives (Arch, 2026-12-03). In progress per ecosystem#299: a Linux install script that downloads, verifies, keeps the file in a stable folder, adds the icon and menu entry, and updates when rerun."
+            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp]
+          macos:
+            notes: "From the install guide, not yet checked: unpack the archive. To keep Basecamp in /Applications, move LogosBasecamp.app there before running the Terminal commands that open it."
+            asks:
+              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 shipped unsigned)"}
+          windows:
+            notes: "From the install guide, not yet checked: the installer isn't code-signed yet, so SmartScreen may show 'Windows protected your PC' until you click More info, then Run anyway. Install (recommended) needs no administrator rights and installs for the user, with a Start menu entry and an uninstaller."
+            asks:
+              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
+      - id: first-launch
+        stage: orientation
+        name: First launch, without a terminal that has to stay open
+        components: [basecamp, docs]
+        teams: [basecamp, docs]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-03
+            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            notes: "On 2026-12-02 the 0.4.0 AppImage started with the core modules up. The install guide starts it with ./logos-basecamp-x86_64.AppImage in a terminal, so Basecamp lives only as long as that terminal, which fills with logs (Arch, 2026-12-03). It needs glibc 2.39+ and FUSE 3: the guide covers both, but a user meets them only as an error. The first launch adds Basecamp to the app menu (next step)."
+            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp]
+          macos:
+            notes: "From the release notes, not yet checked: the app isn't signed by Apple, so macOS says it 'is damaged and can't be opened' until a Terminal command (chmod and xattr) is run in its folder."
+            asks:
+              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 shipped unsigned)"}
+          windows:
+            notes: "From the release notes and install guide, not yet checked: some apps aren't built for Windows yet. Of the apps in the docs only Storage runs natively; Chat, the blockchain node and the LEZ wallet need the Linux AppImage under WSL2."
+      - id: app-menu
+        stage: install
+        name: Open it again from the app menu, with its icon
+        components: [basecamp]
+        teams: [basecamp]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-03
+            checks: {findable: friction, installs: unchecked, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            notes: "Basecamp adds itself to the app menu on its first launch, pointing at wherever the file is (the Downloads folder), so moving the file later breaks the entry until the next launch. The entry names an icon, logos-basecamp, but nothing installs one, so the menu shows Basecamp without its icon (Arch, 2026-12-03). Minor: on distros that ship the 37signals Basecamp web app (Omarchy), the menu shows two Basecamp entries."
+            evidence: [https://github.com/logos-co/logos-basecamp/blob/0.4.0/app/links/SchemeRegistrar.cpp]
+          macos:
+            notes: "Not checked yet: opening it again from Launchpad or the Dock."
+          windows:
+            notes: "From the install guide, not yet checked: Install (recommended) adds a Start menu entry and an optional desktop shortcut."
+      - id: upgrade
+        stage: install
+        name: Upgrade from the previous release
+        components: [basecamp, docs]
+        teams: [basecamp, docs]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked yet. The install guide (v0.4.0) has no section on upgrading."
+        asks:
+          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+        os:
+          linux:
+            notes: "In progress: 0.3.2 → 0.4.0 on an Arch machine, not checked yet. The install guide (v0.4.0) has no section on upgrading."
+
   - id: j1-first-chat
     name: "From install to a first message"
     persona: non-technical
@@ -54,9 +212,10 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
-        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned; the page also deep-links apps (basecamp://app/chat_ui). On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release matched SHA256SUMS and started with the core modules up. Friction: Linux needs chmod +x before the AppImage runs, and the unsigned macOS app reports it is damaged until the xattr commands; the install guide (accurate for v0.4.0) explains both, the download itself doesn't."
+        notes: "See Install Basecamp: the same path step by step, on Linux, macOS and Windows."
         evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
         asks:
+          - {url: "j0-install-basecamp.html", label: "Install Basecamp journey"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux AppImage in a .tar.gz so it runs without chmod"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS: 0.4.0 shipped unsigned instead of the notarized DMG"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
@@ -132,9 +291,10 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
-        notes: "logos.co/basecamp links the latest release (0.4.0): Linux x86/arm AppImage, Windows setup, macOS app marked unsigned; the page also deep-links apps (basecamp://app/chat_ui). On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release matched SHA256SUMS and started with the core modules up. Friction: Linux needs chmod +x before the AppImage runs, and the unsigned macOS app reports it is damaged until the xattr commands; the install guide (accurate for v0.4.0) explains both, the download itself doesn't."
+        notes: "See Install Basecamp: the same path step by step, on Linux, macOS and Windows."
         evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
         asks:
+          - {url: "j0-install-basecamp.html", label: "Install Basecamp journey"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux AppImage in a .tar.gz so it runs without chmod"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS: 0.4.0 shipped unsigned instead of the notarized DMG"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}

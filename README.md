@@ -27,6 +27,11 @@ partly checked · nothing checked → not checked.
 
 Every check records the date and the Basecamp version it ran against.
 
+A step that differs per operating system (installing, for example) adds an `os:` map with any of
+`linux`, `macos`, `windows`. Each OS can carry its own checks, notes, evidence, asks, checked date and
+version; anything it leaves out falls back to the step's own. Such a journey gets an OS switcher, and
+its status is worked out per OS the same way: as good as its worst step on that OS.
+
 ## Relation to journeys.logos.co
 
 [journeys.logos.co](https://journeys.logos.co) tracks whether R&D shipped and documented a capability.
