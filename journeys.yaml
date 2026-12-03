@@ -316,6 +316,7 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "PR: Bridge to LEZ (fixes this step once released)"}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent"}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "PR: LEZ wallet answers the deposit-target intent (the other half of #121)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101", label: "LEZ channel preset went stale (related)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included"}
 
