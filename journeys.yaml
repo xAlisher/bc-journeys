@@ -159,6 +159,7 @@ journeys:
         evidence: [evidence/2026-12-03/j4-empowering-claim-picked-account.png, evidence/2026-12-03/j4-empowering-change-targets.png, evidence/2026-12-03/j4-empowering-upgrade-unsigned.png]
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (fixed in blockchain_ui 0.4.1)"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Warn before updating an open app (Blockchain update stops the node)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow the 255-input cap"}
 
       - id: stake
