@@ -129,6 +129,11 @@
    "date": "2026-12-01",
    "status": "red",
    "version": ""
+  },
+  {
+   "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j4-mine-bridge/get-basecamp": [
