@@ -152,12 +152,13 @@ journeys:
         name: Earn test tokens (Empowering claim)
         components: [blockchain]
         teams: [blockchain]
-        version: "0.4.0"
-        checked: 2026-12-02
-        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: pass, leads-on: friction}
-        notes: "The claim box shows one account but pays another (the auto-selected claim target), so the account the user chose stays empty. Fixed upstream but not released: logos-basecamp#602 was closed by blockchain-ui#113 (merged 2026-12-01 16:51 UTC), while the default catalog's blockchain_ui 0.4.0 was published 2026-11-30 21:05 UTC, so installs from the catalog still behave this way. Recheck when the catalog publishes a newer blockchain_ui. The run-a-node and claim-rewards guides (v0.4.0) describe mining and automatic claiming. Leads on with friction: each claim is its own tiny note, so a mined balance soon exceeds what one transfer can spend (255 notes): 4,795 notes held 18.32 TestToken but one transfer could carry 9.35."
+        version: "0.4.1"
+        checked: 2026-12-03
+        checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: friction}
+        notes: "Fixed in the catalog's blockchain_ui 0.4.1 (published 2026-12-02, includes blockchain-ui#113 for logos-basecamp#602). Rechecked on a mining node upgraded from 0.4.0 through Package Manager: the claim box starts empty, lists every account by name, and Claim paid exactly the picked one (claim tx 4c58109b went into slot 4741052 with its one output to the Stake account, not the PoWClaim account 0.4.0 would have paid). With every auto-claim target already at its threshold, the Mining tab says nothing is claiming the tickets and why, and switching auto-claim on asks to change the targets first instead of silently refusing. Installs with friction: the 0.4.1 upgrade is unsigned, so Package Manager warns about an untrusted publisher and offers Upgrade anyway; upgrading tears down the app and stops a running node, which has to be started again. Understandable with friction: Ready to Claim on the Node tab counts leader-reward vouchers while Ready to claim on the Mining tab counts mining tickets, so the two disagree (7 vs 0 on the same node). The run-a-node and claim-rewards guides (v0.4.0) describe mining and claiming. Leads on with friction: each claim is its own tiny note, so a mined balance soon exceeds what one transfer can spend (255 notes): 4,795 notes held 18.32 TestToken but one transfer could carry 9.35."
+        evidence: [evidence/2026-12-03/j4-empowering-claim-picked-account.png, evidence/2026-12-03/j4-empowering-change-targets.png, evidence/2026-12-03/j4-empowering-upgrade-unsigned.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (closed; fix in blockchain-ui#113, not in catalog 0.4.0)"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (fixed in blockchain_ui 0.4.1)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow the 255-input cap"}
 
       - id: stake
