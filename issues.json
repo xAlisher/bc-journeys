@@ -9,7 +9,7 @@
   "kind": "issue",
   "labels": [],
   "state": "open",
-  "title": "Mined balances outgrow the 255-input cap: 18.3 TestToken held, 9.35 sendable in one transfer (follow-up to #3782)"
+  "title": "Mined balances outgrow what one transfer can spend (at most 32 notes) (follow-up to #3782)"
  },
  "logos-blockchain/logos-blockchain-ui#101": {
   "kind": "issue",
