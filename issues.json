@@ -59,6 +59,12 @@
   "state": "open",
   "title": "Answer lez.deposit_target so the Blockchain app can bridge into a LEZ account"
  },
+ "logos-blockchain/logos-execution-zone-wallet-ui#71": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "LEZ app: wallet and Explorer in one app, bridge with the Blockchain app"
+ },
  "logos-co/ecosystem#269": {
   "kind": "issue",
   "labels": [],
