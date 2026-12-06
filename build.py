@@ -169,6 +169,7 @@ CSS = """
 :root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#6b6b66;--line:#e3e2dd;--accent:#e8622c;
 --red:#c93b31;--red-bg:#fbe9e7;--yel:#a86b00;--yel-bg:#fdf3dc;--grn:#2c7a3f;--grn-bg:#e5f3e8;
 --gry:#77756f;--gry-bg:#eeede9}
+ul.notes{margin:4px 0 10px;padding-left:20px}ul.notes li{margin:4px 0;line-height:1.45}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1e1c;--fg:#ecebe6;
 --muted:#9c9a93;--line:#33322f;--accent:#f08050;--red:#f2867c;--red-bg:#3a1f1c;--yel:#f0c060;--yel-bg:#352c16;
 --grn:#7fcf92;--grn-bg:#1b3222;--gry:#a9a79f;--gry-bg:#2a2a27}}
@@ -306,6 +307,21 @@ def render_step(s, cfg, cache, wstate, hist=None, jid="", oses=()):
 </section>"""
 
 
+def notes_html(notes):
+    """A step's notes: a string is one paragraph; a list is a lead line, then bullets.
+    **text** becomes bold, so each bullet can start with its label."""
+    import re
+    def fmt(t):
+        return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(str(t)))
+    if isinstance(notes, list):
+        if not notes:
+            return ""
+        lead, rest = notes[0], notes[1:]
+        items = "".join(f"<li>{fmt(x)}</li>" for x in rest)
+        return f'<p>{fmt(lead)}</p>' + (f'<ul class="notes">{items}</ul>' if items else "")
+    return f"<p>{fmt(notes)}</p>"
+
+
 def step_detail(s, cfg, cache, wstate, rows):
     """Everything under a step's title: meta, checks, notes, asks, evidence, history."""
     st = step_status(s["checks"])
@@ -338,7 +354,7 @@ def step_detail(s, cfg, cache, wstate, rows):
     links = " · ".join(f'<a href="{e(x)}">{e(short(x))}</a>' for x in ev if str(x).startswith("http"))
     return f"""<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
 <div class="checks">{checks}</div>
-<p>{e(s.get('notes', ''))}</p>
+{notes_html(s.get('notes', ''))}
 <div class="small"><b>What turns it green</b></div>{ask_html}
 {f'<div class="small muted" style="margin-top:6px">Evidence: {links}</div>' if links else ''}
 {f'<div class="ev">{imgs}</div>' if imgs else ''}
