@@ -57,7 +57,7 @@
   "kind": "pr",
   "labels": [],
   "state": "open",
-  "title": "Answer lez.deposit_target so the Blockchain app can bridge into a LEZ account"
+  "title": "Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account"
  },
  "logos-blockchain/logos-execution-zone-wallet-ui#71": {
   "kind": "pr",
