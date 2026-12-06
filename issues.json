@@ -41,6 +41,12 @@
   "state": "open",
   "title": "\"Ready to Claim\" counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree"
  },
+ "logos-blockchain/logos-blockchain-ui#126": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "feat(combine): say how far the limit moved, the exact rounds left, and Combine until it fits"
+ },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
   "labels": [],
