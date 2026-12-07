@@ -18,6 +18,7 @@ stages:
   - {id: network,     name: Run the network}
   - {id: value,       name: Move value}
   - {id: data,        name: Store data}
+  - {id: publish,     name: Publish an app}
 
 components:
   # catalog: package names in the official index.json · repos: where releases are watched
@@ -37,6 +38,7 @@ components:
                    repos: [logos-co/logos-storage-ui, logos-co/logos-storage-module]}
   catalog-infra:  {name: Catalog publishing, repos: [logos-co/logos-modules-release, logos-co/logos-modules-release-action]}
   docs:           {name: docs.logos.co, repos: [logos-co/logos-docs]}
+  builder-tools:  {name: App packaging tools, repos: [logos-co/logos-module-builder, logos-co/nix-bundle-lgx, logos-co/logos-package]}
 
 journeys:
   - id: j0-install-basecamp
@@ -504,6 +506,101 @@ journeys:
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
         notes: "Rewards go to the stake's ownership account. The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned; a missed turn earns nothing. Leaving takes an unstake request and an exit delay before the stake returns."
+
+  - id: j5-publish-app
+    name: "Get your app to people"
+    persona: builder
+    launch_critical: false
+    value: "Your app installed by someone else from a link you shared, without waiting for the official catalog."
+    why: >-
+      The default catalog only holds what Logos ships. A third-party app reaches people through its
+      own repository, so this journey ends where j6 begins: the link a builder shares is the link a
+      person clicks. That shared step is checked once, in j6.
+    steps:
+      - id: package
+        stage: publish
+        name: Package the app as a .lgx
+        components: [builder-tools, docs]
+        teams: [core, docs]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: publish-repo
+        stage: publish
+        name: Publish it in your own repository (logos-repo.json)
+        components: [catalog-infra, docs]
+        teams: [core, docs]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/500", label: "Custom catalog: the rough edges of shipping a community app"}
+      - id: sign
+        stage: publish
+        name: Sign it, so people aren't asked to install anyway
+        components: [builder-tools, basecamp]
+        teams: [core]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: share-link
+        stage: publish
+        name: Share one link that installs it
+        components: [basecamp]
+        teams: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Same moment as j6 'Add a repository and install from one link'; checked there, from the side of the person who clicks."
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation"}
+
+  - id: j6-find-community-apps
+    name: "Find apps beyond the default catalog"
+    persona: non-technical
+    launch_critical: false
+    value: "Apps that communities pick and vouch for, installed and kept up to date as easily as official ones."
+    why: >-
+      Community-curated directories are how the ecosystem reaches people beyond what Logos ships.
+      Each step here is where a person either trusts and installs, or gives up.
+    steps:
+      - id: find-directory
+        stage: explore
+        name: Come across a community directory or starter pack
+        components: [basecamp]
+        teams: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: trust-repo
+        stage: explore
+        name: See who runs it and what is signed, before adding it
+        components: [basecamp]
+        teams: [basecamp, core]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release"}
+      - id: add-install
+        stage: explore
+        name: Add a repository and install from one link
+        components: [basecamp, catalog-infra]
+        teams: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation"}
+      - id: repo-updates
+        stage: explore
+        name: Keep getting updates from that repository
+        components: [basecamp, catalog-infra]
+        teams: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action"}
+      - id: remove-repo
+        stage: explore
+        name: Remove the repository and its apps cleanly
+        components: [basecamp]
+        teams: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
 
 crosscutting:
   - {url: "https://github.com/logos-co/logos-basecamp/issues/603", label: "App settings live outside the profile: a reset isn't a reset", teams: [basecamp]}

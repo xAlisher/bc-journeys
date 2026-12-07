@@ -361,5 +361,68 @@
    "status": "green",
    "version": "0.4.0"
   }
+ ],
+ "j5-publish-app/package": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j5-publish-app/publish-repo": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j5-publish-app/share-link": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j5-publish-app/sign": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j6-find-community-apps/add-install": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j6-find-community-apps/find-directory": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j6-find-community-apps/remove-repo": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j6-find-community-apps/repo-updates": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j6-find-community-apps/trust-repo": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
  ]
 }
