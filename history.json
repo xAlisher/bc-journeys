@@ -201,6 +201,11 @@
    "date": "2026-12-01",
    "status": "yellow",
    "version": ""
+  },
+  {
+   "date": "2026-12-07",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j2-store-share/install-over-storage": [

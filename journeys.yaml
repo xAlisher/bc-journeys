@@ -218,12 +218,16 @@ journeys:
       - id: rln-membership
         stage: network
         name: Get a messaging membership (RLN, automatic)
-        components: [rln, delivery]
+        components: [rln, delivery, lez]
         teams: [messaging, zones]
-        version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
-        notes: "The membership allocator gave a membership 1 min 51 s after the node started, with nothing funded. The membership event is stamped 1970-01-01. Design rule: invisible when it works, say what failed and what to do when it doesn't."
+        version: "0.4.1"
+        checked: 2026-12-07
+        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+        notes: "The free path usually works: the allocator granted both memberships in 2 to 6 min on fresh nodes (12-04, 12-07), once after about 3 h. When it fails there is no way out in the UI. On a macOS Basecamp the allocator's reply came too late, the node counted it as a refusal, and after a restart the allocator answered 'credential already used', so the node falls back to paying for its own membership (about 0.19 TestToken, the amount moves between reads). Funding that payer fails: it is a LEZ account that has never received anything, and a first transfer into a new LEZ account must name the account's initial key, not its address. The LEZ app's Send takes an address only (lez_core transfer_public), so it refuses with 'This account hasn't received anything yet'. rln_lez_module does report the payer's public key (payer_public_key), but no app shows it; only the command-line wallet can send to an initial key. Docs say about 15 min for the free membership."
+        asks:
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a late allocator reply counts as a refusal and still uses the free credential"}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer"}
+          - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)"}
       - id: find-someone
         stage: first-app
         name: Find someone to talk to

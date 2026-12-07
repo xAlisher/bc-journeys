@@ -53,6 +53,12 @@
   "state": "open",
   "title": "Publish the public testnet's sequencer joining config; `networks/testnet.json` in v0.4.1 points at an inactive channel"
  },
+ "logos-blockchain/logos-execution-zone#1197": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "First public transfer to a new account: apps can't pass the recipient's initial key (and its format differs between CLI and lez_core)"
+ },
  "logos-blockchain/logos-execution-zone-wallet-ui#69": {
   "kind": "issue",
   "labels": [],
@@ -206,6 +212,12 @@
   "state": "open",
   "title": "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"
  },
+ "logos-co/logos-delivery-module#193": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Provision Relay and Mix memberships at start and report readiness"
+ },
  "logos-co/logos-docs#656": {
   "kind": "issue",
   "labels": [],
@@ -229,6 +241,12 @@
   "labels": [],
   "state": "open",
   "title": "No catalog package can be downloaded over Logos Storage: every `logos:` URL answers \"Key doesn't exist\" on logos.dev and logos.test"
+ },
+ "logos-co/logos-rln-module#7": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "A timed-out allocator request counts as a refusal, so the node stops asking and waits for funds"
  },
  "logos-co/logos-storage-module#126": {
   "kind": "issue",
