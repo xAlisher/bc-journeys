@@ -191,6 +191,21 @@ h3{font-size:17px;margin:0}
 .branch .strip{margin:6px 0}
 .branch-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:6px}
 .branch-h{margin:28px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.flow{display:flex;flex-direction:column;align-items:stretch;margin:16px 0 8px;max-width:760px}
+.flow .node{display:block;text-decoration:none;font-size:14px;font-weight:600;border-radius:10px;padding:10px 12px;line-height:1.3}
+.flow .node small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+.flow .arrow{align-self:center;color:var(--muted);font-size:14px;line-height:1;padding:3px 0}
+.flow .fork{display:flex;flex-direction:column;align-items:stretch}
+.flow .diamond{align-self:center;width:230px;min-height:96px;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:18px 44px;font-size:13px;font-weight:700;background:var(--gry-bg);color:var(--fg);
+clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.flow .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.flow .path{display:flex;flex-direction:column;align-items:stretch}
+.flow .path.no{border-left:2px dashed var(--line);padding-left:14px}
+.flow .lbl{align-self:center;font-size:12px;font-weight:700;color:var(--muted);padding:2px 0}
+.flow .endbox{border:1.5px dashed var(--red);color:var(--red);background:transparent}
+.flow .rejoin{border:1.5px dashed var(--line);color:var(--muted);background:transparent}
+@media (max-width:600px){.flow .paths{grid-template-columns:1fr}.flow .path.no{order:-1;margin-left:10px}}
 .strip a{text-decoration:none;font-size:13px;border-radius:8px;padding:6px 10px;font-weight:500}
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0}
 .check{border-radius:8px;padding:6px 8px;font-size:13px}
@@ -253,6 +268,52 @@ def branches(j):
         if s.get("branch"):
             out.setdefault(s["branch"], []).append(s)
     return out
+
+
+def branch_meta(j, name):
+    """`branches:` entries are {why, question, from, rejoin | end}; a bare string is just the why."""
+    m = (j.get("branches") or {}).get(name) or {}
+    return {"why": m} if isinstance(m, str) else m
+
+
+def flow(j, href=""):
+    """The journey as a flowchart: status-coloured step boxes, a decision diamond where a branch leaves
+    the main path (Yes continues, No takes the branch), and the branch's end: back to a step, or a stop."""
+    main = [s for s in j["steps"] if not s.get("branch")]
+    forks = {branch_meta(j, n).get("from"): n for n in branches(j)}
+    names = {s["id"]: s["name"] for s in j["steps"]}
+
+    def node(s):
+        st = step_status(s["checks"])
+        return (f'<a class="node {st}" href="{href}#{e(s["id"])}">{e(s["name"])}'
+                f'<small>{LABEL[st]}</small></a>')
+
+    def run(steps):
+        out = []
+        for i, s in enumerate(steps):
+            if i:
+                out.append('<div class="arrow">↓</div>')
+            out.append(node(s))
+            name = forks.get(s["id"])
+            if name:
+                m = branch_meta(j, name)
+                b = branches(j)[name]
+                side = [node(x) if k == 0 else '<div class="arrow">↓</div>' + node(x) for k, x in enumerate(b)]
+                if m.get("rejoin"):
+                    end = (f'<a class="node rejoin" href="{href}#{e(m["rejoin"])}">↩ Back to: '
+                           f'{e(names.get(m["rejoin"], m["rejoin"]))}</a>')
+                else:
+                    end = f'<div class="node endbox">✕ {e(m.get("end") or "Stops here")}</div>'
+                rest = run(steps[i + 1:])
+                out.append(f'<div class="arrow">↓</div><div class="fork">'
+                           f'<div class="diamond">{e(m.get("question") or name)}</div>'
+                           f'<div class="paths"><div class="path yes"><div class="lbl">Yes ↓</div>{rest}</div>'
+                           f'<div class="path no"><div class="lbl">No ↓ {e(name)}</div>{"".join(side)}'
+                           f'<div class="arrow">↓</div>{end}</div></div></div>')
+                return "".join(out)
+        return "".join(out)
+
+    return f'<div class="flow">{run(main)}</div>'
 
 
 def worst(j, o=None, branch=None):
@@ -404,7 +465,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
         b = s.get("branch")
         if b and b != cur:
             parts.append(f'<h3 class="branch-h">↳ Branch: {e(b)} {chip(worst(j, None, b))}</h3>'
-                         + (f'<p class="small">{e(notes_b[b])}</p>' if notes_b.get(b) else ""))
+                         + (f'<p class="small">{e(branch_meta(j, b)["why"])}</p>' if branch_meta(j, b).get("why") else ""))
         if cur and not b:
             parts.append('<h3 class="branch-h">Main path continues</h3>')
         cur = b
@@ -415,7 +476,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
         status_html, strip_html, open_, close_ = os_chips(j, oses), os_strips(j, oses), \
             f'<div class="osj">{os_switcher(j["id"], oses)}', "</div>"
     else:
-        status_html, strip_html, open_, close_ = chip(w), strip(j), "", ""
+        status_html, strip_html, open_, close_ = chip(w), (flow(j) if branches(j) else strip(j)), "", ""
     body = f"""<div class="small"><a href="index.html">← All journeys</a></div>
 <h1>{e(j['name'])}</h1>
 <div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{status_html}{crit}</div>

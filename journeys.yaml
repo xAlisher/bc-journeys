@@ -204,9 +204,13 @@ journeys:
       and moving tokens is its own journey (j4).
     upstream: [47, 36, 24, 41, 21, 15]   # journeys.logos.co issues covering parts of this path
     branches:
-      "If the free membership fails": >-
-        The allocator hands out one free membership per node. If that fails, the node falls back to paying for
-        its own membership and waits for its account to be funded. A person on this branch can't send yet.
+      "If the free membership fails":
+        from: rln-membership
+        question: "Free membership granted?"
+        end: "Can't send: no way to fund it in the UI"
+        why: >-
+          The allocator hands out one free membership per node. If that fails, the node falls back to paying for
+          its own membership and waits for its account to be funded. A person on this branch can't send yet.
     steps:
       - id: orientation
         stage: orientation
