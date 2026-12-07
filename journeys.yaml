@@ -270,6 +270,7 @@ journeys:
         notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer"}
+          - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths"}
       - id: rln-fail-register
         branch: "If the free membership fails"
         stage: network

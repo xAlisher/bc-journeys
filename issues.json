@@ -236,6 +236,12 @@
   "state": "open",
   "title": "\"Run a decentralised LEZ sequencer\" targets v0.3.2 and the inactive testnet channel `0101\u202601`"
  },
+ "logos-co/logos-docs#688": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't"
+ },
  "logos-co/logos-modules-release-action#34": {
   "kind": "issue",
   "labels": [],
