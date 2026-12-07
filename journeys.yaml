@@ -373,7 +373,7 @@ journeys:
         components: [lez, blockchain]
         teams: [blockchain, zones]
         version: "0.4.0"
-        checked: 2026-12-06
+        checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: friction, understandable: block, documented: block, leads-on: pass}
         notes:
           - "Works end to end with the open PRs; the released app still needs expert knowledge."
@@ -385,13 +385,13 @@ journeys:
           - "**LEZ to L1:** built in the LEZ app but greyed out, because LEZ v0.4.1's bridge program refuses withdrawals."
           - "**Works, friction:** a deposit is credited only at L1 finality, about 7.5 to 10 hours on testnet."
           - "**Documented, block:** the bridge guide targets Basecamp 0.3.2, says to paste the LEZ account ID into Metadata (never credited since LEZ v0.4.0, which wants the deposit code) and names the old 0303… channel."
-          - "**Review:** #121 had changes requested on 2026-12-04 (validate the deposit code, the channel check must gate the deposit, settle intent names); addressed with a reply on 2026-12-05, waiting for re-review."
+          - "**Merged 2026-12-07:** logos-blockchain-ui#121 (Bridge section) and logos-execution-zone-wallet-ui#70 (the LEZ app answers lez.choose_deposit_account, deposit channel shipped with the app) are in master, not yet released. Until both ship together, the released apps still have only the Channel Deposit form. The LEZ app itself (#71) and Combine (#126) are still in review."
           - "**Not rechecked on blockchain_module 0.4.2:** the testbed is still on 0.4.0."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "PR: Bridge to LEZ (fixes this step once released)"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged: Bridge to LEZ (fixes this step once released)"}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent"}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "PR: LEZ wallet answers the deposit-target intent (the other half of #121)"}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "Merged: LEZ wallet answers the deposit-account intent (the other half of #121)"}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71", label: "PR: the LEZ app, which starts L1 to LEZ and builds on #70"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126", label: "PR: Combine shows the exact rounds left and Combine until it fits (on #121)"}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101", label: "LEZ channel preset went stale (related)"}
