@@ -203,6 +203,10 @@ journeys:
       (RLN) is handed out automatically, so nothing here needs tokens or a running node; earning
       and moving tokens is its own journey (j4).
     upstream: [47, 36, 24, 41, 21, 15]   # journeys.logos.co issues covering parts of this path
+    branches:
+      "If the free membership fails": >-
+        The allocator hands out one free membership per node. If that fails, the node falls back to paying for
+        its own membership and waits for its account to be funded. A person on this branch can't send yet.
     steps:
       - id: orientation
         stage: orientation
@@ -218,16 +222,58 @@ journeys:
       - id: rln-membership
         stage: network
         name: Get a messaging membership (RLN, automatic)
-        components: [rln, delivery, lez]
+        components: [rln, delivery]
         teams: [messaging, zones]
         version: "0.4.1"
         checked: 2026-12-07
-        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
-        notes: "The free path usually works: the allocator granted both memberships in 2 to 6 min on fresh nodes (12-04, 12-07), once after about 3 h. When it fails there is no way out in the UI. On a macOS Basecamp the allocator's reply came too late, the node counted it as a refusal, and after a restart the allocator answered 'credential already used', so the node falls back to paying for its own membership (about 0.19 TestToken, the amount moves between reads). Funding that payer fails: it is a LEZ account that has never received anything, and a first transfer into a new LEZ account must name the account's initial key, not its address. The LEZ app's Send takes an address only (lez_core transfer_public), so it refuses with 'This account hasn't received anything yet'. rln_lez_module does report the payer's public key (payer_public_key), but no app shows it; only the command-line wallet can send to an initial key. Docs say about 15 min for the free membership."
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+        notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07), once only after about 3 h. Basecamp shows nothing while it waits, and sends fail until it's done. The docs say about 15 min. When the free membership fails, see the branch below. Design rule: invisible when it works, say what failed and what to do when it doesn't."
         asks:
-          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a late allocator reply counts as a refusal and still uses the free credential"}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer"}
           - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)"}
+      - id: rln-fail-notice
+        branch: "If the free membership fails"
+        stage: network
+        name: See that the free membership failed
+        components: [rln, basecamp]
+        teams: [messaging, basecamp]
+        version: "0.4.1"
+        checked: 2026-12-07
+        checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+        notes: "Basecamp itself shows nothing: messages just don't send. The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
+        asks:
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)"}
+      - id: rln-fail-retry
+        branch: "If the free membership fails"
+        stage: network
+        name: Try the free membership again
+        components: [rln]
+        teams: [messaging]
+        version: "0.4.1"
+        checked: 2026-12-07
+        checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: block}
+        notes: "On a macOS Basecamp the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership. A retry can't recover it."
+        asks:
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential"}
+      - id: rln-fail-fund
+        branch: "If the free membership fails"
+        stage: network
+        name: Fund the node's own payer account
+        components: [rln, lez]
+        teams: [messaging, zones]
+        version: "0.4.1"
+        checked: 2026-12-07
+        checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
+        notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer"}
+      - id: rln-fail-register
+        branch: "If the free membership fails"
+        stage: network
+        name: Membership registers after funding
+        components: [rln, lez]
+        teams: [messaging, zones]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not reached: funding the payer is blocked in the UI."
       - id: find-someone
         stage: first-app
         name: Find someone to talk to

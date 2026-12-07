@@ -187,6 +187,10 @@ h3{font-size:17px;margin:0}
 .green{background:var(--grn-bg);color:var(--grn)} .unknown{background:var(--gry-bg);color:var(--gry)}
 .partial{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.branch{margin:-4px 0 10px 18px;padding-left:10px;border-left:2px solid var(--line)}
+.branch .strip{margin:6px 0}
+.branch-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:6px}
+.branch-h{margin:28px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
 .strip a{text-decoration:none;font-size:13px;border-radius:8px;padding:6px 10px;font-weight:500}
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0}
 .check{border-radius:8px;padding:6px 8px;font-size:13px}
@@ -241,14 +245,35 @@ def page(title, body, desc="", css=""):
 def chip(st): return f'<span class="chip {st}">{LABEL[st]}</span>'
 
 
-def worst(j, o=None):
-    """A journey is as good as its worst step: on one OS, or across all of them when o is None."""
-    return min((step_status(v["checks"]) for x, _, v, _ in views(j) if not o or x == o), key=RANK.get)
+def branches(j):
+    """Side paths a person takes only when something goes wrong: {name: [steps]} in file order.
+    A step joins one with `branch: <name>`; the journey's `branches:` map can say when it applies."""
+    out = {}
+    for s in j["steps"]:
+        if s.get("branch"):
+            out.setdefault(s["branch"], []).append(s)
+    return out
+
+
+def worst(j, o=None, branch=None):
+    """A journey is as good as its worst step on the main path: on one OS, or across all of them when
+    o is None. A branch is judged on its own (branch=<name>) and shown next to the main path."""
+    return min((step_status(v["checks"]) for x, s, v, _ in views(j)
+                if (not o or x == o) and s.get("branch") == branch), key=RANK.get)
 
 
 def strip(j, href="", o=None):
+    """The main path, then each branch as its own indented strip with its own status."""
+    out = [_strip([s for s in j["steps"] if not s.get("branch")], href, o)]
+    for name, steps in branches(j).items():
+        out.append(f'<div class="branch"><span class="branch-tag">↳ {e(name)}</span>{chip(worst(j, o, name))}'
+                   f'{_strip(steps, href, o)}</div>')
+    return "".join(out)
+
+
+def _strip(steps, href="", o=None):
     out = []
-    for s in j["steps"]:
+    for s in steps:
         st = step_status(on_os(s, o)["checks"])
         out.append(f'<a class="{st}" href="{href}#{e(s["id"])}" title="{LABEL[st]}">{e(s["name"])}</a>')
     return f'<div class="strip">{"".join(out)}</div>'
@@ -373,7 +398,18 @@ def render_journey(j, cfg, cache, wstate, built, hist=None):
 capabilities this path uses. "Closed" there means built and documented; this page checks whether a person
 can do it end to end.</p><ul class="asks small">{rows}</ul>"""
     oses = journey_oses(j)
-    steps = "".join(render_step(s, cfg, cache, wstate, hist, j["id"], oses) for s in j["steps"])
+    notes_b = j.get("branches") or {}
+    parts, cur = [], None
+    for s in j["steps"]:
+        b = s.get("branch")
+        if b and b != cur:
+            parts.append(f'<h3 class="branch-h">↳ Branch: {e(b)} {chip(worst(j, None, b))}</h3>'
+                         + (f'<p class="small">{e(notes_b[b])}</p>' if notes_b.get(b) else ""))
+        if cur and not b:
+            parts.append('<h3 class="branch-h">Main path continues</h3>')
+        cur = b
+        parts.append(render_step(s, cfg, cache, wstate, hist, j["id"], oses))
+    steps = "".join(parts)
     crit = '<span class="chip red" style="margin-left:6px">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
     if oses:  # per-OS status up top; the switcher drives the strip and every step below it
         status_html, strip_html, open_, close_ = os_chips(j, oses), os_strips(j, oses), \

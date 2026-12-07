@@ -196,16 +196,39 @@
    "version": ""
   }
  ],
+ "j1-first-chat/rln-fail-fund": [
+  {
+   "date": "2026-12-07",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/rln-fail-notice": [
+  {
+   "date": "2026-12-07",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/rln-fail-register": [
+  {
+   "date": "2026-12-07",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/rln-fail-retry": [
+  {
+   "date": "2026-12-07",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/rln-membership": [
   {
    "date": "2026-12-01",
    "status": "yellow",
    "version": ""
-  },
-  {
-   "date": "2026-12-07",
-   "status": "red",
-   "version": "0.4.1"
   }
  ],
  "j2-store-share/install-over-storage": [
