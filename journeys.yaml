@@ -267,7 +267,7 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
-        notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer."
+        notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer: verified 12-07 (wallet auth-transfer send --to-initial-key, run on a copy of a LEZ app wallet), and the node then registered. A test build of the RLN status app shows the payer's initial key (checked against the payer's account id) and the exact command; for a non-technical person the step stays blocked until the LEZ app can send to an initial key."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer"}
           - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths"}
@@ -277,8 +277,10 @@ journeys:
         name: Membership registers after funding
         components: [rln, lez]
         teams: [messaging, zones]
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not reached: funding the payer is blocked in the UI."
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        version: "0.4.1"
+        checked: 2026-12-07
+        notes: "After a first transfer by initial key from the wallet CLI (0.1878 TestToken, LEZ tx d30efe61…, block 8340), the macOS node registered its Messaging membership by itself within minutes and the RLN app showed it active. Nothing to click."
       - id: find-someone
         stage: first-app
         name: Find someone to talk to

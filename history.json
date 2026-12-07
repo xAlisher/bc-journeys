@@ -215,6 +215,11 @@
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-07",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/rln-fail-retry": [
