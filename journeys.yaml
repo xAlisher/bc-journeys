@@ -231,9 +231,9 @@ journeys:
         components: [rln, delivery]
         teams: [messaging, zones]
         version: "0.4.1"
-        checked: 2026-12-07
+        checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
-        notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07), once only after about 3 h. Basecamp shows nothing while it waits, and sends fail until it's done. The docs say about 15 min. When the free membership fails, see the branch below. Design rule: invisible when it works, say what failed and what to do when it doesn't."
+        notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. Design rule: invisible when it works, say what failed and what to do when it doesn't."
         asks:
           - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)"}
       - id: rln-fail-notice
@@ -245,7 +245,7 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
-        notes: "Basecamp itself shows nothing: messages just don't send. The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
+        notes: "Basecamp itself shows nothing: messages just don't send, and Chat keeps showing 'Online' the whole time (12-08). The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
         asks:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)"}
       - id: rln-fail-retry
@@ -257,9 +257,10 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: block}
-        notes: "On a macOS Basecamp the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership. A retry can't recover it."
+        notes: "On a macOS Basecamp the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership. A retry can't recover it. Another cause on 12-08: the allocator's own registration was rejected by the LEZ sequencer (2 s after it registered another node) and rln_module took that as final too; this time a restart did get the membership, 4.5 min later."
         asks:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential"}
+          - {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", label: "Allocator: a sequencer rejection is answered as a final refusal"}
       - id: rln-fail-fund
         branch: "If the free membership fails"
         stage: network
@@ -298,10 +299,10 @@ journeys:
         name: Send a first chat message
         components: [chat, delivery, rln]
         teams: [messaging, docs, core]
-        version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: friction}
-        notes: "On two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (temporary: a signing infrastructure outage; recheck once signed). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
+        version: "0.4.1"
+        checked: 2026-12-08
+        checks: {findable: pass, installs: friction, works: friction, understandable: block, documented: friction, leads-on: friction}
+        notes: "12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (temporary: a signing infrastructure outage; recheck once signed). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
         evidence: [evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
         asks:
           - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does"}
