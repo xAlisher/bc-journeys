@@ -305,6 +305,7 @@ journeys:
         notes: "12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (temporary: a signing infrastructure outage; recheck once signed). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
         evidence: [evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
         asks:
+          - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership"}
           - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does"}
           - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite"}
       - id: keep-talking
