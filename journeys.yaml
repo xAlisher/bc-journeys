@@ -416,21 +416,21 @@ journeys:
         name: Storage starts
         components: [storage]
         teams: [storage]
-        version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: unchecked}
-        notes: "Storage never starts when the Basecamp profile is on a different disk from the home folder (a migration can't cross filesystems). With a profile in the home folder it starts in about 10 s."
+        version: "0.4.1"
+        checked: 2026-12-08
+        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+        notes: "12-08 (0.4.1, storage_module 3.1.0): on a fresh profile on the same disk as the home folder, Storage starts within a second of first-run setup and reaches the network through a relay after about 17 s. It still never starts when an older Storage folder exists in the home folder and the profile is on another disk ('Invalid cross-device link'): the fix is merged (12-02) but not released, and 0.4.1 ships storage_module 3.1.0. The docs still put the config in a .logos_storage folder in the home folder; 3.1.0 keeps it in the Basecamp profile."
         asks:
-          - {url: "https://github.com/logos-co/logos-storage-module/issues/126", label: "Storage migration can't cross filesystems"}
+          - {url: "https://github.com/logos-co/logos-storage-module/pull/127", label: "Release the cross-disk fix (merged, not released)"}
       - id: install-over-storage
         stage: explore
         name: Install apps over Logos Storage
         components: [storage, catalog-infra]
         teams: [storage, core]
-        version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: friction, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
-        notes: "All 22 Storage links in the catalog answer 'Key doesn't exist', so each package falls back to GitHub after about 30 s."
+        version: "0.4.1"
+        checked: 2026-12-08
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+        notes: "12-08 (0.4.1): packages with a logos.test Storage link now download over Storage (Metrics + openmetrics, 44 MB, in 26 s; checksums match). But only 14 of 75 catalog packages carry a Storage link, the Storage app itself has none, and storage_module is stopped before its own download, so installing Storage always comes from GitHub (about 17 s). Nothing shows where a package came from. 12-01 (0.4.0): every Storage link answered 'Key doesn't exist'."
         asks:
           - {url: "https://github.com/logos-co/logos-modules-release-action/issues/34", label: "Catalog Storage links don't resolve"}
       - id: upload-share
@@ -438,8 +438,13 @@ journeys:
         name: Upload a file and share it
         components: [storage]
         teams: [storage]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: 2026-12-08
+        checks: {findable: pass, installs: friction, works: block, understandable: friction, documented: friction, leads-on: unchecked}
+        notes: "Storage is under Applications. Installing it warns 'Something here changes who signed it' (it swaps the bundled storage_module for an unsigned copy of the same version). Uploading is instant (200 KB and 5 MB) and shows the file's address with a copy button. On a second Basecamp the file's details arrive in 2 to 8 s, but when the sharer is behind a home router the download never starts: 'Looking for peers...' at 0 bytes for 7 minutes, twice, with no error. With the sharer directly reachable it took under 5 s; a private download of 5 MB took 4 min 42 s; files survive a restart. Tested with both nodes on one machine behind one router, so hole punching couldn't help; a two-machine test is next. The docs say an unreachable node can still share through a relay."
+        evidence: [evidence/2026-12-08/j2-share-stuck-looking-for-peers.png, evidence/2026-12-08/j2-share-direct-done.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes"}
 
 # Issues that cut across journeys.
 
