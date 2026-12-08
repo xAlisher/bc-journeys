@@ -270,6 +270,11 @@
    "date": "2026-12-08",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j3-sequence-lez/seq-bridge-stake": [
