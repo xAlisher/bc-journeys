@@ -261,6 +261,7 @@ journeys:
         asks:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential"}
           - {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", label: "Allocator: a sequencer rejection is answered as a final refusal"}
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "rln_module: a membership registered by someone else (or granted late) is never picked up"}
       - id: rln-fail-fund
         branch: "If the free membership fails"
         stage: network
