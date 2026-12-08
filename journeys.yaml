@@ -84,8 +84,8 @@ journeys:
             version: "0.4.0"
             checked: 2026-12-03
             checks: {findable: pass, installs: pass, works: pass, understandable: unchecked, documented: unchecked, leads-on: friction}
-            notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release. Nothing after the download says what to do next (2026-12-03); Firefox opens a thanks page with the next step for your system."
-            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0]
+            notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release. Nothing after the download says what to do next (2026-12-03); Firefox opens a thanks page with the next step for your system. 0.4.1 (release assets, 2026-12-08): the x86_64 AppImage is 116 MB, down from 299 MB in 0.4.0 (aarch64: 115 MB, from 291 MB), because Qt WebEngine was dropped. The install path didn't change otherwise; the other steps weren't walked again on 0.4.1."
+            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
           macos:
             notes: "From the release notes, not yet checked: the macOS build (Apple silicon) is logos-basecamp-aarch64-unsigned.app.tar.gz, an unsigned archive instead of a DMG."
             asks:
