@@ -5,56 +5,37 @@ step: ol-setup
 version: 1
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [macos]
+platforms: [linux, macos, windows]
 persona: non-technical
-rules: [UX-FLOW-01, UX-WORD-01]
+rules: [UX-FLOW-01]
 ---
 
 ## Task card
-When the app needs setting up, I want it to walk me through.
-Card (read as is, no hints): "Set the LEZ Wallet up."
-Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends.
+When a link opens an app I haven't set up, I want to land in its setup, so I know what to do first.
+Card (read as is, no hints): "Open Storage from logos.co/basecamp and get it running."
+Stop rule (effort clock, waits excluded): 5 minutes.
 
 ## Given
-- Basecamp 0.4.1 installed and opened once on a Mac (Apple silicon).
-- Safari and Chrome with default settings; logos.co/basecamp open.
-- LEZ Wallet installed, never set up.
+- The app installed but never opened (Storage on Windows; LEZ Wallet on Linux).
 
 ## Main path (intent, not UI)
-1. The wallet shows Set up your wallet.
-2. Person creates a wallet: network, password, recovery phrase.
-Postcondition: Accounts shows a public and a private account.
-
-## Extensions
-None seen yet.
+1. Click the app's Load app link.
+2. Follow the app's own setup to its end.
+Postcondition: the app's setup is done.
 
 ## Variants
 | ID | Variant | Grounding |
 |---|---|---|
-| V1 | LEZ Wallet, new wallet | 2026-12-09 run |
-| V2 | Storage, Guided setup | 2026-12-09 run (seen only) |
-
-## Coverage matrix
-|    | macOS |
-|----|-------|
-| V1 | must |
-| V2 | rotate |
+| V1 | Storage (Network Configuration, Guided) | Windows 2026-12-09 |
+| V2 | LEZ Wallet (wallet setup) | Linux 2026-12-09 |
 
 ## Expectations per check
-Waits: setup (expected 1 min).
-
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| works | Ends in a usable wallet |  | Setup fails | UX-FLOW-01 |
-
-## Walkthrough
-- Q1 Is each setup step clear? (understandable)
-
-## Platform notes
-No difference seen from Linux.
+| works | The link lands on the setup and it finishes | Setup needs a detour | The setup can't be finished | UX-FLOW-01 |
 
 ## Evidence to capture
-[setup](../../evidence/2026-12-09/link/j7-mac-09-lez-wallet-setup.png) · [Storage setup](../../evidence/2026-12-09/link/j7-mac-06-storage-setup-from-link.png)
+ol-setup-01 where the link lands.
 
 ## Change log
-- v1 2026-12-09: first draft from the 2026-12-09 macOS run (lane D, m1, Basecamp 0.4.1).
+- v1 2026-12-09: first draft from the Windows run (lane E).

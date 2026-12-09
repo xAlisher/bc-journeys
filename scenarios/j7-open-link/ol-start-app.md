@@ -5,56 +5,41 @@ step: ol-start-app
 version: 1
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [macos]
+platforms: [linux, macos, windows]
 persona: non-technical
 rules: [UX-FLOW-01]
 ---
 
 ## Task card
-When the app is installed, I want the link to open it straight away.
-Card (read as is, no hints): "Click the Load app link again and get to the app."
-Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends.
+When I click a Load app link for an app I already have, I want Basecamp to show me that app, so I can use it straight away.
+Card (read as is, no hints): "Open Storage from logos.co/basecamp."
+Stop rule (effort clock, waits excluded): 2 minutes.
+Wait clock: from click to the app on screen, expected 5 s running, 15 s cold, ceiling 30 s (proposed).
 
 ## Given
-- Basecamp 0.4.1 installed and opened once on a Mac (Apple silicon).
-- Safari and Chrome with default settings; logos.co/basecamp open.
-- The linked app is installed.
+- Basecamp installed and launched once; the app installed (on Windows 0.4.1 from a downloaded file, see the journey's 1a).
 
 ## Main path (intent, not UI)
-1. Person clicks Load app.
-2. Basecamp opens the app in a tab.
-Postcondition: The app is open.
+1. Click the app's Load app link and accept the browser's prompt.
+2. See the app in Basecamp.
+Postcondition: Basecamp is in front, on the app's tab.
 
 ## Extensions
-1a. Basecamp closed: the browser starts it and the app opens (about 13 s). Seen 2026-12-09.
+2a. Basecamp was running: it switches to the app's tab but its window stays behind the browser (Windows, 2026-12-09). -> rejoin 2 after a taskbar click
 
 ## Variants
 | ID | Variant | Grounding |
 |---|---|---|
-| V1 | Basecamp running | 2026-12-09 run |
-| V2 | Basecamp closed | 2026-12-09 run |
-
-## Coverage matrix
-|    | macOS |
-|----|-------|
-| V1 | must |
-| V2 | rotate |
+| V1 | Basecamp closed (cold start) | Windows 2026-12-09, about 12 s |
+| V2 | Basecamp running | Windows 2026-12-09 |
 
 ## Expectations per check
-Waits: app open (expected 3 s; ceiling 30 s from closed).
-
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| works | The app opens | Needs a second click | Doesn't open | UX-FLOW-01 |
-
-## Walkthrough
-- Q1 Does the app open without more choices? (works)
-
-## Platform notes
-Cold start from Chrome took about 13 s.
+| works | The app is on screen within the ceiling | Shown but behind other windows | It doesn't open | UX-FLOW-01 |
 
 ## Evidence to capture
-[opened](../../evidence/2026-12-09/link/j7-mac-08-lez-wallet-opened-by-link.png)
+ol-start-app-01 the screen right after the click, running and cold.
 
 ## Change log
-- v1 2026-12-09: first draft from the 2026-12-09 macOS run (lane D, m1, Basecamp 0.4.1).
+- v1 2026-12-09: first draft from the Windows run (lane E).
