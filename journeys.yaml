@@ -2120,25 +2120,25 @@ journeys:
         name: Unlock it in the Signer, once per session
         components: [signer, keystore]
         version: "0.4.1"
-        checked: "2026-12-09T16:25+01:00"
+        checked: "2026-12-09T18:41+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
-          understandable: "The Signer says 'Rename or remove it in the Keys app'; the app is called Keystore."
-        notes: "Signer 0.2.1, installed separately. Its Wallets tab already showed the Keystore wallet unlocked right after it was created, with Lock all. Scenario j10.eth-unlock@1 (draft)."
-        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-50-signer-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png]
+          understandable: "The wallet says to unlock in the Keystore app, but Unlock opens the Signer, which asks for the 'Keystore password'."
+        notes: "After a restart the wallet showed '1 Keystore wallet is locked' with Unlock; that led through a 'Use this app?' prompt (raw ids) to the Signer, which asked for the Keystore password. Right after creation (16:25) the Signer had shown it already unlocked. Scenario j10.eth-unlock@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-07-after-restart.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-08-unlock.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-09-signer-unlock.png]
       - id: eth-balances
         stage: value
         name: See your balances
         components: [eth-wallet, eth-rpc]
         version: "0.4.1"
-        checked: "2026-12-09T16:21+01:00"
+        checked: "2026-12-09T18:41+01:00"
         checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
         reasons:
-          works: "The wallet opens on Ethereum mainnet; test networks show only after switching Scope in a second app, Ethereum RPC."
+          works: "0.5 SepoliaETH sent to the account kept showing 0 until Basecamp was restarted; the wallet has no refresh."
           understandable: "A failed network shows a raw error: 'tcp connect error: Connection refused (os error 111)'."
           leads-on: "'Change network settings' asks to install eth_rpc_ui (a raw id), then lands in Applications, not back where it started."
-        notes: "Badge MAINNETS by default. Ethereum RPC lists Hoodi (560048) and Sepolia (11155111) as test networks; Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, which caused the error; the wording is judged, not the blocked connection. Receive shows QR, full address and copy, but not which network it is on. Scenario j10.eth-balances@1 (draft)."
-        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png]
+        notes: "Badge MAINNETS by default. Ethereum RPC lists Hoodi (560048) and Sepolia (11155111) as test networks; Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, which caused the error; the wording is judged, not the blocked connection. Receive shows QR, full address and copy, but not which network it is on. Funded at about 18:35 with 0.5 SepoliaETH (on-chain balance checked): the wallet and Uniswap both showed 0 until a restart, then 0.5. Scenario j10.eth-balances@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-04-tokens-again.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-10-unlocked.png]
       - id: eth-rpc-endpoint
         branch: "Choose your connection"
         stage: value
@@ -2161,30 +2161,45 @@ journeys:
         stage: value
         name: "Fill in Send: network, recipient and amount"
         components: [eth-wallet]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:42+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "Send picks Hoodi first, where the account has nothing; the funded Sepolia has to be chosen by hand."
+        notes: "Network, token with balance (ETH 0.5), recipient, amount, then Low, Market or Fast. Fee shown as 'at most <0.00001 ETH'; gas limit 207,391 for a plain transfer. 0.01 ETH sent to the atomic swap app's key (j14). Scenario j10.eth-send@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-11-network-dd.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-12-send-filled.png]
       - id: eth-review
         stage: value
         name: Review what leaves, to whom and the most it can cost, then confirm
         components: [eth-wallet]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After eth-send: the review shows what leaves, to whom and the most it can cost.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:42+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The review lists 'Nonce: 0', a term a newcomer doesn't know."
+        notes: "Review send: amount, recipient, network, total 'at most 0.01 ETH', fee, and 'Nothing is sent until it says yes'. Scenario j10.eth-review@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-13-review.png]
       - id: eth-approve
         stage: keys
         name: Approve it in the Signer
         components: [signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After eth-review: approve the send in the Signer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:43+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          understandable: "The Signer shows raw values (hex, wei) and asks for a 'Vault password', a third name for the Keystore password."
+          leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
+        notes: "The Signer lists the request, what is signed (chain, to, value, gas, fee at most) and its own decoding; approved with the password. Scenario j10.eth-approve@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-14-after-confirm.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-15-signer-approve.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png]
       - id: eth-done
         stage: value
         name: See it confirmed in Activity
         components: [eth-wallet]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After eth-approve: the send shows as confirmed in Activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:43+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Activity showed the send pending, then confirmed within a minute. Transaction 0xd3e9630ec3f55995e81b011f1823e7ba75229d5c37390d5a04f8e7113003ee2a (Sepolia), checked on-chain. Scenario j10.eth-done@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-18-activity.png]
 
   - id: j11-keycard-signer
     name: "Set up Keycard as your signer"

@@ -29,12 +29,12 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 
 | Check | Friction when (seen in the run) |
 |---|---|
-| works | The wallet opens on Ethereum mainnet; test networks show only after switching Scope in a second app, Ethereum RPC. |
+| works | 0.5 SepoliaETH sent to the account kept showing 0 until Basecamp was restarted; the wallet has no refresh. |
 | understandable | A failed network shows a raw error: 'tcp connect error: Connection refused (os error 111)'. |
 | leads-on | 'Change network settings' asks to install eth_rpc_ui (a raw id), then lands in Applications, not back where it started. |
 
 ## Walkthrough
-- 2026-12-09 Linux: Badge MAINNETS by default. Ethereum RPC lists Hoodi (560048) and Sepolia (11155111) as test networks; Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, which caused the error; the wording is judged, not the blocked connection. Receive shows QR, full address and copy, but not which network it is on.
+- 2026-12-09 Linux: Badge MAINNETS by default. Ethereum RPC lists Hoodi (560048) and Sepolia (11155111) as test networks; Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, which caused the error; the wording is judged, not the blocked connection. Receive shows QR, full address and copy, but not which network it is on. Funded at about 18:35 with 0.5 SepoliaETH (on-chain balance checked): the wallet and Uniswap both showed 0 until a restart, then 0.5.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).

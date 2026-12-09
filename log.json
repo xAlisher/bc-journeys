@@ -1126,6 +1126,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-approve-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Approve it in the Signer: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-approve",
+    "label": "Approve it in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-balances-1",
   "date": "2026-12-09",
   "time": null,
@@ -1142,6 +1165,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-balances",
     "label": "See your balances"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-done-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it confirmed in Activity: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-done",
+    "label": "See it confirmed in Activity"
    }
   ],
   "media": [],
@@ -1195,6 +1241,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-review-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review what leaves, to whom and the most it can cost, then confirm: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-review",
+    "label": "Review what leaves, to whom and the most it can cost, then confirm"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-rpc-endpoint-1",
   "date": "2026-12-09",
   "time": null,
@@ -1211,6 +1280,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-rpc-endpoint",
     "label": "Set your own endpoint in Ethereum RPC"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-send-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send: network, recipient and amount: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-send",
+    "label": "Fill in Send: network, recipient and amount"
    }
   ],
   "media": [],
@@ -6668,7 +6760,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Unlock it in the Signer, once per session",
-  "body": "Signer 0.2.1, installed separately.",
+  "body": "After a restart the wallet showed '1 Keystore wallet is locked' with Unlock; that led through a 'Use this app?' prompt (raw ids) to the Signer, which asked for the Keystore password.",
   "scope": [
    {
     "journey": "j10-send-ethereum",
@@ -6682,8 +6774,10 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-50-signer-open.png",
-   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png"
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-07-after-restart.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-08-unlock.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-09-signer-unlock.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -6714,7 +6808,9 @@
    "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png",
    "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png",
    "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png",
-   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png"
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-04-tokens-again.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-10-unlocked.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -6741,6 +6837,110 @@
   "media": [
    "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-31-chainpicker.png",
    "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-33-sepolia-alt-endpoint.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-send-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fill in Send: network, recipient and amount",
+  "body": "Network, token with balance (ETH 0.5), recipient, amount, then Low, Market or Fast.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-send",
+    "label": "Fill in Send: network, recipient and amount"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-11-network-dd.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-12-send-filled.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-review-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Review what leaves, to whom and the most it can cost, then confirm",
+  "body": "Review send: amount, recipient, network, total 'at most 0.01 ETH', fee, and 'Nothing is sent until it says yes'.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-review",
+    "label": "Review what leaves, to whom and the most it can cost, then confirm"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-13-review.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-approve-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Approve it in the Signer",
+  "body": "The Signer lists the request, what is signed (chain, to, value, gas, fee at most) and its own decoding; approved with the password.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-approve",
+    "label": "Approve it in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-14-after-confirm.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-15-signer-approve.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-done-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it confirmed in Activity",
+  "body": "Activity showed the send pending, then confirmed within a minute.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-done",
+    "label": "See it confirmed in Activity"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-18-activity.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8801,7 +9001,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 106, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 110, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -9058,6 +9258,22 @@
    {
     "journey": "j10-send-ethereum",
     "step": "eth-rpc-endpoint"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-send"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-review"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-approve"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-done"
    },
    {
     "journey": "j11-keycard-signer",

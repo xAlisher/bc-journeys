@@ -15,15 +15,18 @@ environment:
   driver: "QML inspector"
 build:
   basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
-  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. This network's DNS blocked the default Sepolia endpoint, so the endpoint was changed in Ethereum RPC (the eth-rpc-endpoint branch)."
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. This network's DNS blocked the default Sepolia endpoint, so the endpoint was changed in Ethereum RPC (the eth-rpc-endpoint branch). Basecamp was restarted once (SIGTERM) before the send, after the balance stayed at 0."
   note: "New wallets made for this run; recovery phrases and passwords kept in 600 files outside the repository. Testnet only; test funds asked from Alisher, no faucet."
   versions: |
     basecamp:
       version: "0.4.1"
       build: "portable build"
-      started: "2026-12-09 16:13:39"
+      started: "2026-12-09 18:40:56"
       log: "logs/basecamp.log"
       commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_161339.log", version: "0.4.1", started: "2026-12-09 16:13:39"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 18:40:56"}
     modules:
       beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
       bitcoin_node_module: {version: "0.2.0", type: "core", name: "Bitcoin Sources", root_hash: "bbdff889d0f669d17ea07861cceee7f6742b3b787f8ac55c70c4193dee7056a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx"}
@@ -60,9 +63,9 @@ build:
       uniswap_ui: {version: "0.2.0", type: "ui_qml", name: "Uniswap", root_hash: "cadeb3622121100beb8256280c58da67d0957a2c51557b6278bc353402d0c4e4", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx"}
     bundled: "not recorded (pass --app <install-dir> to read them)"
     catalog:  # the first catalog read logged in the newest log
-      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
-      packages: 75
-      logged_after: "2026-12-09 16:14:24"  # time of the last timestamped log line before it
+      url: "https://raw.githubusercontent.com/logos-co/eth-lez-atomic-swaps/master/logos-repo.json"
+      packages: 2
+      logged_after: "2026-12-09 18:41:15"  # time of the last timestamped log line before it
 steps:
   eth-install:
     scenario: "j10.eth-install@1"
@@ -100,7 +103,7 @@ steps:
     evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-21-create-wallet.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-22-confirm-backup.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-23-step2.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-27-wallet-created.png]
   eth-unlock:
     scenario: "j10.eth-unlock@1"
-    checked: "2026-12-09T16:25+01:00"
+    checked: "2026-12-09T18:41+01:00"
     readiness: {preconditions_met: true}
     variants: [V1]
     task: {result: completed}
@@ -108,24 +111,24 @@ steps:
       findable: {value: pass}
       installs: {value: pass}
       works: {value: pass}
-      understandable: {value: friction, actual: "The Signer says 'Rename or remove it in the Keys app'; the app is called Keystore."}
+      understandable: {value: friction, actual: "The wallet says to unlock in the Keystore app, but Unlock opens the Signer, which asks for the 'Keystore password'."}
       documented: {value: unchecked}
       leads-on: {value: pass}
-    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-50-signer-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png]
+    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-07-after-restart.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-08-unlock.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-09-signer-unlock.png]
   eth-balances:
     scenario: "j10.eth-balances@1"
-    checked: "2026-12-09T16:21+01:00"
+    checked: "2026-12-09T18:41+01:00"
     readiness: {preconditions_met: true}
     variants: [V1]
     task: {result: completed}
     checks:
       findable: {value: pass}
       installs: {value: pass}
-      works: {value: friction, actual: "The wallet opens on Ethereum mainnet; test networks show only after switching Scope in a second app, Ethereum RPC."}
+      works: {value: friction, actual: "0.5 SepoliaETH sent to the account kept showing 0 until Basecamp was restarted; the wallet has no refresh."}
       understandable: {value: friction, actual: "A failed network shows a raw error: 'tcp connect error: Connection refused (os error 111)'."}
       documented: {value: unchecked}
       leads-on: {value: friction, actual: "'Change network settings' asks to install eth_rpc_ui (a raw id), then lands in Applications, not back where it started."}
-    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png]
+    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-04-tokens-again.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-10-unlocked.png]
   eth-rpc-endpoint:
     scenario: "j10.eth-rpc-endpoint@1"
     checked: "2026-12-09T16:21+01:00"
@@ -145,25 +148,57 @@ steps:
     note: "Verified Proxy branch not run in this wave."
   eth-send:
     scenario: "j10.eth-send@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "funds from Alisher arrive at 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5"
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:42+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Send picks Hoodi first, where the account has nothing; the funded Sepolia has to be chosen by hand."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-11-network-dd.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-12-send-filled.png]
   eth-review:
     scenario: "j10.eth-review@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After eth-send: the review shows what leaves, to whom and the most it can cost."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:42+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The review lists 'Nonce: 0', a term a newcomer doesn't know."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-13-review.png]
   eth-approve:
     scenario: "j10.eth-approve@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After eth-review: approve the send in the Signer."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:43+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The Signer shows raw values (hex, wei) and asks for a 'Vault password', a third name for the Keystore password."}
+      documented: {value: unchecked}
+      leads-on: {value: friction, actual: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."}
+    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-14-after-confirm.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-15-signer-approve.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png]
   eth-done:
     scenario: "j10.eth-done@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After eth-approve: the send shows as confirmed in Activity."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:43+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-18-activity.png]

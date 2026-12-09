@@ -28,10 +28,10 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 
 | Check | Friction when (seen in the run) |
 |---|---|
-| understandable | The Signer says 'Rename or remove it in the Keys app'; the app is called Keystore. |
+| understandable | The wallet says to unlock in the Keystore app, but Unlock opens the Signer, which asks for the 'Keystore password'. |
 
 ## Walkthrough
-- 2026-12-09 Linux: Signer 0.2.1, installed separately. Its Wallets tab already showed the Keystore wallet unlocked right after it was created, with Lock all.
+- 2026-12-09 Linux: After a restart the wallet showed '1 Keystore wallet is locked' with Unlock; that led through a 'Use this app?' prompt (raw ids) to the Signer, which asked for the Keystore password. Right after creation (16:25) the Signer had shown it already unlocked.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).
