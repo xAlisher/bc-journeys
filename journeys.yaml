@@ -1492,6 +1492,18 @@ journeys:
             evidence: ["https://github.com/xAlisher/journeys-test-catalog", "evidence/2026-12-09/j5-publish-app/j5-mac-07-linux-only-app-on-mac.png", "evidence/2026-12-09/j5-publish-app/j5-mac-09-linux-only-result.png", "evidence/2026-12-09/j5-publish-app/j5-mac-11-after-restart.png", "evidence/2026-12-09/j5-publish-app/j5-mac-12a-did-not-approve-after-restart.png", "evidence/2026-12-09/j5-publish-app/j5-mac-13-installed-from-repo-opens.png"]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/500", checks: ["documented"]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: unchecked, installs: block, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              installs: "The published app is listed with Install on Windows, then fails: its package has no Windows variant."
+              works: "On a fresh Windows Basecamp can't read a repository on GitHub (curl error 60); it added only with the roots fetched first."
+              understandable: "Install is offered for a package that can't install here; the failure names a platform list, not 'not available for Windows'."
+            notes: "Installing side only, with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): the Linux run's repository (xAlisher/journeys-test-catalog) added at once and listed Hello Lane B 1.1.0; Install, then 'Install failed: Package does not contain variant for platform: windows-x86_64 (package provides: darwin-arm64, linux-amd64)' and Retry. The app is QML only, but its package was built with Linux and macOS variants only. Scenario j5.publish-repo@1 (draft)."
+            evidence: [evidence/2026-12-09/j5-publish-app/j5-win-w-01-repo-added.png, evidence/2026-12-09/j5-publish-app/j5-win-w-02-app-listed.png, evidence/2026-12-09/j5-publish-app/j5-win-w-03-no-windows-variant-fails.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [works]}
       - id: sign
         stage: publish
         name: Sign it, so people aren't asked to install anyway

@@ -224,6 +224,10 @@
     "step": "install-over-storage"
    },
    {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   },
+   {
     "journey": "j6-find-community-apps",
     "step": "trust-repo"
    },
@@ -2566,6 +2570,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-summary",
     "label": "Read the summary: the Delivery node and the services running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j5-publish-app-publish-repo-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Publish it in your own repository (logos-repo.json) (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
+    "label": "Publish it in your own repository (logos-repo.json)"
    }
   ],
   "media": [],
@@ -9244,6 +9271,33 @@
    "evidence/2026-12-09/j5-publish-app/j5-mac-11-after-restart.png",
    "evidence/2026-12-09/j5-publish-app/j5-mac-12a-did-not-approve-after-restart.png",
    "evidence/2026-12-09/j5-publish-app/j5-mac-13-installed-from-repo-opens.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j5-publish-app-publish-repo-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Publish it in your own repository (logos-repo.json) (Windows)",
+  "body": "Installing side only, with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): the Linux run's repository (xAlisher/journeys-test-catalog) added at once and listed Hello Lane B 1.1.0; Install, t.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
+    "label": "Publish it in your own repository (logos-repo.json)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-publish-app/j5-win-w-01-repo-added.png",
+   "evidence/2026-12-09/j5-publish-app/j5-win-w-02-app-listed.png",
+   "evidence/2026-12-09/j5-publish-app/j5-win-w-03-no-windows-variant-fails.png"
   ],
   "source": "yaml",
   "public_ok": true
