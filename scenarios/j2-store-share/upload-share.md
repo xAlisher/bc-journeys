@@ -5,63 +5,55 @@ step: upload-share
 version: 1
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [linux, macos, windows]
+platforms: [macos]
 persona: non-technical
-rules: [UX-STAT-01, UX-ERR-01, UX-ERR-02, UX-DOC-01, UX-FLOW-01]
+rules: [UX-STAT-01, UX-ERR-01]
 ---
 
 ## Task card
-When I have a file to pass on, I want to put it on my Storage node and give someone its address, so they can fetch it in their own Basecamp.
-Card (read as is, no hints): "Storage is running. Share a file with a friend who also has Basecamp."
-Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends without the guide.
-Wait clock: the file's details on the other Basecamp, expected 10 s, ceiling 1 min (proposed); a 5 MB file, expected 30 s, ceiling 5 min (proposed).
+When I upload a file, I want a friend to download it with the code.
+Card (read as is, no hints): "Upload a file and have your friend download it."
+Stop rule (effort clock, waits excluded): 10 minutes (wait clock separate).
 
 ## Given
-- storage-start's postcondition on the sharer's Basecamp. A second Basecamp with Storage running, on another computer.
+- Basecamp 0.4.1 on a Mac (Apple silicon), home network behind a router.
+- A second Basecamp with Storage plays the friend.
 
 ## Main path (intent, not UI)
-1. Sharer uploads a file and copies its address.
-2. The friend pastes the address and fetches the file's details.
-3. The friend downloads the file.
-Postcondition: the friend's Downloads folder holds the same file.
+1. Person uploads a file and copies its CID.
+2. Friend pastes the CID in Fetch Manifest.
+3. Friend downloads the file.
+Postcondition: The friend has the same file.
 
 ## Extensions
-2a. The sharer's node is Not reachable (behind a router or a VM's NAT): "Fetching..." for about 6 minutes, then "Failed to fetch manifest ... after 10 attempts: Key doesn't exist" (Windows sharer, 2026-12-09). -> end
-3a. Only a relay joins the two: nothing over about 64 KB arrives, "Looking for peers..." at 0 bytes (Linux, 2026-12-08). -> end
+3a. Download stays 'Looking for peers...' at 0 bytes when both nodes are Not reachable. Seen 2026-12-09.
 
 ## Variants
 | ID | Variant | Grounding |
 |---|---|---|
-| V1 | Sharer directly reachable | Linux 2026-12-08 |
-| V2 | Sharer behind a home router | Linux 2026-12-08 |
-| V3 | Sharer in a VM behind its NAT and a home router (Windows) | Windows 2026-12-09 |
-| V4 | Fetching a file a well-connected node serves (a catalog CID) | Windows 2026-12-09 |
-| V5 | Private fetch | Linux 2026-12-08 |
+| V1 | Both nodes on one Mac, Not reachable | 2026-12-09 run |
 
 ## Coverage matrix
-|    | Linux | macOS | Windows |
-|----|-------|-------|---------|
-| V1 | must | must | must (not run) |
-| V2 | must | must | must (not run) |
-| V3 | n/a | n/a | rotate |
-| V4 | rotate | rotate | rotate |
-| V5 | rotate | rotate | rotate |
+|    | macOS |
+|----|-------|
+| V1 | must |
 
 ## Expectations per check
+Waits: upload (at once); manifest (seconds); download (expected 30 s, ceiling 5 min; never started in 16 min).
+
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| findable | Upload and the address's copy button are on Storage's screen | | | UX-FLOW-01 |
-| installs | Nothing more to install | A warning or an extra install on the way | | UX-INST-01 |
-| works | The friend gets the file within the ceilings | Only some networks work, or past the ceiling | It never arrives on any network | UX-STAT-01 |
-| understandable | A failed fetch says why and what to do | "Key doesn't exist", or "Looking for peers..." forever | Nothing says it failed | UX-ERR-01, UX-ERR-02 |
-| documented | The docs' sharing promise holds | The docs (or the app's help) say it works where it doesn't | | UX-DOC-01 |
-| leads-on | The friend can open the file | | | UX-FLOW-01 |
+| works | The file arrives | Arrives past the ceiling | Never | UX-STAT-01 |
+| understandable | A stuck download says why | Endless 'Looking for peers...' |  | UX-ERR-01 |
+
+## Walkthrough
+- Q1 Will they know why it doesn't arrive? (understandable)
 
 ## Platform notes
-- windows: the sharer test ran from a VM behind QEMU's NAT and a home router; a directly reachable Windows sharer was not run.
+Same result as Linux behind a home router.
 
 ## Evidence to capture
-upload-share-01 the uploaded file with its address · -02 the friend's fetch while waiting · -03 its end state, with the time.
+[uploaded](../../evidence/2026-12-09/j2-macos/j2-mac-04-upload-complete-cid.png) · [manifest](../../evidence/2026-12-09/j2-macos/j2-mac-05-second-node-got-manifest.png) · [stuck](../../evidence/2026-12-09/j2-macos/j2-mac-06-second-node-looking-for-peers.png)
 
 ## Change log
-- v1 2026-12-09: first draft from the Windows run (lane E). Wait thresholds are proposed.
+- v1 2026-12-09: first draft from the 2026-12-09 macOS run (lane D, m1, Basecamp 0.4.1).

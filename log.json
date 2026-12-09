@@ -2359,12 +2359,58 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-back-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come back to the request after setup (macOS): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-click-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (Linux): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-click-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -2428,6 +2474,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-find-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp finds the app that answers the link (macOS): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-find-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -2456,6 +2525,29 @@
   "time": null,
   "kind": "status",
   "title": "Install the app (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install-app",
+    "label": "Install the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-install-app-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the app (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
   "scope": [
    {
@@ -2589,6 +2681,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-open-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp opens and says what the link asks for (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-open",
+    "label": "Basecamp opens and says what the link asks for"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-open-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -2635,11 +2750,57 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-setup-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set the app up (an account or a wallet) (macOS): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-start-app-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Open the app (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-start-app-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the app (macOS): Not checked → Partly checked",
   "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
   "scope": [
    {
@@ -4234,6 +4395,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-click-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link to an app on a web page (macOS)",
+  "body": "Mac (Apple silicon), Basecamp 0.4.1 installed and opened before, 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-01-safari-allow-prompt.png",
+   "evidence/2026-12-09/link/j7-mac-02-chrome-open-prompt.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-landing-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4394,6 +4581,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-open-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp opens and says what the link asks for (macOS)",
+  "body": "As on Linux: a link to an app that isn't installed opens 'Install an app for this?' naming the package, with Not now and Install.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-open",
+    "label": "Basecamp opens and says what the link asks for"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-03-install-offer.png",
+   "evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-find-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4446,6 +4659,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-find-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp finds the app that answers the link (macOS)",
+  "body": "Basecamp found the app for both links tried (Storage, LEZ Wallet) in the official catalog and offered to install it..",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-03-install-offer.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-install-app-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4493,6 +4731,33 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-win-04-after-ok-nothing-offered.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-install-app-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the app (macOS)",
+  "body": "Install from the offer takes the person to Applications with the gate open.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install-app",
+    "label": "Install the app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-04-install-storage-signer-swap.png",
+   "evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png",
+   "evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -4552,6 +4817,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-start-app-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the app (macOS)",
+  "body": "With the app installed, the link opens it directly in a new tab: from a running Basecamp at once, and from a closed one in about 13 s (Chrome started Basecamp, which opened LEZ Wallet)..",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-08-lez-wallet-opened-by-link.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-setup-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4602,6 +4892,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-setup-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set the app up (an account or a wallet) (macOS)",
+  "body": "LEZ Wallet opened by the link shows 'Set up your wallet' (create or import, network, password, recovery phrase) and ends in Accounts with one public and one private account.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-09-lez-wallet-setup.png",
+   "evidence/2026-12-09/link/j7-mac-06-storage-setup-from-link.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-back-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4647,6 +4963,31 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-win-11-storage-after-setup.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-back-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Come back to the request after setup (macOS)",
+  "body": "After setup the wallet is on Accounts, where a request would start; the links tried carry no request (no amount or address), so there was nothing more to come back to..",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-mac-10-lez-wallet-accounts.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -7226,6 +7567,10 @@
    {
     "journey": "j2-store-share",
     "step": "upload-share"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
    }
   ],
   "links": [

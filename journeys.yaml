@@ -1345,6 +1345,16 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-win-02-edge-open-logosbasecamp-prompt.png]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [understandable]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:05+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "Safari asks 'Do you want to allow this website to open LogosBasecamp?', and Load app doesn't say Basecamp is needed."
+            notes: "Mac (Apple silicon), Basecamp 0.4.1 installed and opened before, 2026-12-09. Safari asks 'Do you want to allow this website to open LogosBasecamp?' with Always Allow, Cancel and Allow. Chrome asks 'Open LogosBasecamp? https://logos.co wants to open this application.' with a box to always allow logos.co. Either way Basecamp comes to the front, and starts first if it was closed. The page is the same as on Linux: nothing on the card says that the link needs Basecamp."
+            evidence: [evidence/2026-12-09/link/j7-mac-01-safari-allow-prompt.png, evidence/2026-12-09/link/j7-mac-02-chrome-open-prompt.png, https://logos.co/basecamp]
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [understandable]}
       - id: ol-landing
         branch: "No Basecamp yet"
         stage: install
@@ -1452,6 +1462,16 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [understandable, leads-on]}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "One dialog that says what the link asks for, and that Basecamp can't tell who made it", checks: [understandable]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:06+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The offer names the package ('storage_ui can handle this'), not the link, and a 'Couldn't Load App' error sits on top or behind."
+            notes: "As on Linux: a link to an app that isn't installed opens 'Install an app for this?' naming the package, with Not now and Install. A 'Couldn't Load App ... shared library was not found' error comes with it; which of the two is on top varied between clicks, in Safari and in Chrome."
+            evidence: [evidence/2026-12-09/link/j7-mac-03-install-offer.png, evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "One dialog that says what the link asks for, and that Basecamp can't tell who made it", checks: [understandable]}
       - id: ol-trust
         branch: "No repository yet"
         stage: explore
@@ -1499,6 +1519,13 @@ journeys:
             evidence: [https://xalisher.github.io/bc-journeys/platforms.html, evidence/2026-12-09/link/j7-win-03-cold-start-couldnt-load-lez-wallet.png, evidence/2026-12-09/link/j7-win-06-couldnt-load-storage.png]
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs, works, leads-on]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:06+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Basecamp found the app for both links tried (Storage, LEZ Wallet) in the official catalog and offered to install it."
+            evidence: [evidence/2026-12-09/link/j7-mac-03-install-offer.png]
+            asks: []
       - id: ol-install-app
         branch: "App not installed"
         stage: explore
@@ -1533,6 +1560,19 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-win-04-after-ok-nothing-offered.png]
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs, works]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:08+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              works: "After the install the app doesn't open; the link's 'Couldn't Load App' error comes back on top of Applications."
+              understandable: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled, Logos-signed storage_module."
+              leads-on: "To reach the app the person clicks the link again or presses Open in Applications."
+            notes: "Install from the offer takes the person to Applications with the gate open. Storage 3.1.0: the gate says storage_module will be unloaded and reinstalled and that this changes who signed it; Install anyway took about 45 s. LEZ Wallet 1.4.0 (with lez_core 0.8.0): 'Not everything here is from a publisher you trust', about 31 s. Neither app opened afterwards."
+            evidence: [evidence/2026-12-09/link/j7-mac-04-install-storage-signer-swap.png, evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png, evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "After the install, offer to open the app", checks: [works, leads-on]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes", checks: [understandable]}
       - id: ol-start-app
         stage: first-app
         name: Open the app
@@ -1556,6 +1596,13 @@ journeys:
               installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
             notes: "Checked with Storage, installed from a downloaded file (2026-12-09). With Basecamp closed, Storage's Load app started Basecamp in front, on the Storage tab, about 12 s after the click. With Basecamp running, the link switched Basecamp to the Storage tab, but its window stayed behind the browser until clicked in the taskbar."
             evidence: [evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png, evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png]
+            asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:10+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "With the app installed, the link opens it directly in a new tab: from a running Basecamp at once, and from a closed one in about 13 s (Chrome started Basecamp, which opened LEZ Wallet)."
+            evidence: [evidence/2026-12-09/link/j7-mac-08-lez-wallet-opened-by-link.png]
             asks: []
       - id: ol-setup
         branch: "App not set up"
@@ -1582,6 +1629,13 @@ journeys:
             notes: "Checked with Storage on a profile where it was installed but never set up (2026-12-09): its link lands on Storage's own Network Configuration setup (Guided or Advanced), two screens ending in Continue. LEZ Wallet has no Windows build."
             evidence: [evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png]
             asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:11+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "LEZ Wallet opened by the link shows 'Set up your wallet' (create or import, network, password, recovery phrase) and ends in Accounts with one public and one private account. The Storage link lands on Storage's own Guided or Advanced setup."
+            evidence: [evidence/2026-12-09/link/j7-mac-09-lez-wallet-setup.png, evidence/2026-12-09/link/j7-mac-06-storage-setup-from-link.png]
+            asks: []
       - id: ol-back
         branch: "App not set up"
         stage: first-app
@@ -1606,6 +1660,13 @@ journeys:
               installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
             notes: "For an app link the request is the app itself: after Storage's setup the person is on Storage's main screen (node running, Upload), where the link pointed. A link that carries a request wasn't checked: none of the links on logos.co/basecamp carries one."
             evidence: [evidence/2026-12-09/link/j7-win-11-storage-after-setup.png]
+            asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:12+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "After setup the wallet is on Accounts, where a request would start; the links tried carry no request (no amount or address), so there was nothing more to come back to."
+            evidence: [evidence/2026-12-09/link/j7-mac-10-lez-wallet-accounts.png]
             asks: []
       - id: ol-prefilled
         stage: first-app

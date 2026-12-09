@@ -1631,6 +1631,13 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-add-repo/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-add-repo/windows": [
   {
    "date": "2026-12-09",
@@ -1646,6 +1653,13 @@
   }
  ],
  "j7-open-link/ol-back/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-back/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1678,6 +1692,13 @@
    "version": "0.4.1"
   }
  ],
+ "j7-open-link/ol-click/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j7-open-link/ol-click/windows": [
   {
    "date": "2026-12-09",
@@ -1699,6 +1720,13 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-confirm/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-confirm/windows": [
   {
    "date": "2026-12-09",
@@ -1714,6 +1742,13 @@
   }
  ],
  "j7-open-link/ol-find/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-find/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1748,6 +1783,13 @@
    "version": "0.4.1"
   }
  ],
+ "j7-open-link/ol-install-app/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j7-open-link/ol-install-app/windows": [
   {
    "date": "2026-12-09",
@@ -1756,6 +1798,13 @@
   }
  ],
  "j7-open-link/ol-install/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-install/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1781,6 +1830,13 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-keep/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
   }
  ],
  "j7-open-link/ol-keep/windows": [
@@ -1809,6 +1865,13 @@
    "version": "0.4.1"
   }
  ],
+ "j7-open-link/ol-landing/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-landing/windows": [
   {
    "date": "2026-12-09",
@@ -1824,6 +1887,13 @@
   }
  ],
  "j7-open-link/ol-open/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-open/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1851,6 +1921,13 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-prefilled/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-prefilled/windows": [
   {
    "date": "2026-12-09",
@@ -1866,6 +1943,13 @@
   }
  ],
  "j7-open-link/ol-setup/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-setup/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1898,6 +1982,13 @@
    "version": "0.4.1"
   }
  ],
+ "j7-open-link/ol-start-app/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j7-open-link/ol-start-app/windows": [
   {
    "date": "2026-12-09",
@@ -1918,6 +2009,13 @@
   }
  ],
  "j7-open-link/ol-trust/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-trust/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",

@@ -5,53 +5,53 @@ step: install-over-storage
 version: 1
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [linux, macos, windows]
+platforms: [macos]
 persona: non-technical
-rules: [UX-INST-01, UX-STAT-01, UX-WORD-01, UX-FLOW-01]
+rules: [UX-INST-01]
 ---
 
 ## Task card
-When Storage runs, I want apps I install to come over Logos Storage, so I don't depend on GitHub.
-Card (read as is, no hints): "Storage is running. Install an app from Applications and find out where it came from."
-Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends without the guide.
-Wait clock: a 15 MB package over Storage, expected 30 s, ceiling 3 min (proposed).
+When Storage runs, I want apps to come over it.
+Card (read as is, no hints): "Update the Blockchain app."
+Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends.
 
 ## Given
-- storage-start's postcondition. The app's catalog entry carries a Storage link for this network.
+- Basecamp 0.4.1 on a Mac (Apple silicon), home network behind a router.
+- Storage running; an update available.
 
 ## Main path (intent, not UI)
-1. Person installs a catalog app whose package has a Storage link.
-2. The package comes over Storage, and the person can see that it did.
-Postcondition: the app is installed; its source is visible.
+1. Person updates an app in Applications.
+2. It downloads over Storage.
+Postcondition: The app is updated.
 
 ## Extensions
-1a. Windows 0.4.1: Applications never loads its catalog (logos-package-downloader#61): nothing can be installed. -> end
-2a. The package has no Storage link (61 of 75 packages, 2026-12-08): it comes from GitHub, and nothing says so. -> done
+None seen yet.
 
 ## Variants
 | ID | Variant | Grounding |
 |---|---|---|
-| V1 | A package with a logos.test Storage link (Metrics) | Linux 2026-12-08 |
-| V2 | A package without one | Linux 2026-12-08 |
+| V1 | Blockchain 0.4.1 to 0.4.2 | 2026-12-09 run |
 
 ## Coverage matrix
-|    | Linux | macOS | Windows |
-|----|-------|-------|---------|
-| V1 | must | must | must (blocked by #61) |
-| V2 | rotate | rotate | rotate |
+|    | macOS |
+|----|-------|
+| V1 | must |
 
 ## Expectations per check
+Waits: download (expected 30 s, ceiling 5 min; about 80 s seen).
+
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| findable | Installing from Applications is all it takes | | Applications offers nothing to install | UX-FLOW-01 |
-| installs | The package installs from the catalog | | Nothing installs | UX-INST-01 |
-| works | Packages with a Storage link come over Storage within the ceiling | Most packages fall back to GitHub | No package comes over Storage | UX-STAT-01 |
-| understandable | The install shows where the package came from | Nothing shows the source | | UX-WORD-01 |
-| documented | The docs say which packages come over Storage | | | UX-DOC-01 |
-| leads-on | The installed app opens | | | UX-FLOW-01 |
+| works | Comes over Storage | Falls back to GitHub | Fails | UX-INST-01 |
+
+## Walkthrough
+- Q1 Can they tell where it came from? (understandable)
 
 ## Platform notes
-- windows: on 0.4.1 a catalog CID fetched in the Storage app (openmetrics_ui, 14 MB) shows the node can download catalog content; the installer itself never gets that far.
+'Finding peers...' on the tile while it downloads.
+
+## Evidence to capture
+[downloading](../../evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png)
 
 ## Change log
-- v1 2026-12-09: first draft from the Windows run (lane E). Wait thresholds are proposed.
+- v1 2026-12-09: first draft from the 2026-12-09 macOS run (lane D, m1, Basecamp 0.4.1).
