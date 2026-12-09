@@ -75,6 +75,8 @@ a{color:var(--link)}
 #plat .pc{min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
 #plat button[aria-checked="true"] .pc{background:transparent;color:inherit;border-color:currentColor}
 #platbtn{display:none}
+#mbtn,#more{display:none}
+#brand .bt{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-width: 1100px){ .lbl{display:none} #q{width:180px} }
 .tbtn,.tsel{height:36px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .tbtn:hover,.tsel:hover{border-color:var(--ink-3)}
@@ -310,6 +312,11 @@ body.narrow .card .cl{font-size:26px;-webkit-line-clamp:3}
   #sub{font-size:12px} #motto{white-space:normal;line-height:1.3}
   .tools{gap:4px} .tbtn{height:34px;padding:0 8px} #pbtn{display:none}
   #platbtn{display:inline-flex}
+  .wide-tool{display:none!important} #mbtn{display:inline-flex}
+  #brand{max-width:100%;overflow:hidden}
+  #more.open{display:flex;flex-direction:column;position:fixed;top:calc(var(--barh,90px) + 6px);right:12px;z-index:31;min-width:220px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}
+  #more a,#more button{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border:none;background:transparent;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;cursor:pointer;text-align:left}
+  #more a:hover,#more button:hover{background:var(--surface-2)}
   #plat{display:none}
   #plat.open{display:flex;flex-direction:column;align-items:stretch;position:fixed;top:calc(var(--barh,90px) + 6px);right:12px;z-index:31;box-shadow:var(--shadow);padding:4px;min-width:200px}
   #plat.open button{height:42px;justify-content:flex-start}
@@ -638,6 +645,7 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
   <symbol id="i-ext" viewBox="0 0 20 20"><path d="M11 3h6v6M17 3l-8 8M14 11.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-na" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 15.5l11-11" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-brief" viewBox="0 0 20 20"><rect x="3.5" y="2.5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h6M7 10.5h6M7 14h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></symbol>
   <symbol id="i-stop" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 15.5l11-11" stroke="currentColor" stroke-width="2"/></symbol>
 </svg>
 
@@ -653,12 +661,20 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
     <button class="tbtn" id="qbtn" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
     <button class="tbtn" id="platbtn" aria-haspopup="true" aria-expanded="false" aria-controls="plat" aria-label="Platform"></button>
     <a class="tbtn" id="bbtn" href="#brief" title="Brief: launch readiness, the trend and the fixes that matter most, on one screen" aria-label="Brief"><svg class="ic"><use href="#i-brief"/></svg><span class="blbl">Brief</span></a>
-    <a class="tbtn" href="coverage.html" title="Coverage: every step on every system, one square each" aria-label="Coverage matrix"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl wide-only">Coverage</span></a>
+    <a class="tbtn wide-tool" href="coverage.html" title="Coverage: every step on every system, one square each" aria-label="Coverage matrix"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl wide-only">Coverage</span></a>
     <a class="tbtn" id="pbtn" href="platforms.html" title="Official apps by system: which run on Linux, macOS and Windows" aria-label="Official apps by system"><svg class="ic"><use href="#i-apps"/></svg><span class="lbl wide-only">Apps by system</span></a>
-    <a class="tbtn" href="about.html" title="How this site works" aria-label="About: how this site works"><svg class="ic"><use href="#i-info"/></svg><span class="lbl wide-only">About</span></a>
-    <a class="tbtn" id="rbtn" href="https://roadmap.logos.co" target="_blank" rel="noopener" title="Public roadmap: what's committed (opens in a new tab)" aria-label="Public roadmap (opens in a new tab)"><span class="lbl wide-only">Public roadmap</span><svg class="ic"><use href="#i-ext"/></svg></a>
+    <a class="tbtn wide-tool" href="about.html" title="How this site works" aria-label="About: how this site works"><svg class="ic"><use href="#i-info"/></svg><span class="lbl wide-only">About</span></a>
+    <a class="tbtn wide-tool" id="rbtn" href="https://roadmap.logos.co" target="_blank" rel="noopener" title="Public roadmap: what's committed (opens in a new tab)" aria-label="Public roadmap (opens in a new tab)"><span class="lbl wide-only">Public roadmap</span><svg class="ic"><use href="#i-ext"/></svg></a>
     <button class="tbtn" id="vbtn" aria-haspopup="dialog" aria-label="Views"><svg class="ic"><use href="#i-views"/></svg><span class="lbl wide-only">Views</span></button>
-    <button class="tbtn" id="tbtn" aria-label="Switch light or dark"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <button class="tbtn wide-tool" id="tbtn" aria-label="Switch light or dark"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <button class="tbtn" id="mbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="more" aria-label="More"><svg class="ic"><use href="#i-more"/></svg></button>
+  </div>
+  <div id="more" role="menu" aria-label="More">
+    <a role="menuitem" href="coverage.html"><svg class="ic"><use href="#i-grid"/></svg>Coverage</a>
+    <a role="menuitem" href="platforms.html"><svg class="ic"><use href="#i-apps"/></svg>Apps by system</a>
+    <a role="menuitem" href="about.html"><svg class="ic"><use href="#i-info"/></svg>How this works</a>
+    <a role="menuitem" href="https://roadmap.logos.co" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Public roadmap</a>
+    <button role="menuitem" id="mtheme"><svg class="ic"><use href="#i-moon"/></svg>Light or dark</button>
   </div>
   <div id="plat" role="radiogroup" aria-label="Platform"></div>
 </header>
@@ -1859,6 +1875,18 @@ $("#tbtn").onclick = () => {
   drawMini();
 };
 try { const t = localStorage.getItem("bcj-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+
+/* ---------- compact overflow menu ---------- */
+const moreMenu = open => { $("#more").classList.toggle("open", open); $("#mbtn").setAttribute("aria-expanded", String(open)); if (open) $("#more [role=menuitem]").focus(); };
+$("#mbtn").onclick = e => { e.stopPropagation(); moreMenu(!$("#more").classList.contains("open")); };
+$("#mtheme").onclick = () => { $("#tbtn").onclick(); moreMenu(false); };
+addEventListener("click", e => { if (!e.target.closest("#more,#mbtn")) moreMenu(false); });
+$("#more").addEventListener("keydown", e => {
+  const items = [...$("#more").querySelectorAll("[role=menuitem]")], i = items.indexOf(document.activeElement);
+  if (e.key === "Escape") { moreMenu(false); $("#mbtn").focus(); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+});
 
 /* ---------- search: flies to a step ---------- */
 const q = $("#q"), res = $("#results");
