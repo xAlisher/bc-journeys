@@ -1201,6 +1201,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j15-send-bitcoin/btc-done": [
@@ -1208,6 +1213,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j15-send-bitcoin/btc-history": [
@@ -1272,6 +1282,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j15-send-bitcoin/btc-sources": [

@@ -2899,12 +2899,12 @@ journeys:
         name: Choose where the wallet reads the chain
         components: [bitcoin]
         version: "0.4.1"
-        checked: "2026-12-09T16:36+01:00"
+        checked: "2026-12-09T18:47+01:00"
         checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         reasons:
           findable: "The wallet opens on mainnet; testnet4 and signet are reached only via the badge, then Customise in 'Connect to mainnet'."
-        notes: "Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing. Saved; the wallet then said 'No Bitcoin accounts on testnet4'. Scenario j15.btc-sources@1 (draft)."
-        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png]
+        notes: "Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing. Saved; the wallet then said 'No Bitcoin accounts on testnet4'. Later switched to signet: the badge now opens a Network dialog with mainnet, testnet4 and signet at the top; 'Connect to signet' › Use recommended. Scenario j15.btc-sources@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-04-signet-ready.png]
       - id: btc-node
         branch: "Your own node"
         stage: network
@@ -2938,10 +2938,10 @@ journeys:
         name: Say whether the account is new or already has payments
         components: [bitcoin]
         version: "0.4.1"
-        checked: "2026-12-09T16:37+01:00"
+        checked: "2026-12-09T18:48+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "'Is this account new?' → 'It's new: start from today'. Headers then load with a block count and percent. Scenario j15.btc-history@1 (draft)."
-        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png]
+        notes: "On testnet4: 'It's new: start from today'. On signet, with funds already sent: 'It has payments already…' asks for the first-use date (YYYY-MM-DD); headers then filters synced in about 3 min, with progress. Scenario j15.btc-history@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-11-sync.png]
       - id: btc-receive
         stage: value
         name: Receive bitcoin to a fresh address or its QR code
@@ -2955,23 +2955,32 @@ journeys:
         stage: value
         name: "Fill in Send: address, amount and fee"
         components: [bitcoin]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:50+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "0.001 signet BTC showed after sync. Send: recipient (type shown), amount with sats, Send max, fee choices with a note that signet has no fee estimates. 0.0002 sent to the wallet's own address #1. Scenario j15.btc-send@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-12-sync.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-14-send-filled.png]
       - id: btc-approve
         stage: keys
         name: Review it, then approve it in the Signer
         components: [bitcoin, signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After btc-send: review, then approve in the Signer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:51+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          understandable: "To its own address the wallet says 0.00020141 BTC leaves; the Signer says only the fee does. It ends 'through Kyoto's peers'."
+          leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
+        notes: "Review warns approval must come within 60 s. The Signer shows change and receive paths, 'Everything comes back to this wallet; you pay only the 141-sat fee'. Approved with the password. Scenario j15.btc-approve@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-15-review.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-16-prompt.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-17-signer.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-19-after.png]
       - id: btc-done
         stage: value
         name: See it confirmed in activity
         components: [bitcoin]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After btc-approve: confirmed in activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T19:06+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Activity listed '0.0002 BTC to yourself · fee 141 sats', 'sent · not confirmed', with Speed up. The block came at 19:03; the row said '1 confirmation' after pressing Refresh. Transaction 7d987419bc6df732dba91fc38a6f11fb288063f6bf997144d23ddd864aa0ee2b (signet). Scenario j15.btc-done@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-20-activity.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-21-activity.png]
 
   - id: j16-send-monero
     name: "Send Monero"

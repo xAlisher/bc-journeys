@@ -32,7 +32,7 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 | findable | The wallet opens on mainnet; testnet4 and signet are reached only via the badge, then Customise in 'Connect to mainnet'. |
 
 ## Walkthrough
-- 2026-12-09 Linux: Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing. Saved; the wallet then said 'No Bitcoin accounts on testnet4'.
+- 2026-12-09 Linux: Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing. Saved; the wallet then said 'No Bitcoin accounts on testnet4'. Later switched to signet: the badge now opens a Network dialog with mainnet, testnet4 and signet at the top; 'Connect to signet' › Use recommended.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).

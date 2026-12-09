@@ -1931,6 +1931,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-approve-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review it, then approve it in the Signer: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-approve",
+    "label": "Review it, then approve it in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-done-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it confirmed in activity: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-done",
+    "label": "See it confirmed in activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-history-1",
   "date": "2026-12-09",
   "time": null,
@@ -1993,6 +2039,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-receive",
     "label": "Receive bitcoin to a fresh address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-send-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send: address, amount and fee: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-send",
+    "label": "Fill in Send: address, amount and fee"
    }
   ],
   "media": [],
@@ -8395,7 +8464,8 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png"
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-04-signet-ready.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8436,7 +8506,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Say whether the account is new or already has payments",
-  "body": "'Is this account new?' → 'It's new: start from today'.",
+  "body": "On testnet4: 'It's new: start from today'.",
   "scope": [
    {
     "journey": "j15-send-bitcoin",
@@ -8450,7 +8520,9 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png"
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-11-sync.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8476,6 +8548,86 @@
   ],
   "media": [
    "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-22-receive.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-send-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fill in Send: address, amount and fee",
+  "body": "0.001 signet BTC showed after sync.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-send",
+    "label": "Fill in Send: address, amount and fee"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-12-sync.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-14-send-filled.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-approve-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Review it, then approve it in the Signer",
+  "body": "Review warns approval must come within 60 s.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-approve",
+    "label": "Review it, then approve it in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-15-review.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-16-prompt.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-17-signer.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-19-after.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-done-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it confirmed in activity",
+  "body": "Activity listed '0.0002 BTC to yourself · fee 141 sats', 'sent · not confirmed', with Speed up.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-done",
+    "label": "See it confirmed in activity"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-20-activity.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-21-activity.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9833,7 +9985,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 116, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 119, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -10226,6 +10378,18 @@
    {
     "journey": "j15-send-bitcoin",
     "step": "btc-receive"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-send"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-approve"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-done"
    },
    {
     "journey": "j16-send-monero",

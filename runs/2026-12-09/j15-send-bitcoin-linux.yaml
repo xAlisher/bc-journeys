@@ -15,15 +15,18 @@ environment:
   driver: "QML inspector"
 build:
   basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
-  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Same profile as j10; the Bitcoin Node (local) module was installed with the wallet but not used. Stopped only with SIGTERM."
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Same profile as j10; the Bitcoin Node (local) module was installed with the wallet but not used. Stopped only with SIGTERM. Test funds came on signet, not testnet4, so the wallet was switched to signet."
   note: "New wallets made for this run; recovery phrases and passwords kept in 600 files outside the repository. Testnet only; test funds asked from Alisher, no faucet."
   versions: |
     basecamp:
       version: "0.4.1"
       build: "portable build"
-      started: "2026-12-09 16:13:39"
+      started: "2026-12-09 18:40:56"
       log: "logs/basecamp.log"
       commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_161339.log", version: "0.4.1", started: "2026-12-09 16:13:39"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 18:40:56"}
     modules:
       beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
       bitcoin_node_module: {version: "0.2.0", type: "core", name: "Bitcoin Sources", root_hash: "bbdff889d0f669d17ea07861cceee7f6742b3b787f8ac55c70c4193dee7056a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx"}
@@ -60,9 +63,9 @@ build:
       uniswap_ui: {version: "0.2.0", type: "ui_qml", name: "Uniswap", root_hash: "cadeb3622121100beb8256280c58da67d0957a2c51557b6278bc353402d0c4e4", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx"}
     bundled: "not recorded (pass --app <install-dir> to read them)"
     catalog:  # the first catalog read logged in the newest log
-      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
-      packages: 75
-      logged_after: "2026-12-09 16:14:24"  # time of the last timestamped log line before it
+      url: "https://raw.githubusercontent.com/logos-co/eth-lez-atomic-swaps/master/logos-repo.json"
+      packages: 2
+      logged_after: "2026-12-09 18:41:15"  # time of the last timestamped log line before it
 steps:
   btc-install:
     scenario: "j15.btc-install@1"
@@ -80,7 +83,7 @@ steps:
     evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-01-detail.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-03-installed.png]
   btc-sources:
     scenario: "j15.btc-sources@1"
-    checked: "2026-12-09T16:36+01:00"
+    checked: "2026-12-09T18:47+01:00"
     readiness: {preconditions_met: true}
     variants: [V1]
     task: {result: completed}
@@ -91,7 +94,7 @@ steps:
       understandable: {value: pass}
       documented: {value: unchecked}
       leads-on: {value: pass}
-    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png]
+    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-04-signet-ready.png]
   btc-node:
     status: not_run
     note: "Own-node branch not run: Public sources used."
@@ -114,7 +117,7 @@ steps:
     evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-11-bitcoin-accounts.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-12-test-networks.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-15-added.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-16-wallet-account.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-19-opening.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-20-signer-request.png]
   btc-history:
     scenario: "j15.btc-history@1"
-    checked: "2026-12-09T16:37+01:00"
+    checked: "2026-12-09T18:48+01:00"
     readiness: {preconditions_met: true}
     variants: [V1]
     task: {result: completed}
@@ -125,7 +128,7 @@ steps:
       understandable: {value: pass}
       documented: {value: unchecked}
       leads-on: {value: pass}
-    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png]
+    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-11-sync.png]
   btc-receive:
     scenario: "j15.btc-receive@1"
     checked: "2026-12-09T16:37+01:00"
@@ -142,19 +145,43 @@ steps:
     evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-22-receive.png]
   btc-send:
     scenario: "j15.btc-send@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "funds from Alisher arrive at tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw"
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:50+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-12-sync.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-14-send-filled.png]
   btc-approve:
     scenario: "j15.btc-approve@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After btc-send: review, then approve in the Signer."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:51+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "To its own address the wallet says 0.00020141 BTC leaves; the Signer says only the fee does. It ends 'through Kyoto's peers'."}
+      documented: {value: unchecked}
+      leads-on: {value: friction, actual: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."}
+    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-15-review.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-16-prompt.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-17-signer.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-19-after.png]
   btc-done:
     scenario: "j15.btc-done@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After btc-approve: confirmed in activity."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T19:06+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-20-activity.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-21-activity.png]

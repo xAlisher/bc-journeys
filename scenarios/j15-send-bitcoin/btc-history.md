@@ -29,7 +29,7 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 |---|---|
 
 ## Walkthrough
-- 2026-12-09 Linux: 'Is this account new?' → 'It's new: start from today'. Headers then load with a block count and percent.
+- 2026-12-09 Linux: On testnet4: 'It's new: start from today'. On signet, with funds already sent: 'It has payments already…' asks for the first-use date (YYYY-MM-DD); headers then filters synced in about 3 min, with progress.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).
