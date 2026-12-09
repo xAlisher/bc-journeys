@@ -740,7 +740,7 @@ journeys:
         components: [basecamp]
         version: "0.4.1"
         checked: "2026-12-09T15:59+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
         notes: "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages. Discover Applications lists Chat on the first screen. On 0.4.0 (12-01) nothing said what to do next. Scenario j1.orientation@1 (draft). Since 2026-12-09 the general 'what to do first' check lives in j0 Home (home-screen); this step is about finding Chat."
         evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png, evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png]
         asks:
@@ -805,11 +805,12 @@ journeys:
         components: [rln]
         version: "0.4.1"
         checked: "2026-12-09T16:14+01:00"
-        checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: block}
+        checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
         reasons:
           findable: "The node stops asking the allocator by itself, and trying again means a restart that nothing suggests."
           works: "A timeout or a sequencer rejection is taken as final; on macOS a retry never recovered, on Linux two restarts did."
           understandable: "A retry is answered 'credential already used': the request that timed out had used the one free membership."
+          documented: "The RLN guide says the node keeps asking allocators about once a minute; after a refusal it stops, and only a restart retries."
           leads-on: "A retry may not recover the membership, and a restart drops the person's groups until someone re-adds them."
         notes: "Linux, 12-09 (fresh profile): the allocator's registration was refused by the LEZ sequencer ('the transaction was not accepted') and rln_module fell back to a funded registration. The first restart failed the same way 2 min later; the second restart got the membership (about 10 min after the first failure). That restart moved the person's group chat to Previous sessions, read-only, until a member added them again. macOS, 12-07: the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership, and a retry can't recover it. Scenario j1.rln-fail-retry@1 (draft)."
         evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png, evidence/2026-12-09/j1-first-chat/j1-lin-b18-group-read-only-after-restart.png]
@@ -1544,6 +1545,22 @@ journeys:
         continues_in: j7-open-link
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:45+01:00"
+            checks: {findable: friction, installs: block, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              findable: "The link's form (basecamp://app/<package>) shows only in the links on logos.co/basecamp; no guide gives it."
+              installs: "A link can't add the builder's repository, so a person who hasn't added it can't install the app from the link."
+              works: "For an app outside the official repository the link ends in 'Couldn't Load App ... The shared library was not found.'"
+              understandable: "The error a person gets names no repository and no way to get the app, so the builder can't tell them what to do."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "The builder has to tell people to add the repository URL by hand first, then click the link."
+            notes: "Checked with swap_ui, an app published in its own repository (ETH to LEZ Atomic Swaps), on a 0.4.1 profile that hasn't added that repository: basecamp://app/swap_ui, handed over as a browser does, showed only 'Couldn't Load App'. Links to apps in the official repository do offer the install (see Open a link to Basecamp)."
+            evidence: [evidence/2026-12-09/j5-publish-app/j5-lin-l-01-app-link-without-repo.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [installs, works, leads-on]}
 
   - id: j6-find-community-apps
     name: "Find apps beyond the default catalog"
@@ -1647,6 +1664,20 @@ journeys:
         notes: "Not checked on 12-09: no newer version of an app from the added repository was out during the run."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action", checks: [works]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:45+01:00"
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Updates show only as an Upgrade badge in Package Manager's list; the Welcome page and the sidebar say nothing."
+              works: "Upgrading the app left its backend module on the old version (0.5.0 app, 0.4.6 backend); each needs its own Upgrade."
+              understandable: "App and backend are listed under one name, 'ETH \u2194 LEZ Atomic Swap', told apart only by core and ui_qml."
+              documented: "docs.logos.co has no page on getting updates from a repository you added."
+            notes: "Swap app and backend 0.4.6 (older releases from the ETH to LEZ Atomic Swaps repository, installed as files) on a fresh 0.4.1 profile with that repository added. Package Manager's Installed tab listed both under the repository with Upgrade to 0.5.0. Upgrade on the app asked once ('Upgrade anyway', unsigned, libp2p offered as optional) and finished in about 9 s; the backend stayed at 0.4.6 with its own Upgrade badge. The app declares its backend with no version."
+            evidence: [evidence/2026-12-09/j6-find-community-apps/j6-lin-l-01-pm-upgrade-from-added-repo.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-l-02-upgrade-dialog-ui-only.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-l-03-ui-upgraded-backend-not.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action", checks: [works]}
       - id: remove-repo
         stage: explore
         name: Remove the repository and its apps cleanly
@@ -2384,6 +2415,16 @@ journeys:
               documented: "The guide is marked Testnet v0.3 and says Call passes no arguments; Basecamp 0.4.1's Module Inspector has an argument field."
             notes: "In WSL2 Ubuntu 24.04: nix flake init from logos-module-builder 0.3.2, renamed to hello_win (Step 2), git init, then nix build '.#packages.x86_64-windows.lgx-portable': 3 min 57 s on a fresh store with the Logos binary cache, a 2.2 MB .lgx with a windows-x86_64 variant (hello_win_plugin.dll). Copied to the Windows Downloads folder. The guide's install-logosctl.ps1 installed logosctl 0.4.0; daemon start, package install, module load and call hello_win greet printed 'Hello, Windows! Greetings from the hello_win module.' Steps 3-4 (Linux build, lm) skipped: the Windows section builds straight from the template. Scenario j9.fa-core@1 (draft, not yet a file)."
             evidence: ["https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module", "evidence/2026-12-09/j9-windows/j9-win-01-windows-lgx-built-in-wsl2.png", "evidence/2026-12-09/j9-windows/j9-win-02-logosctl-windows-calls-module.png"]
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:45+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              installs: "The only way to install logosctl the guide gives is 'curl ... | sudo sh' into /usr/local/bin; without sudo there's no route."
+              understandable: "The guide's Basecamp part builds a Basecamp 0.3.2 development build, not the 0.4.1 release the person has."
+              documented: "The guide is marked accurate for Testnet v0.3 and pins Basecamp 0.3.2 and lgpm 0.3.0."
+            notes: "Followed Build and run a Logos core module on Linux: template from logos-module-builder 0.3.2, renamed to hello_lin (Step 2), nix build in 13 s and lgx-portable in 14 s with the Logos binary cache, lm metadata and methods as described. logosctl 0.4.0 (the guide's release tarball, run from a folder of its own since sudo wasn't available) installed the package (unsigned), loaded it and 'call hello_lin greet World' returned 'Hello, World! Greetings from the hello_lin module.' The Basecamp part was not run: it builds Basecamp 0.3.2 from source."
+            evidence: [evidence/2026-12-09/j9-first-app/j9-lin-l-01-core-module-build-and-call.png, evidence/2026-12-09/j9-first-app/j9-lin-l-02-core-guide-testnet-v03.png]
       - id: fa-scaffold
         stage: build
         name: Create a module with Logos Scaffold
@@ -2437,6 +2478,16 @@ journeys:
               documented: "Only the core module guide documents a Windows build (x86_64-windows lgx-portable); the UI module guide doesn't."
             notes: "Not run on Windows: Build a Logos C++ UI module has no Windows or WSL2 section (checked 2026-12-09). Whether its template cross-builds for Windows wasn't tried, as no guide says to."
             evidence: ["https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module"]
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:45+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              understandable: "The guide's view sets its title in white on the standalone app's white window, so it can't be seen; other labels are faint."
+              documented: "Step 6 says to create src/qml/Main.qml, which the template already made, and its leftover icon is never removed."
+              leads-on: "The guide names Basecamp but has no step to package the module and install it there."
+            notes: "Followed Wrap a C library as a Logos module (steps 1-5) and Build a Logos C++ UI module (steps 1-9 and 11) as written, both pinned to logos-module-builder 0.3.2 and marked Testnet v0.3. Builds came from the Logos binary cache (calc module 12 s and 5 s); nix run opened logos-standalone-app in 44 s. The view showed Connected; Add 3 and 5 gave 8, Store, Announce and Factorial worked. Step 11's integration test passed 2 of 2 in 37 s, though the title it checks is invisible."
+            evidence: [evidence/2026-12-09/j9-first-app/j9-lin-l-10-connected-title-invisible.png, evidence/2026-12-09/j9-first-app/j9-lin-l-11-add-3-5.png, evidence/2026-12-09/j9-first-app/j9-lin-l-12-memory-and-event.png, evidence/2026-12-09/j9-first-app/j9-lin-l-13-integration-test-pass.png]
       - id: fa-api
         stage: build
         name: "Use one module's API: Chat, Storage or Delivery"
@@ -2517,6 +2568,17 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "With the headless kit: https://github.com/xAlisher/basecamp-headless-kit"
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:45+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "docs.logos.co only offers offscreen integration tests in the C++ UI guide; nothing about screenshots at a phone width or filming."
+              installs: "The released Basecamp has no QML inspector, so driving it needs a separate inspector build from source."
+              documented: "No docs page covers clicking through an app at phone and desktop width or filming it; the headless kit isn't linked."
+            notes: "With the public headless kit (github.com/xAlisher/basecamp-headless-kit) and a 0.4.1 inspector build, an installed app (Chat) was opened and shot at 390x844 and 1280x800 on a private compositor, off the person's screen; the 390 shot shows Chat cut off at the right. Filming was not run this time."
+            evidence: [evidence/2026-12-09/j9-first-app/j9-lin-l-20-headless-shot-390.png, evidence/2026-12-09/j9-first-app/j9-lin-l-21-headless-shot-1280.png]
       - id: fa-works
         stage: build
         name: See it work in your Basecamp

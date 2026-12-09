@@ -533,6 +533,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j1-first-chat-orientation-2",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch, know what to do next: Partly checked → Works",
+  "body": "Status changed from Partly checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "First launch, know what to do next"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j13-lez-tokens-lt-start-2",
   "date": "2026-12-09",
   "time": null,
@@ -2534,6 +2557,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j5-publish-app-share-link-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Share one link that installs it (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on findable, understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#share-link",
+    "label": "Share one link that installs it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j6-find-community-apps-add-install-1",
   "date": "2026-12-09",
   "time": null,
@@ -2964,6 +3010,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-trust",
     "label": "See who runs the repository and what is signed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-core-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Build and run a core module (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-core"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-core",
+    "label": "Build and run a core module"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-cpp-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Build a C++ UI module (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-cpp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-cpp",
+    "label": "Build a C++ UI module"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-test-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click through it at phone and desktop width, headlessly (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-test"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-test",
+    "label": "Click through it at phone and desktop width, headlessly"
    }
   ],
   "media": [],
@@ -3436,7 +3551,7 @@
   "time": null,
   "kind": "status",
   "title": "Try the free membership again (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -5133,6 +5248,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j6-find-community-apps-add-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add a repository and install from one link (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
+    "label": "Add a repository and install from one link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j6-find-community-apps-add-install-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -5179,6 +5317,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j6-find-community-apps-find-directory-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come across a community directory or starter pack (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#find-directory",
+    "label": "Come across a community directory or starter pack"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j6-find-community-apps-find-directory-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -5202,6 +5363,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j6-find-community-apps-remove-repo-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Remove the repository and its apps cleanly (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "remove-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#remove-repo",
+    "label": "Remove the repository and its apps cleanly"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j6-find-community-apps-remove-repo-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -5218,6 +5402,52 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#remove-repo",
     "label": "Remove the repository and its apps cleanly"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-repo-updates-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Keep getting updates from that repository (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "repo-updates"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#repo-updates",
+    "label": "Keep getting updates from that repository"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-trust-repo-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See who runs it and what is signed, before adding it (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#trust-repo",
+    "label": "See who runs it and what is signed, before adding it"
    }
   ],
   "media": [],
@@ -8388,6 +8618,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j5-publish-app-share-link-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Share one link that installs it (Linux)",
+  "body": "Checked with swap_ui, an app published in its own repository (ETH to LEZ Atomic Swaps), on a 0.4.1 profile that hasn't added that repository: basecamp://app/swap_ui, handed over as a browser does, showed only 'Couldn't Load App'.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#share-link",
+    "label": "Share one link that installs it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-publish-app/j5-lin-l-01-app-link-without-repo.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j6-find-community-apps-find-directory-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -8488,6 +8743,33 @@
    "evidence/2026-12-09/j6-find-community-apps/j6-mac-10-installing.png",
    "evidence/2026-12-09/j6-find-community-apps/j6-mac-11-installed.png",
    "evidence/2026-12-09/j6-find-community-apps/j6-mac-13-kym-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j6-find-community-apps-repo-updates-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep getting updates from that repository (Linux)",
+  "body": "Swap app and backend 0.4.6 (older releases from the ETH to LEZ Atomic Swaps repository, installed as files) on a fresh 0.4.1 profile with that repository added.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "repo-updates"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#repo-updates",
+    "label": "Keep getting updates from that repository"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-l-01-pm-upgrade-from-added-repo.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-l-02-upgrade-dialog-ui-only.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-l-03-ui-upgraded-backend-not.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9665,6 +9947,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j9-first-app-fa-core-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Build and run a core module (Linux)",
+  "body": "Followed Build and run a Logos core module on Linux: template from logos-module-builder 0.3.2, renamed to hello_lin (Step 2), nix build in 13 s and lgx-portable in 14 s with the Logos binary cache, lm metadata and methods as described.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-core"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-core",
+    "label": "Build and run a core module"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-01-core-module-build-and-call.png",
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-02-core-guide-testnet-v03.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j9-first-app-fa-scaffold-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -9737,6 +10045,34 @@
   ],
   "media": [
    "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-cpp-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Build a C++ UI module (Linux)",
+  "body": "Followed Wrap a C library as a Logos module (steps 1-5) and Build a Logos C++ UI module (steps 1-9 and 11) as written, both pinned to logos-module-builder 0.3.2 and marked Testnet v0.3.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-cpp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-cpp",
+    "label": "Build a C++ UI module"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-10-connected-title-invisible.png",
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-11-add-3-5.png",
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-12-memory-and-event.png",
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-13-integration-test-pass.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9875,6 +10211,32 @@
    "evidence/2026-12-09/j9-windows/j9-win-03-basecamp-install-local-package.png",
    "evidence/2026-12-09/j9-windows/j9-win-04-module-inspector-hello-win.png",
    "evidence/2026-12-09/j9-windows/j9-win-06-041-catalog-loaded-this-session.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-test-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click through it at phone and desktop width, headlessly (Linux)",
+  "body": "With the public headless kit (github.com/xAlisher/basecamp-headless-kit) and a 0.4.1 inspector build, an installed app (Chat) was opened and shot at 390x844 and 1280x800 on a private compositor, off the person's screen; the 390 shot shows Chat cut off at the right.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-test"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-test",
+    "label": "Click through it at phone and desktop width, headlessly"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-20-headless-shot-390.png",
+   "evidence/2026-12-09/j9-first-app/j9-lin-l-21-headless-shot-1280.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -13193,7 +13555,7 @@
   "time": null,
   "kind": "status",
   "title": "Try the free membership again: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -13423,7 +13785,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 129, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 132, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -13590,6 +13952,10 @@
     "step": "sign"
    },
    {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   },
+   {
     "journey": "j6-find-community-apps",
     "step": "find-directory"
    },
@@ -13604,6 +13970,10 @@
    {
     "journey": "j6-find-community-apps",
     "step": "remove-repo"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "repo-updates"
    },
    {
     "journey": "j7-open-link",
@@ -13679,7 +14049,15 @@
    },
    {
     "journey": "j9-first-app",
+    "step": "fa-core"
+   },
+   {
+    "journey": "j9-first-app",
     "step": "fa-scaffold"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-cpp"
    },
    {
     "journey": "j9-first-app",
@@ -13691,15 +14069,11 @@
    },
    {
     "journey": "j9-first-app",
+    "step": "fa-test"
+   },
+   {
+    "journey": "j9-first-app",
     "step": "fa-works"
-   },
-   {
-    "journey": "j9-first-app",
-    "step": "fa-core"
-   },
-   {
-    "journey": "j9-first-app",
-    "step": "fa-cpp"
    },
    {
     "journey": "j10-send-ethereum",

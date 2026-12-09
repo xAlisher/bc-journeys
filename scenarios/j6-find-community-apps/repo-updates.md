@@ -23,12 +23,13 @@ Stop rule (effort clock, waits excluded): 3 minutes of effort.
 2. Person updates.
 
 ## Extensions
-None seen yet.
+2a. The app's backend module stays on the old version: it has its own Upgrade (Linux 2026-12-09, swap 0.4.6 to 0.5.0). -> upgrade it too, rejoin done
 
 ## Variants
 | ID | Variant | Grounding |
 |---|---|---|
-| V1 | Newer version out | Not available 2026-12-09 |
+| V1 | Newer version out | Linux 2026-12-09 (lane L): older swap 0.4.6 installed as files, 0.5.0 in the added repository |
+| V2 | The publisher releases while Basecamp runs | not run |
 
 ## Coverage matrix
 |    | Linux | macOS | Windows |
@@ -40,7 +41,8 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| works | Updates install |  |  |  |
+| findable | Basecamp says an update is out where the person looks (Welcome, the app) | Only a badge in Package Manager | Nothing says so | UX-STAT-01 |
+| works | Updates install, app and its backend together | Each package needs its own Upgrade | Update fails |  |
 
 ## Walkthrough
 - None yet.
@@ -49,4 +51,5 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 repo-updates-01 badge · -02 after.
 
 ## Change log
+- v1 2026-12-09: V1 run on Linux, extension 2a and the findable expectation added (lane L, wave 3).
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane A).

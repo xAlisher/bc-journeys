@@ -34,10 +34,10 @@ of a released Basecamp (the one people will use), and one call to a Logos module
 
 ## Extensions (the branches in journeys.yaml)
 
-1a. *Use Logos Scaffold?* A core module: -> branch **Build a core module by hand** (fa-core), rejoin 3. Not run on 2026-12-09.
-2a. *Does its UI need a C++ backend?* Yes: -> branch **Build a C++ UI module** (fa-cpp), rejoin 3. Not run as its own guide;
+1a. *Use Logos Scaffold?* A core module: -> branch **Build a core module by hand** (fa-core), rejoin 3. Linux 2026-12-09: [build-a-core-module-by-hand--fa-core](build-a-core-module-by-hand--fa-core.md).
+2a. *Does its UI need a C++ backend?* Yes: -> branch **Build a C++ UI module** (fa-cpp), rejoin 3. Linux 2026-12-09: [build-a-cpp-ui-module--fa-cpp](build-a-cpp-ui-module--fa-cpp.md). Earlier not run as its own guide;
   the Chat guide's `ui-qml-backend` template (step 3) is that kind of module.
-4a. *Test it before sharing?* Yes: -> branch **Test it before you share it** (fa-test), rejoin 5. Not run on 2026-12-09.
+4a. *Test it before sharing?* Yes: -> branch **Test it before you share it** (fa-test), rejoin 5. Linux 2026-12-09: [test-it-before-you-share-it--fa-test](test-it-before-you-share-it--fa-test.md).
 
 Failure endings seen inside steps (proposed as extensions):
 
@@ -71,6 +71,8 @@ dev package into a released Basecamp) to discover which mistakes a builder can m
 2026-12-09 (the dev package); the rest not run.
 
 ## Change log
+
+- v1 2026-12-09: branch scenarios fa-core, fa-cpp, fa-test drafted from the Linux run (lane L, wave 3).
 
 - v1 2026-12-09: first draft, from the 2026-12-09 Linux run (lane b, wave 1).
 - v2 2026-12-09: Windows added from the 2026-12-09 Windows run (lane i, wave 2): the core-module route via WSL2.

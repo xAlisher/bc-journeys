@@ -1,0 +1,55 @@
+# Run record: j6-find-community-apps on Linux, 2026-12-09 (Basecamp 0.4.1). Wave 3, lane L (Linux leftovers).
+# Scenarios drafted from this run (status: draft, not reviewed), so the verdicts are provisional until review.
+run: "2026-12-09-j6-find-community-apps-linux-l"
+journey: "j6-find-community-apps"
+backfilled: false
+scenario: "j6@1 (draft)"
+started: "2026-12-09T20:36+01:00"
+tester: {kind: "agent", id: "wave 3 lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "own HOME, XDG folders and user folder per run; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "The older version (swap and swap_ui 0.4.6, from the repository's own releases) was installed as files with Install Local Package, since no newer release came out during the run; Package Manager then listed both under the added repository."
+  versions: |
+    # Read by tools/versions.py at 2026-12-09T20:43+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 20:36:47"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      swap: {version: "0.4.6", type: "core", name: "ETH ↔ LEZ Atomic Swap", root_hash: "438624b8ad640bed54267ba50d1b83dde160a3f1893a0d54d3b472df425a53bc", source: "a local .lgx file (Install Local Package), the repository's own 0.4.6 release"}
+    apps:
+      swap_ui: {version: "0.5.0", type: "ui_qml", name: "ETH ↔ LEZ Atomic Swap", root_hash: "6d24d38213072ee8a05ab1eefa914d7d15a9185c4db97e3493444d28dd411638", source: "https://github.com/logos-co/atomic-swaps-poc/releases/download/swap_ui-v0.5.0/swap_ui-0.5.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/eth-lez-atomic-swaps/master/logos-repo.json"
+      packages: 2
+      logged_after: "2026-12-09 20:39:21"  # time of the last timestamped log line before it
+steps:
+  repo-updates:
+    scenario: "j6.repo-updates@1"
+    checked: "2026-12-09T20:45+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: friction, actual: "Updates show only as an Upgrade badge in Package Manager's list; the Welcome page and the sidebar say nothing."}
+      installs: {value: pass}
+      works: {value: friction, actual: "Upgrading the app left its backend module on the old version (0.5.0 app, 0.4.6 backend); each needs its own Upgrade."}
+      understandable: {value: friction, actual: "App and backend are listed under one name, 'ETH \u2194 LEZ Atomic Swap', told apart only by core and ui_qml."}
+      documented: {value: friction, actual: "docs.logos.co has no page on getting updates from a repository you added."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j6-find-community-apps/j6-lin-l-01-pm-upgrade-from-added-repo.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-l-02-upgrade-dialog-ui-only.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-l-03-ui-upgraded-backend-not.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/594", checks: [works]}]
+session: "none"

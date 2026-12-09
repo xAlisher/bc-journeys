@@ -29,7 +29,7 @@ it is listed as unreachable or the install is refused, and their other repositor
 | 1 | Package the app as a .lgx (docs: LGX package format and bundling reference; Scaffold guide Step 7) | [package](package.md) |
 | 2 | Sign it (docs: LGX reference, Signing; logos-package README) | [sign](sign.md) |
 | 3 | Publish it in your own repository (docs: LGX reference links the catalog format spec and logos-modules-release-tool on GitHub) | [publish-repo](publish-repo.md) |
-| 4 | Share one link that installs it | checked in j7-open-link |
+| 4 | Share one link that installs it | [share-link](share-link.md) |
 
 The run did step 2 before step 3, because the repository's index is built from the signed file.
 journeys.yaml lists publish-repo before sign; proposed: swap them.
