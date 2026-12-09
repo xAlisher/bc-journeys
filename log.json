@@ -2215,6 +2215,10 @@
    {
     "journey": "j1-first-chat",
     "step": "rln-fail-fund"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-register"
    }
   ],
   "links": [

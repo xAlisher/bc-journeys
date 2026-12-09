@@ -601,7 +601,7 @@ journeys:
         reasons:
           findable: "Basecamp shows nothing: the state is only in the node's log ('falling back to a funded registration')."
           understandable: "Messages just don't send, and Chat keeps showing 'Online' the whole time."
-          documented: "Not stated why; the notes say the failure shows only in the node's log."
+          documented: "The docs don't describe this failure or how to tell it apart from a slow allocation."
           leads-on: "An app can read the state from rln_module only as free text, so it can't say whether waiting, restarting or paying helps."
         notes: "Basecamp itself shows nothing: messages just don't send, and Chat keeps showing 'Online' the whole time (12-08). The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
         asks:
@@ -652,9 +652,11 @@ journeys:
         teams: [messaging, zones]
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
         reasons:
-          documented: "Not stated why; the notes say it registered by itself after a first transfer by initial key from the wallet CLI."
+          documented: "The guide's funding step doesn't say how to send to the payer account (docs#688)."
         version: "0.4.1"
         checked: 2026-12-07
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths", checks: [documented]}
         notes: "After a first transfer by initial key from the wallet CLI (0.1878 TestToken, LEZ tx d30efe61…, block 8340), the macOS node registered its Messaging membership by itself within minutes and the RLN app showed it active. Nothing to click."
       - id: find-someone
         stage: first-app
@@ -723,7 +725,7 @@ journeys:
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
         reasons:
-          understandable: "Not stated why; the notes say only that the app is in the default catalog and Quick start reaches Online and syncs."
+          understandable: "The mining button says Fund, and stays disabled with no reason until the node is synced."
         notes: "The Blockchain app is in the default catalog. Quick start reaches Online and syncs."
       - id: empowering
         stage: network
