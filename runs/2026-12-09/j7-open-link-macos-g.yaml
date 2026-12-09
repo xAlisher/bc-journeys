@@ -1,0 +1,124 @@
+# Run record: j7-open-link on macOS, 2026-12-09 (Basecamp 0.4.1), wave 2 lane G.
+run: "2026-12-09-j7-open-link-macos-g"
+journey: "j7-open-link"
+backfilled: false
+scenario: "j7@1 (draft)"
+started: "2026-12-09T19:24+01:00"
+tester: {kind: "agent", id: "wave 2 lane G", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1680x1050 points, the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 release download unpacked into a fresh folder, started through the system with its own fresh profile and HOME"
+  start_method: "link"
+  driver: "in-process clicks and keys (AppKit events), window capture; system keys for paste"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-09T19:23+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 19:21:51"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_184159.log", version: "0.4.1", started: "2026-12-09 18:41:59"}
+        - {log: "logs/basecamp_20261209_191157.log", version: "0.4.1", started: "2026-12-09 19:11:57"}
+        - {log: "logs/basecamp_20261209_191329.log", version: "0.4.1", started: "2026-12-09 19:13:29"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 19:21:51"}
+    modules:
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      keycard: {version: "1.1.0", type: "core", root_hash: "2d52f293e44145c634ac80deab4619f638dce38049178712f0109c4e29ebd45f", source: "the community repository"}
+      kym_core: {version: "0.8.1", type: "core", root_hash: "682ae8f4216a276323fda81daf4cc6b8e57a4f150820bf37f21cb6c5b314c93c", source: "the community repository"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      loam_core: {version: "0.9.0", type: "core", root_hash: "ed7f594f34315cf67d47cb002cfeba3ce5ff5445f737ee7c82029826ce5bc7f6", source: "the community repository"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      openmetrics: {version: "0.1.2", type: "core", root_hash: "15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb", source: "logos:logos.test:zDvZRwzkzmwyvg9hMwccA8vHtd9h9FPLex6EJcqAhRBfZ1bmb431"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+    apps:
+      hello_ui: {version: "1.1.0", type: "ui_qml", name: "Hello Lane B", root_hash: "8672be4472b086481bb402c07b98183d3894953a59afec8b17ea9a5a9893dd0d", source: "https://github.com/xAlisher/journeys-test-catalog/releases/download/v1.1.0/hello_ui-1.1.0.lgx"}
+      kym: {version: "0.7.0", type: "ui_qml", name: "KYM - Know Your Money", root_hash: "d5c1b82f031b5854e5e7ffd833b3504592520c5696f1d7a258a93561d66d66cf", source: "the community repository"}
+      openmetrics_ui: {version: "0.1.0", type: "ui_qml", name: "Metrics", root_hash: "b10f34321678de73a38dbd421f7b5cc04acc0aa7aa26bd31603ee4814ab28cdf", source: "logos:logos.test:zDvZRwzmCdtAFSFyVZYycubANWm4FiLg8xoMoZQciGMFrxNhmJg3"}
+      ui_example: {version: "1.0.0", type: "ui_qml", name: "UI Example", root_hash: "63ad0d693a0856a1b52227ee4fe6fae8ab818a9e9e480be28cf3e0276281d09e", source: "file:///var/folders/wz/6mvd90ks54l446dq_h2kkys40000gn/T/installer-aLiaKz/25882106-fc93-4ba1-a45f-5c99abf2e004.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "e45e3d62615e35eb26de52072bf72ea66874cc48ff10f050aad5a666fd817c52"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8bc9bc31513aabde71f87c04f484b77c0db151a3e87daca6edfcf613169f8096"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
+    catalog: "not recorded"
+steps:
+  ol-landing:
+    scenario: "j7.ol-landing@1"
+    checked: "2026-12-09T19:26+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: block, actual: "There is no landing page: Load app is a bare basecamp:// link, so without Basecamp the click goes nowhere."}
+      installs: {value: unchecked}
+      works: {value: block, actual: "Safari says it 'cannot open the page because the address is invalid', and stops there."}
+      understandable: {value: block, actual: "Safari blames the address; nothing says that Basecamp is needed to open it."}
+      documented: {value: unchecked}
+      leads-on: {value: friction, actual: "An Install Basecamp card closes the same grid, but nothing points to it after the error."}
+    notes: "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back). A click on Storage's Load app → showed 'Safari cannot open the page because the address is invalid.' with only OK; the page stayed as it was. Scenario j7.ol-landing@1 (draft)."
+    evidence: ["evidence/2026-12-09/j7-open-link/j7-mac-01-load-app-no-basecamp.png"]
+    asks: [{url: "https://github.com/logos-co/logos-web/issues/421", checks: [findable, works, understandable, leads-on]}]
+  ol-keep:
+    scenario: "j7.ol-keep@1"
+    checked: "2026-12-09T19:29+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: unchecked}
+      installs: {value: unchecked}
+      works: {value: pass}
+      understandable: {value: friction, actual: "A link to an app not installed yet shows 'Couldn't Load App ... The shared library was not found.' before the install offer."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Unlike Linux and Windows, macOS registers basecamp:// links as soon as the release download is unpacked (double-click in Finder), before Basecamp's first launch. A first launch started by a link (sent through the system, as a click does, on a fresh profile) carried it: 'Couldn't Load App' (chat_ui, shared library not found) showed over the Welcome screen, and after Let's go the 'Install an app for this?' offer appeared. With Basecamp running, Safari asked 'Do you want to allow this website to open LogosBasecamp?' and after Allow the link reached it. Scenario j7.ol-keep@1 (draft)."
+    evidence: ["evidence/2026-12-09/j7-open-link/j7-mac-03-cold-start-with-link.png", "evidence/2026-12-09/j7-open-link/j7-mac-04-after-lets-go.png", "evidence/2026-12-09/j7-open-link/j7-mac-05-click-while-running.png", "evidence/2026-12-09/j7-open-link/j7-mac-06-after-allow.png"]
+    asks: []
+not_run:
+  ol-click: "Checked on macOS in an earlier run; not repeated."
+  ol-install: "Its own journey, Install Basecamp."
+  ol-open: "Checked on macOS in an earlier run; not repeated."
+  ol-trust: "Not run on macOS this round."
+  ol-add-repo: "Not run on macOS this round."
+  ol-find: "Checked on macOS in an earlier run; not repeated."
+  ol-install-app: "Checked on macOS in an earlier run; not repeated."
+  ol-start-app: "Checked on macOS in an earlier run; not repeated."
+  ol-setup: "Checked on macOS in an earlier run; not repeated."
+  ol-back: "Checked on macOS in an earlier run; not repeated."
+  ol-prefilled: "Not run on macOS this round."
+  ol-confirm: "Not run on macOS this round."
+session: "none"
