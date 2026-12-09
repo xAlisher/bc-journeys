@@ -187,13 +187,14 @@ journeys:
           windows:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: friction}
             notes: "On 2026-12-09 the Install button downloaded logos-basecamp-0.4.1-x86_64-setup.exe (64.2 MB) in Edge, which holds it at once: the file 'isn't commonly downloaded. Make sure you trust it before you open it.' Keeping it takes three clicks a person has to find: the ... menu on the download, Keep, then a dialog saying Microsoft Defender SmartScreen couldn't verify the file, Publisher: Unknown, with Delete as the main button and Keep anyway behind its arrow. 0.4.0 gets the same. Neither the site nor the install guide mentions this warning; the guide covers only the one when you run the installer, and its example file is still logos-basecamp-0.4.0-x86_64-setup.exe. After the download the page stays where it was and says nothing about what to do next."
             evidence: [evidence/2026-12-09/j0-windows/j0-win-03-edge-not-commonly-downloaded.png, evidence/2026-12-09/j0-windows/j0-win-05-edge-publisher-unknown.png, evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate", checks: [understandable]}
               - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
             reasons:
+              installs: "Keeping the file takes three clicks past Edge's warning (menu, Keep, Keep anyway); the bar is one browser confirmation."
               understandable: "Edge holds the file as not commonly downloaded; keeping it takes three clicks past Publisher: Unknown, with Delete as the main button."
               documented: "Neither the site nor the guide mentions Edge's download warning, and the guide's example is still the 0.4.0 installer."
               leads-on: "After the download the page stays where it was and says nothing about what to do next."
@@ -267,8 +268,9 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: pass}
+            checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: pass}
             reasons:
+              documented: "The guide doesn't mention the Touch ID or password prompt when moving the app into Applications."
               findable: "Only the install guide and the release notes give the Terminal commands; the dialog doesn't point to them."
               installs: "Moving the unpacked app in Finder asks for Touch ID or the password, and it opens only after two Terminal commands."
               works: "Opened from Finder as downloaded, it doesn't start: macOS says it is damaged."

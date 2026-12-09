@@ -535,7 +535,7 @@
   "time": null,
   "kind": "status",
   "title": "Download the right file (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, documented, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -650,7 +650,7 @@
   "time": null,
   "kind": "status",
   "title": "Install it: executable, in a stable place (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, works, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
