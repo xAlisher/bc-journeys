@@ -3,7 +3,7 @@ id: j0.upgrade
 journey: j0-install-basecamp
 step: upgrade
 branch: Upgrading Basecamp
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -15,7 +15,7 @@ rules: [UX-INST-01, UX-INST-02, UX-INST-03, UX-ERR-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've got the new Basecamp, I want it to replace the old one, so I keep opening one Basecamp from the same place.
 Card (read as is, no hints): "You've downloaded and checked the new Basecamp. Replace the version you have with it."
-Stop rule: 10 minutes or 3 dead ends without the guide.
+Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - The previous release installed as install-app left it (Linux: the AppImage in the downloads folder;
@@ -84,3 +84,4 @@ upgrade-01 the replace prompt or installer screen · -02 every refusal · -03 th
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

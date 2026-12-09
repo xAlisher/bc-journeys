@@ -3,7 +3,7 @@ id: j0.upgrade-data
 journey: j0-install-basecamp
 step: upgrade-data
 branch: Upgrading Basecamp
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -15,7 +15,7 @@ rules: [UX-INST-03, UX-ERR-02, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've upgraded Basecamp, I want my profile, apps and their settings still there, so I carry on where I left off.
 Card (read as is, no hints): "You just updated Basecamp. Check that everything you had before is still there and works."
-Stop rule: 5 minutes or 3 dead ends.
+Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends.
 
 ## Given
 - In the old version, on this profile: one catalog app installed and one of its settings changed
@@ -79,3 +79,4 @@ upgrade-data-01 the app and its setting before the upgrade · -02 the new versio
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

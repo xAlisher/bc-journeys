@@ -2,7 +2,7 @@
 id: j0.first-launch
 journey: j0-install-basecamp
 step: first-launch
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -14,7 +14,7 @@ rules: [UX-INST-01, UX-STAT-01, UX-WORD-01, UX-ERR-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When Basecamp is installed, I want to open it and see it working, with nothing else left open, so I can start using it.
 Card (read as is, no hints): "Basecamp is installed. Open it and get to its home screen."
-Stop rule: 10 minutes or 3 dead ends without the guide.
+Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - install-app's postcondition. A fresh profile: no earlier Basecamp data for this user. Network on.
@@ -85,3 +85,4 @@ screen · -04 the home screen · -05 every system prompt.
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict; the 10 s
   threshold is new and was only timed on Windows.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

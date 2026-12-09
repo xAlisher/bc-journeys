@@ -63,3 +63,8 @@ session:                            # the journey charter's session sheet; "none
 - Backfilled records (written before scenarios existed) say `backfilled: true` and
   `scenario: none (ad-hoc run before scenarios existed)`, and copy results from journeys.yaml as it
   stood after the run.
+
+## Paused runs (calendar waits)
+
+A step that waits hours or days records `status: waiting` with `resume_after` (date-time) and `resume_check`
+(what to look at), instead of a verdict. The resumed session fills in the checks and clears `status`.

@@ -2,7 +2,7 @@
 id: j0.install-app
 journey: j0-install-basecamp
 step: install-app
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -14,7 +14,7 @@ rules: [UX-INST-01, UX-ERR-01, UX-ERR-02, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've downloaded Basecamp and checked the file, I want to install it like any other app, so I can open it.
 Card (read as is, no hints): "You downloaded Basecamp and checked the file. Install it on this computer."
-Stop rule: 10 minutes or 3 dead ends without the guide.
+Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - The file from download-file, its checksum matched (verify-file), untouched in the downloads folder.
@@ -81,3 +81,4 @@ refusal · -04 where Basecamp ends up · terminal output, if any.
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Re-grades one cell: macOS documented
   (the Finder password prompt isn't in the guide) would be friction; the run said pass.
 - v1 reviewed 2026-12-09 by alisher: thresholds accepted (stop rule, one system confirmation, silent failure = block, guide names every prompt).
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

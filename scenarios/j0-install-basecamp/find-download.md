@@ -2,7 +2,7 @@
 id: j0.find-download
 journey: j0-install-basecamp
 step: find-download
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -15,7 +15,7 @@ rules: [UX-NAV-01, UX-WORD-01, UX-DOC-01]
 When a friend tells me about Basecamp, I want to find the official download for my computer, so I can try it.
 Card (read as is, no hints): "A friend says you should try Basecamp, from logos.co. Find where to
 download it for this computer. Stop just before the download starts."
-Stop rule: 5 minutes or 3 dead ends. This step has no guide to fall back on: hitting it is block.
+Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends. This step has no guide to fall back on: hitting it is block.
 
 ## Given
 - A browser with no history or cookies for logos.co; the person starts at https://logos.co.
@@ -79,3 +79,4 @@ find-download-01 home page with its Install button · -02 /basecamp with version
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

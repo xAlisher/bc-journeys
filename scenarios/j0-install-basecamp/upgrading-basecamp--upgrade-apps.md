@@ -3,7 +3,7 @@ id: j0.upgrade-apps
 journey: j0-install-basecamp
 step: upgrade-apps
 branch: Upgrading Basecamp
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -15,7 +15,7 @@ rules: [UX-INST-02, UX-INST-03, UX-ERR-02, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When Basecamp has been upgraded, I want my apps updated to versions that work with it, so they keep working.
 Card (read as is, no hints): "After updating Basecamp, make sure your apps are up to date too."
-Stop rule: 5 minutes or 3 dead ends.
+Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends.
 
 ## Given
 - upgrade-data's postcondition, with an app whose newer version is in the default catalog
@@ -82,3 +82,4 @@ with its version and data · -04 (Windows) every catalog message.
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs and the 2026-12-08 dialog finding. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

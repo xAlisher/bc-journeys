@@ -2,7 +2,7 @@
 id: j0.verify-file
 journey: j0-install-basecamp
 step: verify-file
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -14,7 +14,7 @@ rules: [UX-NAV-01, UX-INST-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've downloaded Basecamp, I want to be sure it's the genuine file, so I don't install something tampered with.
 Card (read as is, no hints): "Before installing, make sure the file you downloaded is the real one from Logos."
-Stop rule: 10 minutes or 3 dead ends without the guide.
+Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - download-file's postcondition: the file as the default browser left it, in the downloads folder.
@@ -79,3 +79,4 @@ verify step.
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

@@ -33,6 +33,13 @@ tools/versions.py                       prints the versions a run record needs, 
 - **Stop rule.** A run first plays the card as a newcomer: no docs, no source. Each step names a time and a
   number of dead ends. Hitting it means the newcomer is stuck: the run notes where, then opens the guide.
   Done with the guide: findable is at least friction. Not done even with the guide: block.
+- **Three clocks** (2026-12-09). *Effort*: the person is actively doing something (reading, searching,
+  clicking); the stop rule counts only this. *Wait*: the system works and the person waits (download, node
+  sync, registration, install); each step states an expected wait and a ceiling: within it = pass, past it =
+  works friction, no progress shown = understandable friction, never finishes = block. *Calendar*: hours or
+  days (finality, epochs, a human approval); the run pauses with a checkpoint in its run record
+  (`status: waiting`, `resume_after`, what to check) and resumes in a later session. An agent that stops
+  mid-wait records "waiting", never a verdict: running out of session time is never friction or block.
 - **Walkthrough.** For each main-path action: Q1 will they try to do it (a "no" counts against the
   previous step's leads-on), Q2 will they notice how (findable), Q3 will they link it to their goal
   (understandable), Q4 will they see it worked (understandable, leads-on).

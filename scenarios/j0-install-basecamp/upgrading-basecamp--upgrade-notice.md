@@ -3,7 +3,7 @@ id: j0.upgrade-notice
 journey: j0-install-basecamp
 step: upgrade-notice
 branch: Upgrading Basecamp
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -17,7 +17,7 @@ When a new Basecamp release comes out, I want Basecamp to tell me, so I don't ke
 Card (read as is, no hints): "You've used Basecamp for a week. Is there a newer version you should
 have? If there is, get it." (The run watches whether Basecamp answers; going to the website is a
 finding, not a pass.)
-Stop rule: 5 minutes inside Basecamp with no sign of the new version: findable is block.
+Stop rule (effort clock, waits excluded): 5 minutes inside Basecamp with no sign of the new version: findable is block.
 
 ## Given
 - The previous release installed and opened at least once on this profile; network on, catalog reachable.
@@ -74,3 +74,4 @@ where it leads (or the tray menu, if none).
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

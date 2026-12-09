@@ -2,7 +2,7 @@
 id: j0.app-menu
 journey: j0-install-basecamp
 step: app-menu
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -14,7 +14,7 @@ rules: [UX-INST-01, UX-WORD-01, UX-ERR-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I want Basecamp again another day, I want to open it from where my other apps are, so I don't have to remember where the file is.
 Card (read as is, no hints): "You closed Basecamp earlier. Open it again the way you open your other apps."
-Stop rule: 5 minutes or 3 dead ends. The guide doesn't cover this step: hitting it is block.
+Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends. The guide doesn't cover this step: hitting it is block.
 
 ## Given
 - first-launch done once on this profile (Linux: the first launch writes the menu entry).
@@ -81,3 +81,4 @@ app-menu-01 the launcher with Basecamp listed · -02 the entry opened (home scre
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.

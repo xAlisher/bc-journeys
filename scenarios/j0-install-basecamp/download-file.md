@@ -2,7 +2,7 @@
 id: j0.download-file
 journey: j0-install-basecamp
 step: download-file
-version: 1
+version: 2
 status: reviewed
 reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
@@ -14,7 +14,7 @@ rules: [UX-NAV-01, UX-INST-01, UX-WORD-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've found the Basecamp download, I want the right file for my computer, so I can install it.
 Card (read as is, no hints): "Download Basecamp for this computer, then find the file you got."
-Stop rule: 5 minutes or 3 dead ends without the guide.
+Stop rule (effort clock, waits excluded): 5 minutes or 3 dead ends without the guide.
 
 ## Given
 - find-download's postcondition: one action from the download, in the system's default browser
@@ -77,3 +77,4 @@ names and sizes · -04 the page after the download.
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Re-grades one cell: Windows installs
   (Edge's three clicks to keep the file) would be friction; the run said pass and graded it under understandable.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: the stop rule counts active effort only; waits follow the three clocks (README). Approved by alisher.
