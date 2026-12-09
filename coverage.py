@@ -46,6 +46,94 @@ def square(j, o, c):
     return f'<a class="{cls}" href="{e(href)}" title="{e(tip)}" aria-label="{e(tip)}"></a>'
 
 
+LC_WEIGHT = 3  # a launch-critical journey's steps count three times in the ranking
+
+
+def tag(url):
+    """core, ui or docs, read from the repository name. An issue that needs both says so in its title; the
+    tag is only a first sort."""
+    k = B.issue_key(url) or ""
+    repo = k.split("#")[0].split("/")[-1] if k else ""
+    if not repo:
+        return "docs" if "docs.logos.co" in url else "other"
+    if "docs" in repo:
+        return "docs"
+    if repo.endswith("-ui") or repo.endswith("_ui") or "-ui-" in repo or repo in ("logos-design-system",):
+        return "ui"
+    return "core"
+
+
+def issue_rows(cfg, target):
+    """Per issue or PR cited on a step: the steps it is cited for as Blocked or Friction, and the unchecked
+    steps that sit after a step it blocks (per system, as coverage.html counts squares)."""
+    rows = {}
+    for j in B.today(cfg):
+        lc = bool(j.get("launch_critical"))
+        for o, _ in DESK:
+            cs = cells(j, o, target)
+            first_red = next((c["id"] for c in cs if c["st"] == "red" and not c["branch"]), None)
+            behind_n = sum(c["st"] == "behind" for c in cs)
+            for s, c in zip(j["steps"], cs):
+                if c["st"] in ("na", "unknown", "behind"):
+                    continue
+                v = B.on_os(s, o, j) if B.journey_oses(j) else s
+                for a in v.get("asks") or []:
+                    url = a.get("url") or ""
+                    if "github.com" not in url:
+                        continue
+                    fixes = a.get("checks") or []
+                    blk = [x for x in fixes if (v.get("checks") or {}).get(x) == "block"]
+                    fr = [x for x in fixes if (v.get("checks") or {}).get(x) == "friction"]
+                    if not blk and not fr:
+                        continue
+                    r = rows.setdefault(url, {"url": url, "label": a.get("label") or url, "blocked": [], "friction": [],
+                                              "behind": 0, "score": 0, "lc": 0, "systems": set(), "journeys": set()})
+                    ref = (j["id"], s["id"], o, s.get("name") or s["id"], j["name"])
+                    w = LC_WEIGHT if lc else 1
+                    r["systems"].add(o); r["journeys"].add(j["name"])
+                    if blk:
+                        r["blocked"].append(ref); r["score"] += 2 * w; r["lc"] += lc
+                        if s["id"] == first_red:
+                            r["behind"] += behind_n; r["score"] += behind_n * w
+                    else:
+                        r["friction"].append(ref); r["score"] += w; r["lc"] += lc
+    out = sorted(rows.values(), key=lambda r: (-r["score"], -len(r["blocked"]), r["label"]))
+    for r in out:
+        st = (B.ISSUE_CACHE.get(B.issue_key(r["url"])) or {}).get("state", "")
+        r["state"] = st
+        r["tag"] = tag(r["url"])
+    return out
+
+
+def issues_table(rows):
+    sysn = dict(DESK)
+    body = []
+    for i, r in enumerate(rows, 1):
+        k = B.issue_key(r["url"]) or r["url"]
+        def lst(refs):
+            return "".join(f'<li><a href="index.html?os={o}#{e(jid)}/{e(sid)}">{e(jn)}: {e(sn)}</a> <span class="os">{sysn[o]}</span></li>'
+                           for jid, sid, o, sn, jn in refs)
+        det = ""
+        if r["blocked"] or r["friction"]:
+            det = (f'<details><summary>steps</summary>'
+                   + (f'<p>Blocked:</p><ul>{lst(r["blocked"])}</ul>' if r["blocked"] else "")
+                   + (f'<p>Friction:</p><ul>{lst(r["friction"])}</ul>' if r["friction"] else "") + '</details>')
+        stc = f' <span class="ist {e(r["state"])}">{e(r["state"])}</span>' if r["state"] else ""
+        body.append(
+            f'<tr><td class="n">{i}</td><td><a href="{e(r["url"])}">{e(k)}</a>{stc}<div class="lbl">{e(r["label"])}</div>{det}</td>'
+            f'<td><span class="tag t-{r["tag"]}">{r["tag"]}</span></td>'
+            f'<td class="n">{len(r["blocked"])}</td><td class="n">{r["behind"]}</td><td class="n">{len(r["friction"])}</td>'
+            f'<td class="n">{r["lc"]}</td><td>{", ".join(sysn[o] for o, _ in DESK if o in r["systems"])}</td></tr>')
+    return ('<h2 id="issues">Issues by the steps they unlock</h2>'
+            '<p class="sub">Every GitHub issue or PR a step cites for a check it fails. <b>Blocked</b>: steps it is cited for as Blocked. '
+            '<b>After</b>: unchecked steps that sit after the first Blocked step it is cited on (they open up only when every blocker '
+            'on that step is fixed). <b>Friction</b>: steps it would smooth. Counted per system, as the squares above. Ranked by '
+            f'2 per Blocked step, 1 per step after it or Friction step, launch-critical journeys ×{LC_WEIGHT}. '
+            'Tag from the repository: core (modules, catalog, packaging), ui (app screens), docs; an issue can need both.</p>'
+            '<div class="wrap"><table class="iss"><thead><tr><th>#</th><th>Issue</th><th>Tag</th><th>Blocked</th><th>After</th>'
+            '<th>Friction</th><th>Launch-critical</th><th>Systems</th></tr></thead><tbody>' + "".join(body) + '</tbody></table></div>')
+
+
 def main():
     cfg = yaml.safe_load(open(HERE / "journeys.yaml"))
     target = str(cfg.get("target") or "")
@@ -113,6 +201,10 @@ tr.grp th{{background:var(--bg);font-size:12px;text-transform:uppercase;letter-s
 .s-partial{{background:var(--st-partial)}} .s-behind{{background:repeating-linear-gradient(135deg,var(--st-red) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--st-red);opacity:.7}} .s-unknown{{background:var(--st-unknown-bg);box-shadow:inset 0 0 0 1px var(--line)}}
 .sq.stale{{opacity:.45}} .gap{{display:inline-block;width:8px}} td.na{{color:var(--ink-3);font-size:12px}}
 .legend{{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;color:var(--ink-3);font-size:12px}}
+h2{{font-size:18px;margin:28px 0 4px}} table.iss td{{vertical-align:top}} td.n{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
+.lbl{{color:var(--ink-3);font-size:12px}} .tag{{font-size:11px;padding:1px 6px;border-radius:8px;border:1px solid var(--line)}}
+.t-core{{color:var(--st-red)}} .t-ui{{color:var(--link)}} .t-docs{{color:var(--st-yellow)}} .ist{{font-size:11px;color:var(--ink-3);margin-left:4px}}
+details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{margin:4px 0 6px 18px;padding:0}} details li{{font-size:12px}} .os{{color:var(--ink-3)}}
 .legend span{{display:inline-flex;align-items:center;gap:5px}} .legend .sq{{margin:0}}
 </style></head><body><main>
 <p><a href="index.html">← Basecamp Journeys</a></p>
@@ -120,6 +212,8 @@ tr.grp th{{background:var(--bg);font-size:12px;text-transform:uppercase;letter-s
 <p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked, and {allb} more not checked sit after a Blocked step on the same system ({allc + allb} of {alln} checked or behind a block). Most of those can't be reached until the block is fixed; some side paths still can. Each square links to its step. As of {today}.</p>
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
 <div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>
+<p class="sub"><a href="#issues">Issues by the steps they unlock ↓</a></p>
+{issues_table(issue_rows(cfg, target))}
 </main></body></html>'''
     (HERE / "coverage.html").write_text(page)
     print(f"coverage.html: {allc} of {alln} step checks done, {allb} behind a block; " + ", ".join(f"{n} {tot[o]['checked']}/{tot[o]['all']}" for o, n in DESK))
