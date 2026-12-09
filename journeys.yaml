@@ -4048,7 +4048,7 @@ journeys:
             checks: {findable: unchecked, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: block}
             reasons:
               works: "A link for an app-provided intent (evm.accounts.manage, two apps installed) is refused: no chooser opens."
-              understandable: "Nothing is shown at all; the log says only 'link-2 failed — not_declared'."
+              understandable: "Nothing is shown at all; the log says only that the link failed, 'not_declared'."
               leads-on: "The person is left on the page they clicked from, with no way on."
             notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). basecamp://intent/evm.accounts.manage from the same test page, with Keystore and Keycard installed: Edge's prompt, Open, then nothing in Basecamp. No catalog app declares that a web link may ask it. Scenario j18.ir-link-pick@1 (draft)."
             evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-06-app-intent-link-edge-prompt.png, evidence/2026-12-09/j18-app-requests/j18-win-w-07-app-intent-link-nothing-shown.png]
