@@ -1,0 +1,125 @@
+# Run record: j17 Send on Zcash on Linux, 2026-12-09 (Basecamp 0.4.1).
+run: "2026-12-09-j17-linux"
+journey: "j17-send-zcash"
+backfilled: false
+scenario: "j17@1 (draft)"
+started: "2026-12-09T16:40+01:00"
+tester: {kind: "agent", id: "wave 1 lane F", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profile with its own HOME and user folder; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. None."
+  note: "New wallets made for this run; recovery phrases and passwords kept in 600 files outside the repository. Testnet only; test funds asked from Alisher, no faucet."
+  versions: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 16:34:07"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      zcash_node_module: {version: "0.2.0", type: "core", name: "Zcash Node Servers", root_hash: "d7366e408947c072783457b38646afbade715ac1b44b58e7f86bf02d710f4218", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.0/zcash_node_module-0.2.0.lgx"}
+      zcash_wallet_backend: {version: "0.2.0", type: "core", name: "Zcash Wallet Backend", root_hash: "edaa9018d97a6c7086be6d57ff19610f149b319d07debd22cc25350c7e3caeaa", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_backend-v0.2.0/zcash_wallet_backend-0.2.0.lgx"}
+      zcash_wallet_core_module: {version: "0.2.0", type: "core", name: "Zcash Wallet Core", root_hash: "ba29883dc19bbf0702a9b456e75f9908313792324484bfc7e8c4a950d55356a3", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_core_module-v0.2.0/zcash_wallet_core_module-0.2.0.lgx"}
+      zebrad_module: {version: "0.2.0", type: "core", name: "Zcash Zebra Node (local)", root_hash: "7c463c902aedde344e089d578d9b745c68690c3ad60434dfa01b38960b7e98c5", source: "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_module-v0.2.0/zebrad_module-0.2.0.lgx"}
+    apps:
+      zcash_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Zcash Wallet", root_hash: "7ce216c2af967660caae39d732f59cdd44466ce74108bc6c2248b8179da25f38", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.0/zcash_wallet_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 16:38:28"  # time of the last timestamped log line before it
+steps:
+  zec-install:
+    scenario: "j17.zec-install@1"
+    checked: "2026-12-09T16:40+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The description is developer text ('Passwords and keys cross as SLOT arguments and return values only, never as properties')."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-02-scrolled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-03-detail.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-06-installed.png]
+  zec-source:
+    scenario: "j17.zec-source@1"
+    checked: "2026-12-09T16:40+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: friction, actual: "The wallet opens on mainnet; testnet is in a small picker at the top right."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png]
+  zec-node:
+    status: not_run
+    note: "Own-node branch not run: public servers used."
+  zec-node-pick:
+    status: not_run
+    note: "Own-node branch not run: public servers used."
+  zec-wallet:
+    scenario: "j17.zec-wallet@1"
+    checked: "2026-12-09T16:41+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The phrase isn't shown at creation, and a 'SERVERS DEGRADED' badge appears with no explanation."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png]
+  zec-receive:
+    scenario: "j17.zec-receive@1"
+    checked: "2026-12-09T16:42+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png]
+  zec-shield:
+    scenario: "j17.zec-shield@1"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "funds from Alisher arrive at tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ"
+    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+  zec-send:
+    scenario: "j17.zec-send@1"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "After zec-shield: fill in Send and review the fee."
+    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+  zec-approve:
+    scenario: "j17.zec-approve@1"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "After zec-send: approve with the wallet password."
+    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+  zec-done:
+    scenario: "j17.zec-done@1"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "After zec-approve: the send shows in history."
+    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."

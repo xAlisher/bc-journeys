@@ -1692,6 +1692,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j17-send-zcash-zec-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Zcash Wallet: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
+    "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-receive-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Receive Zcash to a shielded address or its QR code: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-receive",
+    "label": "Receive Zcash to a shielded address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-source-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose where the wallet reads the chain: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-source"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-source",
+    "label": "Choose where the wallet reads the chain"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-wallet-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create or restore a wallet and keep its recovery phrase: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-wallet",
+    "label": "Create or restore a wallet and keep its recovery phrase"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j18-app-requests-ir-link-1",
   "date": "2026-12-09",
   "time": null,
@@ -5492,6 +5584,112 @@
   "public_ok": true
  },
  {
+  "id": "check-j17-send-zcash-zec-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Zcash Wallet",
+  "body": "Zcash Wallet 0.2.0 sits in the last row of the Wallet category (393.1 MB listed).",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
+    "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-02-scrolled.png",
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-03-detail.png",
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-06-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-source-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose where the wallet reads the chain",
+  "body": "Picker: mainnet, testnet.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-source"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-source",
+    "label": "Choose where the wallet reads the chain"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png",
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png",
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-wallet-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create or restore a wallet and keep its recovery phrase",
+  "body": "Name and password twice; created in seconds from the current block (4,718,715).",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-wallet",
+    "label": "Create or restore a wallet and keep its recovery phrase"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png",
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-receive-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Receive Zcash to a shielded address or its QR code",
+  "body": "Shielded tab: a unified address with QR and copy.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-receive",
+    "label": "Receive Zcash to a shielded address or its QR code"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png",
+   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j18-app-requests-ir-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6537,7 +6735,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 92, in 18 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 11 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 96, in 19 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 12 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -6874,6 +7072,22 @@
    {
     "journey": "j16-send-monero",
     "step": "xmr-receive"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-install"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-source"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-wallet"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-receive"
    },
    {
     "journey": "j18-app-requests",

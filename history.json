@@ -1093,6 +1093,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j17-send-zcash/zec-node": [
@@ -1114,6 +1119,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j17-send-zcash/zec-send": [
@@ -1135,6 +1145,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j17-send-zcash/zec-wallet": [
@@ -1142,6 +1157,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j18-app-requests/ir-answer": [

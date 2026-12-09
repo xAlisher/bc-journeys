@@ -61,132 +61,312 @@ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.osj:has(.os-seg input[value="linux"]:checked) .osp:not(.os-linux){display:none}
+.osj:has(.os-seg input[value="macos"]:checked) .osp:not(.os-macos){display:none}
+.osj:has(.os-seg input[value="windows"]:checked) .osp:not(.os-windows){display:none}
+
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
 </style></head><body><main><div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#j17-send-zcash">This journey on the board</a></div>
 <h1>Send shielded Zcash</h1>
-<div class="meta"><span>Persona: non-technical</span><span class="chip unknown">Not checked</span></div>
+<div class="meta"><span>Persona: non-technical</span><span class="oss"><span class="osc">Linux <span class="chip yellow">Friction</span></span><span class="osc">macOS <span class="chip unknown">Not checked</span></span><span class="osc">Windows <span class="chip unknown">Not checked</span></span></span></div>
 <p><b>Value:</b> Zcash sent from a shielded balance, with the fee and anything made public shown before you approve.</p>
 <p>The Zcash Wallet keeps a shielded balance and says when a send would make an amount public. It reads the chain from public servers or from your own Zebra node running in Basecamp.</p>
-<div class="flow"><a class="node unknown" href="#zec-install">Install the Zcash Wallet<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-source">Choose where the wallet reads the chain<small>Not checked</small></a><div class="arrow">↓</div><div class="fork"><div class="diamond">Where does it read the chain?</div><div class="paths"><div class="path yes"><div class="lbl">Public servers ↓</div><a class="node unknown" href="#zec-wallet">Create or restore a wallet and keep its recovery phrase<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-receive">Receive Zcash to a shielded address or its QR code<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-shield">Shield any transparent funds<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-send">Fill in Send and review the fee and anything made public<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-approve">Approve it with the wallet password<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-done">See it in history<small>Not checked</small></a></div><div class="path no"><div class="lbl">Your own node ↓ Your own node</div><a class="node unknown" href="#zec-node">Install the Zcash Zebra Node and let it sync<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#zec-node-pick">Pick your own node in the wallet<small>Not checked</small></a><div class="arrow">↓</div><a class="node rejoin" href="#zec-wallet">↩ Back to: Create or restore a wallet and keep its recovery phrase</a></div></div></div></div>
+<div class="osj"><fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg"><input type="radio" name="os-j17-send-zcash" id="os-j17-send-zcash-linux" value="linux" checked><label for="os-j17-send-zcash-linux">Linux</label><input type="radio" name="os-j17-send-zcash" id="os-j17-send-zcash-macos" value="macos"><label for="os-j17-send-zcash-macos">macOS</label><input type="radio" name="os-j17-send-zcash" id="os-j17-send-zcash-windows" value="windows"><label for="os-j17-send-zcash-windows">Windows</label></div></fieldset><div class="osp os-linux"><span class="os-tag">Linux</span><div class="strip"><a class="yellow" href="#zec-install" title="Friction">Install the Zcash Wallet</a><a class="yellow" href="#zec-source" title="Friction">Choose where the wallet reads the chain</a><a class="yellow" href="#zec-wallet" title="Friction">Create or restore a wallet and keep its recovery phrase</a><a class="yellow" href="#zec-receive" title="Friction">Receive Zcash to a shielded address or its QR code</a><a class="unknown" href="#zec-shield" title="Not checked">Shield any transparent funds</a><a class="unknown" href="#zec-send" title="Not checked">Fill in Send and review the fee and anything made public</a><a class="unknown" href="#zec-approve" title="Not checked">Approve it with the wallet password</a><a class="unknown" href="#zec-done" title="Not checked">See it in history</a></div><div class="branch"><span class="branch-tag">↳ Your own node</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#zec-node" title="Not checked">Install the Zcash Zebra Node and let it sync</a><a class="unknown" href="#zec-node-pick" title="Not checked">Pick your own node in the wallet</a></div></div></div><div class="osp os-macos"><span class="os-tag">macOS</span><div class="strip"><a class="unknown" href="#zec-install" title="Not checked">Install the Zcash Wallet</a><a class="unknown" href="#zec-source" title="Not checked">Choose where the wallet reads the chain</a><a class="unknown" href="#zec-wallet" title="Not checked">Create or restore a wallet and keep its recovery phrase</a><a class="unknown" href="#zec-receive" title="Not checked">Receive Zcash to a shielded address or its QR code</a><a class="unknown" href="#zec-shield" title="Not checked">Shield any transparent funds</a><a class="unknown" href="#zec-send" title="Not checked">Fill in Send and review the fee and anything made public</a><a class="unknown" href="#zec-approve" title="Not checked">Approve it with the wallet password</a><a class="unknown" href="#zec-done" title="Not checked">See it in history</a></div><div class="branch"><span class="branch-tag">↳ Your own node</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#zec-node" title="Not checked">Install the Zcash Zebra Node and let it sync</a><a class="unknown" href="#zec-node-pick" title="Not checked">Pick your own node in the wallet</a></div></div></div><div class="osp os-windows"><span class="os-tag">Windows</span><div class="strip"><a class="unknown" href="#zec-install" title="Not checked">Install the Zcash Wallet</a><a class="unknown" href="#zec-source" title="Not checked">Choose where the wallet reads the chain</a><a class="unknown" href="#zec-wallet" title="Not checked">Create or restore a wallet and keep its recovery phrase</a><a class="unknown" href="#zec-receive" title="Not checked">Receive Zcash to a shielded address or its QR code</a><a class="unknown" href="#zec-shield" title="Not checked">Shield any transparent funds</a><a class="unknown" href="#zec-send" title="Not checked">Fill in Send and review the fee and anything made public</a><a class="unknown" href="#zec-approve" title="Not checked">Approve it with the wallet password</a><a class="unknown" href="#zec-done" title="Not checked">See it in history</a></div><div class="branch"><span class="branch-tag">↳ Your own node</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#zec-node" title="Not checked">Install the Zcash Zebra Node and let it sync</a><a class="unknown" href="#zec-node-pick" title="Not checked">Pick your own node in the wallet</a></div></div></div>
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
 <h2>Steps</h2><section class="card step" id="zec-install">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-install" style="color:inherit;text-decoration:none">Install the Zcash Wallet</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-install" style="color:inherit;text-decoration:none">Install the Zcash Wallet</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-09T16:40+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Zcash Wallet 0.2.0 sits in the last row of the Wallet category (393.1 MB listed). The Zebra node is ticked by default in the dialog; about 70 s. Scenario j17.zec-install@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-02-scrolled.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-02-scrolled.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-03-detail.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-03-detail.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-06-installed.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-06-installed.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-source">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-source" style="color:inherit;text-decoration:none">Choose where the wallet reads the chain</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-source" style="color:inherit;text-decoration:none">Choose where the wallet reads the chain</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-09T16:40+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-friction" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>friction</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Picker: mainnet, testnet. For testnet the Node dialog defaults to Public sources and servers picked for you, with the recommended privacy routing; saved. Scenario j17.zec-source@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: Your own node <span class="chip unknown">Not checked</span></h3><p class="small">Run a Zcash node (Zebra) in Basecamp with the Zcash Zebra Node app, and have the wallet read from it.</p><section class="card step" id="zec-node">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-node" style="color:inherit;text-decoration:none">Install the Zcash Zebra Node and let it sync</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-node" style="color:inherit;text-decoration:none">Install the Zcash Zebra Node and let it sync</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not run on 12-09 (Linux): Own-node branch not run: public servers used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-node-pick">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-node-pick" style="color:inherit;text-decoration:none">Pick your own node in the wallet</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-node-pick" style="color:inherit;text-decoration:none">Pick your own node in the wallet</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not run on 12-09 (Linux): Own-node branch not run: public servers used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="zec-wallet">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-wallet" style="color:inherit;text-decoration:none">Create or restore a wallet and keep its recovery phrase</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-wallet" style="color:inherit;text-decoration:none">Create or restore a wallet and keep its recovery phrase</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>checked 2026-12-09T16:41+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Name and password twice; created in seconds from the current block (4,718,715). The 24-word phrase shows under Settings after the password, with Hide; kept outside the repository. Scenario j17.zec-wallet@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-receive">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-receive" style="color:inherit;text-decoration:none">Receive Zcash to a shielded address or its QR code</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-receive" style="color:inherit;text-decoration:none">Receive Zcash to a shielded address or its QR code</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>checked 2026-12-09T16:42+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, &#x27;must be shielded before they can be spent&#x27;. Scenario j17.zec-receive@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png"><img src="../evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-shield">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-shield" style="color:inherit;text-decoration:none">Shield any transparent funds</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-shield" style="color:inherit;text-decoration:none">Shield any transparent funds</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Paused on 12-09 (Linux): funds from Alisher arrive at tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ. Calendar wait: test funds asked from Alisher at 16:45; no faucet used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-send">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-send" style="color:inherit;text-decoration:none">Fill in Send and review the fee and anything made public</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-send" style="color:inherit;text-decoration:none">Fill in Send and review the fee and anything made public</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Paused on 12-09 (Linux): After zec-shield: fill in Send and review the fee.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-approve">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-approve" style="color:inherit;text-decoration:none">Approve it with the wallet password</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-approve" style="color:inherit;text-decoration:none">Approve it with the wallet password</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Paused on 12-09 (Linux): After zec-send: approve with the wallet password.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="zec-done">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#zec-done" style="color:inherit;text-decoration:none">See it in history</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#zec-done" style="color:inherit;text-decoration:none">See it in history</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Paused on 12-09 (Linux): After zec-approve: the send shows in history.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
-</section>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section></div>
 <p class="small muted" style="margin-top:40px">Built 2026-12-09 15:51 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>

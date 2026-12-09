@@ -2567,6 +2567,7 @@ journeys:
     name: "Send shielded Zcash"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [zcash_wallet_ui]
     value: "Zcash sent from a shielded balance, with the fee and anything made public shown before you approve."
     why: >-
@@ -2584,14 +2585,24 @@ journeys:
         stage: first-app
         name: Install the Zcash Wallet
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:40+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The description is developer text ('Passwords and keys cross as SLOT arguments and return values only, never as properties')."
+        notes: "Zcash Wallet 0.2.0 sits in the last row of the Wallet category (393.1 MB listed). The Zebra node is ticked by default in the dialog; about 70 s. Scenario j17.zec-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-02-scrolled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-03-detail.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-06-installed.png]
       - id: zec-source
         stage: network
         name: Choose where the wallet reads the chain
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:40+01:00"
+        checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        reasons:
+          findable: "The wallet opens on mainnet; testnet is in a small picker at the top right."
+        notes: "Picker: mainnet, testnet. For testnet the Node dialog defaults to Public sources and servers picked for you, with the recommended privacy routing; saved. Scenario j17.zec-source@1 (draft)."
+        evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png]
       - id: zec-node
         branch: "Your own node"
         stage: network
@@ -2599,6 +2610,7 @@ journeys:
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Own-node branch not run: public servers used."
       - id: zec-node-pick
         branch: "Your own node"
         stage: network
@@ -2606,42 +2618,57 @@ journeys:
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Own-node branch not run: public servers used."
       - id: zec-wallet
         stage: keys
         name: Create or restore a wallet and keep its recovery phrase
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:41+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The phrase isn't shown at creation, and a 'SERVERS DEGRADED' badge appears with no explanation."
+        notes: "Name and password twice; created in seconds from the current block (4,718,715). The 24-word phrase shows under Settings after the password, with Hide; kept outside the repository. Scenario j17.zec-wallet@1 (draft)."
+        evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png]
       - id: zec-receive
         stage: value
         name: Receive Zcash to a shielded address or its QR code
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:42+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."
+        notes: "Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, 'must be shielded before they can be spent'. Scenario j17.zec-receive@1 (draft)."
+        evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png]
       - id: zec-shield
         stage: value
         name: Shield any transparent funds
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: zec-send
         stage: value
         name: Fill in Send and review the fee and anything made public
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After zec-shield: fill in Send and review the fee.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: zec-approve
         stage: keys
         name: Approve it with the wallet password
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After zec-send: approve with the wallet password.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: zec-done
         stage: value
         name: See it in history
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After zec-approve: the send shows in history.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
 
   # ---- Requests between apps, and the operator's view --------------------------------------------
   - id: j18-app-requests
