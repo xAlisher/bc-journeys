@@ -1,0 +1,3257 @@
+[
+ {
+  "id": "issue-logos-web-417-filed",
+  "date": "2026-12-09",
+  "time": "07:15",
+  "kind": "issue",
+  "title": "logos-web#417 filed",
+  "body": "Filed: \"Basecamp page: 'Checksums and signatures' links to a release with no signatures\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-web/issues/417",
+    "label": "logos-web#417"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-632-filed",
+  "date": "2026-12-09",
+  "time": "06:56",
+  "kind": "issue",
+  "title": "logos-basecamp#632 filed",
+  "body": "Filed: \"Linux: the app-menu entry has no icon (Icon=logos-basecamp is never installed), and moving the AppImage breaks it\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/632",
+    "label": "logos-basecamp#632"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-695-filed",
+  "date": "2026-12-09",
+  "time": "06:56",
+  "kind": "issue",
+  "title": "logos-docs#695 filed",
+  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/695",
+    "label": "logos-docs#695"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Replace the old version (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
+    "label": "Replace the old version"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-data-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Keep your profile, apps and settings (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-notice-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Learn there's a new version (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, leads-on. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
+    "label": "Learn there's a new version"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-first-launch-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: First launch, without a terminal that has to stay open (Linux)",
+  "body": "The 0.4.1 AppImage with a fresh profile opens on Welcome to Basecamp. Still friction: the install guide starts it from a terminal that has to stay open, and the glibc and FUSE needs show up only as errors.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "First launch, without a terminal that has to stay open"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Replace the old version (Linux)",
+  "body": "0.4.0 to 0.4.1 on Linux: the new version opened the 0.4.0 profile straight to the home screen. Nothing in Basecamp said a new version was out, and neither the guide nor the release notes say how to upgrade.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
+    "label": "Replace the old version"
+   },
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-apps-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Update installed apps and modules (Linux)",
+  "body": "Tested the fix in logos-basecamp#624 against the #619 case: the install dialog now scrolls and its buttons stay in view at 1000x700.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   },
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
+    "label": "logos-basecamp#624"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/pr624/pr624-1000x700-before-after.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "decision-intents-pr2-waits",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "decision",
+  "title": "The second Intents change waits for the first",
+  "body": "Settings > Intents, the second change, waits until the first (remember the provider choice, a notice on every automatic switch) is merged, so reviewers see one change at a time.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/630",
+    "label": "logos-basecamp#630"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-intents-history-stays",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "decision",
+  "title": "Intents History stays",
+  "body": "Settings > Intents keeps its History list next to the Directory, so a person can see which app asked which app for what, and when. The question came up in review; the list stays.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/612",
+    "label": "logos-basecamp#612"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-initial-key-checkpoint",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "decision",
+  "title": "Sending to a new LEZ account: check again on 12-11",
+  "body": "If the fixes that let apps send to a never-used LEZ account haven't landed by Friday 12-11, we ping the owners again: it is the top block in a launch-critical journey, and it also blocks first transfers and payouts to new accounts.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone/issues/1197",
+    "label": "logos-execution-zone#1197"
+   },
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone/pull/1199",
+    "label": "logos-execution-zone#1199"
+   },
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-module/pull/86",
+    "label": "logos-execution-zone-module#86"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-join-through-a-friend",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "decision",
+  "title": "Proposal: join through a friend, the mainnet path to a first message",
+  "body": "On mainnet a free membership can't stop spam, so the proposal is to join through a friend: the newcomer shares a link, a member pays for their messaging membership and opens a chat. It needs memberships paid by someone else to be picked up.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "find-someone"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/9",
+    "label": "logos-rln-module#9"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-rln-module-9-filed",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "kind": "issue",
+  "title": "logos-rln-module#9 filed",
+  "body": "Filed: \"A membership registered for this node's commitment by someone else is never picked up, and the commitment isn't stable enough to share\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/9",
+    "label": "logos-rln-module#9"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-chat-module-124-filed",
+  "date": "2026-12-08",
+  "time": "11:10",
+  "kind": "issue",
+  "title": "logos-chat-module#124 filed",
+  "body": "Filed: \"A message that delivery fails to send still looks sent: Chat never learns, nothing re-sends it (first messages and invites lost before the RLN membership)\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-chat-module/issues/124",
+    "label": "logos-chat-module#124"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-membership-allocation-module-3-filed",
+  "date": "2026-12-08",
+  "time": "10:11",
+  "kind": "issue",
+  "title": "logos-membership-allocation-module#3 filed",
+  "body": "Filed: \"A sequencer rejection during registration is answered as a final refusal, so a new user is sent to 'fund your payer'\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-membership-allocation-module/issues/3",
+    "label": "logos-membership-allocation-module#3"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "status-j1-first-chat-first-message-2",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Send a first chat message: Friction → Blocked",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on installs, works, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-upload-share-2",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Upload a file and share it: Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs, works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-install-over-storage-1",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Install apps over Logos Storage: Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-upload-share-1",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Upload a file and share it: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-apps-linux-0",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Update installed apps and modules (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, works, understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-upload-share-2026-12-08",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Upload a file and share it",
+  "body": "Upload is instant and shows the file's address. With the sharer directly reachable the download took under 5 s; with the sharer behind a home router it stayed at 'Looking for peers...' at 0 bytes.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-08/j2-share-stuck-looking-for-peers.png",
+   "evidence/2026-12-08/j2-share-direct-done.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-apps-linux-2026-12-08",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Update installed apps and modules (Linux)",
+  "body": "Updating an app on Basecamp 0.4.1: the install confirmation is taller than a 900 px window and doesn't scroll, so Install anyway is off-screen (logos-basecamp#619).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   },
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/619",
+    "label": "logos-basecamp#619"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-08/basecamp-619-install-dialog-1000x650.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "decision-one-link-four-states",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "decision",
+  "title": "One shared link, whatever is already installed",
+  "body": "A shared link should work from every starting point: repository not added, app not installed, app installed but not set up, and ready. The repository-and-install link covers the first two; the rest needs the request to reach the app after setup.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/626",
+    "label": "logos-basecamp#626"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-membership-app-on-hold",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "decision",
+  "title": "A membership app for when the free one fails: on hold",
+  "body": "An app that shows the membership's state, what failed and how to fund it waits until the Basecamp and messaging owners agree how chat, membership and node settings fit together.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/7",
+    "label": "logos-rln-module#7"
+   },
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/9",
+    "label": "logos-rln-module#9"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "proposal-onboarding-experiments",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "proposal",
+  "title": "Proposal: an onboarding that says what to do after first launch",
+  "body": "Experimental Basecamp builds that try onboarding pages after first launch: what Basecamp is, what runs on this computer, and what to do next.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments",
+    "label": "Experiments branch on our logos-basecamp fork"
+   }
+  ],
+  "media": [],
+  "source": "fork",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-basecamp-626-filed",
+  "date": "2026-12-07",
+  "time": "23:48",
+  "kind": "issue",
+  "title": "logos-basecamp#626 filed",
+  "body": "Filed: \"A link that adds a repository and installs one or more apps, with one confirmation\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/626",
+    "label": "logos-basecamp#626"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-69-closed",
+  "date": "2026-12-07",
+  "time": "13:11",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#69 closed",
+  "body": "Closed: \"Answer a 'deposit target' intent so the Blockchain app can bridge into a LEZ account\". Filed on 2026-12-01.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69",
+    "label": "logos-execution-zone-wallet-ui#69"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-70-merged",
+  "date": "2026-12-07",
+  "time": "13:11",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#70 merged",
+  "body": "Merged: \"Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account\". Opened on 2026-12-03.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70",
+    "label": "logos-execution-zone-wallet-ui#70"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-112-closed",
+  "date": "2026-12-07",
+  "time": "12:55",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#112 closed",
+  "body": "Closed: \"Bridge to LEZ from Transfer: amount-based deposit, recipient picked in the LEZ wallet\". Filed on 2026-12-01.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112",
+    "label": "logos-blockchain-ui#112"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-121-merged",
+  "date": "2026-12-07",
+  "time": "12:55",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#121 merged",
+  "body": "Merged: \"Wallet: Bridge to LEZ, recipient pickers for Transfer, testnet info line\". Opened on 2026-12-02.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121",
+    "label": "logos-blockchain-ui#121"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-docs-688-filed",
+  "date": "2026-12-07",
+  "time": "08:34",
+  "kind": "issue",
+  "title": "logos-docs#688 filed",
+  "body": "Filed: \"Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/688",
+    "label": "logos-docs#688"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-register-1",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "Membership registers after funding: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-register"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-register",
+    "label": "Membership registers after funding"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-fund-0",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "Fund the node's own payer account: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-fund",
+    "label": "Fund the node's own payer account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-notice-0",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "See that the free membership failed: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-notice",
+    "label": "See that the free membership failed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-retry-0",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "Try the free membership again: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-retry",
+    "label": "Try the free membership again"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "decision-release-bridge-together",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "decision",
+  "title": "Release the Bridge and the LEZ app's answer together",
+  "body": "The Blockchain app's Bridge and the LEZ app's answer to it are both merged and should ship in the same release. Until both are released, the released apps still have only the Channel Deposit form.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121",
+    "label": "logos-blockchain-ui#121"
+   },
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70",
+    "label": "logos-execution-zone-wallet-ui#70"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-rln-module-7-filed",
+  "date": "2026-12-06",
+  "time": "15:43",
+  "kind": "issue",
+  "title": "logos-rln-module#7 filed",
+  "body": "Filed: \"A timed-out allocator request counts as a refusal, so the node stops asking and waits for funds\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/7",
+    "label": "logos-rln-module#7"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-126-opened",
+  "date": "2026-12-06",
+  "time": "08:37",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#126 opened",
+  "body": "PR opened: \"feat(combine): say how far the limit moved, the exact rounds left, and Combine until it fits\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126",
+    "label": "logos-blockchain-ui#126"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-1197-filed",
+  "date": "2026-12-05",
+  "time": "10:50",
+  "kind": "issue",
+  "title": "logos-execution-zone#1197 filed",
+  "body": "Filed: \"First public transfer to a new account: apps can't pass the recipient's initial key (and its format differs between CLI and lez_core)\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone/issues/1197",
+    "label": "logos-execution-zone#1197"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-624-opened",
+  "date": "2026-12-04",
+  "time": "22:22",
+  "kind": "issue",
+  "title": "logos-basecamp#624 opened",
+  "body": "PR opened: \"fix: let install/uninstall dialogs scroll in a short window\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
+    "label": "logos-basecamp#624"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-623-filed",
+  "date": "2026-12-04",
+  "time": "14:52",
+  "kind": "issue",
+  "title": "logos-basecamp#623 filed",
+  "body": "Filed: \"Learn publisher key revocations without a Basecamp release, and let people decide about apps signed with a revoked key\". Still open.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/623",
+    "label": "logos-basecamp#623"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "release-logos-basecamp-0.4.1",
+  "date": "2026-12-04",
+  "time": "12:56",
+  "kind": "release",
+  "title": "Basecamp 0.4.1 released",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 19, in Install Basecamp; From first launch to a first message; Store and share a file.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-register"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1",
+    "label": "logos-basecamp 0.4.1"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-71-opened",
+  "date": "2026-12-04",
+  "time": "11:44",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#71 opened",
+  "body": "PR opened: \"LEZ app: wallet and Explorer in one app, bridge with the Blockchain app\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71",
+    "label": "logos-execution-zone-wallet-ui#71"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "proposal-after-download-modal",
+  "date": "2026-12-04",
+  "time": null,
+  "kind": "proposal",
+  "title": "Proposal: after the download, a modal that says what to do next",
+  "body": "A prototype of logos.co where Install Basecamp downloads the right file straight away and a modal opens over the page: try again, the SHA-256 and how to check it, the steps for your system, and what's new. Unknown systems fall back to the release page.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/xAlisher/logos-web/tree/proto/basecamp-download-thanks",
+    "label": "Prototype on our logos-web fork"
+   }
+  ],
+  "media": [],
+  "source": "fork",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-basecamp-619-filed",
+  "date": "2026-12-03",
+  "time": "20:51",
+  "kind": "issue",
+  "title": "logos-basecamp#619 filed",
+  "body": "Filed: \"Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/619",
+    "label": "logos-basecamp#619"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-618-filed",
+  "date": "2026-12-03",
+  "time": "20:50",
+  "kind": "issue",
+  "title": "logos-basecamp#618 filed",
+  "body": "Filed: \"Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/618",
+    "label": "logos-basecamp#618"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-70-opened",
+  "date": "2026-12-03",
+  "time": "20:14",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#70 opened",
+  "body": "PR opened: \"Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account\". Merged.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70",
+    "label": "logos-execution-zone-wallet-ui#70"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-122-filed",
+  "date": "2026-12-03",
+  "time": "11:31",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#122 filed",
+  "body": "Filed: \"'Ready to Claim' counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122",
+    "label": "logos-blockchain-ui#122"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "status-j4-mine-bridge-empowering-1",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "Earn test tokens (Empowering claim): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-app-menu-linux-0",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "Open it again from the app menu, with its icon (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
+    "label": "Open it again from the app menu, with its icon"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-download-file-linux-0",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "Download the right file (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
+    "label": "Download the right file"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-find-download-linux-0",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "Find the download on logos.co (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
+    "label": "Find the download on logos.co"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-first-launch-linux-0",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "First launch, without a terminal that has to stay open (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "First launch, without a terminal that has to stay open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-install-app-linux-0",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "Install it: executable, in a stable place (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on installs, works, understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-verify-file-linux-0",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "status",
+  "title": "Verify the download (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
+    "label": "Verify the download"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-empowering-2026-12-03",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn test tokens (Empowering claim)",
+  "body": "Rechecked on blockchain_ui 0.4.1 on a mining node upgraded from 0.4.0: Claim paid exactly the picked account. Still friction: the upgrade is unsigned and stops the node, and Ready to Claim means different things on two tabs.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-03/j4-empowering-claim-picked-account.png",
+   "evidence/2026-12-03/j4-empowering-change-targets.png",
+   "evidence/2026-12-03/j4-empowering-upgrade-unsigned.png",
+   "evidence/2026-12-03/j4-empowering-node-tab-ready-to-claim.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "decision-install-own-journey",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "decision",
+  "title": "Installing Basecamp is its own journey, checked per system",
+  "body": "Download and install move out of the chat and mining journeys into Install Basecamp, which is checked separately on Linux, macOS and Windows because the friction differs per system.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": null
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": null
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": null
+   }
+  ],
+  "links": [],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-install-e2e-first",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "decision",
+  "title": "Install path changes wait for an end-to-end test",
+  "body": "Proposed changes to the download and install path (a page that says what to do after the download, a one-line Linux installer) go out only after the whole flow, from download button to opening Basecamp from the app menu, is tested on each system.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   }
+  ],
+  "links": [],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "proposal-mining-plan",
+  "date": "2026-12-03",
+  "time": null,
+  "kind": "proposal",
+  "title": "Proposal: a mining plan as a share of stake, with a schedule",
+  "body": "A Mining tab where the limit is a share of active stake (or no limit), with a schedule and a check of claims, so a person sees what they will earn before they start.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/xAlisher/logos-blockchain-ui/pull/1",
+    "label": "Prototype PR on our logos-blockchain-ui fork"
+   }
+  ],
+  "media": [],
+  "source": "fork",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-blockchain-ui-121-opened",
+  "date": "2026-12-02",
+  "time": "19:15",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#121 opened",
+  "body": "PR opened: \"Wallet: Bridge to LEZ, recipient pickers for Transfer, testnet info line\". Merged.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121",
+    "label": "logos-blockchain-ui#121"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "release-logos-modules-release-blockchain_ui-v0.4.1",
+  "date": "2026-12-02",
+  "time": "18:30",
+  "kind": "release",
+  "title": "Blockchain app 0.4.1 in the default catalog",
+  "body": "Blockchain app 0.4.1 reached the default catalog with the fix for the wrong PoW claim account (logos-basecamp#602). Earn test tokens was rechecked on it the next day.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-modules-release/releases/tag/blockchain_ui-v0.4.1",
+    "label": "blockchain_ui-v0.4.1"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-basecamp-613-filed",
+  "date": "2026-12-02",
+  "time": "16:36",
+  "kind": "issue",
+  "title": "logos-basecamp#613 filed",
+  "body": "Filed: \"Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/613",
+    "label": "logos-basecamp#613"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-4344-filed",
+  "date": "2026-12-02",
+  "time": "13:55",
+  "kind": "issue",
+  "title": "logos-blockchain#4344 filed",
+  "body": "Filed: \"Mined balances outgrow what one transfer can spend (at most 32 notes) (follow-up to #3782)\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain/issues/4344",
+    "label": "logos-blockchain#4344"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-101-closed",
+  "date": "2026-12-02",
+  "time": "11:31",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#101 closed",
+  "body": "Closed: \"LEZ testnet preset in Channel Deposit points at retired channel 0303…03; deposits are never credited\". Filed on 2026-10-21.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101",
+    "label": "logos-blockchain-ui#101"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-679-filed",
+  "date": "2026-12-02",
+  "time": "11:19",
+  "kind": "issue",
+  "title": "logos-docs#679 filed",
+  "body": "Filed: \"'Run a decentralised LEZ sequencer' targets v0.3.2 and the inactive testnet channel `0101…01`\". Still open.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/679",
+    "label": "logos-docs#679"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-1183-filed",
+  "date": "2026-12-02",
+  "time": "11:19",
+  "kind": "issue",
+  "title": "logos-execution-zone#1183 filed",
+  "body": "Filed: \"Publish the public testnet's sequencer joining config; `networks/testnet.json` in v0.4.1 points at an inactive channel\". Still open.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-join"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone/issues/1183",
+    "label": "logos-execution-zone#1183"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-4337-filed",
+  "date": "2026-12-02",
+  "time": "10:15",
+  "kind": "issue",
+  "title": "logos-blockchain#4337 filed",
+  "body": "Filed: \"Amount-based `channel_deposit` (C API) builds `[transfer, deposit]` txs that sit in mempools but are never included in a block\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain/issues/4337",
+    "label": "logos-blockchain#4337"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-storage-module-127-merged",
+  "date": "2026-12-02",
+  "time": "07:21",
+  "kind": "issue",
+  "title": "logos-storage-module#127 merged",
+  "body": "Merged: \"fix: copy the old data when the move crosses filesystems\". Opened on 2026-12-02.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-storage-module/pull/127",
+    "label": "logos-storage-module#127"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-storage-module-127-opened",
+  "date": "2026-12-02",
+  "time": "06:53",
+  "kind": "issue",
+  "title": "logos-storage-module#127 opened",
+  "body": "PR opened: \"fix: copy the old data when the move crosses filesystems\". Merged.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-storage-module/pull/127",
+    "label": "logos-storage-module#127"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "status-j1-first-chat-get-basecamp-2",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Download and install Basecamp from the website: Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.0. This step later moved to the Install Basecamp journey.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": null
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html",
+    "label": "From first launch to a first message"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-get-basecamp-2",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Download and install Basecamp from the website: Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.0. This step later moved to the Install Basecamp journey.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": null
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html",
+    "label": "Mine tokens and bridge them to LEZ"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-stake-2",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Stake (automatic, no user action): Partly checked → Works",
+  "body": "Status changed from Partly checked to Works, checked against version 0.4.0.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-run-node-1",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Run a Logos Blockchain node (Quick start): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.0. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-bridge-stake-0",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Move the stake to a LEZ public account: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-bridge-stake",
+    "label": "Move the stake to a LEZ public account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-earn-0",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Earn producer rewards: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-earn"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-earn",
+    "label": "Earn producer rewards"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-hold-stake-0",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Earn the minimum stake (25 TestToken): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on works.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-hold-stake",
+    "label": "Earn the minimum stake (25 TestToken)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-join-0",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Stake and join the committee: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on works. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-join"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-join",
+    "label": "Stake and join the committee"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-run-0",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "status",
+  "title": "Run a LEZ sequencer: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-run",
+    "label": "Run a LEZ sequencer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "decision-split-chat-tokens",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "decision",
+  "title": "First chat and earning tokens become separate journeys",
+  "body": "The messaging membership is handed out automatically, so a first message needs no tokens. Chat keeps its own journey; earning tokens and moving them to LEZ becomes a separate one.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": null
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": null
+   }
+  ],
+  "links": [],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-bridge-own-section",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "decision",
+  "title": "Bridge gets its own section; the LEZ app picks the account",
+  "body": "Bridging moves out of the expert Channel Deposit form into its own Bridge section in the Blockchain app's Wallet. The LEZ account is picked in the LEZ app, which answers with the deposit code, so nobody pastes keys or metadata.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112",
+    "label": "logos-blockchain-ui#112"
+   },
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69",
+    "label": "logos-execution-zone-wallet-ui#69"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-whole-note-deposits",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "decision",
+  "title": "Deposit whole notes until amount-based deposits work",
+  "body": "Amount-based deposits are accepted but never included in a block, so the new Bridge deposits whole notes, making an exact-value note first when needed.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain/issues/4337",
+    "label": "logos-blockchain#4337"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-web-link-repository",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "decision",
+  "title": "Links can add a missing repository before installing",
+  "body": "Links that open an app get extra parameters, so Basecamp can offer to add the app's repository before installing it. Proposed as one link with one confirmation.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/626",
+    "label": "logos-basecamp#626"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-intents-remembered-choices",
+  "date": "2026-12-02",
+  "time": null,
+  "kind": "decision",
+  "title": "Remembered choices for app-to-app requests, with a notice on every switch",
+  "body": "When one app asks another (the Bridge asks the LEZ app for an account), the chooser can remember the choice. Remembered choices are listed and revocable in Settings, and every switch the person didn't pick right then shows a notice.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/612",
+    "label": "logos-basecamp#612"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-docs-656-closed",
+  "date": "2026-12-01",
+  "time": "19:36",
+  "kind": "issue",
+  "title": "logos-docs#656 closed",
+  "body": "Closed: \"Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them\". Filed on 2026-12-01.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/656",
+    "label": "logos-docs#656"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-657-merged",
+  "date": "2026-12-01",
+  "time": "19:36",
+  "kind": "issue",
+  "title": "logos-docs#657 merged",
+  "body": "Merged: \"docs(messaging): say Chat gets its RLN membership automatically on v0.4.0\". Opened on 2026-12-01.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/657",
+    "label": "logos-docs#657"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-116-filed",
+  "date": "2026-12-01",
+  "time": "17:33",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#116 filed",
+  "body": "Filed: \"Mining: cap as a share of total active stake (slider) + a mining schedule\". Still open.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116",
+    "label": "logos-blockchain-ui#116"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-605-filed",
+  "date": "2026-12-01",
+  "time": "17:22",
+  "kind": "issue",
+  "title": "logos-basecamp#605 filed",
+  "body": "Filed: \"Package Manager: warn before updating an app that is open (Blockchain update stops the node)\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/605",
+    "label": "logos-basecamp#605"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-602-closed",
+  "date": "2026-12-01",
+  "time": "16:51",
+  "kind": "issue",
+  "title": "logos-basecamp#602 closed",
+  "body": "Closed: \"bug: PoW claim fails with 'no claim address given...' and Auto-claim cannot be toggled on (0.4.0-rc.3)\". Filed on 2026-12-01.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/602",
+    "label": "logos-basecamp#602"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-69-filed",
+  "date": "2026-12-01",
+  "time": "13:53",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#69 filed",
+  "body": "Filed: \"Answer a 'deposit target' intent so the Blockchain app can bridge into a LEZ account\". Closed.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69",
+    "label": "logos-execution-zone-wallet-ui#69"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-112-filed",
+  "date": "2026-12-01",
+  "time": "13:52",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#112 filed",
+  "body": "Filed: \"Bridge to LEZ from Transfer: amount-based deposit, recipient picked in the LEZ wallet\". Closed.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112",
+    "label": "logos-blockchain-ui#112"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-656-filed",
+  "date": "2026-12-01",
+  "time": "13:10",
+  "kind": "issue",
+  "title": "logos-docs#656 filed",
+  "body": "Filed: \"Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them\". Closed.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/656",
+    "label": "logos-docs#656"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-657-opened",
+  "date": "2026-12-01",
+  "time": "13:10",
+  "kind": "issue",
+  "title": "logos-docs#657 opened",
+  "body": "PR opened: \"docs(messaging): say Chat gets its RLN membership automatically on v0.4.0\". Merged.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/657",
+    "label": "logos-docs#657"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "release-logos-modules-release-delivery_module-v0.4.0",
+  "date": "2026-12-01",
+  "time": "01:57",
+  "kind": "release",
+  "title": "Delivery 0.4.0 and the RLN modules in the default catalog",
+  "body": "Delivery 0.4.0 reached the default catalog with rln_module 0.20.0, so the messaging membership comes from the allocator with nothing funded. The membership step was rechecked on a clean profile the same day.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-modules-release/releases/tag/delivery_module-v0.4.0",
+    "label": "delivery_module-v0.4.0"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-modules-release-action-34-filed",
+  "date": "2026-12-01",
+  "time": "01:50",
+  "kind": "issue",
+  "title": "logos-modules-release-action#34 filed",
+  "body": "Filed: \"No catalog package can be downloaded over Logos Storage: every `logos:` URL answers 'Key doesn't exist' on logos.dev and logos.test\". Still open.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-modules-release-action/issues/34",
+    "label": "logos-modules-release-action#34"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-602-filed",
+  "date": "2026-12-01",
+  "time": "01:42",
+  "kind": "issue",
+  "title": "logos-basecamp#602 filed",
+  "body": "Filed: \"bug: PoW claim fails with 'no claim address given...' and Auto-claim cannot be toggled on (0.4.0-rc.3)\". Closed.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/602",
+    "label": "logos-basecamp#602"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "release-logos-basecamp-0.4.0",
+  "date": "2026-12-01",
+  "time": "00:16",
+  "kind": "release",
+  "title": "Basecamp 0.4.0 released",
+  "body": "Basecamp 0.4.0 released. Steps checked on it since: 19, in Install Basecamp; From first launch to a first message; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "find-someone"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-run"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-join"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-earn"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0",
+    "label": "logos-basecamp 0.4.0"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-first-message-1",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Send a first chat message: Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-get-basecamp-1",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Download and install Basecamp from the website: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked. This step later moved to the Install Basecamp journey.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": null
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html",
+    "label": "From first launch to a first message"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-bridge-1",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Bridge to LEZ and back: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable, documented. Friction on findable, works.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-get-basecamp-1",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Download and install Basecamp from the website: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked. This step later moved to the Install Basecamp journey.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": null
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html",
+    "label": "Mine tokens and bridge them to LEZ"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-stake-1",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Stake (automatic, no user action): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-find-someone-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Find someone to talk to: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked. Blocked on findable. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "find-someone"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#find-someone",
+    "label": "Find someone to talk to"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-first-message-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Send a first chat message: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-keep-talking-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Keep a conversation going after a restart: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction. Friction on works, leads-on.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#keep-talking",
+    "label": "Keep a conversation going after a restart"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-orientation-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "First launch, know what to do next: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "First launch, know what to do next"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-membership-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Get a messaging membership (RLN, automatic): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction. Friction on works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-membership",
+    "label": "Get a messaging membership (RLN, automatic)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-install-over-storage-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Install apps over Logos Storage: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-storage-start-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Storage starts: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-empowering-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Earn test tokens (Empowering claim): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-run-node-0",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "status",
+  "title": "Run a Logos Blockchain node (Quick start): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-first-message-2026-12-01",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send a first chat message",
+  "body": "Two clean Basecamp 0.4.0 profiles: Chat installed from the default catalog in 61 s, after an 'Install anyway' prompt on the official app. The first direct message arrived in under 30 s with an unread badge.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-01/c2-confirm.png",
+   "evidence/2026-12-01/c7-sent.png",
+   "evidence/2026-12-01/b2-recv.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-keep-talking-2026-12-01",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep a conversation going after a restart",
+  "body": "After a restart the address and name survive, but old conversations become read-only under Previous sessions. The workaround is a new conversation with the same address; there is no Message again action.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#keep-talking",
+    "label": "Keep a conversation going after a restart"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-01/c9-prev.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-stake-2026-12-01",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Stake (automatic, no user action)",
+  "body": "Staking happens with no user action. The Node tab shows the stage track (Started, Online, Funded, Aged, Proposing, Earning) with Stake and Earned tiles.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-01/s2-node.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "decision-journeys-default-catalog",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "decision",
+  "title": "Journeys start from the apps Basecamp ships",
+  "body": "The first journeys follow the apps in the default catalog, each with a stated goal: earn tokens by mining, stake, bridge to LEZ and back, then chat. Saying a step stays blocked until a later release is a valid result.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": null
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": null
+   }
+  ],
+  "links": [],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-membership-invisible",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "decision",
+  "title": "Messaging membership: invisible when it works",
+  "body": "Design rule for the messaging membership: when it works a person shouldn't notice it. When it fails, say what failed and what to do next, in plain words about spam protection, not the cryptography behind it.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/7",
+    "label": "logos-rln-module#7"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-install-anyway-temporary",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "decision",
+  "title": "'Install anyway' on official apps counts as temporary",
+  "body": "The 'not from a publisher you trust' prompt on official apps comes from a signing outage, not from the apps. The step keeps it as friction and gets rechecked once official packages are signed again.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "decision-mining-cap-share",
+  "date": "2026-12-01",
+  "time": null,
+  "kind": "decision",
+  "title": "Mining limit as a share of active stake",
+  "body": "The mining limit should be a share of total active stake, set with a slider that shows both the share and the amount, instead of a fixed amount per account. Mining stays on by default for people who want it.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116",
+    "label": "logos-blockchain-ui#116"
+   },
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain/issues/4328",
+    "label": "logos-blockchain#4328"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-basecamp-594-filed",
+  "date": "2026-11-30",
+  "time": "10:06",
+  "kind": "issue",
+  "title": "logos-basecamp#594 filed",
+  "body": "Filed: \"App Manager: update all apps from one repository in one action\". Still open.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "repo-updates"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/594",
+    "label": "logos-basecamp#594"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-delivery-module-193-filed",
+  "date": "2026-11-18",
+  "time": "08:54",
+  "kind": "issue",
+  "title": "logos-delivery-module#193 filed",
+  "body": "Filed: \"Provision Relay and Mix memberships at start and report readiness\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-delivery-module/issues/193",
+    "label": "logos-delivery-module#193"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-101-filed",
+  "date": "2026-10-21",
+  "time": "15:21",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#101 filed",
+  "body": "Filed: \"LEZ testnet preset in Channel Deposit points at retired channel 0303…03; deposits are never credited\". Closed.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101",
+    "label": "logos-blockchain-ui#101"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-basecamp-500-filed",
+  "date": "2026-10-09",
+  "time": "05:54",
+  "kind": "issue",
+  "title": "logos-basecamp#500 filed",
+  "body": "Filed: \"Custom catalog: the rough edges we hit shipping a community app\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/500",
+    "label": "logos-basecamp#500"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-319-filed",
+  "date": "2026-08-06",
+  "time": "13:42",
+  "kind": "issue",
+  "title": "logos-basecamp#319 filed",
+  "body": "Filed: \"In-app update notification / auto-update for Basecamp itself\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/319",
+    "label": "logos-basecamp#319"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-27-closed",
+  "date": "2026-04-16",
+  "time": "10:27",
+  "kind": "issue",
+  "title": "logos-basecamp#27 closed",
+  "body": "Closed: \"Add macOS code signing & notarization for DMG releases\". Filed on 2026-01-07.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/27",
+    "label": "logos-basecamp#27"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-basecamp-28-filed",
+  "date": "2026-01-07",
+  "time": "15:07",
+  "kind": "issue",
+  "title": "logos-basecamp#28 filed",
+  "body": "Filed: \"Windows code-signing certificate\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/28",
+    "label": "logos-basecamp#28"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-27-filed",
+  "date": "2026-01-07",
+  "time": "15:06",
+  "kind": "issue",
+  "title": "logos-basecamp#27 filed",
+  "body": "Filed: \"Add macOS code signing & notarization for DMG releases\". Closed.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/27",
+    "label": "logos-basecamp#27"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ }
+]

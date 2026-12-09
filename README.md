@@ -50,3 +50,20 @@ Corrections and new journeys are welcome as issues or PRs.
 ## History
 
 `history.json` keeps a dated record per step: a row is added whenever a step's status changes, dated by the step's own `checked` date. Pages show "<status> since <date>" and the transitions. It was backfilled from git on 2026-12-01; never edit past rows.
+
+## Log
+
+`log.json` is one feed of dated posts, newest first, built by `python3 log.py` after `build.py`
+(`--refresh` updates GitHub dates via `gh`; without it, or when GitHub can't be reached, it uses its
+local cache). Every post names the journeys and steps it belongs to.
+
+| Post | From |
+|---|---|
+| status | `history.json`: each change of a step's status, per OS where the step varies |
+| issue | the asks in `journeys.yaml`: when each was filed or opened, closed or merged |
+| check | a re-check with its screenshots: the `evidence` files a step (or one OS of it) names |
+| release | Basecamp releases since the journeys began, and catalog releases a step was rechecked on |
+| decision | `decisions.yaml`: why something was chosen |
+| proposal | `decisions.yaml`: an idea prototyped on a public fork, not decided |
+
+`decisions.yaml` is hand-edited and fully public: write entries from public sources only.

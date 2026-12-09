@@ -1,0 +1,318 @@
+# Decisions and proposals for the journeys log. log.py turns each entry into a post in log.json.
+#
+# Everything here is published. Write from public sources only (issues, PRs, these pages): no chat
+# quotes, no people's names, no private notes or where an entry was drafted from.
+#
+#   id      stable, unique (decision-... or proposal-...)
+#   date    YYYY-MM-DD the decision was made or the proposal published
+#   kind    decision (why we chose X) | proposal (an idea on a public fork, not decided)
+#   title   short headline, no em dashes
+#   body    plain text, at most 280 characters, no em dashes
+#   scope   where it shows: journey + step (step: null = the whole journey)
+#   links   public URLs with a label
+
+- id: decision-journeys-default-catalog
+  date: "2026-12-01"
+  kind: decision
+  title: "Journeys start from the apps Basecamp ships"
+  body: >-
+    The first journeys follow the apps in the default catalog, each with a stated goal: earn tokens
+    by mining, stake, bridge to LEZ and back, then chat. Saying a step stays blocked until a later
+    release is a valid result.
+  scope:
+    - {journey: j4-mine-bridge, step: null}
+    - {journey: j1-first-chat, step: null}
+  links: []
+
+- id: decision-membership-invisible
+  date: "2026-12-01"
+  kind: decision
+  title: "Messaging membership: invisible when it works"
+  body: >-
+    Design rule for the messaging membership: when it works a person shouldn't notice it. When it
+    fails, say what failed and what to do next, in plain words about spam protection, not the
+    cryptography behind it.
+  scope:
+    - {journey: j1-first-chat, step: rln-membership}
+    - {journey: j1-first-chat, step: rln-fail-notice}
+  links:
+    - url: https://github.com/logos-co/logos-rln-module/issues/7
+      label: "logos-rln-module#7"
+
+- id: decision-install-anyway-temporary
+  date: "2026-12-01"
+  kind: decision
+  title: "'Install anyway' on official apps counts as temporary"
+  body: >-
+    The 'not from a publisher you trust' prompt on official apps comes from a signing outage, not
+    from the apps. The step keeps it as friction and gets rechecked once official packages are
+    signed again.
+  scope:
+    - {journey: j1-first-chat, step: first-message}
+  links: []
+
+- id: decision-mining-cap-share
+  date: "2026-12-01"
+  kind: decision
+  title: "Mining limit as a share of active stake"
+  body: >-
+    The mining limit should be a share of total active stake, set with a slider that shows both the
+    share and the amount, instead of a fixed amount per account. Mining stays on by default for
+    people who want it.
+  scope:
+    - {journey: j3-sequence-lez, step: seq-hold-stake}
+  links:
+    - url: https://github.com/logos-blockchain/logos-blockchain-ui/issues/116
+      label: "logos-blockchain-ui#116"
+    - url: https://github.com/logos-blockchain/logos-blockchain/issues/4328
+      label: "logos-blockchain#4328"
+
+- id: decision-split-chat-tokens
+  date: "2026-12-02"
+  kind: decision
+  title: "First chat and earning tokens become separate journeys"
+  body: >-
+    The messaging membership is handed out automatically, so a first message needs no tokens. Chat
+    keeps its own journey; earning tokens and moving them to LEZ becomes a separate one.
+  scope:
+    - {journey: j1-first-chat, step: null}
+    - {journey: j4-mine-bridge, step: null}
+  links: []
+
+- id: decision-bridge-own-section
+  date: "2026-12-02"
+  kind: decision
+  title: "Bridge gets its own section; the LEZ app picks the account"
+  body: >-
+    Bridging moves out of the expert Channel Deposit form into its own Bridge section in the
+    Blockchain app's Wallet. The LEZ account is picked in the LEZ app, which answers with the
+    deposit code, so nobody pastes keys or metadata.
+  scope:
+    - {journey: j4-mine-bridge, step: bridge}
+    - {journey: j3-sequence-lez, step: seq-bridge-stake}
+  links:
+    - url: https://github.com/logos-blockchain/logos-blockchain-ui/issues/112
+      label: "logos-blockchain-ui#112"
+    - url: https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69
+      label: "logos-execution-zone-wallet-ui#69"
+
+- id: decision-whole-note-deposits
+  date: "2026-12-02"
+  kind: decision
+  title: "Deposit whole notes until amount-based deposits work"
+  body: >-
+    Amount-based deposits are accepted but never included in a block, so the new Bridge deposits
+    whole notes, making an exact-value note first when needed.
+  scope:
+    - {journey: j4-mine-bridge, step: bridge}
+    - {journey: j3-sequence-lez, step: seq-bridge-stake}
+  links:
+    - url: https://github.com/logos-blockchain/logos-blockchain/issues/4337
+      label: "logos-blockchain#4337"
+
+- id: decision-web-link-repository
+  date: "2026-12-02"
+  kind: decision
+  title: "Links can add a missing repository before installing"
+  body: >-
+    Links that open an app get extra parameters, so Basecamp can offer to add the app's repository
+    before installing it. Proposed as one link with one confirmation.
+  scope:
+    - {journey: j5-publish-app, step: share-link}
+    - {journey: j6-find-community-apps, step: add-install}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/issues/626
+      label: "logos-basecamp#626"
+
+- id: decision-intents-remembered-choices
+  date: "2026-12-02"
+  kind: decision
+  title: "Remembered choices for app-to-app requests, with a notice on every switch"
+  body: >-
+    When one app asks another (the Bridge asks the LEZ app for an account), the chooser can remember
+    the choice. Remembered choices are listed and revocable in Settings, and every switch the person
+    didn't pick right then shows a notice.
+  scope:
+    - {journey: j4-mine-bridge, step: bridge}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/issues/612
+      label: "logos-basecamp#612"
+
+- id: decision-install-own-journey
+  date: "2026-12-03"
+  kind: decision
+  title: "Installing Basecamp is its own journey, checked per system"
+  body: >-
+    Download and install move out of the chat and mining journeys into Install Basecamp, which is
+    checked separately on Linux, macOS and Windows because the friction differs per system.
+  scope:
+    - {journey: j0-install-basecamp, step: null}
+    - {journey: j1-first-chat, step: null}
+    - {journey: j4-mine-bridge, step: null}
+  links: []
+
+- id: decision-install-e2e-first
+  date: "2026-12-03"
+  kind: decision
+  title: "Install path changes wait for an end-to-end test"
+  body: >-
+    Proposed changes to the download and install path (a page that says what to do after the
+    download, a one-line Linux installer) go out only after the whole flow, from download button to
+    opening Basecamp from the app menu, is tested on each system.
+  scope:
+    - {journey: j0-install-basecamp, step: find-download}
+    - {journey: j0-install-basecamp, step: download-file}
+    - {journey: j0-install-basecamp, step: install-app}
+    - {journey: j0-install-basecamp, step: app-menu}
+  links: []
+
+- id: decision-release-bridge-together
+  date: "2026-12-07"
+  kind: decision
+  title: "Release the Bridge and the LEZ app's answer together"
+  body: >-
+    The Blockchain app's Bridge and the LEZ app's answer to it are both merged and should ship in
+    the same release. Until both are released, the released apps still have only the Channel Deposit
+    form.
+  scope:
+    - {journey: j4-mine-bridge, step: bridge}
+  links:
+    - url: https://github.com/logos-blockchain/logos-blockchain-ui/pull/121
+      label: "logos-blockchain-ui#121"
+    - url: https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70
+      label: "logos-execution-zone-wallet-ui#70"
+
+- id: decision-one-link-four-states
+  date: "2026-12-08"
+  kind: decision
+  title: "One shared link, whatever is already installed"
+  body: >-
+    A shared link should work from every starting point: repository not added, app not installed,
+    app installed but not set up, and ready. The repository-and-install link covers the first two;
+    the rest needs the request to reach the app after setup.
+  scope:
+    - {journey: j5-publish-app, step: share-link}
+    - {journey: j6-find-community-apps, step: add-install}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/issues/626
+      label: "logos-basecamp#626"
+
+- id: decision-membership-app-on-hold
+  date: "2026-12-08"
+  kind: decision
+  title: "A membership app for when the free one fails: on hold"
+  body: >-
+    An app that shows the membership's state, what failed and how to fund it waits until the
+    Basecamp and messaging owners agree how chat, membership and node settings fit together.
+  scope:
+    - {journey: j1-first-chat, step: rln-fail-notice}
+    - {journey: j1-first-chat, step: rln-fail-fund}
+  links:
+    - url: https://github.com/logos-co/logos-rln-module/issues/7
+      label: "logos-rln-module#7"
+    - url: https://github.com/logos-co/logos-rln-module/issues/9
+      label: "logos-rln-module#9"
+
+- id: decision-intents-pr2-waits
+  date: "2026-12-09"
+  kind: decision
+  title: "The second Intents change waits for the first"
+  body: >-
+    Settings > Intents, the second change, waits until the first (remember the provider choice, a
+    notice on every automatic switch) is merged, so reviewers see one change at a time.
+  scope:
+    - {journey: j4-mine-bridge, step: bridge}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/pull/630
+      label: "logos-basecamp#630"
+
+- id: decision-intents-history-stays
+  date: "2026-12-09"
+  kind: decision
+  title: "Intents History stays"
+  body: >-
+    Settings > Intents keeps its History list next to the Directory, so a person can see which app
+    asked which app for what, and when. The question came up in review; the list stays.
+  scope:
+    - {journey: j4-mine-bridge, step: bridge}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/issues/612
+      label: "logos-basecamp#612"
+
+- id: decision-initial-key-checkpoint
+  date: "2026-12-09"
+  kind: decision
+  title: "Sending to a new LEZ account: check again on 12-11"
+  body: >-
+    If the fixes that let apps send to a never-used LEZ account haven't landed by Friday 12-11, we
+    ping the owners again: it is the top block in a launch-critical journey, and it also blocks
+    first transfers and payouts to new accounts.
+  scope:
+    - {journey: j1-first-chat, step: rln-fail-fund}
+  links:
+    - url: https://github.com/logos-blockchain/logos-execution-zone/issues/1197
+      label: "logos-execution-zone#1197"
+    - url: https://github.com/logos-blockchain/logos-execution-zone/pull/1199
+      label: "logos-execution-zone#1199"
+    - url: https://github.com/logos-blockchain/logos-execution-zone-module/pull/86
+      label: "logos-execution-zone-module#86"
+
+- id: decision-join-through-a-friend
+  date: "2026-12-09"
+  kind: decision
+  title: "Proposal: join through a friend, the mainnet path to a first message"
+  body: >-
+    On mainnet a free membership can't stop spam, so the proposal is to join through a friend: the
+    newcomer shares a link, a member pays for their messaging membership and opens a chat. It needs
+    memberships paid by someone else to be picked up.
+  scope:
+    - {journey: j1-first-chat, step: rln-membership}
+    - {journey: j1-first-chat, step: find-someone}
+    - {journey: j1-first-chat, step: first-message}
+  links:
+    - url: https://github.com/logos-co/logos-rln-module/issues/9
+      label: "logos-rln-module#9"
+
+# Proposals: prototypes on our public forks.
+
+- id: proposal-after-download-modal
+  date: "2026-12-04"
+  kind: proposal
+  title: "Proposal: after the download, a modal that says what to do next"
+  body: >-
+    A prototype of logos.co where Install Basecamp downloads the right file straight away and a
+    modal opens over the page: try again, the SHA-256 and how to check it, the steps for your
+    system, and what's new. Unknown systems fall back to the release page.
+  scope:
+    - {journey: j0-install-basecamp, step: download-file}
+    - {journey: j0-install-basecamp, step: verify-file}
+    - {journey: j0-install-basecamp, step: install-app}
+  links:
+    - url: https://github.com/xAlisher/logos-web/tree/proto/basecamp-download-thanks
+      label: "Prototype on our logos-web fork"
+
+- id: proposal-mining-plan
+  date: "2026-12-03"
+  kind: proposal
+  title: "Proposal: a mining plan as a share of stake, with a schedule"
+  body: >-
+    A Mining tab where the limit is a share of active stake (or no limit), with a schedule and a
+    check of claims, so a person sees what they will earn before they start.
+  scope:
+    - {journey: j4-mine-bridge, step: empowering}
+  links:
+    - url: https://github.com/xAlisher/logos-blockchain-ui/pull/1
+      label: "Prototype PR on our logos-blockchain-ui fork"
+
+- id: proposal-onboarding-experiments
+  date: "2026-12-08"
+  kind: proposal
+  title: "Proposal: an onboarding that says what to do after first launch"
+  body: >-
+    Experimental Basecamp builds that try onboarding pages after first launch: what Basecamp is,
+    what runs on this computer, and what to do next.
+  scope:
+    - {journey: j1-first-chat, step: orientation}
+  links:
+    - url: https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments
+      label: "Experiments branch on our logos-basecamp fork"
