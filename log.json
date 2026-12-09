@@ -3863,6 +3863,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j5-publish-app-package-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Package the app as a .lgx (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "package"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#package",
+    "label": "Package the app as a .lgx"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j5-publish-app-publish-repo-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -3937,6 +3960,29 @@
   "time": null,
   "kind": "status",
   "title": "Sign it, so people aren't asked to install anyway (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
+    "label": "Sign it, so people aren't asked to install anyway"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j5-publish-app-sign-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Sign it, so people aren't asked to install anyway (Windows): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
   "scope": [
    {
@@ -4599,6 +4645,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j8-build-for-basecamp-bfb-basecamp-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp to run your app in (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j8-build-for-basecamp-bfb-choose-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -4628,6 +4697,29 @@
   "kind": "status",
   "title": "Choose what to build (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-choose",
+    "label": "Choose what to build"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j8-build-for-basecamp-bfb-choose-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose what to build (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
   "scope": [
    {
     "journey": "j8-build-for-basecamp",
@@ -4691,6 +4783,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j8-build-for-basecamp-bfb-tools-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the build tools (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-tools"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-tools",
+    "label": "Install the build tools"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-api-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -4737,6 +4852,75 @@
   "public_ok": true
  },
  {
+  "id": "status-j9-first-app-fa-api-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Use one module's API: Chat, Storage or Delivery (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-api"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-api",
+    "label": "Use one module's API: Chat, Storage or Delivery"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-core-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Build and run a core module (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-core"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-core",
+    "label": "Build and run a core module"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-cpp-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Build a C++ UI module (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-cpp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-cpp",
+    "label": "Build a C++ UI module"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-load-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -4765,6 +4949,29 @@
   "time": null,
   "kind": "status",
   "title": "Install it in Basecamp from the local .lgx and load it (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-load"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-load",
+    "label": "Install it in Basecamp from the local .lgx and load it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-load-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install it in Basecamp from the local .lgx and load it (Windows): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
@@ -4829,6 +5036,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j9-first-app-fa-scaffold-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a module with Logos Scaffold (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-scaffold"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-scaffold",
+    "label": "Create a module with Logos Scaffold"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-start-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -4875,6 +5105,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j9-first-app-fa-start-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick how to start (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-start",
+    "label": "Pick how to start"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-works-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -4904,6 +5157,29 @@
   "kind": "status",
   "title": "See it work in your Basecamp (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-works"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-works",
+    "label": "See it work in your Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-works-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it work in your Basecamp (Windows): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j9-first-app",
@@ -6499,6 +6775,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j5-publish-app-package-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Package the app as a .lgx (Windows)",
+  "body": "The portable Windows package of a core module, built in WSL2 with nix build '.#packages.x86_64-windows.lgx-portable' (see j9 fa-core), installed in Windows Basecamp 0.4.1 and logosctl.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "package"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#package",
+    "label": "Package the app as a .lgx"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-windows/j5-win-01-portable-windows-lgx.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j5-publish-app-publish-repo-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6601,6 +6902,31 @@
   ],
   "media": [
    "evidence/2026-12-09/j5-publish-app/j5-mac-12-signed-dialog.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j5-publish-app-sign-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Sign it, so people aren't asked to install anyway (Windows)",
+  "body": "In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: 'Signature is valid' with a throwaway key.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
+    "label": "Sign it, so people aren't asked to install anyway"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -7516,6 +7842,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j8-build-for-basecamp-bfb-choose-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose what to build (Windows)",
+  "body": "Run as a builder on Windows 11 (Edge), 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-choose",
+    "label": "Choose what to build"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j8-windows/j8-win-01-choose-your-path-developer.png",
+   "evidence/2026-12-09/j8-windows/j8-win-02-tech-tree-no-windows-match.png",
+   "evidence/2026-12-09/j8-windows/j8-win-03-integrate-platforms-windows-in-progress.png",
+   "evidence/2026-12-09/j8-windows/j8-win-04-core-module-guide-windows-wsl2.png",
+   "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j8-build-for-basecamp-bfb-basecamp-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -7568,6 +7923,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j8-build-for-basecamp-bfb-basecamp-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Basecamp to run your app in (Windows)",
+  "body": "Windows 11 VM with Basecamp 0.4.1 already installed by the j0 Windows run (snapshot), not reinstalled here.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-windows/j9-win-04-module-inspector-hello-win.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j8-build-for-basecamp-bfb-tools-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -7593,6 +7973,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j8-build-for-basecamp-bfb-tools-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the build tools (Windows)",
+  "body": "Followed Build and run a Logos core module, Build a Windows package, on a Windows 11 VM (nested virtualisation on).",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-tools"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-tools",
+    "label": "Install the build tools"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j8-windows/j8-win-06-wsl-install-asks-admin.png",
+   "evidence/2026-12-09/j8-windows/j8-win-07-wsl-installed-reboot-needed.png",
+   "evidence/2026-12-09/j8-windows/j8-win-08-after-reboot-no-ubuntu-in-start.png",
+   "evidence/2026-12-09/j8-windows/j8-win-09-ubuntu-ready-after-second-install.png",
+   "evidence/2026-12-09/j8-windows/j8-win-10-nix-flakes-logos-cache.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j9-first-app-fa-start-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -7613,6 +8022,59 @@
   ],
   "media": [
    "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-start-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick how to start (Windows)",
+  "body": "Picked how to start as a Windows builder from docs.logos.co.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-start",
+    "label": "Pick how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j8-windows/j8-win-03-integrate-platforms-windows-in-progress.png",
+   "evidence/2026-12-09/j8-windows/j8-win-04-core-module-guide-windows-wsl2.png",
+   "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-core-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Build and run a core module (Windows)",
+  "body": "In WSL2 Ubuntu 24.04: nix flake init from logos-module-builder 0.3.2, renamed to hello_win (Step 2), git init, then nix build '.#packages.x86_64-windows.lgx-portable': 3 min 57 s on a fresh store with the Logos binary cache, a 2.2 MB .lgx with a windows-x86_64 variant (.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-core"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-core",
+    "label": "Build and run a core module"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-windows/j9-win-01-windows-lgx-built-in-wsl2.png",
+   "evidence/2026-12-09/j9-windows/j9-win-02-logosctl-windows-calls-module.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -7665,6 +8127,31 @@
   "media": [
    "evidence/2026-12-09/j9-first-app/j9-mac-01-launch-alice.png",
    "evidence/2026-12-09/j9-first-app/j9-mac-02-alice-app-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-scaffold-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a module with Logos Scaffold (Windows)",
+  "body": "Not run on Windows: the guide's prerequisites say Scaffold is Unix-only, and no page offers a Windows or WSL2 route.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-scaffold"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-scaffold",
+    "label": "Create a module with Logos Scaffold"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -7781,6 +8268,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j9-first-app-fa-load-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it in Basecamp from the local .lgx and load it (Windows)",
+  "body": "Windows Basecamp 0.4.1: Package Manager, Install Local Package, Downloads, the hello_win .lgx, Install anyway: the module appeared in Settings, Module Inspector within seconds.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-load"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-load",
+    "label": "Install it in Basecamp from the local .lgx and load it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-windows/j9-win-03-basecamp-install-local-package.png",
+   "evidence/2026-12-09/j9-windows/j9-win-04-module-inspector-hello-win.png",
+   "evidence/2026-12-09/j9-windows/j9-win-06-041-catalog-loaded-this-session.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j9-first-app-fa-works-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -7826,6 +8340,31 @@
   ],
   "media": [
    "evidence/2026-12-09/j9-first-app/j9-mac-08-app-open-in-041.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-works-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it work in your Basecamp (Windows)",
+  "body": "A core module, not an app: Module Inspector, Load, Interface, greet with 'Basecamp on Windows', Call returned {\"result\":\"Hello, Basecamp on Windows! Greetings from the hello_win module.\"}.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-works"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-works",
+    "label": "See it work in your Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-windows/j9-win-05-basecamp-041-calls-greet.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -10499,7 +11038,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 119, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 121, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -10736,6 +11275,14 @@
    {
     "journey": "j9-first-app",
     "step": "fa-works"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-core"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-cpp"
    },
    {
     "journey": "j10-send-ethereum",

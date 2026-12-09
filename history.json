@@ -1987,6 +1987,13 @@
    "version": "0.4.1"
   }
  ],
+ "j5-publish-app/package/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j5-publish-app/publish-repo": [
   {
    "date": "2026-12-07",
@@ -2006,6 +2013,13 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  }
+ ],
+ "j5-publish-app/publish-repo/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
   }
  ],
  "j5-publish-app/share-link": [
@@ -2029,6 +2043,13 @@
    "version": ""
   }
  ],
+ "j5-publish-app/share-link/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j5-publish-app/sign": [
   {
    "date": "2026-12-07",
@@ -2044,6 +2065,13 @@
   }
  ],
  "j5-publish-app/sign/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j5-publish-app/sign/windows": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2590,6 +2618,13 @@
    "version": "0.4.1"
   }
  ],
+ "j8-build-for-basecamp/bfb-basecamp/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j8-build-for-basecamp/bfb-choose": [
   {
    "date": "2026-12-09",
@@ -2605,6 +2640,13 @@
   }
  ],
  "j8-build-for-basecamp/bfb-choose/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j8-build-for-basecamp/bfb-choose/windows": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2632,6 +2674,13 @@
    "version": "0.4.1"
   }
  ],
+ "j8-build-for-basecamp/bfb-tools/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-api": [
   {
    "date": "2026-12-09",
@@ -2650,6 +2699,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-api/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -2674,6 +2730,13 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-core/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-cpp": [
   {
    "date": "2026-12-09",
@@ -2695,6 +2758,13 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-cpp/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-load": [
   {
    "date": "2026-12-09",
@@ -2710,6 +2780,13 @@
   }
  ],
  "j9-first-app/fa-load/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-load/windows": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2737,6 +2814,13 @@
    "version": "0.4.1"
   }
  ],
+ "j9-first-app/fa-scaffold/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-start": [
   {
    "date": "2026-12-09",
@@ -2752,6 +2836,13 @@
   }
  ],
  "j9-first-app/fa-start/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-start/windows": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2779,6 +2870,13 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-test/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j9-first-app/fa-works": [
   {
    "date": "2026-12-09",
@@ -2797,6 +2895,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-works/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
    "version": "0.4.1"
   }
  ]
