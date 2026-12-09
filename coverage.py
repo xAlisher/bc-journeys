@@ -17,25 +17,28 @@ import build as B
 HERE = Path(__file__).resolve().parent
 DESK = [("linux", "Linux"), ("macos", "macOS"), ("windows", "Windows")]
 WORD = {"green": "Works", "yellow": "Friction", "red": "Blocked", "partial": "Partly checked",
-        "unknown": "Not checked", "na": "Not available"}
+        "unknown": "Not checked", "behind": "Not checked, after a Blocked step", "na": "Not available"}
 e = html.escape
 
 
 def cells(j, o, target):
-    out = []
+    out, blocked_by = [], None  # the first main-path step on o that is Blocked
     for s in j["steps"]:
         v = B.on_os(s, o, j) if B.journey_oses(j) else s  # one record stands for all three systems
         st = B.view_status(v)
         ver = str(v.get("version") or "")
         stale = st not in ("unknown", "na") and target and ver and ver != target
+        behind = blocked_by if st == "unknown" and blocked_by else None
+        if st == "red" and not s.get("branch") and not blocked_by:
+            blocked_by = s.get("name") or s["id"]
         out.append({"id": s["id"], "name": s.get("name") or s["id"], "branch": bool(s.get("branch")),
-                    "st": st, "ver": ver, "stale": bool(stale),
+                    "st": "behind" if behind else st, "behind": behind, "ver": ver, "stale": bool(stale),
                     "checked": str(v.get("checked") or "")[:16].replace("T", " ")})
     return out
 
 
 def square(j, o, c):
-    tip = f'{c["name"]}: {WORD[c["st"]]}'
+    tip = f'{c["name"]}: {WORD[c["st"]]}' + (f' (an earlier step is Blocked: {c["behind"]})' if c.get("behind") else "")
     if c["checked"]:
         tip += f' · checked {c["checked"]}' + (f' on {c["ver"]}' if c["ver"] else "")
     href = f'index.html?os={o}#{j["id"]}/{c["id"]}'
@@ -46,7 +49,7 @@ def square(j, o, c):
 def main():
     cfg = yaml.safe_load(open(HERE / "journeys.yaml"))
     target = str(cfg.get("target") or "")
-    rows, tot = [], {o: {"all": 0, "checked": 0, "on": 0, "works": 0} for o, _ in DESK}
+    rows, tot = [], {o: {"all": 0, "checked": 0, "on": 0, "works": 0, "behind": 0} for o, _ in DESK}
     groups = {}
     for j in B.today(cfg):
         groups.setdefault(j.get("track") or "user", []).append(j)
@@ -64,7 +67,8 @@ def main():
                     if c["st"] == "na":
                         continue
                     t = tot[o]; t["all"] += 1
-                    if c["st"] != "unknown":
+                    t["behind"] += c["st"] == "behind"
+                    if c["st"] not in ("unknown", "behind"):
                         t["checked"] += 1; t["on"] += not c["stale"]; t["works"] += c["st"] == "green"
                 if all(c["st"] == "na" for c in cs):
                     tds.append('<td class="na">Not available</td>')
@@ -75,10 +79,11 @@ def main():
             lc = ' <span class="lc" title="Launch-critical (proposed)">⚑</span>' if j.get("launch_critical") else ""
             body.append(f'<tr><th scope="row"><a href="index.html#{e(j["id"])}">{e(j["name"])}</a>{lc}</th>{"".join(tds)}</tr>')
     head = "".join(
-        f'<th scope="col">{n}<span class="sum">{tot[o]["checked"]} of {tot[o]["all"]} checked · {tot[o]["works"]} work'
+        f'<th scope="col">{n}<span class="sum">{tot[o]["checked"]} of {tot[o]["all"]} checked · {tot[o]["behind"]} after a block · {tot[o]["works"]} work'
         f'<span class="bar"><span style="width:{(100 * tot[o]["checked"] // max(tot[o]["all"], 1))}%"></span></span></span></th>'
         for o, n in DESK)
     allc = sum(t["checked"] for t in tot.values()); alln = sum(t["all"] for t in tot.values())
+    allb = sum(t["behind"] for t in tot.values())
     today = datetime.date.today().isoformat()
     legend = "".join(f'<span><i class="sq s-{k}"></i>{w}</span>' for k, w in WORD.items() if k != "na")
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -105,19 +110,19 @@ tr.grp th{{background:var(--bg);font-size:12px;text-transform:uppercase;letter-s
 .sqs{{line-height:0}} .sq{{display:inline-block;width:14px;height:14px;margin:1px;border-radius:3px;vertical-align:middle}}
 .sq:focus-visible,.sq:hover{{outline:2px solid var(--ink);outline-offset:1px}}
 .s-green{{background:var(--st-green)}} .s-yellow{{background:var(--st-yellow)}} .s-red{{background:var(--st-red)}}
-.s-partial{{background:var(--st-partial)}} .s-unknown{{background:var(--st-unknown-bg);box-shadow:inset 0 0 0 1px var(--line)}}
+.s-partial{{background:var(--st-partial)}} .s-behind{{background:repeating-linear-gradient(135deg,var(--st-red) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--st-red);opacity:.7}} .s-unknown{{background:var(--st-unknown-bg);box-shadow:inset 0 0 0 1px var(--line)}}
 .sq.stale{{opacity:.45}} .gap{{display:inline-block;width:8px}} td.na{{color:var(--ink-3);font-size:12px}}
 .legend{{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;color:var(--ink-3);font-size:12px}}
 .legend span{{display:inline-flex;align-items:center;gap:5px}} .legend .sq{{margin:0}}
 </style></head><body><main>
 <p><a href="index.html">← Basecamp Journeys</a></p>
 <h1>Coverage</h1>
-<p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked. Each square links to its step. As of {today}.</p>
+<p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked, and {allb} more not checked sit after a Blocked step on the same system ({allc + allb} of {alln} checked or behind a block). Most of those can't be reached until the block is fixed; some side paths still can. Each square links to its step. As of {today}.</p>
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
 <div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>
 </main></body></html>'''
     (HERE / "coverage.html").write_text(page)
-    print(f"coverage.html: {allc} of {alln} step checks done; " + ", ".join(f"{n} {tot[o]['checked']}/{tot[o]['all']}" for o, n in DESK))
+    print(f"coverage.html: {allc} of {alln} step checks done, {allb} behind a block; " + ", ".join(f"{n} {tot[o]['checked']}/{tot[o]['all']}" for o, n in DESK))
 
 
 if __name__ == "__main__":
