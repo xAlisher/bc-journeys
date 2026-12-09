@@ -1593,6 +1593,18 @@ journeys:
               documented: "docs.logos.co only mentions Settings › Package Repositories in a module guide; no page on adding a repository."
             notes: "Mac (Apple silicon), Basecamp 0.4.1 from the release download, fresh profile, 2026-12-09. Same as on Linux. The community directory opened in Safari has Copy repo URL and How to install on its front page, and each app card says which systems it runs on (macOS among them for KYM). Scenario j6.find-directory@1 (draft)."
             evidence: ["evidence/2026-12-09/j6-find-community-apps/j6-mac-02-community-directory.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: block}
+            reasons:
+              findable: "Basecamp points to no community directory; a person has to hear of one elsewhere."
+              understandable: "The directory page served to Edge names no systems on its cards; none of its apps has a Windows build."
+              documented: "docs.logos.co only mentions Settings › Package Repositories in a module guide; no page on adding a repository."
+              leads-on: "Nothing in the directory installs on Windows: none of its 13 packages has a Windows build."
+            notes: "Edge on Windows 11, 2026-12-09: the community directory (apps.alisher.xyz) showed 4 Basecamp modules, How to install with the repository URL and a Copy button, and cards with 'needs' but no systems. Its index (read the same day) has darwin-arm64 and Linux builds only. Scenario j6.find-directory@1 (draft)."
+            evidence: [evidence/2026-12-09/j6-find-community-apps/j6-win-w-01-community-directory.png, evidence/2026-12-09/j6-find-community-apps/j6-win-w-02-how-to-install.png]
+            asks: []
       - id: trust-repo
         stage: explore
         name: See who runs it and what is signed, before adding it
@@ -1618,6 +1630,19 @@ journeys:
             evidence: ["evidence/2026-12-09/j6-find-community-apps/j6-mac-05-repo-added.png", "evidence/2026-12-09/j6-find-community-apps/j6-mac-09-install-dialog.png"]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/623", checks: ["understandable"]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "Adding a repository shows no owner or signer and asks for no confirmation; the card has only its name, URL and own description."
+              works: "On a fresh Windows a repository on a Let's Encrypt host can't be read (curl error 60); it added only with the roots fetched first."
+              understandable: "Who signed an app shows only later, in each install dialog (signer name and key)."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). Add took the URL at once; the card shows the repository's name, URL and description. The install dialog of one of its apps names the signer and key and offers Trust & install anyway. Scenario j6.trust-repo@1 (draft)."
+            evidence: [evidence/2026-12-09/j6-find-community-apps/j6-win-w-03-repo-card.png, evidence/2026-12-09/j6-find-community-apps/j6-win-w-05-install-gate-signer.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [works]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
       - id: add-install
         os:
           windows:

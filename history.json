@@ -2700,6 +2700,13 @@
    "version": "0.4.1"
   }
  ],
+ "j6-find-community-apps/find-directory/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j6-find-community-apps/remove-repo": [
   {
    "date": "2026-12-07",
@@ -2770,6 +2777,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j6-find-community-apps/trust-repo/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],

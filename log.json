@@ -225,6 +225,10 @@
    },
    {
     "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   },
+   {
+    "journey": "j6-find-community-apps",
     "step": "add-install"
    },
    {
@@ -6019,6 +6023,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j6-find-community-apps-find-directory-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come across a community directory or starter pack (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on leads-on. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#find-directory",
+    "label": "Come across a community directory or starter pack"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j6-find-community-apps-remove-repo-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -6117,6 +6144,29 @@
   "kind": "status",
   "title": "See who runs it and what is signed, before adding it (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#trust-repo",
+    "label": "See who runs it and what is signed, before adding it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-trust-repo-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See who runs it and what is signed, before adding it (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on findable, understandable.",
   "scope": [
    {
     "journey": "j6-find-community-apps",
@@ -9324,6 +9374,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j6-find-community-apps-find-directory-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Come across a community directory or starter pack (Windows)",
+  "body": "Edge on Windows 11, 2026-12-09: the community directory (apps.alisher.xyz) showed 4 Basecamp modules, How to install with the repository URL and a Copy button, and cards with 'needs' but no systems.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#find-directory",
+    "label": "Come across a community directory or starter pack"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-win-w-01-community-directory.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-win-w-02-how-to-install.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j6-find-community-apps-trust-repo-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -9345,6 +9421,32 @@
   "media": [
    "evidence/2026-12-09/j6-find-community-apps/j6-mac-05-repo-added.png",
    "evidence/2026-12-09/j6-find-community-apps/j6-mac-09-install-dialog.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j6-find-community-apps-trust-repo-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See who runs it and what is signed, before adding it (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#trust-repo",
+    "label": "See who runs it and what is signed, before adding it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-win-w-03-repo-card.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-win-w-05-install-gate-signer.png"
   ],
   "source": "yaml",
   "public_ok": true
