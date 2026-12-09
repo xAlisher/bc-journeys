@@ -1,0 +1,1950 @@
+{
+ "generatedAt": "2026-12-09T06:37:02Z",
+ "summary": [
+  {
+   "platform": "linux-amd64",
+   "os": "Linux",
+   "arch": "x86_64",
+   "apps": 25,
+   "available": 25,
+   "needs_dependency": 0,
+   "no_build": 0
+  },
+  {
+   "platform": "linux-arm64",
+   "os": "Linux",
+   "arch": "ARM",
+   "apps": 25,
+   "available": 25,
+   "needs_dependency": 0,
+   "no_build": 0
+  },
+  {
+   "platform": "darwin-arm64",
+   "os": "macOS",
+   "arch": "Apple silicon",
+   "apps": 25,
+   "available": 25,
+   "needs_dependency": 0,
+   "no_build": 0
+  },
+  {
+   "platform": "windows-x86_64",
+   "os": "Windows",
+   "arch": "x86_64",
+   "apps": 25,
+   "available": 17,
+   "needs_dependency": 2,
+   "no_build": 6
+  }
+ ],
+ "packages": [
+  {
+   "name": "accounts_ui",
+   "display": "Accounts",
+   "type": "ui_qml",
+   "version": "0.4.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoind_ui",
+   "display": "Bitcoin Node",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoin_wallet_ui",
+   "display": "Bitcoin Wallet",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "blockchain_ui",
+   "display": "Blockchain",
+   "type": "ui_qml",
+   "version": "0.4.2",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": [
+    "j4-mine-bridge",
+    "j3-sequence-lez"
+   ]
+  },
+  {
+   "name": "chat_ui",
+   "display": "Chat",
+   "type": "ui_qml",
+   "version": "0.4.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "delivery_module",
+      "rln_lez_module",
+      "membership_allocation_client_module"
+     ]
+    }
+   },
+   "journeys": [
+    "j1-first-chat"
+   ]
+  },
+  {
+   "name": "delivery_demo",
+   "display": "Delivery Demo",
+   "type": "ui_qml",
+   "version": "0.4.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "delivery_module",
+      "rln_lez_module",
+      "membership_allocation_client_module"
+     ]
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "eth_rpc_ui",
+   "display": "Ethereum RPC",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "eth_wallet_ui",
+   "display": "Ethereum Wallet",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "keycard_ui",
+   "display": "Keycard",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "evm_keystore_ui",
+   "display": "Keystore",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "lez_explorer_ui",
+   "display": "LEZ Explorer",
+   "type": "ui_qml",
+   "version": "1.4.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": [
+    "j4-mine-bridge"
+   ]
+  },
+  {
+   "name": "lez_wallet_ui",
+   "display": "LEZ Wallet",
+   "type": "ui_qml",
+   "version": "1.4.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": [
+    "j4-mine-bridge",
+    "j3-sequence-lez"
+   ]
+  },
+  {
+   "name": "amm_ui",
+   "display": "Logos DEX App",
+   "type": "ui_qml",
+   "version": "0.3.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "openmetrics_ui",
+   "display": "Metrics",
+   "type": "ui_qml",
+   "version": "0.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monerod_ui",
+   "display": "Monero Node",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monero_wallet_ui",
+   "display": "Monero Wallet",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "evm_signer_ui",
+   "display": "Signer",
+   "type": "ui_qml",
+   "version": "0.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "storage_ui",
+   "display": "Storage",
+   "type": "ui_qml",
+   "version": "3.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": [
+    "j2-store-share"
+   ]
+  },
+  {
+   "name": "token_ui",
+   "display": "Token",
+   "type": "ui_qml",
+   "version": "0.1.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "token_list_ui",
+   "display": "Token Lists",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "tor_ui",
+   "display": "Tor",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "uniswap_ui",
+   "display": "Uniswap",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "verified_proxy_ui",
+   "display": "Verified Proxy",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zcash_wallet_ui",
+   "display": "Zcash Wallet",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zebrad_ui",
+   "display": "Zcash Zebra Node",
+   "type": "ui_qml",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "amm_module",
+   "display": "Logos DEX Core",
+   "type": "core",
+   "version": "0.3.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "beacon_api_module",
+   "display": "beacon_api_module",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoin_node_module",
+   "display": "Bitcoin Sources",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoin_wallet_backend",
+   "display": "Bitcoin Wallet Backend",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoin_wallet_cli",
+   "display": "Bitcoin Wallet CLI",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoin_wallet_core_module",
+   "display": "Bitcoin Wallet Core",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "bitcoind_module",
+   "display": "Bitcoin Node (local)",
+   "type": "core",
+   "version": "0.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "blockchain_module",
+   "display": "Blockchain Module",
+   "type": "core",
+   "version": "0.4.2",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "chat_module",
+   "display": "Chat Module",
+   "type": "core",
+   "version": "0.4.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "delivery_module",
+      "rln_lez_module",
+      "membership_allocation_client_module"
+     ]
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "delivery_module",
+   "display": "Delivery Module",
+   "type": "core",
+   "version": "0.4.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "eth_rpc_module",
+   "display": "eth_rpc_module",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "eth_wallet_backend",
+   "display": "Ethereum Wallet Backend",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "evm_assets_module",
+   "display": "EVM Assets",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "evm_keystore_cli",
+   "display": "evm_keystore_cli",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "evm_signer_cli",
+   "display": "evm_signer_cli",
+   "type": "core",
+   "version": "0.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "fee_module",
+   "display": "EVM Fee Estimator",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "keycard_module",
+   "display": "keycard_module",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "keycard_shell_module",
+   "display": "keycard_shell_module",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "keystore_module",
+   "display": "keystore_module",
+   "type": "core",
+   "version": "0.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "lez_core",
+   "display": "LEZ Core Module",
+   "type": "core",
+   "version": "0.8.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "lez_indexer_module",
+   "display": "lez_indexer_module",
+   "type": "core",
+   "version": "1.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "liblogos_lez_rln_module",
+   "display": "LEZ RLN Module",
+   "type": "core",
+   "version": "5.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "liblogos_rln_module",
+   "display": "RLN Module",
+   "type": "core",
+   "version": "0.12.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "liblogos_lez_rln_module"
+     ]
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "libp2p_module",
+   "display": "libp2p Networking",
+   "type": "core",
+   "version": "1.1.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "logos_execution_zone",
+   "display": "logos_execution_zone",
+   "type": "core",
+   "version": "1.0.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "none",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "membership_allocation_client_module",
+   "display": "membership_allocation_client_module",
+   "type": "core",
+   "version": "0.3.3",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "membership_allocation_module",
+   "display": "membership_allocation_module",
+   "type": "core",
+   "version": "0.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "libp2p_module",
+      "rln_lez_module"
+     ]
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monero_node_module",
+   "display": "Monero Node RPC",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monero_wallet_backend",
+   "display": "Monero Wallet Backend",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monero_wallet_cli",
+   "display": "monero_wallet_cli",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monero_wallet_core_module",
+   "display": "Monero Wallet Core",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "monerod_module",
+   "display": "Monero Node (local)",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "openmetrics",
+   "display": "openmetrics",
+   "type": "core",
+   "version": "0.1.2",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "oracle_module",
+   "display": "oracle_module",
+   "type": "core",
+   "version": "0.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "rln_lez_module",
+   "display": "RLN LEZ Module",
+   "type": "core",
+   "version": "6.3.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "rln_module",
+   "display": "RLN Module",
+   "type": "core",
+   "version": "0.20.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "rln_lez_module",
+      "membership_allocation_client_module"
+     ]
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "signer_manager_module",
+   "display": "signer_manager_module",
+   "type": "core",
+   "version": "0.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "storage_module",
+   "display": "Storage Module",
+   "type": "core",
+   "version": "3.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "token_list_module",
+   "display": "token_list_module",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "token_module",
+   "display": "token_module",
+   "type": "core",
+   "version": "0.1.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "tor_module",
+   "display": "Tor",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "tx_sender_module",
+   "display": "EVM Transaction Sender",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "uniswap_backend",
+   "display": "Uniswap Backend",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "uniswap_module",
+   "display": "uniswap_module",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "verified_proxy_module",
+   "display": "Verified Proxy Module",
+   "type": "core",
+   "version": "0.2.1",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zcash_node_module",
+   "display": "Zcash Node Servers",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zcash_wallet_backend",
+   "display": "Zcash Wallet Backend",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zcash_wallet_cli",
+   "display": "Zcash Wallet CLI",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zcash_wallet_core_module",
+   "display": "Zcash Wallet Core",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "zebrad_module",
+   "display": "Zcash Zebra Node (local)",
+   "type": "core",
+   "version": "0.2.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  }
+ ]
+}

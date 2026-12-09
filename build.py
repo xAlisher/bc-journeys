@@ -515,7 +515,7 @@ def render_index(cfg, cache, built):
         cc_html = "<h2>Across journeys</h2><ul class='asks'>" + "".join(
             f'<li><a href="{e(c["url"])}">{e(short(c["url"]))}</a> {e(c["label"])}{state_chip(c["url"], cache)}</li>'
             for c in cc) + "</ul>"
-    body = f"""<h1>Basecamp journeys</h1>{INTRO}<h2>Journeys</h2>{rows}{cc_html}
+    body = f"""<h1>Basecamp journeys</h1>{INTRO}<p class="small"><a href="platforms.html">Which official apps run on Linux, macOS and Windows</a></p><h2>Journeys</h2>{rows}{cc_html}
 <h2>How to read it</h2>{LEGEND}
 <h2>How this relates to journeys.logos.co</h2>
 <p><a href="https://journeys.logos.co">journeys.logos.co</a> tracks whether R&amp;D shipped and documented a
