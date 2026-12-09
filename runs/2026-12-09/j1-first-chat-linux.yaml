@@ -1,0 +1,205 @@
+# Run record: j1 Chat with someone on Linux, 2026-12-09 (Basecamp 0.4.1).
+run: "2026-12-09-j1-first-chat-linux"
+journey: "j1-first-chat"
+backfilled: false
+scenario: "j1@1 (draft)"
+started: "2026-12-09T15:58+01:00"
+tester: {kind: "agent", id: "wave 1 lane A", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profiles, each Basecamp with its own HOME and user folder (alice, bob); the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda; Settings shows it as dirty)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Same version and bundled modules."
+  note: "Two isolated instances (Alice, Bob), each with its own HOME and profile. Bob's free membership failed (sequencer refusal) and came after the second restart."
+  versions_alice: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 15:58:35"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      openmetrics: {version: "0.1.2", type: "core", root_hash: "15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb", source: "logos:logos.test:zDvZRwzkzmwyvg9hMwccA8vHtd9h9FPLex6EJcqAhRBfZ1bmb431"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+    apps:
+      chat_ui: {version: "0.4.0", type: "ui_qml", name: "Chat", root_hash: "e63d6cf0acd52b303483e86cfb681dcff826a958ff50898bac1dee597186edc2", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx"}
+      openmetrics_ui: {version: "0.1.0", type: "ui_qml", name: "Metrics", root_hash: "b10f34321678de73a38dbd421f7b5cc04acc0aa7aa26bd31603ee4814ab28cdf", source: "logos:logos.test:zDvZRwzmCdtAFSFyVZYycubANWm4FiLg8xoMoZQciGMFrxNhmJg3"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "7098be964477f49e5a9e41b5dbc8a2d64371b118f600cf18362abe998d793e10"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "7934b247181c36a8b16fecab751a1cebacef0796403a68f73bc27b936915dfb6"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "5c1ef26a08cfe6409eb6b3848414b382596d8a745bc111a07b448ef14312182b"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "e3d42d2941bc937d4c2924ae6e92f9689f9f00d44dbf80e313427f93ade381f4"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 15:59:12"  # time of the last timestamped log line before it
+  versions_bob: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 16:11:35"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_155950.log", version: "0.4.1", started: "2026-12-09 15:59:50"}
+        - {log: "logs/basecamp_20261209_160512.log", version: "0.4.1", started: "2026-12-09 16:05:12"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 16:11:35"}
+    modules:
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+    apps:
+      chat_ui: {version: "0.4.0", type: "ui_qml", name: "Chat", root_hash: "e63d6cf0acd52b303483e86cfb681dcff826a958ff50898bac1dee597186edc2", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "7098be964477f49e5a9e41b5dbc8a2d64371b118f600cf18362abe998d793e10"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "7934b247181c36a8b16fecab751a1cebacef0796403a68f73bc27b936915dfb6"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "5c1ef26a08cfe6409eb6b3848414b382596d8a745bc111a07b448ef14312182b"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "e3d42d2941bc937d4c2924ae6e92f9689f9f00d44dbf80e313427f93ade381f4"}
+    catalog: "not recorded"
+steps:
+  orientation:
+    scenario: "j1.orientation@1"
+    checked: "2026-12-09T15:59+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png, evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png]
+  rln-fail-notice:
+    scenario: "j1.rln-fail-notice@1"
+    checked: "2026-12-09T16:04+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: friction, actual: "Basecamp shows nothing: the state is only in the node's log ('falling back to a funded registration')."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Messages just don't send, and Chat keeps showing 'Online' the whole time."}
+      documented: {value: friction, actual: "The docs don't describe this failure or how to tell it apart from a slow allocation."}
+      leads-on: {value: friction, actual: "An app can read the state from rln_module only as free text, so it can't say whether waiting, restarting or paying helps."}
+    evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png]
+    asks: [{url: "https://github.com/logos-co/logos-rln-module/issues/7", checks: [understandable, leads-on]}]
+  rln-fail-retry:
+    scenario: "j1.rln-fail-retry@1"
+    checked: "2026-12-09T16:14+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [2a, 3a]
+    task: {result: blocked}
+    waits: {allocator: "16:04 failure, 16:06 second failure, granted 16:13:57"}
+    checks:
+      findable: {value: friction, actual: "The node stops asking the allocator by itself, and trying again means a restart that nothing suggests."}
+      installs: {value: pass}
+      works: {value: block, actual: "A timeout or a sequencer rejection is taken as final; on macOS a retry never recovered, on Linux two restarts did."}
+      understandable: {value: friction, actual: "A retry is answered 'credential already used': the request that timed out had used the one free membership."}
+      documented: {value: unchecked}
+      leads-on: {value: block, actual: "A retry may not recover the membership, and a restart drops the person's groups until someone re-adds them."}
+    evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png, evidence/2026-12-09/j1-first-chat/j1-lin-b18-group-read-only-after-restart.png]
+    asks: [{url: "https://github.com/logos-co/logos-rln-module/issues/7", checks: [works, leads-on]}, {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", checks: [works, leads-on]}, {url: "https://github.com/logos-co/logos-rln-module/issues/9", checks: [works, leads-on]}]
+  grp-create:
+    scenario: "j1.grp-create@1"
+    checked: "2026-12-09T16:02+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a11-new-group-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a13-group-created.png]
+  grp-invite:
+    scenario: "j1.grp-invite@1"
+    checked: "2026-12-09T16:09+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    waits: {join: "about 2 min (16:07:31 to 16:09:32)"}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The guide names the button 'Add 2 members'; in 0.4.1 it reads 'Add'."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a14-adding-members-explainer.png, evidence/2026-12-09/j1-first-chat/j1-lin-a15-add-members-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a17-waiting-to-join.png, evidence/2026-12-09/j1-first-chat/j1-lin-a20-roster-two-members.png, evidence/2026-12-09/j1-first-chat/j1-lin-b14-bob-joined-group.png]
+  grp-send:
+    scenario: "j1.grp-send@1"
+    checked: "2026-12-09T16:17+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: blocked}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: friction, actual: "A member without a messaging membership yet can post, but delivery drops it and nothing re-sends it."}
+      understandable: {value: block, actual: "The dropped message shows a tick like a sent one; sent messages never get a second tick."}
+      documented: {value: friction, actual: "The group guide still lists an RLN registration as a prerequisite, which the allocator now does by itself."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a22-alice-group-message-sent.png, evidence/2026-12-09/j1-first-chat/j1-lin-b15-bob-receives-group-message.png, evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png, evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png, evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png]
+    asks: [{url: "https://github.com/logos-co/logos-chat-module/issues/124", checks: [works, understandable]}]
+  mix-start:
+    scenario: "j1.mix-start@1"
+    checked: "2026-12-09T16:02+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [1a, 2a]
+    task: {result: blocked}
+    waits: {build: "12 s to the failure"}
+    checks:
+      findable: {value: friction, actual: "Basecamp's Chat has no mix option; the only way is a docs page that builds a separate Chat from source."}
+      installs: {value: block, actual: "The documented nix run fails: the logos-chat commit the branch pins (6b4d83a) no longer exists upstream."}
+      works: {value: unchecked}
+      understandable: {value: unchecked}
+      documented: {value: friction, actual: "The page is written for Testnet v0.2.1 and doesn't mention Basecamp or the v0.4 testnet."}
+      leads-on: {value: block, actual: "With the build failing, no step after this one can be reached."}
+    asks: [{url: "https://github.com/logos-co/logos-delivery-module/issues/183", checks: [findable, leads-on]}, {url: "https://github.com/logos-co/logos-docs/issues/660", checks: [documented]}]
+  mix-pool:
+    status: not_run
+    note: "The mix Chat build fails at mix-start."
+  mix-send:
+    status: not_run
+    note: "The mix Chat build fails at mix-start."
+  rln-fail-register:
+    status: not_run
+    note: "Bob's membership came after a restart, so funding was not needed; the fund request was cancelled."

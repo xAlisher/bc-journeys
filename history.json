@@ -375,6 +375,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/grp-invite": [
@@ -382,6 +387,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/grp-send": [
@@ -389,6 +399,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/keep-talking": [
@@ -417,6 +432,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/orientation": [
@@ -424,6 +444,11 @@
    "date": "2026-12-01",
    "status": "yellow",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/rln-fail-fund": [

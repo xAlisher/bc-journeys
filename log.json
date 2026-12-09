@@ -948,6 +948,121 @@
   "public_ok": true
  },
  {
+  "id": "status-j1-first-chat-grp-create-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a group and give it a name: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-create",
+    "label": "Create a group and give it a name"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-invite-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Invite members by their address: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-invite",
+    "label": "Invite members by their address"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-send-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Send a message the whole group gets: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on works, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-send",
+    "label": "Send a message the whole group gets"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-mix-start-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Start the Chat app built for the mix network: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, leads-on. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#mix-start",
+    "label": "Start the Chat app built for the mix network"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-orientation-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch, know what to do next: Friction → Partly checked",
+  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "First launch, know what to do next"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-upgrade-data-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -2373,6 +2488,167 @@
   "public_ok": true
  },
  {
+  "id": "check-j1-first-chat-orientation-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: First launch, know what to do next",
+  "body": "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "First launch, know what to do next"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-rln-fail-notice-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See that the free membership failed",
+  "body": "Basecamp itself shows nothing: messages just don't send, and Chat keeps showing 'Online' the whole time (12-08, and again 12-09 on a fresh profile, where the allocator's registration was refused by the sequencer).",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-notice",
+    "label": "See that the free membership failed"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-rln-fail-retry-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Try the free membership again",
+  "body": "Linux, 12-09 (fresh profile): the allocator's registration was refused by the LEZ sequencer ('the transaction was not accepted') and rln_module fell back to a funded registration.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-retry",
+    "label": "Try the free membership again"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-b18-group-read-only-after-restart.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-create-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a group and give it a name",
+  "body": "New chat › Group opens a dialog with Group name and Description, and says they can't be changed later; the group appears at once.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-create",
+    "label": "Create a group and give it a name"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a11-new-group-dialog.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a13-group-created.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-invite-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Invite members by their address",
+  "body": "Add members first shows an 'Adding members' explainer: it takes about 2 min and adding more fails until then.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-invite",
+    "label": "Invite members by their address"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a14-adding-members-explainer.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a15-add-members-dialog.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a17-waiting-to-join.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a20-roster-two-members.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-b14-bob-joined-group.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-send-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send a message the whole group gets",
+  "body": "A message from the member with a membership arrived in under 10 s.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-send",
+    "label": "Send a message the whole group gets"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a22-alice-group-message-sent.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-b15-bob-receives-group-message.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png",
+   "evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j4-mine-bridge-run-node-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -3308,6 +3584,10 @@
   "scope": [
    {
     "journey": "j1-first-chat",
+    "step": "grp-send"
+   },
+   {
+    "journey": "j1-first-chat",
     "step": "first-message"
    }
   ],
@@ -3967,7 +4247,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 48, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Open a link to Basecamp; Build for Basecamp; Build your first app.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 53, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Open a link to Basecamp; Build for Basecamp; Build your first app.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4011,6 +4291,10 @@
    },
    {
     "journey": "j1-first-chat",
+    "step": "orientation"
+   },
+   {
+    "journey": "j1-first-chat",
     "step": "rln-membership"
    },
    {
@@ -4031,7 +4315,23 @@
    },
    {
     "journey": "j1-first-chat",
+    "step": "grp-create"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   },
+   {
+    "journey": "j1-first-chat",
     "step": "first-message"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
    },
    {
     "journey": "j4-mine-bridge",
@@ -5387,7 +5687,7 @@
   "time": "00:16",
   "kind": "release",
   "title": "Basecamp 0.4.0 released",
-  "body": "Basecamp 0.4.0 released. Steps checked on it since: 19, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
+  "body": "Basecamp 0.4.0 released. Steps checked on it since: 18, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5412,10 +5712,6 @@
    {
     "journey": "j0-install-basecamp",
     "step": "app-menu"
-   },
-   {
-    "journey": "j1-first-chat",
-    "step": "orientation"
    },
    {
     "journey": "j1-first-chat",
@@ -5666,7 +5962,7 @@
   "time": null,
   "kind": "status",
   "title": "First launch, know what to do next: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction. Friction on understandable, leads-on.",
+  "body": "Status changed from Not checked to Friction.",
   "scope": [
    {
     "journey": "j1-first-chat",

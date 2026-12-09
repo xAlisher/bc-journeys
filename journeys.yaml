@@ -621,13 +621,11 @@ journeys:
         stage: orientation
         name: First launch, know what to do next
         components: [basecamp]
-        version: "0.4.0"
-        checked: 2026-12-01
-        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
-        reasons:
-          understandable: "After first launch nothing says what to do next."
-          leads-on: "After first launch there is no path or guide to a next step."
-        notes: "After first launch there is no path or guide to what to do next."
+        version: "0.4.1"
+        checked: "2026-12-09T15:59+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages. Discover Applications lists Chat on the first screen. On 0.4.0 (12-01) nothing said what to do next. Scenario j1.orientation@1 (draft)."
+        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png, evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png]
         asks:
       - id: rln-membership
         stage: network
@@ -649,31 +647,33 @@ journeys:
         name: See that the free membership failed
         components: [rln, basecamp]
         version: "0.4.1"
-        checked: 2026-12-07
+        checked: "2026-12-09T16:04+01:00"
         checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
         reasons:
           findable: "Basecamp shows nothing: the state is only in the node's log ('falling back to a funded registration')."
           understandable: "Messages just don't send, and Chat keeps showing 'Online' the whole time."
           documented: "The docs don't describe this failure or how to tell it apart from a slow allocation."
           leads-on: "An app can read the state from rln_module only as free text, so it can't say whether waiting, restarting or paying helps."
-        notes: "Basecamp itself shows nothing: messages just don't send, and Chat keeps showing 'Online' the whole time (12-08). The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
+        notes: "Basecamp itself shows nothing: messages just don't send, and Chat keeps showing 'Online' the whole time (12-08, and again 12-09 on a fresh profile, where the allocator's registration was refused by the sequencer). The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
+        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png]
         asks:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)", checks: [understandable, leads-on]}
       - id: rln-fail-retry
         branch: "If the free membership fails"
-        checked_on: [macos]    # the notes: run on a macOS Basecamp
+        checked_on: [linux, macos]    # macOS 12-07, Linux 12-09; the checks are the worse of the two
         stage: network
         name: Try the free membership again
         components: [rln]
         version: "0.4.1"
-        checked: 2026-12-07
+        checked: "2026-12-09T16:14+01:00"
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: block}
         reasons:
-          findable: "The node stops asking the allocator by itself, and trying again meant a restart."
-          works: "A timeout or a sequencer rejection is taken as a final refusal, and a retry can't recover the membership."
+          findable: "The node stops asking the allocator by itself, and trying again means a restart that nothing suggests."
+          works: "A timeout or a sequencer rejection is taken as final; on macOS a retry never recovered, on Linux two restarts did."
           understandable: "A retry is answered 'credential already used': the request that timed out had used the one free membership."
-          leads-on: "A retry can't recover the free membership, which leaves funding the payer account (next step)."
-        notes: "On a macOS Basecamp the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership. A retry can't recover it. Another cause on 12-08: the allocator's own registration was rejected by the LEZ sequencer (2 s after it registered another node) and rln_module took that as final too; this time a restart did get the membership, 4.5 min later."
+          leads-on: "A retry may not recover the membership, and a restart drops the person's groups until someone re-adds them."
+        notes: "Linux, 12-09 (fresh profile): the allocator's registration was refused by the LEZ sequencer ('the transaction was not accepted') and rln_module fell back to a funded registration. The first restart failed the same way 2 min later; the second restart got the membership (about 10 min after the first failure). That restart moved the person's group chat to Previous sessions, read-only, until a member added them again. macOS, 12-07: the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership, and a retry can't recover it. Scenario j1.rln-fail-retry@1 (draft)."
+        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png, evidence/2026-12-09/j1-first-chat/j1-lin-b18-group-read-only-after-restart.png]
         asks:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential", checks: [works, leads-on]}
           - {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", label: "Allocator: a sequencer rejection is answered as a final refusal", checks: [works, leads-on]}
@@ -729,24 +729,41 @@ journeys:
         name: Create a group and give it a name
         components: [chat]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-3-create-the-group"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:02+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        notes: "New chat › Group opens a dialog with Group name and Description, and says they can't be changed later; the group appears at once. Created before the membership arrived, its first sync messages failed to send, which Chat didn't show; the invite step below still worked once the membership came. Scenario j1.grp-create@1 (draft)."
+        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a11-new-group-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a13-group-created.png]
       - id: grp-invite
         branch: "Chat in a group"
         stage: first-app
         name: Invite members by their address
         components: [chat]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:09+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        reasons:
+          documented: "The guide names the button 'Add 2 members'; in 0.4.1 it reads 'Add'."
+        notes: "Add members first shows an 'Adding members' explainer: it takes about 2 min and adding more fails until then. The dialog says to paste each address and press Return; the roster shows the invitee as 'Waiting to join'. Invited at 16:07:31, the second instance got the welcome at 16:09:32 (2 min, as the guide says) and the roster showed 2. A re-add after a restart took the same 2 min. Scenario j1.grp-invite@1 (draft)."
+        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a14-adding-members-explainer.png, evidence/2026-12-09/j1-first-chat/j1-lin-a15-add-members-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a17-waiting-to-join.png, evidence/2026-12-09/j1-first-chat/j1-lin-a20-roster-two-members.png, evidence/2026-12-09/j1-first-chat/j1-lin-b14-bob-joined-group.png]
       - id: grp-send
         branch: "Chat in a group"
         stage: first-app
         name: Send a message the whole group gets
         components: [chat, delivery, rln]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:17+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: friction, leads-on: pass}
+        reasons:
+          works: "A member without a messaging membership yet can post, but delivery drops it and nothing re-sends it."
+          understandable: "The dropped message shows a tick like a sent one; sent messages never get a second tick."
+          documented: "The group guide still lists an RLN registration as a prerequisite, which the allocator now does by itself."
+        notes: "A message from the member with a membership arrived in under 10 s. The other member, still without one, replied: the bubble showed a tick, the log showed the send was not propagated, and the group never got it. After that member's membership arrived (and a re-add, see Try the free membership again) a new reply arrived in about 20 s. Scenario j1.grp-send@1 (draft)."
+        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a22-alice-group-message-sent.png, evidence/2026-12-09/j1-first-chat/j1-lin-b15-bob-receives-group-message.png, evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png, evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png, evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; nothing re-sends it", checks: [works, understandable]}
       - id: first-message
         stage: first-app
         name: Send a first chat message
@@ -772,8 +789,18 @@ journeys:
         name: Start the Chat app built for the mix network
         components: [chat, delivery]
         docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:02+01:00"
+        checks: {findable: friction, installs: block, works: unchecked, understandable: unchecked, documented: friction, leads-on: block}
+        reasons:
+          findable: "Basecamp's Chat has no mix option; the only way is a docs page that builds a separate Chat from source."
+          installs: "The documented nix run fails: the logos-chat commit the branch pins (6b4d83a) no longer exists upstream."
+          documented: "The page is written for Testnet v0.2.1 and doesn't mention Basecamp or the v0.4 testnet."
+          leads-on: "With the build failing, no step after this one can be reached."
+        notes: "The docs page builds logos-co/logos-chat-ui at branch feat/logos-testnetv02-mix (f3c6719) with nix run. The build stops at 'upload-pack: not our ref 6b4d83a4…' from logos-messaging/logos-chat, and GitHub has no such commit. Meanwhile the shipped Delivery module already keeps a mix pool (the Metrics app showed 'Mix pool 11'), but Chat doesn't use it. Scenario j1.mix-start@1 (draft)."
+        asks:
+          - {url: "https://github.com/logos-co/logos-delivery-module/issues/183", label: "delivery_module: include Mix, so apps get it without a separate build", checks: [findable, leads-on]}
+          - {url: "https://github.com/logos-co/logos-docs/issues/660", label: "Docs journey: a combined Mix + Delivery node on the v0.4 testnet", checks: [documented]}
       - id: mix-pool
         branch: "Hide who's sending"
         stage: first-app
@@ -782,6 +809,7 @@ journeys:
         docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not reached on 12-09 (Linux, 0.4.1): the mix Chat build fails at the previous step."
       - id: mix-send
         branch: "Hide who's sending"
         stage: first-app
@@ -790,6 +818,7 @@ journeys:
         docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-a-second-instance-and-exchange-messages"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not reached on 12-09 (Linux, 0.4.1): the mix Chat build fails at Start the Chat app built for the mix network."
       - id: keep-talking
         stage: first-app
         name: Keep a conversation going after a restart
