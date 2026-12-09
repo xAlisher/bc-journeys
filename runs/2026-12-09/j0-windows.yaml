@@ -1,0 +1,291 @@
+# Backfilled run record: j0 Install Basecamp on Windows, 2026-12-09 (0.4.1; upgrade branch from 0.4.0).
+# Written after the run from journeys.yaml as it stood after it, before scenarios existed.
+# Anything the run didn't record is "not recorded".
+run: "2026-12-09-j0-windows"
+journey: "j0-install-basecamp"
+backfilled: true
+scenario: "none (ad-hoc run before scenarios existed)"
+started: "not recorded"   # every step was checked on 2026-12-09; times weren't kept
+tester: {kind: "agent", id: "not recorded", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro"
+  arch: "x86_64"
+  machine: "a virtual machine, a new local user, en-GB"
+  display: "1280x800 (the screenshots' size)"
+  start_method: "the installer's finish page (first-launch); Start and the desktop shortcut (app-menu)"
+  install_type: "Install (recommended); Portable wasn't tried"
+  browser: "Edge"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe", sha256: "42205b73491a9d084cc5ef2f471ea574707ea5e86369ae4cefb950bbbef4ebf9", sha256_source: "the release's SHA256SUMS.txt, which Get-FileHash matched (verify-file)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360", commit_source: "Settings, Dashboard (evidence j0-win-49)"}
+  previous: {version: "0.4.0", file: "logos-basecamp-0.4.0-x86_64-setup.exe", sha256: "not recorded"}
+  modules: "not recorded"   # Settings, Module Inspector listed the six bundled core modules as Loaded (Capabilities, Intents, Module State, Package Downloader, Package Manager, Storage Module), without versions
+  apps: {}   # none: the catalog doesn't load on Windows (logos-package-downloader#61)
+  catalog: {index: "logos-repo.json on raw.githubusercontent.com (logos-co/logos-modules-release)", fetched: "failed: curl error 60, in 0.4.0 and 0.4.1", sha256: "not recorded"}
+  website: {url: "https://logos.co/basecamp", fetched: "2026-12-09, time not recorded"}
+steps:
+  find-download:
+    name: "Find the download on logos.co"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "Every Install button on the home page goes to /basecamp first, so it takes two clicks to reach the download."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The install guide sends people to the GitHub release page, not to logos.co/basecamp where the button is."}
+      leads-on: {value: pass}
+    notes: "Edge on Windows 11, 2026-12-09: logos.co shows no cookie banner. As on Linux, every Install Basecamp button on the home page goes to /basecamp (Basecamp v0.4.1), so it takes two clicks to a download. There, on Windows, the Install Basecamp button points straight at logos-basecamp-0.4.1-x86_64-setup.exe on the GitHub release, and Edge downloads it with no account, sign-in or extra tool. The page lists macOS, Linux and Windows under the button, and further down, under Download Basecamp, says Windows is available and that some Logos apps are not yet compiled for Windows. The install guide (marked accurate for Testnet v0.4.0) doesn't point at logos.co/basecamp: its first step is to go to the latest release page on GitHub and pick the file ending in -x86_64-setup.exe, so the site and the guide describe two routes to the same file, as on Linux."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-02-basecamp-page-install-link.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-07-get-started-checksums-guide.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png"
+      - "https://docs.logos.co/basecamp/install-logos-basecamp"
+    asks: []
+  download-file:
+    name: "Download the right file"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Edge holds the file as not commonly downloaded; keeping it takes three clicks past Publisher: Unknown, with Delete as the main button."}
+      documented: {value: friction, actual: "Neither the site nor the guide mentions Edge's download warning, and the guide's example is still the 0.4.0 installer."}
+      leads-on: {value: friction, actual: "After the download the page stays where it was and says nothing about what to do next."}
+    notes: "On 2026-12-09 the Install button downloaded logos-basecamp-0.4.1-x86_64-setup.exe (64.2 MB) in Edge, which holds it at once: the file 'isn't commonly downloaded. Make sure you trust it before you open it.' Keeping it takes three clicks a person has to find: the ... menu on the download, Keep, then a dialog saying Microsoft Defender SmartScreen couldn't verify the file, Publisher: Unknown, with Delete as the main button and Keep anyway behind its arrow. 0.4.0 gets the same. Neither the site nor the install guide mentions this warning; the guide covers only the one when you run the installer, and its example file is still logos-basecamp-0.4.0-x86_64-setup.exe. After the download the page stays where it was and says nothing about what to do next."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-03-edge-not-commonly-downloaded.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-05-edge-publisher-unknown.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate", checks: [understandable]}
+      - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+  verify-file:
+    name: "Verify the download"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "The checksum is only on the GitHub release, under Assets below the release notes, not next to the download on logos.co."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Get-FileHash prints 64 capitals to compare by eye with a lower-case line; the guide doesn't say how to open PowerShell there."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "On 2026-12-09 the 0.4.1 installer matched SHA256SUMS.txt with the guide's command, Get-FileHash .\\logos-basecamp-*-x86_64-setup.exe, in PowerShell; the value is also the one in the release's own SHA256SUMS.txt. Nothing has to be installed for it: Get-FileHash is part of Windows PowerShell 5.1, which comes with Windows. Getting there: the guide (Guides, Install Logos Basecamp, near the bottom of logos.co/basecamp) says to download SHA256SUMS.txt from the latest release page, where it sits under Assets below the release notes; Edge saves it without a warning. The guide doesn't say how to open PowerShell in the Downloads folder (on Windows 11: right-click in the folder, Open in Terminal), and File Explorer hides the .exe and .txt endings the command names. Get-FileHash prints the hash in capitals and the file has it in lower case, so the person compares 64 characters by eye; the guide does say to ignore letter case. GitHub's release page also shows each file's sha256, cut short, next to it. The site's Checksums and signatures link opens a release with no signatures. The guide's next step is installing: step 3 has a Windows bullet, run the downloaded setup.exe, after the macOS and Linux ones."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-09-guide-verify-step.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-13-powershell-hash-match.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-44-powershell-get-filehash-built-in.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-45-guide-next-step-run-setup.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures", checks: [understandable]}
+  install-app:
+    name: "Install it: executable, in a stable place"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "On 2026-12-09 (Windows 11 Pro, a new local user) the 0.4.1 installer opened about 25 s after a double-click on it in Downloads. The SmartScreen screen the guide warns about, 'Windows protected your PC', didn't appear in two runs, both after Edge's Keep anyway (0.4.0 the same). Four screens with stock installer artwork: Welcome; Installation type, with Install (recommended) selected (current user only, no administrator prompt, a Start Menu entry and an uninstaller) or Portable (extract only), and Create a desktop shortcut ticked; Choose Install Location (Programs, Logos Basecamp in the user's AppData, 678.7 MB); then about 50 s of copying and a finish page with Run Logos Basecamp ticked. No licence screen, no administrator prompt. It matches the install guide."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-15-installer-type.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-17-installer-finish.png"
+    asks: []
+  first-launch:
+    name: "First launch, without a terminal that has to stay open"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: friction, actual: "The first start shows no window for 1 to 4 minutes, then opens behind other windows."}
+      understandable: {value: friction, actual: "Nothing shows while it starts, Firewall asks about logos_host (Publisher: Unknown) unexplained, and the sidebar says Portable."}
+      documented: {value: friction, actual: "The install guide doesn't mention the slow first start or the Firewall prompt for logos_host."}
+      leads-on: {value: pass}
+    notes: "On 2026-12-09 the installer's finish page started 0.4.1 on a fresh profile, but nothing showed for about 4 minutes, with no splash or progress: Task Manager listed LogosBasecamp as a background process with no window while its module hosts started. A second fresh install opened in about 1 minute, behind the browser (0.4.0 the same); later starts take about 10 s. A third run (uninstalled, then installed again over the kept profile) took about 35 s from the finish page and again opened behind the window in front. It opens on Welcome to Basecamp with Let's go and Advanced setup, and Let's go reaches the home screen. At that moment Windows Firewall asks whether logos_host (Publisher: Unknown) may use public and private networks, and neither Basecamp nor the guide says why (Cancel was chosen here; Basecamp carried on). Nothing else has to be installed first: on a fresh Windows 11 the installer brings everything, and Settings, Module Inspector lists the six core modules that come with it (Capabilities, Intents, Module State, Package Downloader, Package Manager, Storage Module) as Loaded. The guide asks only for Windows 10 or 11 on x86_64 (Windows 10 wasn't tried). The slow first start counts under works. The sidebar says 0.4.1 · Portable, though it was installed with Install (recommended). The guide notes that some apps aren't built for Windows yet; on Windows the catalog doesn't load at all (see Update installed apps)."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-19-taskmgr-details-stuck.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-20-first-launch-welcome.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-46-041-module-inspector-core-modules-loaded.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-43-guide-prereqs-windows-no-tooling.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/634", label: "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows", checks: [works, understandable]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch", checks: [understandable, documented]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/637", label: "Labels: installed builds say Portable; on macOS the app shows as LogosBasecamp", checks: [understandable]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate", checks: [understandable]}
+  app-menu:
+    name: "Open it again from the app menu, with its icon"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "On 2026-12-09 the installer put Logos Basecamp, with its λ icon, in the Start menu (under Recommended as Recently added; searching 'basecamp' finds it, with Uninstall in its menu) and, by default, on the desktop, with nothing for the person to set up. Both open it: a cold start from the desktop shortcut took about 10 s, straight to the home screen; with Basecamp quit, Start, typing basecamp and Enter opened it on the home screen (Discover Applications, Manage Packages) within 4 s; opening it from Start while it runs brings the window back. After uninstalling and installing again, the Start entry and the desktop shortcut came back and open it the same way. Closing the window doesn't quit: a notification says Basecamp keeps running in the system tray, and Quit is on the tray icon's right-click menu, under the hidden-icons arrow. Windows lists one installed app, Logos Basecamp 0.4.1, publisher Logos. The guide says to launch it from the Start menu. The home screen is where the next journeys start; on Windows, Discover Applications there can't load the catalog (see Update installed apps)."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-25-start-search-basecamp.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-26-desktop-shortcut.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-23-close-to-tray-notice.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-48-start-menu-cold-start-home.png"
+    asks: []
+  upgrade-notice:
+    name: "Learn there's a new version"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: block, actual: "Nothing in Basecamp says a new release is out; people hear of it from the site, GitHub or chat."}
+      installs: {value: block, actual: "Basecamp can't fetch or install a new version; the new installer has to be downloaded from logos.co by hand."}
+      works: {value: block, actual: "0.4.0 ran five days after 0.4.1 shipped and never said so; 0.4.1 has no update check either."}
+      understandable: {value: friction, actual: "Settings shows the version with no word on whether it is the latest."}
+      documented: {value: friction, actual: "Neither the install guide nor the release notes say how to learn about a new release."}
+      leads-on: {value: block, actual: "Nothing in Basecamp links to the new release: no button, no link, nothing in the tray menu."}
+    notes: "On 2026-12-09, five days after 0.4.1 shipped, 0.4.0 on Windows said nothing about it: no notice on the home screen, and Settings, Dashboard shows only Version 0.4.0, Portable build, with no update check. 0.4.1 is the same (rechecked that day): Settings, Dashboard shows Version 0.4.1, Portable build, with no Check for updates, and the tray icon's menu has only Show/Hide and Quit. Basecamp has no way to fetch or install a new version, and nothing in it links to the release, so the new installer has to be found on logos.co again. Neither the install guide nor the release notes say how to hear about a new release. Same as on Linux."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-31-040-settings-version.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-49-041-settings-version-no-update-check.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-50-041-tray-menu-show-hide-quit.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
+      - {url: "https://github.com/logos-co/logos-basecamp/pull/523", label: "PR (open): Check for updates button and a New version available notice", checks: [findable, installs, works, understandable, leads-on]}
+      - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+  upgrade:
+    name: "Replace the old version"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "Nothing in Basecamp says a new release is out, so the upgrade starts only if people hear of it elsewhere."}
+      installs: {value: friction, actual: "With the old version in the tray the installer aborts and has to be run again after Quit; old files stay behind."}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The installer looks like a fresh install, and when it refuses it doesn't say Basecamp is in the tray."}
+      documented: {value: friction, actual: "Neither the install guide nor the release notes say how to upgrade."}
+      leads-on: {value: pass}
+    notes: "0.4.0 → 0.4.1 on Windows, 2026-12-09: download the new installer from logos.co (the same Edge warnings) and run it over the old one; no uninstall needed. It looks like a fresh install: nothing says 0.4.0 is there or will be replaced, and it offers the same folder. With 0.4.0 closed by its window's X, which leaves it running in the tray, Install stops at 'Logos Basecamp is still running. Close it and run this again.', then 'Installation Aborted: Logos Basecamp is running; nothing was changed.' Nothing points at the tray icon's Quit. After Quit the installer has to be started again; it then replaced 0.4.0 in place (one installed app, Logos Basecamp 0.4.1) and opened 0.4.1 on the old profile. It leaves files 0.4.1 no longer ships: 1,742 files in the folder afterwards, where a fresh 0.4.1 install unpacks 461 (0.4.0: 1,644). Uninstalling the old version first (Settings, Apps, Uninstall) and then installing also works and keeps the profile (checked with 0.4.1, see Keep your profile). Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-34-upgrade-still-running-error.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-35-upgrade-aborted.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-39-upgrade-leftover-files-and-apps-entry.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/633", label: "Windows installer: upgrading while Basecamp is in the tray aborts with still running and doesn't say where it is", checks: [installs, understandable]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/635", label: "Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder", checks: [installs]}
+      - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable]}
+      - {url: "https://github.com/logos-co/logos-basecamp/pull/523", label: "PR (open): Check for updates button and a New version available notice", checks: [findable]}
+  upgrade-data:
+    name: "Keep your profile, apps and settings"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: block, actual: "No app can be installed on Windows, so there are no apps or app data to keep: the catalog doesn't load (#61)."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The install guide doesn't say that an upgrade keeps the profile."}
+      leads-on: {value: block, actual: "Nothing offers app updates after the upgrade: Applications and Package Manager can't load the catalog."}
+    notes: "On 2026-12-09, after the upgrade, 0.4.1 opened the profile 0.4.0 made straight to the home screen, without the setup screen; both versions use the same user directory (Logos, LogosBasecamp in the user's roaming AppData), so there is nothing to find or do. Uninstalling first keeps it too (rechecked with 0.4.1 the same day): Windows says 'This app and its related info will be uninstalled', the uninstaller names only the program folder and says nothing about the profile, the profile (with its keyring folder) stays, and after installing again 0.4.1 opened it straight on the home screen. Apps can't be kept: in 0.4.0 and 0.4.1 no app can be installed on Windows because the catalog doesn't load (see Update installed apps), so the profile had no apps or app data to carry over, and nothing after the upgrade offers app updates. Not documented in the install guide."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-36-upgrade-041-home-profile-kept.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-51-settings-uninstall-related-info.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-52-uninstaller-program-folder-only.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-53-profile-kept-after-uninstall.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-54-reinstall-opens-old-profile.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+      - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs, leads-on]}
+  upgrade-apps:
+    name: "Update installed apps and modules"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: block, actual: "No app and no update shows anywhere: Applications and Package Manager can't load the catalog."}
+      installs: {value: block, actual: "No app can be installed or updated on Windows: fetching the catalog fails with curl error 60."}
+      works: {value: block, actual: "Try again and Reload fail the same way, also after a restart, while the connection works."}
+      understandable: {value: friction, actual: "Applications blames the connection and Package Manager says no repository has a Windows build; neither is true."}
+      documented: {value: friction, actual: "No guide says how to update an installed app, and the guide says Storage runs on Windows, but it can't be installed."}
+      leads-on: {value: pass}
+    notes: "Not possible on Windows on 2026-12-09: in 0.4.0 and 0.4.1, fresh or upgraded, Discover Applications says 'Couldn't reach the repositories. Couldn't read logos-co/logos-modules-release. Check your connection, then try again.', and Try again fails the same way. Settings, Package Repositories shows why: fetching logos-repo.json from raw.githubusercontent.com fails with 'SSL peer certificate or SSH remote key was not OK (curl error 60)', while Edge on the same machine opens that URL. Opening it in Edge first and then restarting Basecamp doesn't help (rechecked the same day). Package Manager gives a different reason: 'Nothing available for this platform. No configured repository publishes a build for windows-x86_64.', on its All and Installed tabs alike, and Reload doesn't change it. Neither message is right: the connection works, and the default catalog has Windows builds for 17 of its 25 apps, Storage and Token Lists among them. So no app, and no update, shows anywhere, and none can be installed. The install guide's Apps available on Windows note says the Storage app runs on native Windows, and neither it nor the Install and load a module guide says how to update an installed app. Afterwards Basecamp still opens from the Start menu (next step)."
+    evidence:
+      - "evidence/2026-12-09/j0-windows/j0-win-37-041-catalog-unreachable.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-38-041-repo-curl-error-60.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-41-edge-reaches-same-url.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-55-041-package-manager-nothing-for-windows.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-56-041-curl-error-60-after-edge-and-restart.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-57-guide-apps-available-on-windows.png"
+      - "evidence/2026-12-09/j0-windows/j0-win-58-start-opens-041-after-reinstall.png"
+      - "https://xalisher.github.io/bc-journeys/platforms.html"
+    asks:
+      - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs, works, understandable]}
+session: "none (no exploratory charter was run)"
