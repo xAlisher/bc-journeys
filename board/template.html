@@ -471,17 +471,7 @@ const WORD = D.labels;                       // red:"Blocked", yellow:"Friction"
 const RANK = {red:0, yellow:1, partial:2, unknown:3, green:4};
 const CHECKV = {pass:"Pass", friction:"Friction", block:"Block", unchecked:"Not checked"};
 const CHECKI = {pass:"green", friction:"yellow", block:"red", unchecked:"unknown"};
-/* Links between journeys, read from the notes and "why" text. inferred:true = our reading, drawn dashed. */
-const XLINKS = [
-  {a:["j4-mine-bridge","bridge"], b:["j1-first-chat","rln-fail-fund"], label:"LEZ tokens pay for it", inferred:true,
-   why:"If the free membership fails, the node needs tokens in its LEZ account. Those come from mining and bridging (j4)."},
-  {a:["j4-mine-bridge","bridge"], b:["j3-sequence-lez","seq-bridge-stake"], label:"Same bridge", inferred:false,
-   why:"The sequencer stake moves to LEZ over the same bridge (stated in the step's notes)."},
-  {a:["j4-mine-bridge","empowering"], b:["j3-sequence-lez","seq-hold-stake"], label:"Mining earns the stake", inferred:true,
-   why:"The 25 TestToken minimum stake is earned by mining, as in j4."},
-  {a:["j5-publish-app","share-link"], b:["j6-find-community-apps","add-install"], label:"Same link, checked in j6", inferred:false,
-   why:"The link a builder shares is the link a person clicks (stated in the journey)."},
-].filter(l => JM[l.a[0]] && JM[l.b[0]] && JM[l.a[0]].steps.some(s => s.id === l.a[1]) && JM[l.b[0]].steps.some(s => s.id === l.b[1]));
+const XLINKS = [];  // cross-journey arrows removed (Alisher 12-09): journeys are read one at a time
 
 const S = {os: "linux", filter: "key", expanded: new Set(), map: false, level: 0, jid: null, sid: null, tab: "step", issue: null, force: new Set()};
 try { S.os = localStorage.getItem("bcj-os") || S.os; S.filter = localStorage.getItem("bcj-flt") || S.filter; } catch (e) {}
@@ -1231,7 +1221,7 @@ const LEG_STATUS = ["red", "yellow", "partial", "unknown", "green"];
 const lineSVG = cls => `<svg class="ln" viewBox="0 0 36 10"><path class="e ${cls}" d="M2 5H34" style="stroke-width:${cls.includes("trunk") ? 5 : 3}"/></svg>`;
 function legend() {
   $("#legend").innerHTML = LEG_STATUS.map(s => `<span class="s-${s}"><span class="swl"></span>${esc(WORD[s])}</span>`).join("") +
-    `<span>${icon("flag")}Launch-critical</span><span>${lineSVG("xl")}Linked journey</span><span>${lineSVG("xl inf")}Inferred link</span>
+    `<span>${icon("flag")}Launch-critical</span>
      <span><span class="legend-pips"><span class="pip p-pass"></span><span class="pip p-friction"></span><span class="pip p-block"></span></span>Six checks</span><span><span class="cnt lg">3</span>Open issues</span>`;
 }
 /* one line from platforms.json: how many official apps ship a build for each system */
