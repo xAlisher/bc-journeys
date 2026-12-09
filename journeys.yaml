@@ -2087,7 +2087,7 @@ journeys:
           - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "The chooser selects, then 'Open in <app>' answers", checks: [understandable]}
       - id: ir-remember
         stage: first-app
-        name: "Choose: only this time, always, or never"
+        name: "Choose: only this time, or always"
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
