@@ -1448,6 +1448,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j12-swap-ethereum-sw-approve-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Approve it in the Signer, as one decision: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-approve",
+    "label": "Approve it in the Signer, as one decision"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-done-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See the new balance: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-done",
+    "label": "See the new balance"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j12-swap-ethereum-sw-install-1",
   "date": "2026-12-09",
   "time": null,
@@ -1510,6 +1556,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-quote",
     "label": "Enter an amount and read the quote: rate, minimum received, price impact"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-review-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review the swap: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-review",
+    "label": "Review the swap"
    }
   ],
   "media": [],
@@ -7220,6 +7289,84 @@
   "public_ok": true
  },
  {
+  "id": "check-j12-swap-ethereum-sw-review-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Review the swap",
+  "body": "Review swap: pay 0.001 ETH, receive 0.00006 UNI, at least, price impact, network fee in ETH ('at most <0.00001 ETH'), and the one transaction to approve.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-review",
+    "label": "Review the swap"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-04-quote.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-05-review.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j12-swap-ethereum-sw-approve-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Approve it in the Signer, as one decision",
+  "body": "Purpose (claimed by the requester): 'Swap 0.001 ETH for at least 0.0000652… UNI on Uniswap'.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-approve",
+    "label": "Approve it in the Signer, as one decision"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-06-prompt.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-07-signer.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-08-approved.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j12-swap-ethereum-sw-done-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the new balance",
+  "body": "Uniswap › Activity: 'Swap 0.001 ETH for 0.00006 UNI', CONFIRMED, 'received 0.00006 UNI'.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-done",
+    "label": "See the new balance"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-09-activity.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j13-lez-tokens-lt-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -9001,7 +9148,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 110, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 113, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -9310,6 +9457,18 @@
    {
     "journey": "j12-swap-ethereum",
     "step": "sw-quote"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-review"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-approve"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-done"
    },
    {
     "journey": "j13-lez-tokens",

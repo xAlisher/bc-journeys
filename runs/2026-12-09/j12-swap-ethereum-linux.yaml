@@ -21,9 +21,12 @@ build:
     basecamp:
       version: "0.4.1"
       build: "portable build"
-      started: "2026-12-09 16:13:39"
+      started: "2026-12-09 18:40:56"
       log: "logs/basecamp.log"
       commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_161339.log", version: "0.4.1", started: "2026-12-09 16:13:39"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 18:40:56"}
     modules:
       beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
       bitcoin_node_module: {version: "0.2.0", type: "core", name: "Bitcoin Sources", root_hash: "bbdff889d0f669d17ea07861cceee7f6742b3b787f8ac55c70c4193dee7056a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx"}
@@ -60,9 +63,9 @@ build:
       uniswap_ui: {version: "0.2.0", type: "ui_qml", name: "Uniswap", root_hash: "cadeb3622121100beb8256280c58da67d0957a2c51557b6278bc353402d0c4e4", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx"}
     bundled: "not recorded (pass --app <install-dir> to read them)"
     catalog:  # the first catalog read logged in the newest log
-      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
-      packages: 75
-      logged_after: "2026-12-09 16:14:24"  # time of the last timestamped log line before it
+      url: "https://raw.githubusercontent.com/logos-co/eth-lez-atomic-swaps/master/logos-repo.json"
+      packages: 2
+      logged_after: "2026-12-09 18:41:15"  # time of the last timestamped log line before it
 steps:
   sw-install:
     scenario: "j12.sw-install@1"
@@ -125,19 +128,43 @@ steps:
     evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-44-quote.png]
   sw-review:
     scenario: "j12.sw-review@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "funds from Alisher arrive at 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5"
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:44+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-04-quote.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-05-review.png]
   sw-approve:
     scenario: "j12.sw-approve@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After sw-review: approve the swap in the Signer."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:44+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The Signer shows the swap's call data as raw hex; only the requester's claimed purpose is in words."}
+      documented: {value: unchecked}
+      leads-on: {value: friction, actual: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."}
+    evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-06-prompt.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-07-signer.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-08-approved.png]
   sw-done:
     scenario: "j12.sw-done@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After sw-approve: UNI shows in the account."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:45+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-09-activity.png]

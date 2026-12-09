@@ -32,7 +32,5 @@ level: user goal
 | 7 | sw-approve | [sw-approve](sw-approve.md) |
 | 8 | sw-done | [sw-done](sw-done.md) |
 
-sw-review, sw-approve, sw-done are paused for test funds on 2026-12-09 (see the run record).
-
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).

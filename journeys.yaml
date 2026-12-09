@@ -2414,23 +2414,32 @@ journeys:
         stage: value
         name: Review the swap
         components: [uniswap]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:44+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Review swap: pay 0.001 ETH, receive 0.00006 UNI, at least, price impact, network fee in ETH ('at most <0.00001 ETH'), and the one transaction to approve. Scenario j12.sw-review@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-04-quote.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-05-review.png]
       - id: sw-approve
         stage: keys
         name: Approve it in the Signer, as one decision
         components: [signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After sw-review: approve the swap in the Signer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:44+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          understandable: "The Signer shows the swap's call data as raw hex; only the requester's claimed purpose is in words."
+          leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
+        notes: "Purpose (claimed by the requester): 'Swap 0.001 ETH for at least 0.0000652… UNI on Uniswap'. Approved with the password. Scenario j12.sw-approve@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-06-prompt.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-07-signer.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-08-approved.png]
       - id: sw-done
         stage: value
         name: See the new balance
         components: [uniswap, eth-wallet]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After sw-approve: UNI shows in the account.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:45+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Uniswap › Activity: 'Swap 0.001 ETH for 0.00006 UNI', CONFIRMED, 'received 0.00006 UNI'. Transaction 0xd1ad19a4cbdc6fdf8384bc37dcd497466705dfb42037ff8190b53086268e2922 (Sepolia), status 1 on-chain. Scenario j12.sw-done@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-09-activity.png]
 
   # ---- LEZ tokens --------------------------------------------------------------------------------
   - id: j13-lez-tokens
