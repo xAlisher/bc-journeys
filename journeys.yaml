@@ -2468,7 +2468,7 @@ journeys:
     name: "Send on Ethereum"
     persona: non-technical
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [eth_wallet_ui, evm_signer_ui, evm_keystore_ui]
     value: "ETH or a token sent from an account whose keys you hold, approved by you, with no browser extension in the middle."
     why: >-
@@ -2500,6 +2500,14 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:46+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so each app asks 'Install anyway'."
+            notes: "Mac, Basecamp 0.4.1, fresh profile and HOME. Applications › Wallet lists Ethereum Wallet; it installed with Keystore, Signer and Ethereum RPC in about 1 to 2 min each. Scenario j10.eth-install@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-01-eth-install-dialog.png"]
         stage: first-app
         name: Install the Ethereum Wallet, the Signer and the Keystore
         components: [eth-wallet, signer, keystore]
@@ -2539,6 +2547,13 @@ journeys:
           understandable: "The 'CUSTODIAN' badge and the derivation paths in the account picker are jargon to a newcomer."
         notes: "Keystore 0.2.0, four steps: the phrase stays hidden until 'Show recovery phrase', then words 4, 7 and 10 are confirmed; pick accounts (Ethereum or Bitcoin, index 0 to 4); name; password, with 'Keep an encrypted recovery source' offered. Account Ethereum 0 is 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. The phrase is kept outside the repository. Scenario j10.eth-keystore@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-21-create-wallet.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-22-confirm-backup.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-23-step2.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-27-wallet-created.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:57+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Newcomer path 'I already have a wallet': Keystore › Import › Recovery phrase. 12 word fields with an optional passphrase, then a choice of accounts (Ethereum index 0 matched the address of the wallet restored; Bitcoin offered after ticking Test networks), names, a password, and 'Add 2 accounts'. About 2 min, no surprises. Scenario j10.eth-keystore@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-02-keystore-first-open.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-03-import.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-04-phrase-entry-empty.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-05-import-step2.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-07-import-step4.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-08-restored.png"]
       - id: eth-unlock
         stage: keys
         name: Unlock it in the Signer, once per session
@@ -2550,6 +2565,13 @@ journeys:
           understandable: "The wallet says to unlock in the Keystore app, but Unlock opens the Signer, which asks for the 'Keystore password'."
         notes: "After a restart the wallet showed '1 Keystore wallet is locked' with Unlock; that led through a 'Use this app?' prompt (raw ids) to the Signer, which asked for the Keystore password. Right after creation (16:25) the Signer had shown it already unlocked. Scenario j10.eth-unlock@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-07-after-restart.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-08-unlock.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-09-signer-unlock.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:57+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "The restored account showed in Ethereum Wallet right after the import. The Signer asked for the vault password again at each signing (see eth-approve). Scenario j10.eth-unlock@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-09-eth-wallet.png"]
       - id: eth-balances
         stage: value
         name: See your balances
@@ -2563,6 +2585,16 @@ journeys:
           leads-on: "'Change network settings' asks to install eth_rpc_ui (a raw id), then lands in Applications, not back where it started."
         notes: "Badge MAINNETS by default. Ethereum RPC lists Hoodi (560048) and Sepolia (11155111) as test networks; Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, which caused the error; the wording is judged, not the blocked connection. Receive shows QR, full address and copy, but not which network it is on. Funded at about 18:35 with 0.5 SepoliaETH (on-chain balance checked): the wallet and Uniswap both showed 0 until a restart, then 0.5. Scenario j10.eth-balances@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-04-tokens-again.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-10-unlocked.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              understandable: "A failing network shows only a red icon by the network name; nothing says what failed or what to do."
+              leads-on: "'Change network settings' first asks 'Use this app?' naming raw module ids."
+            notes: "Badge MAINNETS by default. 'Change network settings' asks 'Use this app?' with raw ids, then opens Ethereum RPC directly (on Linux it landed in Applications); Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, so Sepolia showed an error icon until another endpoint was set. After that the balance 0.48899 showed without a restart (Linux needed one). Scenario j10.eth-balances@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-10-badge.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-11-eth-rpc.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-13-sepolia-balance.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-15-wallet-after-endpoint.png"]
       - id: eth-rpc-endpoint
         branch: "Choose your connection"
         stage: value
@@ -2573,6 +2605,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "The Sepolia endpoint was changed to another public Sepolia endpoint; Test answered 'Answered for chain 11155111 (route: direct)' and the wallet then showed Sepolia 0 ETH. Scenario j10.eth-rpc-endpoint@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-31-chainpicker.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-33-sepolia-alt-endpoint.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Sepolia endpoint changed to another public Sepolia endpoint; Test answered 'Answered for chain 11155111 (route: direct)' and the wallet showed the balance at once. Scenario j10.eth-rpc-endpoint@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-14-sepolia-endpoint-test.png"]
       - id: eth-rpc-verified
         branch: "Choose your connection"
         stage: value
@@ -2592,6 +2631,15 @@ journeys:
           understandable: "Send picks Hoodi first, where the account has nothing; the funded Sepolia has to be chosen by hand."
         notes: "Network, token with balance (ETH 0.5), recipient, amount, then Low, Market or Fast. Fee shown as 'at most <0.00001 ETH'; gas limit 207,391 for a plain transfer. 0.01 ETH sent to the atomic swap app's key (j14). Scenario j10.eth-send@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-11-network-dd.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-12-send-filled.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:01+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The network picker starts on Hoodi while the funds are on Sepolia; easy to miss."
+            notes: "Send defaults to Hoodi, not the network that holds the funds. A self-send warns clearly: 'This sends to the account you are sending from. It costs gas and moves nothing.' Sent 0.001 SepoliaETH to the same seed's account 1. Scenario j10.eth-send@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-16-send.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-17-send-filled.png"]
       - id: eth-review
         stage: value
         name: Review what leaves, to whom and the most it can cost, then confirm
@@ -2603,6 +2651,13 @@ journeys:
           understandable: "The review lists 'Nonce: 0', a term a newcomer doesn't know."
         notes: "Review send: amount, recipient, network, total 'at most 0.01 ETH', fee, and 'Nothing is sent until it says yes'. Scenario j10.eth-review@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-13-review.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:01+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Review shows recipient, amount, network and a fee of at most <0.00001 ETH with gas limit 207391. Scenario j10.eth-review@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-18-review.png"]
       - id: eth-approve
         stage: keys
         name: Approve it in the Signer
@@ -2615,6 +2670,16 @@ journeys:
           leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
         notes: "The Signer lists the request, what is signed (chain, to, value, gas, fee at most) and its own decoding; approved with the password. Scenario j10.eth-approve@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-14-after-confirm.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-15-signer-approve.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:02+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              understandable: "'Use this app?' appears before every hand-off and names raw module ids, not what is being asked."
+              leads-on: "Approving leaves you in Signer; you return to the wallet yourself."
+            notes: "Confirm › 'Use this app?' › Signer shows the full request; the vault password is asked again on each signing. Approve returned to a 'Sent' dialog. Scenario j10.eth-approve@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-19-after-confirm.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-20-signer.png", "evidence/2026-12-09/j10-send-ethereum/j10-mac-21-after-approve.png"]
       - id: eth-done
         stage: value
         name: See it confirmed in Activity
@@ -2624,6 +2689,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Activity showed the send pending, then confirmed within a minute. Transaction 0xd3e9630ec3f55995e81b011f1823e7ba75229d5c37390d5a04f8e7113003ee2a (Sepolia), checked on-chain. Scenario j10.eth-done@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-17-approved.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-p2-eth-18-activity.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:03+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Confirmed within about 40 s and listed in the wallet's activity. Scenario j10.eth-done@1 (draft)."
+            evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-22-confirmed.png"]
 
   - id: j11-keycard-signer
     name: "Set up Keycard as your signer"
@@ -2762,7 +2834,7 @@ journeys:
     name: "Swap on Ethereum"
     persona: non-technical
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [uniswap_ui, token_list_ui, evm_signer_ui, evm_keystore_ui]
     value: "One token swapped for another on Uniswap, from your own account, with the rate and costs shown before you approve."
     why: >-
@@ -2787,6 +2859,14 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:03+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+            notes: "Installed from Applications with the Ethereum apps on a fresh profile; opened on SEPOLIA (TESTNET). Scenario j12.sw-install@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-01-uniswap.png"]
         stage: first-app
         name: Install Uniswap and Token Lists
         components: [uniswap, token-lists]
@@ -2814,6 +2894,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "The same Keystore account as j10 (Ethereum 0); Uniswap used it with no extra step. Scenario j12.sw-keystore@1 (draft)."
         evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-42-uniswap-open.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:03+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Used the account restored from a recovery phrase in Keystore (j10); Uniswap picked it up without another step. Scenario j12.sw-keystore@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-01-uniswap.png"]
       - id: sw-tokens
         stage: value
         name: Pick the two tokens, from the built-in list or one you add
@@ -2823,6 +2910,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "On Sepolia the token picker offers ETH, UNI and WETH, from the Uniswap list. Scenario j12.sw-tokens@1 (draft)."
         evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-43-select-token.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:03+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "The token picker lists UNI and WETH from the Uniswap list (no balances shown in the picker). Scenario j12.sw-tokens@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-02-token-picker.png"]
       - id: sw-quote
         stage: value
         name: "Enter an amount and read the quote: rate, minimum received, price impact"
@@ -2834,6 +2928,13 @@ journeys:
           understandable: "'Fee: Market < 0.01 gwei' is a gas price; the quote doesn't say what the swap costs in ETH."
         notes: "Without funds, 0.001 ETH quotes 0.00006 UNI, with the rate, minimum received, price impact 0.01%, route (Uniswap V3, 0.01% pool) and 0.5% max slippage. The button reads 'Insufficient ETH balance'. Scenario j12.sw-quote@1 (draft)."
         evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-44-quote.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:04+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Quote 0.001 ETH to about 0.00006 UNI with rate, minimum received, price impact 0.01% and route V3 0.01%. Scenario j12.sw-quote@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-03-quote.png"]
       - id: sw-review
         stage: value
         name: Review the swap
@@ -2843,6 +2944,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Review swap: pay 0.001 ETH, receive 0.00006 UNI, at least, price impact, network fee in ETH ('at most <0.00001 ETH'), and the one transaction to approve. Scenario j12.sw-review@1 (draft)."
         evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-04-quote.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-05-review.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:04+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Review repeats the amounts, minimum and route before Confirm. Scenario j12.sw-review@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-04-review.png"]
       - id: sw-approve
         stage: keys
         name: Approve it in the Signer, as one decision
@@ -2855,6 +2963,15 @@ journeys:
           leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
         notes: "Purpose (claimed by the requester): 'Swap 0.001 ETH for at least 0.0000652… UNI on Uniswap'. Approved with the password. Scenario j12.sw-approve@1 (draft)."
         evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-06-prompt.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-07-signer.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-08-approved.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:04+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "'Use this app?' before the Signer names raw module ids, not the swap."
+            notes: "Signer decoded the call as 'Uniswap V3: SwapRouter02' marked VERIFIED and asked for the vault password again. Scenario j12.sw-approve@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-06-signer.png"]
       - id: sw-done
         stage: value
         name: See the new balance
@@ -2864,6 +2981,15 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Uniswap › Activity: 'Swap 0.001 ETH for 0.00006 UNI', CONFIRMED, 'received 0.00006 UNI'. Transaction 0xd1ad19a4cbdc6fdf8384bc37dcd497466705dfb42037ff8190b53086268e2922 (Sepolia), status 1 on-chain. Scenario j12.sw-done@1 (draft)."
         evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-p2-uni-09-activity.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:06+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: friction}
+            reasons:
+              leads-on: "The token received from the swap is not shown in Uniswap or Ethereum Wallet; no matching issue found yet."
+            notes: "Activity shows the swap CONFIRMED. The UNI received (0.000131 on-chain) is shown nowhere: Uniswap shows an empty balance for UNI and Ethereum Wallet lists only ETH. Scenario j12.sw-done@1 (draft)."
+            evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-07-activity.png", "evidence/2026-12-09/j12-swap-ethereum/j12-mac-08-details.png", "evidence/2026-12-09/j12-swap-ethereum/j12-mac-09-wallet-tokens.png"]
 
   # ---- LEZ tokens --------------------------------------------------------------------------------
   - id: j13-lez-tokens
@@ -3167,7 +3293,7 @@ journeys:
     name: "Send Bitcoin"
     persona: non-technical
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [bitcoin_wallet_ui, evm_signer_ui]
     value: "Bitcoin sent from an account whose keys you hold, read from a source you chose."
     why: >-
@@ -3192,6 +3318,15 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:07+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              understandable: "Opens on mainnet with a node set-up card even for a user who only wants a test network."
+            notes: "Installed Bitcoin Wallet with Bitcoin Node unticked. It opens on MAINNET with 'Set up Node for mainnet'. Scenario j15.btc-install@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-03-btc-open.png"]
         stage: first-app
         name: Install the Bitcoin Wallet
         components: [bitcoin, signer]
@@ -3213,6 +3348,15 @@ journeys:
           findable: "The wallet opens on mainnet; testnet4 and signet are reached only via the badge, then Customise in 'Connect to mainnet'."
         notes: "Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing. Saved; the wallet then said 'No Bitcoin accounts on testnet4'. Later switched to signet: the badge now opens a Network dialog with mainnet, testnet4 and signet at the top; 'Connect to signet' › Use recommended. Scenario j15.btc-sources@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-04-signet-ready.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:07+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "Signet is only reachable through Customise in a dialog titled 'Connect to mainnet'."
+            notes: "The network badge offers 'Connect to mainnet' with Use recommended / Customise; Customise has mainnet, testnet4 and signet. Signet chosen with defaults, Save. Scenario j15.btc-sources@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-04-network-dialog.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-05-signet-saved.png"]
       - id: btc-node
         branch: "Your own node"
         stage: network
@@ -3241,6 +3385,16 @@ journeys:
           leads-on: "Opening asks 'Use this app?' with raw ids (bitcoin_wallet_ui, evm_signer_ui) before the Signer approval."
         notes: "The empty state points to the Keystore or Keycard. Keystore › Add accounts (asks for the recovery source password), Bitcoin, Test networks, index 0 (m/84'/1'/0'). In the wallet, the Signer asked to open a 'native segwit, test chain' wallet on testnet4, its reason marked 'claimed by the requester'; approved. Scenario j15.btc-account@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-11-bitcoin-accounts.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-12-test-networks.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-15-added.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-16-wallet-account.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-19-opening.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-20-signer-request.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:08+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              understandable: "'Use this app?' names raw ids and says Bitcoin Wallet wants evm.signing.approve."
+              leads-on: "Approving opens Signer; you come back to the wallet yourself."
+            notes: "The Bitcoin account came from the same recovery-phrase import in Keystore (Test networks ticked, index 0, m/84'/1'/0'). Select an account › 'Is this account new?' › 'It has payments already' › date › Open › 'Use this app?' › Signer approve. Scenario j15.btc-account@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-01-import-bitcoin-accounts.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-02-test-networks-index0.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-06-open-account.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-07-has-payments.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-09-signer-open.png"]
       - id: btc-history
         stage: value
         name: Say whether the account is new or already has payments
@@ -3250,6 +3404,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "On testnet4: 'It's new: start from today'. On signet, with funds already sent: 'It has payments already…' asks for the first-use date (YYYY-MM-DD); headers then filters synced in about 3 min, with progress. Scenario j15.btc-history@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:12+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Filters synced in about 3 min ('Checking block filters… from 2 Bitcoin peers'; it started about 44k blocks before the date given). Confirmed balance 0.00099859 BTC, matching the restored wallet's history. Scenario j15.btc-history@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-10-syncing.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-11-btc-sync.png"]
       - id: btc-receive
         stage: value
         name: Receive bitcoin to a fresh address or its QR code
@@ -3268,6 +3429,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "0.001 signet BTC showed after sync. Send: recipient (type shown), amount with sats, Send max, fee choices with a note that signet has no fee estimates. 0.0002 sent to the wallet's own address #1. Scenario j15.btc-send@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-12-sync.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-14-send-filled.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:12+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Send 0.0001 BTC to a signet address: the address is labelled NATIVE SEGWIT, amount shown in sats, fees 1 sat/vB with a plain note that signet has no useful estimates. Review lists to, amount, fee (about 141 sats) and change. Scenario j15.btc-send@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-12-send-form.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-13-review.png"]
       - id: btc-approve
         stage: keys
         name: Review it, then approve it in the Signer
@@ -3280,6 +3448,15 @@ journeys:
           leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
         notes: "Review warns approval must come within 60 s. The Signer shows change and receive paths, 'Everything comes back to this wallet; you pay only the 141-sat fee'. Approved with the password. Scenario j15.btc-approve@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-15-review.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-16-prompt.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-17-signer.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-19-after.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:13+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "'Use this app?' before Signer says Bitcoin Wallet wants evm.signing.approve, an Ethereum name for a Bitcoin send."
+            notes: "Signer shows requester, what is signed (spend, change path checked, fee, RBF) and its own reading, then asks for the vault password. Scenario j15.btc-approve@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-14-signer.png"]
       - id: btc-done
         stage: value
         name: See it confirmed in activity
@@ -3289,12 +3466,19 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Activity listed '0.0002 BTC to yourself · fee 141 sats', 'sent · not confirmed', with Speed up. The block came at 19:03; the row said '1 confirmation' after pressing Refresh. Transaction 7d987419bc6df732dba91fc38a6f11fb288063f6bf997144d23ddd864aa0ee2b (signet). Scenario j15.btc-done@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-20-activity.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-21-activity.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:13+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "A 'Sent' dialog with each stage ticked, the fee and change, and transaction id 08124fcc11a53cf9a8492a977197124d487b54a91073bb60a720ef98ea9b742a, broadcast through the wallet's peers. Confirmed in signet block 334489 (checked on a public explorer). Scenario j15.btc-done@1 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-15-after-approve.png"]
 
   - id: j16-send-monero
     name: "Send Monero"
     persona: non-technical
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [monero_wallet_ui]
     value: "Monero sent from a wallet on your own computer, read from a node you chose."
     why: >-
@@ -3319,6 +3503,15 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:09+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              understandable: "First screen says 'node unreachable' before the user has chosen anything."
+            notes: "Installed Monero Wallet with Monero Node unticked. It opens on stagenet with 'node unreachable' and 'Set up Node for stagenet'. Scenario j16.xmr-install@1 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-01-monero-open.png"]
         stage: first-app
         name: Install the Monero Wallet
         components: [monero]
@@ -3338,6 +3531,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest). Create waits for 'Set up Node for stagenet'; Node defaults to Public sources, a node picked for you and the recommended privacy routing; reachable in about 20 s. Scenario j16.xmr-connect@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:10+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Node › Public sources with a node picked for you; saving the defaults connected within seconds. Scenario j16.xmr-connect@1 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-03-after-save.png"]
       - id: xmr-node
         branch: "Your own node"
         stage: network
@@ -3365,6 +3565,15 @@ journeys:
           understandable: "The seed isn't shown at creation; the person is told to find it later under Settings › Show seed & keys."
         notes: "Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:12+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "Restore height is a raw block number; nothing helps find it from a date."
+            notes: "Newcomer path: Restore phrase asks for a name, the 25-word seed, a restore height and a new password. Synced from a recent height in about 1 min; balance 0.00046966 XMR and full history (receive and an earlier self-send) matched the wallet restored. Scenario j16.xmr-wallet@1 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-04-restore-form.png", "evidence/2026-12-09/j16-send-monero/j16-mac-05-after-restore.png", "evidence/2026-12-09/j16-send-monero/j16-mac-06-sync-1min.png"]
       - id: xmr-receive
         stage: value
         name: Receive Monero to an address or its QR code
@@ -3374,6 +3583,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses. Scenario j16.xmr-receive@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:13+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Receive shows the primary address, QR, optional amount, a payment URL and copy buttons. Scenario j16.xmr-receive@1 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-07-receive.png"]
       - id: xmr-send
         stage: value
         name: Fill in Send and review it
@@ -3385,6 +3601,15 @@ journeys:
           understandable: "The review reads 'Status: previewed' and 'Confirm and broadcast', with no warning that the address is the wallet's own."
         notes: "0.0005 stagenet XMR showed, unlocked. Send: address, amount, fee level, Review: amount, fee 0.00003034 XMR, total. Sent 0.0002 to the wallet's own address; no password was asked for an open wallet. Scenario j16.xmr-send@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:14+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "Fee choices Default/Low/Medium/High give no amount or time until review."
+            notes: "Sent 0.0001 XMR to the wallet's own address. Review took about 20 s ('fetching decoys') and showed amount, fee 0.00003044 and total before 'Confirm and broadcast'. Scenario j16.xmr-send@1 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-08-send-form.png", "evidence/2026-12-09/j16-send-monero/j16-mac-09-review.png"]
       - id: xmr-done
         stage: value
         name: See it in activity
@@ -3394,6 +3619,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min. Transaction 9f218199c9ef43166db1da6cd05f2051ac114614468049bef20f1b9539988a9d. Scenario j16.xmr-done@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T20:15+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Activity listed the send as pending with full details and transaction id 8b6f6622125fb3a25c696fbaf5a8aba9707c1cb073e0665f5b3b6c81b4b78943 ; a public stagenet node shows it mined in block 2268296. Scenario j16.xmr-done@1 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-11-activity.png"]
 
   - id: j17-send-zcash
     name: "Send shielded Zcash"

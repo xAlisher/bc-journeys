@@ -671,12 +671,26 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-approve/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-balances": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-balances/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -695,12 +709,26 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-done/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-install": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-install/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -721,7 +749,21 @@
    "version": ""
   }
  ],
+ "j10-send-ethereum/eth-kc-add/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j10-send-ethereum/eth-kc-unlock": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j10-send-ethereum/eth-kc-unlock/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -740,6 +782,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-keystore/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-review": [
   {
    "date": "2026-12-09",
@@ -749,6 +798,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-review/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
    "version": "0.4.1"
   }
  ],
@@ -764,7 +820,21 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-rpc-endpoint/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-rpc-verified": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j10-send-ethereum/eth-rpc-verified/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -783,6 +853,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-send/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-unlock": [
   {
    "date": "2026-12-09",
@@ -792,6 +869,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-unlock/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
    "version": "0.4.1"
   }
  ],
@@ -888,6 +972,13 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-approve/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-done": [
   {
    "date": "2026-12-09",
@@ -900,12 +991,26 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-done/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-install": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-install/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -926,12 +1031,26 @@
    "version": ""
   }
  ],
+ "j12-swap-ethereum/sw-keycard/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j12-swap-ethereum/sw-keystore": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-keystore/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -950,6 +1069,13 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-quote/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-review": [
   {
    "date": "2026-12-09",
@@ -962,12 +1088,26 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-review/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-tokens": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-tokens/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1259,12 +1399,26 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-account/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-approve": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-approve/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1283,6 +1437,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-done/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-history": [
   {
    "date": "2026-12-09",
@@ -1295,12 +1456,26 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-history/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-install": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-install/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1328,12 +1503,33 @@
    "version": ""
   }
  ],
+ "j15-send-bitcoin/btc-node-pick/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j15-send-bitcoin/btc-node/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j15-send-bitcoin/btc-receive": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-receive/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1352,12 +1548,26 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-send/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-sources": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-sources/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1376,6 +1586,13 @@
    "version": "0.4.1"
   }
  ],
+ "j16-send-monero/xmr-connect/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j16-send-monero/xmr-done": [
   {
    "date": "2026-12-09",
@@ -1388,12 +1605,26 @@
    "version": "0.4.1"
   }
  ],
+ "j16-send-monero/xmr-done/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j16-send-monero/xmr-install": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j16-send-monero/xmr-install/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1421,12 +1652,33 @@
    "version": ""
   }
  ],
+ "j16-send-monero/xmr-node-pick/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j16-send-monero/xmr-node/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j16-send-monero/xmr-receive": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j16-send-monero/xmr-receive/macos": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1445,12 +1697,26 @@
    "version": "0.4.1"
   }
  ],
+ "j16-send-monero/xmr-send/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j16-send-monero/xmr-wallet": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j16-send-monero/xmr-wallet/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
