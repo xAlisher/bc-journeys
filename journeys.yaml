@@ -927,7 +927,7 @@ journeys:
     name: "Store and share a file"
     persona: non-technical
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, windows]      # where these checks were run; other systems show Not checked
     apps: [storage_ui]
     value: "Your files stay available and shareable from your own node, with no cloud account."
     why: >-
@@ -939,45 +939,96 @@ journeys:
         stage: data
         name: Storage starts
         components: [storage]
-        version: "0.4.1"
-        checked: 2026-12-08
-        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
-        reasons:
-          works: "Storage never starts when an older Storage folder is in the home folder and the profile is on another disk."
-          understandable: "When it doesn't start, the error is 'Invalid cross-device link'."
-          documented: "The docs put the config in a .logos_storage folder in the home folder; storage_module 3.1.0 keeps it in the profile."
-        notes: "12-08 (0.4.1, storage_module 3.1.0): on a fresh profile on the same disk as the home folder, Storage starts within a second of first-run setup and reaches the network through a relay after about 17 s. It still never starts when an older Storage folder exists in the home folder and the profile is on another disk ('Invalid cross-device link'): the fix is merged (12-02) but not released, and 0.4.1 ships storage_module 3.1.0. The docs still put the config in a .logos_storage folder in the home folder; 3.1.0 keeps it in the Basecamp profile."
-        asks:
-          - {url: "https://github.com/logos-co/logos-storage-module/pull/127", label: "Release the cross-disk fix (merged, not released)", checks: [works]}
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: 2026-12-08
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Storage never starts when an older Storage folder is in the home folder and the profile is on another disk."
+              understandable: "When it doesn't start, the error is 'Invalid cross-device link'."
+              documented: "The docs put the config in a .logos_storage folder in the home folder; storage_module 3.1.0 keeps it in the profile."
+            notes: "12-08 (0.4.1, storage_module 3.1.0): on a fresh profile on the same disk as the home folder, Storage starts within a second of first-run setup and reaches the network through a relay after about 17 s. It still never starts when an older Storage folder exists in the home folder and the profile is on another disk ('Invalid cross-device link'): the fix is merged (12-02) but not released, and 0.4.1 ships storage_module 3.1.0. The docs still put the config in a .logos_storage folder in the home folder; 3.1.0 keeps it in the Basecamp profile."
+            asks:
+              - {url: "https://github.com/logos-co/logos-storage-module/pull/127", label: "Release the cross-disk fix (merged, not released)", checks: [works]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T16:04+01:00"
+            checks: {findable: block, installs: block, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "Applications never shows Storage on Windows: it says 'Couldn't reach the repositories' because the catalog doesn't load."
+              installs: "Storage can't be installed from Applications on Windows; only a downloaded .lgx and Install Local Package work."
+              understandable: "The catalog error says 'Check your connection' on a working network, and setup shows the folder as '/C:/Users/tester'."
+            notes: "Windows 11 VM, Basecamp 0.4.1 (2026-12-09). Applications says 'Couldn't reach the repositories. Couldn't read logos-co/logos-modules-release. Check your connection, then try again.', and Try again ends the same; Package Manager says 'Nothing available for this platform. No configured repository publishes a build for windows-x86_64.' The log has curl error 60 on raw.githubusercontent.com (logos-package-downloader#61), while Edge on the same VM downloads from GitHub. Storage 3.1.0 has a Windows build in the catalog. As a workaround (not a newcomer's path), storage_ui-3.1.0.lgx from the catalog's release, installed with Package Manager, Install Local Package ('Install anyway' on an unsigned package whose dependencies 'could not be determined'), works: no warning about storage_module, which Basecamp bundles. Guided setup has two screens; Select Drives shows 'Downloads folder: /C:/Users/tester', the home folder with a stray slash. After Continue the node runs at once (Stop button), with 50 peers within a minute and the status Not reachable (the VM is behind NAT). Documentation not checked for Windows."
+            evidence: [evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png, evidence/2026-12-09/j2-windows/j2-win-02-package-manager-nothing-for-windows.png, evidence/2026-12-09/j2-windows/j2-win-03-local-package-install-gate.png, evidence/2026-12-09/j2-windows/j2-win-05-storage-downloads-folder-path.png, evidence/2026-12-09/j2-windows/j2-win-06-storage-running-50-peers.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs, understandable]}
       - id: install-over-storage
         stage: explore
         name: Install apps over Logos Storage
         components: [storage, catalog-infra]
-        version: "0.4.1"
-        checked: 2026-12-08
-        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
-        reasons:
-          works: "Only 14 of 75 catalog packages carry a Storage link, and Storage itself always installs from GitHub."
-          understandable: "Nothing shows where a package came from."
-        notes: "12-08 (0.4.1): packages with a logos.test Storage link now download over Storage (Metrics + openmetrics, 44 MB, in 26 s; checksums match). But only 14 of 75 catalog packages carry a Storage link, the Storage app itself has none, and storage_module is stopped before its own download, so installing Storage always comes from GitHub (about 17 s). Nothing shows where a package came from. 12-01 (0.4.0): every Storage link answered 'Key doesn't exist'."
-        asks:
-          - {url: "https://github.com/logos-co/logos-modules-release-action/issues/34", label: "Catalog Storage links don't resolve", checks: [works]}
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: 2026-12-08
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Only 14 of 75 catalog packages carry a Storage link, and Storage itself always installs from GitHub."
+              understandable: "Nothing shows where a package came from."
+            notes: "12-08 (0.4.1): packages with a logos.test Storage link now download over Storage (Metrics + openmetrics, 44 MB, in 26 s; checksums match). But only 14 of 75 catalog packages carry a Storage link, the Storage app itself has none, and storage_module is stopped before its own download, so installing Storage always comes from GitHub (about 17 s). Nothing shows where a package came from. 12-01 (0.4.0): every Storage link answered 'Key doesn't exist'."
+            asks:
+              - {url: "https://github.com/logos-co/logos-modules-release-action/issues/34", label: "Catalog Storage links don't resolve", checks: [works]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T16:21+01:00"
+            checks: {findable: block, installs: block, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              findable: "Applications has nothing to install on Windows: the catalog never loads."
+              installs: "No package installs from the catalog on Windows 0.4.1, over Storage or GitHub (curl error 60)."
+              works: "Can't be checked: nothing installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
+            notes: "Not reachable on Windows 0.4.1 (2026-12-09): the catalog never loads, so no package can be installed, over Storage or from GitHub (logos-package-downloader#61). The Storage node itself can fetch catalog content: openmetrics_ui's logos.test CID from the catalog, pasted into Storage's Fetch, gave its details within 4 minutes and the 14 MB file in under a minute, with the catalog's SHA-256."
+            evidence: [evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png, evidence/2026-12-09/j2-windows/j2-win-11-windows-fetched-catalog-manifest.png, evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs]}
       - id: upload-share
         stage: data
         name: Upload a file and share it
         components: [storage]
-        version: "0.4.1"
-        checked: 2026-12-08
-        checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: unchecked}
-        reasons:
-          installs: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled storage_module for an unsigned copy."
-          works: "When the sharer is behind a home router the download never starts, and over a relay nothing over about 64 KB arrives."
-          understandable: "A stuck download keeps saying 'Looking for peers...' at 0 bytes, with no error."
-          documented: "The docs say an unreachable node can still share through a relay, but over a relay nothing over about 64 KB arrives."
-        notes: "Storage is under Applications. Installing it warns 'Something here changes who signed it' (it swaps the bundled storage_module for an unsigned copy of the same version). Uploading is instant (200 KB and 5 MB) and shows the file's address with a copy button. On a second Basecamp the file's details arrive in 2 to 8 s, but when the sharer is behind a home router the download never starts: 'Looking for peers...' at 0 bytes for 7 minutes, twice, with no error. With the sharer directly reachable it took under 5 s; a private download of 5 MB took 4 min 42 s; files survive a restart. Across two real networks (home and a cloud runner, both behind NAT, same Storage version and settings), hole punching connected the nodes directly and 1 MB and 5 MB files arrived in 6 to 7 s, both ways. When only the relay can join them (a strict router, or both nodes behind the same one), nothing over about 64 KB ever arrives: the relay's 128 KiB limit resets the connection on the first 2-block reply, and the app keeps saying 'Looking for peers...'. The docs say an unreachable node can still share through a relay."
-        evidence: [evidence/2026-12-08/j2-share-stuck-looking-for-peers.png, evidence/2026-12-08/j2-share-direct-done.png]
-        asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes", checks: [installs]}
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: 2026-12-08
+            checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: unchecked}
+            reasons:
+              installs: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled storage_module for an unsigned copy."
+              works: "When the sharer is behind a home router the download never starts, and over a relay nothing over about 64 KB arrives."
+              understandable: "A stuck download keeps saying 'Looking for peers...' at 0 bytes, with no error."
+              documented: "The docs say an unreachable node can still share through a relay, but over a relay nothing over about 64 KB arrives."
+            notes: "Storage is under Applications. Installing it warns 'Something here changes who signed it' (it swaps the bundled storage_module for an unsigned copy of the same version). Uploading is instant (200 KB and 5 MB) and shows the file's address with a copy button. On a second Basecamp the file's details arrive in 2 to 8 s, but when the sharer is behind a home router the download never starts: 'Looking for peers...' at 0 bytes for 7 minutes, twice, with no error. With the sharer directly reachable it took under 5 s; a private download of 5 MB took 4 min 42 s; files survive a restart. Across two real networks (home and a cloud runner, both behind NAT, same Storage version and settings), hole punching connected the nodes directly and 1 MB and 5 MB files arrived in 6 to 7 s, both ways. When only the relay can join them (a strict router, or both nodes behind the same one), nothing over about 64 KB ever arrives: the relay's 128 KiB limit resets the connection on the first 2-block reply, and the app keeps saying 'Looking for peers...'. The docs say an unreachable node can still share through a relay."
+            evidence: [evidence/2026-12-08/j2-share-stuck-looking-for-peers.png, evidence/2026-12-08/j2-share-direct-done.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes", checks: [installs]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T16:21+01:00"
+            checks: {findable: pass, installs: unchecked, works: friction, understandable: friction, documented: friction, leads-on: unchecked}
+            reasons:
+              installs: "Can't be checked as a person would: Storage installs on Windows only from a downloaded file (logos-package-downloader#61)."
+              works: "A file shared from a Not reachable Windows node never reached a second Basecamp: 'Key doesn't exist' after about 6 minutes."
+              understandable: "The fetch says 'Fetching...' for about 6 minutes, then 'Failed to fetch manifest ... Key doesn't exist', not why."
+              documented: "Storage's own help says a Not reachable node 'can still share everything, it is just slower', but the file never arrived."
+            notes: "Windows 11 VM, Basecamp 0.4.1, Storage 3.1.0 installed from a file (see Storage starts), 2026-12-09. Upload sits right under the node's status: a 152 KB file was stored at once and showed its address (CID) with a copy button, Complete 100%. A second Basecamp on Linux (0.4.1, Storage 3.1.0 from the catalog, on the same home network, also Not reachable) fetched that address: 'Fetching...' for about 6 minutes, then 'Failed to fetch manifest ... after 10 attempts: Key doesn't exist'. The same Linux node fetched a catalog address in about 25 s, and the Windows node got that catalog file's details within 4 minutes and the file (14 MB) in under a minute, so both nodes download; what failed is reaching the Windows sharer, which sits behind the VM's NAT and the home router. A directly reachable Windows sharer was not tried. The status's help says others reach a Not reachable node through a relay and that it 'can still share everything, it is just slower'."
+            evidence: [evidence/2026-12-09/j2-windows/j2-win-07-upload-complete-cid.png, evidence/2026-12-09/j2-windows/j2-win-08-not-reachable-help-can-still-share.png, evidence/2026-12-09/j2-windows/j2-win-09-linux-peer-fetching-windows-cid.png, evidence/2026-12-09/j2-windows/j2-win-10-linux-peer-key-doesnt-exist-after-6-min.png, evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png]
+            asks: []
 
 # Issues that cut across journeys.
 

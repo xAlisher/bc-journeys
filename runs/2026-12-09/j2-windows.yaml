@@ -1,0 +1,95 @@
+# Run record: j2 Store and share a file on Windows, 2026-12-09 (Basecamp 0.4.1). Wave 1, lane E.
+# Scenarios drafted from this run (status: draft, not reviewed), so the verdicts are provisional until review.
+run: "2026-12-09-j2-windows"
+journey: "j2-store-share"
+backfilled: false
+scenario: "j2@1 (draft)"
+started: "2026-12-09T15:59+01:00"
+tester: {kind: "agent", id: "wave1 lane e", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro"
+  arch: "x86_64"
+  machine: "a virtual machine on miner (QEMU/KVM, user-mode NAT behind a home router), local user, en-GB; snapshot basecamp-041 (0.4.1 installed, opened once)"
+  display: "1280x800"
+  start_method: "the desktop shortcut"
+  browser: "Edge"
+  peer: "a second Basecamp 0.4.1 on Linux (isolated headless profile, same home network) for the sharing test; Storage 3.1.0 installed there from the catalog"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe", sha256: "not recorded (installed in the snapshot; see j0-windows)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  # from: python3 tools/versions.py <profile copied out of the VM> --app <install folder copied out of the VM>
+  modules: {}  # none installed
+  apps:
+    storage_ui: {version: "3.1.0", type: "ui_qml", name: "Storage", root_hash: "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", source: "a local .lgx file (Install Local Package)"}
+  bundled:  # came with Basecamp, read from its install folder
+    modules:
+      capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+      intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+      modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+      package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "720a454ef2e9bf083a407da50e3654f43fafd04f9e22c75a5c7a88a01d01f47e"}
+      package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "81348f4dd65d69c853132f203fac2b4fd7561bad30891354c90e2d0fd8c338ca"}
+    apps:
+      app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "914fe174bfbcab64d9bb6b68e8f5c42ecb14a3d66ba66f3c805ebb5f4c7adc42"}
+      package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "901fa593b30bd34d014503624e1f2f2d49acc65cad4d250dbce706ae6003b6c3"}
+  catalog: "not recorded"
+  catalog: {index: "logos-repo.json on raw.githubusercontent.com (logos-co/logos-modules-release)", fetched: "failed: curl error 60 (log 2026-12-09 16:00:37)", sha256: "not recorded"}
+  storage_ui_file: {url: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx", sha256_catalog: "98880cf33f49bc8a77961185cf06559fac7234647afedbf2bcb550a6587637b2", note: "downloaded in Edge and installed with Install Local Package"}
+  peer_linux: {basecamp: "0.4.1 (portable build)", storage_module: "3.1.0 (catalog)", storage_ui: "3.1.0 (catalog)"}
+steps:
+  storage-start:
+    scenario: "j2.storage-start@1"
+    checked: "2026-12-09T16:04+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V2]
+    extensions_hit: [1a, 3a]
+    task: {result: completed-with-workaround, minutes: 5, dead_ends: 2}
+    checks:
+      findable: {value: block, rules: [UX-FLOW-01], actual: "Applications says 'Couldn't reach the repositories ... Check your connection'; Try again ends the same."}
+      installs: {value: block, rules: [UX-INST-01], actual: "Storage can't be installed from Applications; a downloaded .lgx and Install Local Package work."}
+      works: {value: pass, actual: "After Guided setup the node ran at once, with 50 peers within a minute (Not reachable behind the VM's NAT)."}
+      understandable: {value: friction, rules: [UX-ERR-02, UX-WORD-01], actual: "'Check your connection' on a working network; Package Manager says no repository publishes a Windows build; setup shows '/C:/Users/tester'."}
+      documented: {value: unchecked, actual: "Docs not checked for Windows in this run."}
+      leads-on: {value: pass, actual: "Upload is on the same screen."}
+    evidence: [evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png, evidence/2026-12-09/j2-windows/j2-win-02-package-manager-nothing-for-windows.png, evidence/2026-12-09/j2-windows/j2-win-03-local-package-install-gate.png, evidence/2026-12-09/j2-windows/j2-win-04-storage-setup-guided.png, evidence/2026-12-09/j2-windows/j2-win-05-storage-downloads-folder-path.png, evidence/2026-12-09/j2-windows/j2-win-06-storage-running-50-peers.png]
+    deviations: "Installed from a downloaded file, not from Applications (catalog unreachable). V1 not possible on Windows 0.4.1."
+    asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [findable, installs, understandable]}]
+  install-over-storage:
+    scenario: "j2.install-over-storage@1"
+    checked: "2026-12-09T16:21+01:00"
+    readiness: {preconditions_met: false, why: "no catalog on Windows 0.4.1, so no package to install"}
+    variants: []
+    extensions_hit: [1a]
+    task: {result: failed, minutes: 1, dead_ends: 1}
+    checks:
+      findable: {value: block, rules: [UX-FLOW-01], actual: "Applications has nothing to install."}
+      installs: {value: block, rules: [UX-INST-01], actual: "No package installs from the catalog, over Storage or GitHub."}
+      works: {value: unchecked, actual: "Can't be checked: nothing installs. Storage itself fetched a catalog CID (openmetrics_ui, 14 MB) and its hash matched."}
+      understandable: {value: unchecked}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j2-windows/j2-win-11-windows-fetched-catalog-manifest.png, evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png]
+    deviations: "Ran V4 of upload-share (fetch a catalog CID in the Storage app) to see whether the node can reach catalog content at all."
+    asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [findable, installs]}]
+  upload-share:
+    scenario: "j2.upload-share@1"
+    checked: "2026-12-09T16:21+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V3, V4]
+    extensions_hit: [2a]
+    task: {result: failed, minutes: 3, dead_ends: 0}
+    waits:
+      - {what: "peer fetches the Windows file's details", expected: "10 s", ceiling: "1 min (proposed)", actual: "about 6 min, then failed", progress_shown: "Fetching..."}
+      - {what: "Windows fetches a catalog CID's details", expected: "10 s", ceiling: "1 min (proposed)", actual: "between 20 s and 4 min (checked at 16:16:31 and 16:20)", progress_shown: "Fetching..."}
+      - {what: "Windows downloads that 14 MB file", expected: "30 s", ceiling: "5 min (proposed)", actual: "under 40 s", progress_shown: "Looking for peers..., then a block grid"}
+    checks:
+      findable: {value: pass, actual: "Upload and the address's copy button are on Storage's screen."}
+      installs: {value: unchecked, actual: "Storage was installed from a file (see storage-start)."}
+      works: {value: friction, rules: [UX-STAT-01], actual: "A 152 KB file from the Not reachable Windows node never reached the Linux Basecamp: 'Key doesn't exist' after about 6 minutes."}
+      understandable: {value: friction, rules: [UX-ERR-01, UX-ERR-02], actual: "'Fetching...' for 6 minutes, then 'Failed to fetch manifest ... after 10 attempts: Key doesn't exist'."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "The status help says a Not reachable node 'can still share everything, it is just slower'."}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j2-windows/j2-win-07-upload-complete-cid.png, evidence/2026-12-09/j2-windows/j2-win-08-not-reachable-help-can-still-share.png, evidence/2026-12-09/j2-windows/j2-win-09-linux-peer-fetching-windows-cid.png, evidence/2026-12-09/j2-windows/j2-win-10-linux-peer-key-doesnt-exist-after-6-min.png, evidence/2026-12-09/j2-windows/j2-win-11-windows-fetched-catalog-manifest.png, evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png]
+    deviations: "Sharer behind QEMU user-mode NAT plus a home router; a directly reachable Windows sharer (V1) was not possible in this setup. Uploaded file: the install folder's Logos Basecamp.ico (152 KB), CID zDvZRwzmCwSK8gJJRC5QnHni6ZRLcJRhGJSTA2XeeHyXq24pdWfL. Downloaded file's SHA-256 (Get-FileHash) matched the catalog's d15de799...d460."
+    asks: []
+session: "none (no charter session; time went to the share test)"

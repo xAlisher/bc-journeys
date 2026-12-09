@@ -236,6 +236,14 @@
     "step": "upgrade-apps"
    },
    {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   },
+   {
     "journey": "j7-open-link",
     "step": "ol-open"
    },
@@ -1792,6 +1800,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
     "label": "Learn there's a new version"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-install-over-storage-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install apps over Logos Storage (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-storage-start-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Storage starts (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-upload-share-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Upload a file and share it (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
    }
   ],
   "media": [],
@@ -3448,6 +3525,91 @@
   "public_ok": true
  },
  {
+  "id": "check-j2-store-share-storage-start-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Storage starts (Windows)",
+  "body": "Windows 11 VM, Basecamp 0.4.1 (2026-12-09).",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png",
+   "evidence/2026-12-09/j2-windows/j2-win-02-package-manager-nothing-for-windows.png",
+   "evidence/2026-12-09/j2-windows/j2-win-03-local-package-install-gate.png",
+   "evidence/2026-12-09/j2-windows/j2-win-05-storage-downloads-folder-path.png",
+   "evidence/2026-12-09/j2-windows/j2-win-06-storage-running-50-peers.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-install-over-storage-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install apps over Logos Storage (Windows)",
+  "body": "Not reachable on Windows 0.4.1 (2026-12-09): the catalog never loads, so no package can be installed, over Storage or from GitHub (logos-package-downloader#61).",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png",
+   "evidence/2026-12-09/j2-windows/j2-win-11-windows-fetched-catalog-manifest.png",
+   "evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-upload-share-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Upload a file and share it (Windows)",
+  "body": "Windows 11 VM, Basecamp 0.4.1, Storage 3.1.0 installed from a file (see Storage starts), 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j2-windows/j2-win-07-upload-complete-cid.png",
+   "evidence/2026-12-09/j2-windows/j2-win-08-not-reachable-help-can-still-share.png",
+   "evidence/2026-12-09/j2-windows/j2-win-09-linux-peer-fetching-windows-cid.png",
+   "evidence/2026-12-09/j2-windows/j2-win-10-linux-peer-key-doesnt-exist-after-6-min.png",
+   "evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j3-sequence-lez-seq-hold-stake-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -5067,7 +5229,7 @@
   "time": null,
   "kind": "status",
   "title": "Upload a file and share it: Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs, works, understandable, documented.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j2-store-share",
@@ -5090,7 +5252,7 @@
   "time": null,
   "kind": "status",
   "title": "Install apps over Logos Storage: Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j2-store-share",
@@ -5154,12 +5316,81 @@
   "public_ok": true
  },
  {
-  "id": "check-j2-store-share-upload-share-2026-12-08",
+  "id": "status-j2-store-share-install-over-storage-linux-0",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Install apps over Logos Storage (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-storage-start-linux-0",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Storage starts (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-upload-share-linux-0",
+  "date": "2026-12-08",
+  "time": null,
+  "kind": "status",
+  "title": "Upload a file and share it (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-upload-share-linux-2026-12-08",
   "date": "2026-12-08",
   "time": null,
   "kind": "check",
-  "title": "Checked: Upload a file and share it",
-  "body": "Upload is instant and shows the file's address. With the sharer directly reachable the download took under 5 s; with the sharer behind a home router it stayed at 'Looking for peers...' at 0 bytes.",
+  "title": "Checked: Upload a file and share it (Linux)",
+  "body": "Storage is under Applications.",
   "scope": [
    {
     "journey": "j2-store-share",
@@ -5771,15 +6002,15 @@
    },
    {
     "journey": "j2-store-share",
-    "step": "storage-start"
-   },
-   {
-    "journey": "j2-store-share",
     "step": "install-over-storage"
    },
    {
     "journey": "j2-store-share",
     "step": "upload-share"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
    },
    {
     "journey": "j3-sequence-lez",
@@ -7575,7 +7806,7 @@
   "time": null,
   "kind": "status",
   "title": "Storage starts: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on works. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0.",
   "scope": [
    {
     "journey": "j2-store-share",
