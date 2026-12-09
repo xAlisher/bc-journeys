@@ -1485,6 +1485,121 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-account-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open an account from the Keystore or a Keycard, approved in the Signer: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-account"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-account",
+    "label": "Open an account from the Keystore or a Keycard, approved in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-history-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Say whether the account is new or already has payments: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-history"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-history",
+    "label": "Say whether the account is new or already has payments"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Bitcoin Wallet: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-install",
+    "label": "Install the Bitcoin Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-receive-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Receive bitcoin to a fresh address or its QR code: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-receive",
+    "label": "Receive bitcoin to a fresh address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-sources-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose where the wallet reads the chain: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-sources"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-sources",
+    "label": "Choose where the wallet reads the chain"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j18-app-requests-ir-link-1",
   "date": "2026-12-09",
   "time": null,
@@ -5051,6 +5166,137 @@
   "public_ok": true
  },
  {
+  "id": "check-j15-send-bitcoin-btc-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Bitcoin Wallet",
+  "body": "Bitcoin Wallet 0.2.0, listed under All and Wallet; about 60 s.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-install",
+    "label": "Install the Bitcoin Wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-01-detail.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-03-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-sources-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose where the wallet reads the chain",
+  "body": "Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-sources"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-sources",
+    "label": "Choose where the wallet reads the chain"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-account-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open an account from the Keystore or a Keycard, approved in the Signer",
+  "body": "The empty state points to the Keystore or Keycard.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-account"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-account",
+    "label": "Open an account from the Keystore or a Keycard, approved in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-11-bitcoin-accounts.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-12-test-networks.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-15-added.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-16-wallet-account.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-19-opening.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-20-signer-request.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-history-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Say whether the account is new or already has payments",
+  "body": "'Is this account new?' → 'It's new: start from today'.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-history"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-history",
+    "label": "Say whether the account is new or already has payments"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-receive-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Receive bitcoin to a fresh address or its QR code",
+  "body": "Receive shows a QR, tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw as 'Receive address #0', New address (1 of 20 unused), and a payment request with an optional amount.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-receive",
+    "label": "Receive bitcoin to a fresh address or its QR code"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-22-receive.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j18-app-requests-ir-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6096,7 +6342,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 83, in 16 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 9 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 88, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 10 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -6397,6 +6643,26 @@
    {
     "journey": "j14-atomic-swap",
     "step": "as-setup"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-install"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-sources"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-account"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-history"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-receive"
    },
    {
     "journey": "j18-app-requests",

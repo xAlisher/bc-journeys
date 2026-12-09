@@ -2370,6 +2370,7 @@ journeys:
     name: "Send Bitcoin"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [bitcoin_wallet_ui, evm_signer_ui]
     value: "Bitcoin sent from an account whose keys you hold, read from a source you chose."
     why: >-
@@ -2387,14 +2388,24 @@ journeys:
         stage: first-app
         name: Install the Bitcoin Wallet
         components: [bitcoin, signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:35+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The install dialog ticks 'Bitcoin Node (local)' by default and lists raw module ids, with no word on what the node costs."
+        notes: "Bitcoin Wallet 0.2.0, listed under All and Wallet; about 60 s. Bitcoin Node (local) 0.2.1 came with it because it was ticked; it was left unused. Scenario j15.btc-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-01-detail.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-03-installed.png]
       - id: btc-sources
         stage: network
         name: Choose where the wallet reads the chain
         components: [bitcoin]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:36+01:00"
+        checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        reasons:
+          findable: "The wallet opens on mainnet; testnet4 and signet are reached only via the badge, then Customise in 'Connect to mainnet'."
+        notes: "Defaults kept for testnet4: Public sources and Bitcoin peers, with the recommended privacy routing. Saved; the wallet then said 'No Bitcoin accounts on testnet4'. Scenario j15.btc-sources@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-08-saved.png]
       - id: btc-node
         branch: "Your own node"
         stage: network
@@ -2402,6 +2413,7 @@ journeys:
         components: [bitcoin]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Own-node branch not run: Public sources used."
       - id: btc-node-pick
         branch: "Your own node"
         stage: network
@@ -2409,42 +2421,58 @@ journeys:
         components: [bitcoin]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Own-node branch not run: Public sources used."
       - id: btc-account
         stage: keys
         name: Open an account from the Keystore or a Keycard, approved in the Signer
         components: [bitcoin, keystore, signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:37+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          understandable: "The Keystore lists mainnet bc1 addresses for Bitcoin unless 'Test networks' is ticked; nothing ties it to the wallet's testnet4."
+          leads-on: "Opening asks 'Use this app?' with raw ids (bitcoin_wallet_ui, evm_signer_ui) before the Signer approval."
+        notes: "The empty state points to the Keystore or Keycard. Keystore › Add accounts (asks for the recovery source password), Bitcoin, Test networks, index 0 (m/84'/1'/0'). In the wallet, the Signer asked to open a 'native segwit, test chain' wallet on testnet4, its reason marked 'claimed by the requester'; approved. Scenario j15.btc-account@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-11-bitcoin-accounts.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-12-test-networks.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-15-added.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-16-wallet-account.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-19-opening.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-20-signer-request.png]
       - id: btc-history
         stage: value
         name: Say whether the account is new or already has payments
         components: [bitcoin]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:37+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "'Is this account new?' → 'It's new: start from today'. Headers then load with a block count and percent. Scenario j15.btc-history@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png]
       - id: btc-receive
         stage: value
         name: Receive bitcoin to a fresh address or its QR code
         components: [bitcoin]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:37+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Receive shows a QR, tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw as 'Receive address #0', New address (1 of 20 unused), and a payment request with an optional amount. Scenario j15.btc-receive@1 (draft)."
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-22-receive.png]
       - id: btc-send
         stage: value
         name: "Fill in Send: address, amount and fee"
         components: [bitcoin]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: btc-approve
         stage: keys
         name: Review it, then approve it in the Signer
         components: [bitcoin, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After btc-send: review, then approve in the Signer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: btc-done
         stage: value
         name: See it confirmed in activity
         components: [bitcoin]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After btc-approve: confirmed in activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
 
   - id: j16-send-monero
     name: "Send Monero"
