@@ -1,0 +1,48 @@
+# Run record: Windows retest of logos-co/logos-basecamp#641 (dev build carrying the catalog fix for
+# logos-package-downloader#61), 2026-12-09. Wave 2, lane I. A dev build: no journeys.yaml verdict changes from this run.
+run: "2026-12-09-pr641-windows"
+journey: "none (pull request retest; the catalog steps of j0, j2 and j6)"
+backfilled: false
+scenario: "none (ad-hoc retest of one pull request)"
+started: "2026-12-09T18:49+01:00"
+tester: {kind: "agent", id: "wave 2 lane i", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro (image 10.0.26300)"
+  arch: "x86_64"
+  machine: "a virtual machine on miner (QEMU/KVM, user-mode NAT), local user, en-GB; snapshot clean-install (no Basecamp ever installed)"
+  display: "1280x800"
+  start_method: "the installer's Run Logos Basecamp tick, later the installed bin\\LogosBasecamp.exe"
+  trust_store_at_start: "16 roots in LocalMachine Root, no ISRG Root X1 (raw.githubusercontent.com chains to ISRG Root X1)"
+build:
+  basecamp: {version: "pre-release-055191b (portable build)", file: "logos-basecamp-0.0.0-dev-x86_64-setup.exe", sha256: "d8cd12e196d1bd7b557fe138dadef9ee2c4be01be3e999885005d7c571bef231", source: "CI artifact windows-x86_64 of logos-co/logos-basecamp#641, run 48358983698", commit: "055191b4b9b78e06b34b64dc99266c3b8456191e"}
+  package_downloader_module_commit: "1c8d723b9d844e7dc276c6fe660bd1c0b7fd2116"
+  catalog: {index: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json", fetched: "2026-12-09 18:56, 75 packages", sha256: "not recorded"}
+  apps:
+    storage_ui: {version: "3.1.0", source: "the catalog (Applications)"}
+    storage_module: {version: "3.1.0", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx (replaced the bundled one)"}
+steps:
+  install:
+    checked: "2026-12-09T18:55+01:00"
+    result: "pass, with Windows warnings"
+    actual: "The file was copied into the VM and marked as downloaded from the internet; SmartScreen said 'Windows protected your PC', Unknown publisher, Run anyway. The installer window opened behind the terminal (taskbar only). Install (current user) took about 1 min; Windows Firewall asked about logos_host on first start."
+    evidence: [evidence/2026-12-09/pr641-windows/pr641-win-02-smartscreen-unknown-publisher.png, evidence/2026-12-09/pr641-windows/pr641-win-03-first-start-pre-release-055191b.png]
+  catalog:
+    checked: "2026-12-09T18:56+01:00"
+    result: "pass"
+    actual: "Applications listed 19 apps under Logos Official on the first open; the log reads the catalog as 75 packages and has no curl error 60."
+    log: "PackageCoordinator: catalog: https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json serves 75 packages"
+    evidence: [evidence/2026-12-09/pr641-windows/pr641-win-04-catalog-loads-19-apps.png]
+  install-storage:
+    checked: "2026-12-09T18:57+01:00"
+    result: "pass"
+    actual: "Storage installed from the catalog in under a minute and opened at its setup screen (Vault 3.1.0). The install dialog warned that storage_module would be replaced by one not signed by Logos, who signed the bundled one."
+    log: "Downloaded \"storage_module\" from \"https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx\""
+    evidence: [evidence/2026-12-09/pr641-windows/pr641-win-05-install-storage-replaces-signed-module.png, evidence/2026-12-09/pr641-windows/pr641-win-06-storage-installed-from-catalog.png, evidence/2026-12-09/pr641-windows/pr641-win-07-storage-opens.png]
+  trust-root:
+    checked: "2026-12-09T19:10+01:00"
+    result: "pass with automatic root update on; fails, silently, with it off"
+    actual: "ISRG Root X1 was absent at the start and present (AuthRoot) after the first catalog load: Windows fetched it on demand. With it deleted and automatic root update kept on, the catalog loaded again. With it deleted and DisableRootAutoUpdate=1, the catalog failed with curl error 60 and Applications showed only the installed Storage under 'local', with no message; PowerShell's Invoke-WebRequest to the same URL failed too. Policy removed afterwards."
+    log: "package_downloader.refreshCatalog: \"default: fetch failed: https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json ... SSL peer certificate or SSH remote key was not OK (curl error 60)\""
+    evidence: [evidence/2026-12-09/pr641-windows/pr641-win-01-fresh-trust-store-no-isrg-root.png, evidence/2026-12-09/pr641-windows/pr641-win-08-isrg-root-added-on-demand.png, evidence/2026-12-09/pr641-windows/pr641-win-09-root-removed-autoupdate-off-catalog-empty-no-message.png, evidence/2026-12-09/pr641-windows/pr641-win-10-root-removed-powershell-also-fails.png, evidence/2026-12-09/pr641-windows/pr641-win-11-autoupdate-on-catalog-loads-again.png]
+session: "none"
