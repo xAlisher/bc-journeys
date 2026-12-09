@@ -18,6 +18,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/download-file/linux": [
@@ -39,6 +44,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/find-download/linux": [
@@ -60,6 +70,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/first-launch/linux": [
@@ -81,6 +96,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/install-app/linux": [
@@ -102,6 +122,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/upgrade-apps/linux": [
@@ -123,6 +148,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/upgrade-data/linux": [
@@ -144,6 +174,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/upgrade-notice/linux": [
@@ -165,6 +200,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/upgrade/linux": [
@@ -191,6 +231,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/verify-file/linux": [
@@ -212,6 +257,11 @@
    "date": "2026-12-03",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/find-someone": [

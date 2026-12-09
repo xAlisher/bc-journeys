@@ -172,6 +172,12 @@
   "state": "closed",
   "title": "Use the Logos Storage module API from an app"
  },
+ "logos-co/logos-basecamp#121": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows support"
+ },
  "logos-co/logos-basecamp#27": {
   "kind": "issue",
   "labels": [
@@ -199,6 +205,12 @@
   "labels": [],
   "state": "open",
   "title": "Custom catalog: the rough edges we hit shipping a community app"
+ },
+ "logos-co/logos-basecamp#523": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "feat: add an update button and a \"New version available\" notice"
  },
  "logos-co/logos-basecamp#594": {
   "kind": "issue",
