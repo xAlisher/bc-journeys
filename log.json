@@ -4254,11 +4254,57 @@
   "public_ok": true
  },
  {
+  "id": "status-j8-build-for-basecamp-bfb-basecamp-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp to run your app in (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j8-build-for-basecamp-bfb-choose-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Choose what to build (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-choose",
+    "label": "Choose what to build"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j8-build-for-basecamp-bfb-choose-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose what to build (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
@@ -4300,11 +4346,57 @@
   "public_ok": true
  },
  {
+  "id": "status-j8-build-for-basecamp-bfb-tools-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the build tools (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-tools"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-tools",
+    "label": "Install the build tools"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-api-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Use one module's API: Chat, Storage or Delivery (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-api"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-api",
+    "label": "Use one module's API: Chat, Storage or Delivery"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-api-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Use one module's API: Chat, Storage or Delivery (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, documented.",
   "scope": [
    {
@@ -4346,11 +4438,57 @@
   "public_ok": true
  },
  {
+  "id": "status-j9-first-app-fa-load-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install it in Basecamp from the local .lgx and load it (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-load"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-load",
+    "label": "Install it in Basecamp from the local .lgx and load it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-scaffold-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Create a module with Logos Scaffold (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-scaffold"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-scaffold",
+    "label": "Create a module with Logos Scaffold"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-scaffold-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a module with Logos Scaffold (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
   "scope": [
    {
@@ -4392,11 +4530,57 @@
   "public_ok": true
  },
  {
+  "id": "status-j9-first-app-fa-start-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick how to start (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-start",
+    "label": "Pick how to start"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j9-first-app-fa-works-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "See it work in your Basecamp (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-works"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-works",
+    "label": "See it work in your Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j9-first-app-fa-works-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it work in your Basecamp (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
   "scope": [
    {
@@ -6851,6 +7035,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j8-build-for-basecamp-bfb-choose-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose what to build (macOS)",
+  "body": "Read on a Mac (Apple silicon), 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-choose",
+    "label": "Choose what to build"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j8-build-for-basecamp-bfb-basecamp-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6872,6 +7081,32 @@
   "media": [
    "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-03-basecamp-041-welcome.png",
    "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-04-basecamp-041-home-portable.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j8-build-for-basecamp-bfb-basecamp-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Basecamp to run your app in (macOS)",
+  "body": "logos-basecamp-aarch64-unsigned.app.tar.gz (102 MB) downloaded in 7 s from the terminal and matched SHA256SUMS.txt (the guide's macOS step compares the hash by eye; shasum -c with --ignore-missing would check it).",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-01-welcome.png",
+   "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-02-home.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -6953,6 +7188,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j9-first-app-fa-scaffold-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a module with Logos Scaffold (macOS)",
+  "body": "Followed the guide on the Mac: nix flake init with the 0.3.0 ui-qml template (21 s), lgs init, lgs basecamp setup (5 min 36 s with the Logos binary cache; Basecamp 4 min 29 s, progress shown), modules (captured the module), install (3 s), doctor (Ready, 6 PASS), launch .",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-scaffold"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-scaffold",
+    "label": "Create a module with Logos Scaffold"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-mac-01-launch-alice.png",
+   "evidence/2026-12-09/j9-first-app/j9-mac-02-alice-app-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j9-first-app-fa-api-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6976,6 +7237,34 @@
    "evidence/2026-12-09/j9-first-app/j9-lin-11-chat-app-missing-dependencies.png",
    "evidence/2026-12-09/j9-first-app/j9-lin-12-chat-module-from-catalog-lists-deps.png",
    "evidence/2026-12-09/j9-first-app/j9-lin-13-chat-app-delivery-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-api-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Use one module's API: Chat, Storage or Delivery (macOS)",
+  "body": "Built the Chat-API app from the Linux run's sources (guide Steps 1-4) on the Mac with nix build .#lgx-portable: 43 s, a darwin-arm64 package.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-api"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-api",
+    "label": "Use one module's API: Chat, Storage or Delivery"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-mac-09-chat-app-install-dialog.png",
+   "evidence/2026-12-09/j9-first-app/j9-mac-11-chat-app-missing-deps.png",
+   "evidence/2026-12-09/j9-first-app/j9-mac-12-chat-module-installed.png",
+   "evidence/2026-12-09/j9-first-app/j9-mac-13-chat-app-open.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -7009,6 +7298,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j9-first-app-fa-load-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it in Basecamp from the local .lgx and load it (macOS)",
+  "body": "Package Manager, Install Local Package opens the macOS file dialog filtered to LGX Package (*.lgx); picked the darwin-arm64 package from lgs basecamp build-portable (5 s), Install anyway, and the app joined the sidebar within seconds.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-load"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-load",
+    "label": "Install it in Basecamp from the local .lgx and load it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-mac-04-file-dialog.png",
+   "evidence/2026-12-09/j9-first-app/j9-mac-06-install-dialog.png",
+   "evidence/2026-12-09/j9-first-app/j9-mac-07-sidebar-after-install.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j9-first-app-fa-works-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -7029,6 +7345,31 @@
   ],
   "media": [
    "evidence/2026-12-09/j9-first-app/j9-lin-09-app-open-in-041.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j9-first-app-fa-works-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it work in your Basecamp (macOS)",
+  "body": "The app opened from the sidebar of the released 0.4.1 on the Mac.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-works"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j9-first-app.html#fa-works",
+    "label": "See it work in your Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j9-first-app/j9-mac-08-app-open-in-041.png"
   ],
   "source": "yaml",
   "public_ok": true

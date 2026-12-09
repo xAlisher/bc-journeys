@@ -2488,6 +2488,13 @@
    "version": "0.4.1"
   }
  ],
+ "j8-build-for-basecamp/bfb-basecamp/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j8-build-for-basecamp/bfb-choose": [
   {
    "date": "2026-12-09",
@@ -2496,6 +2503,13 @@
   }
  ],
  "j8-build-for-basecamp/bfb-choose/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j8-build-for-basecamp/bfb-choose/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2516,6 +2530,13 @@
    "version": "0.4.1"
   }
  ],
+ "j8-build-for-basecamp/bfb-tools/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-api": [
   {
    "date": "2026-12-09",
@@ -2524,6 +2545,13 @@
   }
  ],
  "j9-first-app/fa-api/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-api/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2544,6 +2572,13 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-core/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j9-first-app/fa-cpp": [
   {
    "date": "2026-12-09",
@@ -2552,6 +2587,13 @@
   }
  ],
  "j9-first-app/fa-cpp/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j9-first-app/fa-cpp/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -2572,6 +2614,13 @@
    "version": "0.4.1"
   }
  ],
+ "j9-first-app/fa-load/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-scaffold": [
   {
    "date": "2026-12-09",
@@ -2580,6 +2629,13 @@
   }
  ],
  "j9-first-app/fa-scaffold/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-scaffold/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2600,6 +2656,13 @@
    "version": "0.4.1"
   }
  ],
+ "j9-first-app/fa-start/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-test": [
   {
    "date": "2026-12-09",
@@ -2614,6 +2677,13 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-test/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j9-first-app/fa-works": [
   {
    "date": "2026-12-09",
@@ -2622,6 +2692,13 @@
   }
  ],
  "j9-first-app/fa-works/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j9-first-app/fa-works/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",

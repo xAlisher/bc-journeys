@@ -1907,6 +1907,14 @@ journeys:
               understandable: "The integration page's Start building list leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app."
             notes: "Run as a builder from docs.logos.co (2026-12-09, Linux). Choose your path, set to Developer, lists every builder procedure, including Develop a Logos module with Logos Scaffold, and its tip links Integrate Logos into your application. That page explains the two ways to integrate well, but its Start building list names the core module, C library and C++ UI module guides, not Logos Scaffold, which has its own Build an app section in the navigation. Scenario j8.bfb-choose@1 (draft)."
             evidence: [https://docs.logos.co/get-started/choose-your-path, https://docs.logos.co/build-an-app, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:41+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "The integration page's Start building list leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app."
+            notes: "Read on a Mac (Apple silicon), 2026-12-09. The pages are the same on every system; the Scaffold guide names macOS (arm64 or x86_64) among its supported systems, so a Mac builder can take any of the ways in. Scenario j8.bfb-choose@1 (draft)."
+            evidence: ["https://docs.logos.co/get-started/choose-your-path", "https://docs.logos.co/build-an-app", "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png"]
       - id: bfb-basecamp
         stage: install
         name: Install Basecamp to run your app in
@@ -1925,6 +1933,16 @@ journeys:
             evidence: [https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-03-basecamp-041-welcome.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-04-basecamp-041-home-portable.png]
             asks:
               - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "The install guide is still marked for v0.4.0 while 0.4.1 is the release it installs."
+            notes: "logos-basecamp-aarch64-unsigned.app.tar.gz (102 MB) downloaded in 7 s from the terminal and matched SHA256SUMS.txt (the guide's macOS step compares the hash by eye; shasum -c with --ignore-missing would check it). Unpacked, ran the guide's chmod and xattr line, and the app started to the welcome screen and the home screen, 0.4.1 Portable in the sidebar. A download made with curl carries no quarantine flag, so the 'damaged' message the guide warns about does not show on this path. Scenario j8.bfb-basecamp@1 (draft)."
+            evidence: ["https://docs.logos.co/basecamp/install-logos-basecamp", "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-01-welcome.png", "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-02-home.png"]
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", checks: ["documented"]}
       - id: bfb-tools
         stage: build
         name: Install the build tools
@@ -1942,6 +1960,15 @@ journeys:
               documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
             notes: "The guide's command (cargo install --locked --git https://github.com/logos-co/scaffold --rev d4b15ff logos-scaffold) built in 27 s and lgs --version printed logos-scaffold 0.4.0. Nix with flakes and Rust were already there. The guide pins Scaffold 0.4.0 at d4b15ff and says it supports Basecamp 0.3.0 only. Scaffold 0.5.0 (crates.io, 2026-11-15) and master still pin Basecamp 0.3.0. The test machine has the Logos binary cache configured, which the Scaffold guide doesn't ask for, so later waits are shorter than a newcomer's. Scenario j8.bfb-tools@1 (draft)."
             evidence: [https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-01-docs-scaffold-guide-basecamp-030.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "The guide says Scaffold supports Basecamp 0.3.0 only, without saying what that means for a builder on the current 0.4.1."
+              documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
+            notes: "On the Mac (Rust 1.97, Determinate Nix 2.34 with flakes, Logos binary cache configured) the guide's pinned cargo install built in 34 s and lgs --version printed logos-scaffold 0.4.0. Same versions and notes as on Linux. Scenario j8.bfb-tools@1 (draft)."
+            evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
 
   - id: j9-first-app
     name: "Build your first app"
@@ -1989,6 +2016,15 @@ journeys:
               documented: "The guides pin four template releases (logos-module-builder 0.3.0, 0.3.1, 0.3.2, 0.4.0); 0.4.0 is the newest."
             notes: "Picked Logos Scaffold for a QML-only first app. The template a builder gets depends on the guide: Scaffold pins logos-module-builder 0.3.0, Chat and Delivery 0.3.1, the core and C++ UI module guides 0.3.2, Storage 0.4.0; 0.4.0 (2026-12-01) is the newest. Scenario j9.fa-start@1 (draft)."
             evidence: [https://docs.logos.co/build-an-app, https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Integrate Logos into your application lists three ways to start building but not Logos Scaffold, found only in the navigation."
+              documented: "The guides pin four template releases (logos-module-builder 0.3.0, 0.3.1, 0.3.2, 0.4.0); 0.4.0 is the newest."
+            notes: "Same pages as on Linux; picked Logos Scaffold and its ui-qml template (logos-module-builder 0.3.0). The guide's template commands work as written on macOS (its sed uses -i.bak, which BSD sed accepts). Scenario j9.fa-start@1 (draft)."
+            evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
       - id: fa-core
         branch: "Build a core module by hand"
         stage: build
@@ -2014,6 +2050,15 @@ journeys:
               documented: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."
             notes: "Followed Develop a Logos module with Logos Scaffold as written: the ui-qml template from logos-module-builder 0.3.0, lgs init, lgs basecamp setup (4 min 22 s with the Logos binary cache, 5.9 GB peak memory, progress shown), modules, install (1 s), doctor (Ready, 6 PASS) and launch alice. The module opened from the sidebar of the launched Basecamp, which says 0.3.0 Dev in its corner. Scaffold's master still pins Basecamp 0.3.0. Scenario j9.fa-scaffold@1 (draft)."
             evidence: [https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-03-scaffold-launch-alice-basecamp-030-dev.png, evidence/2026-12-09/j9-first-app/j9-lin-04-scaffold-alice-app-open.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:56+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "Scaffold builds and launches Basecamp 0.3.0 Dev, not the 0.4.1 release; only the window's corner and the guide say so."
+              documented: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."
+            notes: "Followed the guide on the Mac: nix flake init with the 0.3.0 ui-qml template (21 s), lgs init, lgs basecamp setup (5 min 36 s with the Logos binary cache; Basecamp 4 min 29 s, progress shown), modules (captured the module), install (3 s), doctor (Ready, 6 PASS), launch alice. The launched Basecamp says 0.3.0 Dev in its corner and '.LogosBasecamp' in the menu bar; the module opened from the sidebar. Scenario j9.fa-scaffold@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-01-launch-alice.png", "evidence/2026-12-09/j9-first-app/j9-mac-02-alice-app-open.png"]
       - id: fa-cpp
         branch: "Build a C++ UI module"
         stage: build
@@ -2043,6 +2088,16 @@ journeys:
               documented: "Step 8 says nix build .#lgx is for Basecamp, but a released Basecamp refuses that dev package; nor does it say to install Chat Module."
             notes: "Followed Build a Logos module that uses the Chat module API, Steps 1-4 (ui-qml-backend template from logos-module-builder 0.3.1, chat_module v0.4.0, subscribe, init on logos.test) and Step 8 with .#lgx-portable instead of .#lgx (48 s first build, binary cache on). Installed in a released 0.4.1, the app wouldn't open until Chat Module 0.4.0 was installed from the catalog (54 s; it brought delivery_module and the RLN modules). Then the app's status read delivery: online. Steps 5-7, 9 and 10 (messages between two instances) not run. Basecamp logs the 0.3.1 template's ui-host backend as deprecated. Scenario j9.fa-api@1 (draft)."
             evidence: [https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api, evidence/2026-12-09/j9-first-app/j9-lin-10-chat-app-install-dialog-no-deps-listed.png, evidence/2026-12-09/j9-first-app/j9-lin-11-chat-app-missing-dependencies.png, evidence/2026-12-09/j9-first-app/j9-lin-12-chat-module-from-catalog-lists-deps.png, evidence/2026-12-09/j9-first-app/j9-lin-13-chat-app-delivery-online.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:01+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              installs: "Installed from the file, the app came without chat_module; Chat Module had to be found in the catalog."
+              understandable: "Missing Dependencies names the missing module but offers only OK, no way to install it."
+              documented: "Step 8 says nix build .#lgx is for Basecamp, but a released Basecamp refuses that dev package; nor does it say to install Chat Module."
+            notes: "Built the Chat-API app from the Linux run's sources (guide Steps 1-4) on the Mac with nix build .#lgx-portable: 43 s, a darwin-arm64 package. Installed in the released 0.4.1 it showed a red badge; opening it said chat_module was not installed (delivery_module was already there from an earlier install on this profile). Chat Module 0.4.0 from Package Manager took about 1 min; then the app read Connected and delivery: online. Steps 5-7, 9 and 10 not run. Scenario j9.fa-api@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-09-chat-app-install-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-11-chat-app-missing-deps.png", "evidence/2026-12-09/j9-first-app/j9-mac-12-chat-module-installed.png", "evidence/2026-12-09/j9-first-app/j9-mac-13-chat-app-open.png"]
       - id: fa-load
         stage: build
         name: Install it in Basecamp from the local .lgx and load it
@@ -2059,6 +2114,14 @@ journeys:
               understandable: "The confirmation says dependencies could not be determined and other packages may be installed; for a local file none are."
             notes: "Package Manager, Install Local Package, pick the .lgx, Install anyway: the app joined the sidebar within a few seconds, as the guide says. The same wording showed for an app with no dependencies and for one with two, and neither install added any package. Scenario j9.fa-load@1 (draft)."
             evidence: [https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file, evidence/2026-12-09/j9-first-app/j9-lin-05-package-manager-install-local.png, evidence/2026-12-09/j9-first-app/j9-lin-06-file-dialog-lgx.png, evidence/2026-12-09/j9-first-app/j9-lin-07-install-dialog-deps-could-not-be-determined.png, evidence/2026-12-09/j9-first-app/j9-lin-08-sidebar-entry-after-install.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:58+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "The confirmation says dependencies could not be determined and other packages may be installed; for a local file none are."
+            notes: "Package Manager, Install Local Package opens the macOS file dialog filtered to LGX Package (*.lgx); picked the darwin-arm64 package from lgs basecamp build-portable (5 s), Install anyway, and the app joined the sidebar within seconds. Scenario j9.fa-load@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-04-file-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-06-install-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-07-sidebar-after-install.png"]
       - id: fa-test
         branch: "Test it before you share it"
         stage: build
@@ -2085,6 +2148,14 @@ journeys:
               leads-on: "Neither the Scaffold guide nor the module install guide says how to get the app to other people next."
             notes: "The app opened from the sidebar of the released 0.4.1 with its own text. Cosmetic: the 0.3.0 ui-qml template draws plain white Qt controls and a placeholder icon, unlike Basecamp's own apps. Scenario j9.fa-works@1 (draft)."
             evidence: [evidence/2026-12-09/j9-first-app/j9-lin-09-app-open-in-041.png]
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:58+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: friction}
+            reasons:
+              leads-on: "Neither the Scaffold guide nor the module install guide says how to get the app to other people next."
+            notes: "The app opened from the sidebar of the released 0.4.1 on the Mac. Cosmetic, as on Linux: plain white Qt controls, a placeholder icon, and the template's 'Hello from ui_qml_example!' text. Scenario j9.fa-works@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-08-app-open-in-041.png"]
   - id: j10-send-ethereum
     name: "Send on Ethereum"
     persona: non-technical

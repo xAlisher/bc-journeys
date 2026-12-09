@@ -1,0 +1,122 @@
+# Run record: j8-build-for-basecamp on macOS, 2026-12-09 (Basecamp 0.4.1), wave 2 lane G.
+run: "2026-12-09-j8-build-for-basecamp-macos"
+journey: "j8-build-for-basecamp"
+backfilled: false
+scenario: "j8@1 (draft)"
+started: "2026-12-09T18:40+01:00"
+tester: {kind: "agent", id: "wave 2 lane G", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1680x1050 points, the real screen, driven over SSH"
+  isolation: "Basecamp from the release download, run with its own fresh profile and HOME; the Mac's own Basecamp was quit (backed up first)"
+  start_method: "terminal"
+  driver: "in-process clicks and keys (AppKit events), window capture; system keys for paste"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  tools: "Rust 1.97.1, Determinate Nix 2.34.7 with flakes, Logos binary cache configured; logos-scaffold 0.4.0 (d4b15ff)"
+  versions: |
+    # Read by tools/versions.py at 2026-12-09T19:02+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 18:41:59"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules:
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      keycard: {version: "1.1.0", type: "core", root_hash: "2d52f293e44145c634ac80deab4619f638dce38049178712f0109c4e29ebd45f", source: "the community repository"}
+      kym_core: {version: "0.8.1", type: "core", root_hash: "682ae8f4216a276323fda81daf4cc6b8e57a4f150820bf37f21cb6c5b314c93c", source: "the community repository"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      loam_core: {version: "0.9.0", type: "core", root_hash: "ed7f594f34315cf67d47cb002cfeba3ce5ff5445f737ee7c82029826ce5bc7f6", source: "the community repository"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+    apps:
+      g_hello_ui: {version: "1.0.0", type: "ui_qml", name: "Hello Lane G", root_hash: "5955867e9050a5bed23f55cfc3d7b36fe9647c4b9adb3316f5e09dc8364706d3", source: "file:///var/folders/wz/6mvd90ks54l446dq_h2kkys40000gn/T/installer-aLiaKz/6aedb984-8111-488f-b695-da847977c001.lgx"}
+      kym: {version: "0.7.0", type: "ui_qml", name: "KYM - Know Your Money", root_hash: "d5c1b82f031b5854e5e7ffd833b3504592520c5696f1d7a258a93561d66d66cf", source: "the community repository"}
+      ui_example: {version: "1.0.0", type: "ui_qml", name: "UI Example", root_hash: "63ad0d693a0856a1b52227ee4fe6fae8ab818a9e9e480be28cf3e0276281d09e", source: "file:///var/folders/wz/6mvd90ks54l446dq_h2kkys40000gn/T/installer-aLiaKz/25882106-fc93-4ba1-a45f-5c99abf2e004.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "e45e3d62615e35eb26de52072bf72ea66874cc48ff10f050aad5a666fd817c52"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8bc9bc31513aabde71f87c04f484b77c0db151a3e87daca6edfcf613169f8096"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "the community repository"
+      packages: 50
+      logged_after: "2026-12-09 18:45:11"  # time of the last timestamped log line before it
+steps:
+  bfb-choose:
+    scenario: "j8.bfb-choose@1"
+    checked: "2026-12-09T18:41+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The integration page's Start building list leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "Read on a Mac (Apple silicon), 2026-12-09. The pages are the same on every system; the Scaffold guide names macOS (arm64 or x86_64) among its supported systems, so a Mac builder can take any of the ways in. Scenario j8.bfb-choose@1 (draft)."
+    evidence: ["https://docs.logos.co/get-started/choose-your-path", "https://docs.logos.co/build-an-app", "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png"]
+    asks: []
+  bfb-basecamp:
+    scenario: "j8.bfb-basecamp@1"
+    checked: "2026-12-09T18:42+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The install guide is still marked for v0.4.0 while 0.4.1 is the release it installs."}
+      leads-on: {value: pass}
+    notes: "logos-basecamp-aarch64-unsigned.app.tar.gz (102 MB) downloaded in 7 s from the terminal and matched SHA256SUMS.txt (the guide's macOS step compares the hash by eye; shasum -c with --ignore-missing would check it). Unpacked, ran the guide's chmod and xattr line, and the app started to the welcome screen and the home screen, 0.4.1 Portable in the sidebar. A download made with curl carries no quarantine flag, so the 'damaged' message the guide warns about does not show on this path. Scenario j8.bfb-basecamp@1 (draft)."
+    evidence: ["https://docs.logos.co/basecamp/install-logos-basecamp", "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-01-welcome.png", "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-02-home.png"]
+    asks: [{url: "https://github.com/logos-co/logos-docs/issues/695", checks: [documented]}]
+  bfb-tools:
+    scenario: "j8.bfb-tools@1"
+    checked: "2026-12-09T18:42+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The guide says Scaffold supports Basecamp 0.3.0 only, without saying what that means for a builder on the current 0.4.1."}
+      documented: {value: friction, actual: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."}
+      leads-on: {value: pass}
+    notes: "On the Mac (Rust 1.97, Determinate Nix 2.34 with flakes, Logos binary cache configured) the guide's pinned cargo install built in 34 s and lgs --version printed logos-scaffold 0.4.0. Same versions and notes as on Linux. Scenario j8.bfb-tools@1 (draft)."
+    evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
+    asks: []
+session: "none"
