@@ -547,6 +547,31 @@ def unexplained(s):
             if s["checks"].get(c) in ("friction", "block") and c not in mapped and not reasons.get(c)]
 
 
+def ask_fit(s, cache):
+    """Asks that don't fit their step (as seen on one OS): an open issue/PR that maps to no failing check
+    there (it fixes nothing on this step: drop it or map it), and a closed/merged one whose checks still fail
+    (re-check the step, or the fix didn't cover it). Links that aren't issues/PRs (docs pages) are skipped."""
+    out = []
+    for a in s.get("asks") or []:
+        k = issue_key(a["url"])
+        if not k:
+            continue
+        cs = a.get("checks")
+        if cs is None:
+            continue  # not mapped yet: reported elsewhere
+        failing = [c for c in cs if s["checks"].get(c) in ("friction", "block")]
+        st = (cache.get(k) or {}).get("state", "open")
+        passed = [c for c in cs if s["checks"].get(c) == "pass"]
+        if st == "open" and (not cs or len(passed) == len(cs)):
+            out.append(f"{short(a['url'])} is open but fixes no failing check here"
+                       + (f" ({', '.join(cs)} pass)" if cs else " (checks: [])"))
+        elif st == "merged" and failing:
+            out.append(f"{short(a['url'])} is merged; {', '.join(failing)} still fail: re-check once it's released")
+        elif st == "closed" and failing:
+            out.append(f"{short(a['url'])} is closed but {', '.join(failing)} still fail: re-check, or reopen/file anew")
+    return out
+
+
 def lint_explained(where, blk, errors, warns):
     """`reasons:` and an ask's `checks:` may name only the six checks; a reason is one short plain sentence."""
     r = blk.get("reasons")
@@ -570,6 +595,9 @@ def lint_explained(where, blk, errors, warns):
         for c in cs or []:
             if c not in CHECKS:
                 errors.append(f"{where}: ask {short(a['url'])} names unknown check {c!r} (use {', '.join(CHECKS)})")
+
+
+ISSUE_CACHE = json.loads((HERE / "issues.json").read_text()) if (HERE / "issues.json").exists() else {}
 
 
 def lint(cfg):
@@ -605,6 +633,8 @@ def lint(cfg):
                     errors.append(f"{where}: evidence file missing: {x}")
             if st == "red" and not s.get("asks"):
                 warns.append(f"{where}: red with no issue filed")
+            for msg in ask_fit(s, ISSUE_CACHE):
+                warns.append(f"{where}: {msg}")
             miss = unexplained(s)
             if miss:
                 warns.append(f"{where}: no issue or reason for " + ", ".join(f"{c} ({v})" for c, v in miss))
@@ -647,6 +677,12 @@ def status(cfg, wstate):
     lines.append(f"No issue or reason: {n} friction/block check(s) on {len(miss)} step(s)" if n
                  else "No issue or reason: none (every friction/block check has one)")
     lines += [f"  - {w}: " + ", ".join(f"{c} ({v})" for c, v in m) for w, m in miss]
+    fit = [(f"{j['id']}#{s['id']}" + (f" on {o}" if o else ""), ask_fit(v, ISSUE_CACHE))
+           for j in cfg["journeys"] for o, s, v, _ in views(j)]
+    fit = [(w, m) for w, m in fit if m]
+    if fit:
+        lines.append(f"Links that don't fit their step: {sum(len(m) for _, m in fit)}")
+        lines += [f"  - {w}: " + "; ".join(m) for w, m in fit]
     return "\n".join(lines)
 
 

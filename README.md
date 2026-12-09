@@ -51,6 +51,15 @@ Both name only the six checks above; any other name is a lint error. `python3 bu
 lists the friction and block checks that have neither, and the build prints them as warnings: they
 never stop a publish.
 
+**Links must fit their step.** An issue or PR listed on a step says which checks it fixes there. The lint
+(`build.py`, and `--status` under "Links that don't fit their step") flags two cases on every run:
+- an open issue whose checks all pass on that step (or with `checks: []`): it fixes nothing there, so drop it
+  from that step (or map it to the check it does fix);
+- a closed or merged one whose checks still fail: re-check the step once the fix is released, or reopen /
+  file a new issue if it didn't cover it.
+Links that aren't issues or PRs (a docs page) are left alone, and so are issues mapped to checks nobody has
+judged yet.
+
 ## Relation to journeys.logos.co
 
 [journeys.logos.co](https://journeys.logos.co) tracks whether R&D shipped and documented a capability.
