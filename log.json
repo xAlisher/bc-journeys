@@ -1408,6 +1408,75 @@
   "public_ok": true
  },
  {
+  "id": "status-j14-atomic-swap-as-add-repo-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add the swap app's catalogue: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-add-repo",
+    "label": "Add the swap app's catalogue"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the atomic swap app: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-install",
+    "label": "Install the atomic swap app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-setup-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set up its accounts: an Ethereum key and a LEZ account, activated: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-setup",
+    "label": "Set up its accounts: an Ethereum key and a LEZ account, activated"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j18-app-requests-ir-link-1",
   "date": "2026-12-09",
   "time": null,
@@ -4540,6 +4609,88 @@
   "public_ok": true
  },
  {
+  "id": "check-j14-atomic-swap-as-add-repo-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add the swap app's catalogue",
+  "body": "Package Manager › Manage Repositories opens Settings › Package Repositories.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-add-repo",
+    "label": "Add the swap app's catalogue"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-01-package-manager.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-02-repositories.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-03-repo-added.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the atomic swap app",
+  "body": "Searching 'swap' shows the module and the app at 0.5.0, as in the docs.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-install",
+    "label": "Install the atomic swap app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-04-search-swap.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-05-install-dialog.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-06-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-setup-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set up its accounts: an Ethereum key and a LEZ account, activated",
+  "body": "Opens on Setup, as the docs say.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-setup",
+    "label": "Set up its accounts: an Ethereum key and a LEZ account, activated"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-08-swap-open.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-09-key-generated.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-10-lez-account.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-13-activate-retry.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j18-app-requests-ir-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -5516,7 +5667,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 80, in 15 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 8 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 83, in 16 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 9 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5805,6 +5956,18 @@
    {
     "journey": "j13-lez-tokens",
     "step": "lt-create"
+   },
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   },
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   },
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-setup"
    },
    {
     "journey": "j18-app-requests",

@@ -2202,6 +2202,7 @@ journeys:
     name: "Swap ETH and LEZ tokens"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     value: "Sepolia ETH traded for LEZ testnet tokens with someone you never have to trust, and a receipt you can check on both chains."
     why: >-
       An atomic swap app, a proof of concept installed from its own catalogue: both sides lock their
@@ -2219,22 +2220,38 @@ journeys:
         name: Add the swap app's catalogue
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-1-add-the-catalogue-and-install-the-app"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:26+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        notes: "Package Manager › Manage Repositories opens Settings › Package Repositories. The URL from the docs, then Add, lists 'ETH ↔ LEZ Atomic Swaps' with no restart. The URL stays in the field after adding. Scenario j14.as-add-repo@1 (draft)."
+        evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-01-package-manager.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-02-repositories.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-03-repo-added.png]
       - id: as-install
         stage: first-app
         name: Install the atomic swap app
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-1-add-the-catalogue-and-install-the-app"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:27+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        reasons:
+          understandable: "The dialog shows four 'its repository doesn't provide' notices and raw module ids, with no plain summary."
+        notes: "Searching 'swap' shows the module and the app at 0.5.0, as in the docs. Installs swap 0.5.0 with rln_lez_module 6.3.0, membership_allocation_client_module 0.3.3, rln_module 0.20.0 and delivery_module 0.4.0 from the default catalog; 45 s; the 'SW' tile appears without a restart. Scenario j14.as-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-04-search-swap.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-05-install-dialog.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-06-installed.png]
       - id: as-setup
         stage: keys
         name: "Set up its accounts: an Ethereum key and a LEZ account, activated"
         components: [lez, docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-2-set-up-your-accounts"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:33+01:00"
+        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
+        reasons:
+          works: "'Activate account' fails twice: 'get_account failed: Parse error: invalid type: null, expected struct Account'."
+          understandable: "Advanced settings shows the swap's private key in a plain text field; the docs say you never see it."
+          documented: "The docs ask for about 0.01 Sepolia ETH; the app says 'a few hundredths is plenty'."
+          leads-on: "With the LEZ account not activated, the swap can't go on to trading."
+        notes: "Opens on Setup, as the docs say. 'Generate a key' gives the app's own Ethereum key 0x905aedd6a5E2249Ce4cD70dFa5F975F582d5EDbe, separate from the Keystore. A LEZ account was created. Activation failed at 16:29 and 16:32 while the LEZ testnet endpoint answered. To retry once funded. Draft filing kept with the run. Scenario j14.as-setup@1 (draft)."
+        evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-08-swap-open.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-09-key-generated.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-10-lez-account.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-13-activate-retry.png]
       - id: as-fund
         stage: value
         name: Send test ETH to the address it shows
@@ -2242,6 +2259,7 @@ journeys:
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-2-set-up-your-accounts"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 0x905aedd6a5E2249Ce4cD70dFa5F975F582d5EDbe. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: as-offer
         stage: value
         name: Take an offer in the Market
@@ -2249,6 +2267,7 @@ journeys:
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-4-take-a-live-offer"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After as-fund and a successful activation (as-setup retried): take a live offer in the Market.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: as-watch
         stage: value
         name: Watch the swap run and the new balance arrive
@@ -2256,6 +2275,7 @@ journeys:
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-4-take-a-live-offer"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After as-offer: the swap runs and the LEZ balance arrives.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: as-refund
         branch: "A swap stops halfway"
         stage: value
@@ -2264,6 +2284,7 @@ journeys:
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#a-swap-stopped-halfway-and-the-funds-are-still-locked"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Only if a swap stops halfway."
       - id: as-receipt
         stage: value
         name: Read the receipt and check both sides on a block explorer
@@ -2271,6 +2292,7 @@ journeys:
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-5-read-your-receipt-and-verify-it"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After as-watch: read the receipt and check both sides on an explorer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
 
   # ---- Bitcoin, Monero, Zcash --------------------------------------------------------------------
   - id: j15-send-bitcoin
