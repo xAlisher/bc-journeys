@@ -100,26 +100,14 @@ steps:
       leads-on: {value: pass}
     evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png]
   zec-shield:
-    scenario: "j17.zec-shield@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "funds from Alisher arrive at tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ"
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "deferred: Alisher tries the Zcash send himself first."
   zec-send:
-    scenario: "j17.zec-send@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After zec-shield: fill in Send and review the fee."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "deferred: Alisher tries the Zcash send himself first."
   zec-approve:
-    scenario: "j17.zec-approve@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After zec-send: approve with the wallet password."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "deferred: Alisher tries the Zcash send himself first."
   zec-done:
-    scenario: "j17.zec-done@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After zec-approve: the send shows in history."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "deferred: Alisher tries the Zcash send himself first."

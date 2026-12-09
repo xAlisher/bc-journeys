@@ -3056,28 +3056,28 @@ journeys:
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
       - id: zec-send
         stage: value
         name: Fill in Send and review the fee and anything made public
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After zec-shield: fill in Send and review the fee.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
       - id: zec-approve
         stage: keys
         name: Approve it with the wallet password
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After zec-send: approve with the wallet password.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
       - id: zec-done
         stage: value
         name: See it in history
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After zec-approve: the send shows in history.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
 
   # ---- Requests between apps, and the operator's view --------------------------------------------
   - id: j18-app-requests
