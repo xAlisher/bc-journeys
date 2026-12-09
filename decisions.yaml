@@ -5,7 +5,7 @@
 #
 #   id      stable, unique (decision-... or proposal-...)
 #   date    YYYY-MM-DD the decision was made or the proposal published
-#   kind    decision (why we chose X) | proposal (an idea on a public fork, not decided)
+#   kind    decision (why we chose X) | proposal (our idea, on a public fork or an open issue; not decided)
 #   title   short headline, no em dashes
 #   body    plain text, at most 280 characters, no em dashes
 #   scope   where it shows: journey + step (step: null = the whole journey)
@@ -13,7 +13,7 @@
 #   open      optional: true while the choice is still to be made (the Brief lists it under Waiting for a
 #             decision). Drop it, or set false, once decided, and say what was chosen in title and body.
 #   question  with open: true, the choice itself in one line, ending in "?" where it is a yes/no
-#             ("Ship 'Always for this app' before caller identity (core 0.5)?"). No names, no owners.
+#             ("Ship 'Always for this app' while an app's name is self-declared?"). No names, no owners.
 
 - id: decision-journeys-default-catalog
   date: "2026-12-01"
@@ -31,11 +31,11 @@
 - id: decision-membership-invisible
   date: "2026-12-01"
   kind: decision
-  title: "Messaging membership: invisible when it works"
+  title: "Membership check: invisible when it works, clear when it fails"
   body: >-
-    Design rule for the messaging membership: when it works a person shouldn't notice it. When it
-    fails, say what failed and what to do next, in plain words about spam protection, not the
-    cryptography behind it.
+    This board checks the messaging membership against one rule: when it works a person shouldn't
+    notice it; when it fails, say what failed and what to do next, in plain words. logos-rln-module#7
+    asks for the reason code apps need for that.
   scope:
     - {journey: j1-first-chat, step: rln-membership}
     - {journey: j1-first-chat, step: rln-fail-notice}
@@ -48,12 +48,14 @@
   kind: decision
   title: "'Install anyway' on official apps counts as temporary"
   body: >-
-    The 'not from a publisher you trust' prompt on official apps comes from a signing outage, not
-    from the apps. The step keeps it as friction and gets rechecked once official packages are
-    signed again.
+    The 'not from a publisher you trust' prompt on official apps comes from catalog packages that
+    aren't signed yet, as the 0.4.0 and 0.4.1 release notes say. The step keeps it as friction and gets
+    rechecked once packages are released again with signing.
   scope:
     - {journey: j1-first-chat, step: first-message}
-  links: []
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1
+      label: "Basecamp 0.4.1 release notes"
 
 - id: decision-mining-cap-share
   date: "2026-12-01"
@@ -61,8 +63,8 @@
   title: "Mining limit as a share of active stake"
   body: >-
     The mining limit should be a share of total active stake, set with a slider that shows both the
-    share and the amount, instead of a fixed amount per account. Mining stays on by default for
-    people who want it.
+    share and the amount, instead of a fixed amount per account. Mining stays a choice people keep
+    on; the limit is a target, not a brake.
   scope:
     - {journey: j3-sequence-lez, step: seq-hold-stake}
   links:
@@ -99,6 +101,8 @@
       label: "logos-blockchain-ui#112"
     - url: https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69
       label: "logos-execution-zone-wallet-ui#69"
+    - url: https://github.com/logos-blockchain/logos-blockchain-ui/pull/121
+      label: "logos-blockchain-ui#121"
 
 - id: decision-whole-note-deposits
   date: "2026-12-02"
@@ -130,17 +134,19 @@
 
 - id: decision-intents-remembered-choices
   date: "2026-12-02"
-  kind: decision
-  title: "Remembered choices for app-to-app requests, with a notice on every switch"
+  kind: proposal
+  title: "Proposal: remembered choices for app-to-app requests, with a notice on every switch"
   body: >-
-    When one app asks another (the Bridge asks the LEZ app for an account), the chooser can remember
-    the choice. Remembered choices are listed and revocable in Settings, and every switch the person
-    didn't pick right then shows a notice.
+    When one app asks another (the Bridge asks the LEZ app for an account), the chooser could remember
+    the choice. Remembered choices would be listed and revocable in Settings, and every switch the person
+    didn't pick right then would show a notice.
   scope:
     - {journey: j4-mine-bridge, step: bridge}
   links:
     - url: https://github.com/logos-co/logos-basecamp/issues/612
       label: "logos-basecamp#612"
+    - url: https://github.com/logos-co/logos-basecamp/pull/630
+      label: "logos-basecamp#630"
 
 - id: decision-install-own-journey
   date: "2026-12-03"
@@ -155,41 +161,26 @@
     - {journey: j4-mine-bridge, step: null}
   links: []
 
-- id: decision-install-e2e-first
-  date: "2026-12-03"
-  kind: decision
-  title: "Install path changes wait for an end-to-end test"
-  body: >-
-    Proposed changes to the download and install path (a page that says what to do after the
-    download, a one-line Linux installer) go out only after the whole flow, from download button to
-    opening Basecamp from the app menu, is tested on each system.
-  scope:
-    - {journey: j0-install-basecamp, step: find-download}
-    - {journey: j0-install-basecamp, step: download-file}
-    - {journey: j0-install-basecamp, step: install-app}
-    - {journey: j0-install-basecamp, step: app-menu}
-  links: []
-
 - id: decision-release-bridge-together
   date: "2026-12-07"
-  kind: decision
-  title: "Release the Bridge and the LEZ app's answer together"
+  kind: proposal
+  title: "Proposal: release the Bridge and the LEZ app's answer together"
   body: >-
-    The Blockchain app's Bridge and the LEZ app's answer to it are both merged and should ship in
-    the same release. Until both are released, the released apps still have only the Channel Deposit
-    form.
+    The Blockchain app's Bridge and the LEZ app's answer to it are both merged; logos-blockchain-ui#121
+    asks for them to ship in the same release. Until both are released, the released apps still have
+    only the Channel Deposit form.
   scope:
     - {journey: j4-mine-bridge, step: bridge}
   links:
-    - url: https://github.com/logos-blockchain/logos-blockchain-ui/pull/121
-      label: "logos-blockchain-ui#121"
+    - url: https://github.com/logos-blockchain/logos-blockchain-ui/pull/121#issuecomment-7481950881
+      label: "logos-blockchain-ui#121 (release note)"
     - url: https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70
       label: "logos-execution-zone-wallet-ui#70"
 
 - id: decision-one-link-four-states
   date: "2026-12-08"
-  kind: decision
-  title: "One shared link, whatever is already installed"
+  kind: proposal
+  title: "Proposal: one shared link, whatever is already installed"
   body: >-
     A shared link should work from every starting point: repository not added, app not installed,
     app installed but not set up, and ready. The repository-and-install link covers the first two;
@@ -201,80 +192,29 @@
     - url: https://github.com/logos-co/logos-basecamp/issues/626
       label: "logos-basecamp#626"
 
-- id: decision-membership-app-on-hold
-  date: "2026-12-08"
-  kind: decision
-  title: "A membership app for when the free one fails: on hold"
-  open: true
-  question: "How do Chat, the membership and node settings fit together? A membership app for when the free one fails waits on it."
-  body: >-
-    An app that shows the membership's state, what failed and how to fund it waits until the
-    Basecamp and messaging owners agree how chat, membership and node settings fit together.
-  scope:
-    - {journey: j1-first-chat, step: rln-fail-notice}
-    - {journey: j1-first-chat, step: rln-fail-fund}
-  links:
-    - url: https://github.com/logos-co/logos-rln-module/issues/7
-      label: "logos-rln-module#7"
-    - url: https://github.com/logos-co/logos-rln-module/issues/9
-      label: "logos-rln-module#9"
-
 - id: decision-intents-pr2-waits
   date: "2026-12-09"
   kind: decision
-  title: "The second Intents change waits for the first"
+  title: "Settings > Intents comes in a follow-up to logos-basecamp#630"
   body: >-
-    Settings > Intents, the second change, waits until the first (remember the provider choice, a
-    notice on every automatic switch) is merged, so reviewers see one change at a time.
+    Seeing and revoking remembered choices (Settings > Intents) comes in a follow-up PR built on
+    logos-basecamp#630, as its description says. A prototype is on our fork.
   scope:
     - {journey: j4-mine-bridge, step: bridge}
   links:
     - url: https://github.com/logos-co/logos-basecamp/pull/630
       label: "logos-basecamp#630"
-
-- id: decision-intents-history-stays
-  date: "2026-12-09"
-  kind: decision
-  title: "Intents History stays"
-  body: >-
-    Settings > Intents keeps its History list next to the Directory, so a person can see which app
-    asked which app for what, and when. The question came up in review; the list stays.
-  scope:
-    - {journey: j4-mine-bridge, step: bridge}
-  links:
-    - url: https://github.com/logos-co/logos-basecamp/issues/612
-      label: "logos-basecamp#612"
-
-- id: decision-initial-key-checkpoint
-  date: "2026-12-09"
-  kind: decision
-  title: "Sending to a new LEZ account: check again on 12-11"
-  open: true
-  question: "Sending to a never-used LEZ account: fixes landing; check again 12-11."
-  body: >-
-    If the fixes that let apps send to a never-used LEZ account haven't landed by Friday 12-11, we
-    ping the owners again: it is the top block in a launch-critical journey, and it also blocks
-    first transfers and payouts to new accounts.
-  scope:
-    - {journey: j1-first-chat, step: rln-fail-fund}
-  links:
-    - url: https://github.com/logos-blockchain/logos-execution-zone/issues/1197
-      label: "logos-execution-zone#1197"
-    - url: https://github.com/logos-blockchain/logos-execution-zone/pull/1199
-      label: "logos-execution-zone#1199"
-    - url: https://github.com/logos-blockchain/logos-execution-zone-module/pull/86
-      label: "logos-execution-zone-module#86"
+    - url: https://github.com/xAlisher/logos-basecamp/tree/intents/settings-page
+      label: "Settings > Intents on our fork"
 
 - id: decision-join-through-a-friend
   date: "2026-12-09"
-  kind: decision
-  title: "Proposal: join through a friend, the mainnet path to a first message"
-  open: true
-  question: "Mainnet path to a first message: join through a friend who pays for the newcomer's membership?"
+  kind: proposal
+  title: "Proposal: join through a friend who pays for the newcomer's membership"
   body: >-
-    On mainnet a free membership can't stop spam, so the proposal is to join through a friend: the
-    newcomer shares a link, a member pays for their messaging membership and opens a chat. It needs
-    memberships paid by someone else to be picked up.
+    Free memberships handed out one per peer ID can be drained: the allocator guide says that suits a
+    testnet, not a network whose tokens have value. One idea: a member pays for a newcomer's messaging
+    membership and opens a chat. It needs logos-rln-module#9.
   scope:
     - {journey: j1-first-chat, step: rln-membership}
     - {journey: j1-first-chat, step: find-someone}
@@ -282,17 +222,19 @@
   links:
     - url: https://github.com/logos-co/logos-rln-module/issues/9
       label: "logos-rln-module#9"
+    - url: https://docs.logos.co/lez/rln/run-rln-membership-allocator
+      label: "Run an RLN membership allocator (docs)"
 
 - id: decision-intents-always-for-this-app
   date: "2026-12-09"
   kind: decision
-  title: "Open: 'Always for this app' before caller identity"
+  title: "Open: 'Always for this app' while app names are self-declared"
   open: true
-  question: "Ship 'Always for this app' before caller identity (core 0.5)?"
+  question: "Ship 'Always for this app' while an app's name is self-declared?"
   body: >-
-    A remembered choice keys on the asking app's name, and an app picks its own name. Until the new
-    core's caller identity (testnet 0.5), another app could take that name and inherit 'Always for
-    this app'. Ship it now, or only 'any app' and 'only this time'?
+    A remembered choice keys on the asking app's name, and an app picks its own name, so another app
+    could take that name and inherit 'Always for this app'. Ship it now, or only 'any app' and 'only
+    this time' until Basecamp can tell apps apart?
   scope:
     - {journey: j18-app-requests, step: ir-remember}
   links:

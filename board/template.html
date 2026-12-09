@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>⛺ Basecamp Journeys</title>
-<meta name="description" content="Where Basecamp works today, where it breaks, and what we're building next. Every journey as a lane of steps on one whiteboard, with the issues that turn it green.">
+<meta name="description" content="Where Basecamp works today, where it breaks, and ideas for what comes next. Every journey as a lane of steps on one whiteboard, with the issues that turn it green.">
 <style>
 :root{
   --bg:#f5f4ef; --dot:#d6d3c8; --surface:#ffffff; --surface-2:#faf9f5; --ink:#1c1c1f; --ink-2:#4f5157; --ink-3:#85878d;
@@ -151,6 +151,15 @@ a.tbtn{color:var(--ink);text-decoration:none}
 .pips .ic{width:15px;height:15px}
 .c-pass{color:var(--st-green)} .c-friction{color:var(--st-yellow)} .c-block{color:var(--st-red)} .c-unchecked{color:var(--st-unknown)}
 .node{overflow:visible}.node .nst{border-radius:12px 12px 0 0}
+/* version tags, by exception: a step last checked on another Basecamp than the target */
+#brand .bt .tgt{color:var(--ink-3)}
+.node .nver{position:absolute;right:12px;bottom:-24px;background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line);border-top:none;font-size:13px;font-weight:650;padding:2px 8px;border-radius:0 0 8px 8px;line-height:1.3}
+@media (max-width: 520px){#brand .bt .tgt{display:none}}
+#world.far .node .nver{display:none}
+.card .ctop{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.card .cver{display:inline-block;font-size:16px;line-height:1.4;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-3);white-space:nowrap}
+.vtag{font-size:12px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-3);margin-left:4px;white-space:nowrap}
+#tcov{margin-top:6px;font-size:24px;color:var(--ink-3)}
 .node .chg{position:absolute;right:10px;top:-25px;background:var(--link);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px 8px 0 0;line-height:1.3}
 .node .big{display:none}
 .node.hl{animation:hl 1.6s ease-out 2}
@@ -489,6 +498,7 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
 .bhd h1:focus{outline:none}
 .bhd p{margin:1px 0 0;color:var(--ink-2)}
 .bhd .blead{color:var(--ink-2)} .bhd .blead b{color:var(--ink)}
+.bhd .bcov{display:block;margin-top:2px;font-size:14px;color:var(--ink-3)}
 .bact{display:flex;gap:6px;flex:none}
 .bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
 .bs{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 12px 8px;min-width:0}
@@ -626,8 +636,8 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
 </svg>
 
 <header id="bar">
-  <div id="brand"><a class="bt" href="#"><span aria-hidden="true">⛺</span> Basecamp Journeys</a><span class="mtag">maintained by Alisher</span></div>
-  <div id="sub"><span id="motto">Where Basecamp works today, where it breaks, and what we're building next.</span><nav id="crumbs" aria-label="Where you are"></nav></div>
+  <div id="brand"><a class="bt" href="#"><span aria-hidden="true">⛺</span> Basecamp Journeys<span class="tgt" id="tgt" hidden></span></a><span class="mtag">maintained by Alisher</span></div>
+  <div id="sub"><span id="motto">Where Basecamp works today, where it breaks, and ideas for what comes next.</span><nav id="crumbs" aria-label="Where you are"></nav></div>
   <div class="tools">
     <div id="searchwrap">
       <svg class="ic si"><use href="#i-search"/></svg>
@@ -766,6 +776,58 @@ function view(j, s, os) {
     checked: "checked" in o ? o.checked : s.checked, version: "version" in o ? o.version : s.version, asks,
     reasons: "reasons" in o ? (o.reasons || {}) : (s.reasons || {}), na: !!o.na, notRun: !!o.not_run};
 }
+/* The Basecamp release the board is checked against (`target:` in journeys.yaml), and which version each step's
+   last check ran on. Shown by exception: only where a step's version isn't the target. */
+const TARGET = D.target || null;
+{ const t = document.getElementById("tgt"); if (t && TARGET) { t.textContent = " · " + TARGET; t.title = `Checked against Basecamp ${TARGET}`; t.hidden = false; } }
+function vcmp(a, b) {
+  const p = x => String(x).split(".").map(n => parseInt(n, 10) || 0), x = p(a), y = p(b);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
+  return 0;
+}
+const stepNa = (j, s, o) => !avail(o) || (hasOS(j) && view(j, s, o).na);
+/* The version a step was last checked on, on system o; null where it wasn't checked there. On All: the target if
+   any desktop system ran it there, else the newest version it ran on. */
+function verOn(j, s, o) {
+  if (o === "all") {
+    const vs = DESK.map(x => verOn(j, s, x)).filter(Boolean);
+    return TARGET && vs.some(v => vcmp(v, TARGET) === 0) ? TARGET : (vs.sort(vcmp).pop() || null);
+  }
+  if (stepNa(j, s, o)) return null;
+  const v = hasOS(j) ? view(j, s, o) : view(j, s);
+  return v.notRun || !v.checked ? null : (v.version || null);
+}
+/* A step's version where it isn't the target (the "on 0.4.0" tag), else null. */
+const offTarget = (j, s, o = S.os) => { const v = TARGET && verOn(j, s, o); return v && vcmp(v, TARGET) !== 0 ? v : null; };
+/* Steps (main and side paths) that can be checked on o, and how many of them were last checked on the target. */
+function coverage(o) {
+  let n = 0, m = 0;
+  for (const j of J) for (const s of j.steps) {
+    if (o === "all" ? DESK.every(x => stepNa(j, s, x)) : stepNa(j, s, o)) continue;
+    m++;
+    const v = verOn(j, s, o);
+    if (v && vcmp(v, TARGET) === 0) n++;
+  }
+  return {n, m};
+}
+function coverageHTML(o, steps) {
+  if (!TARGET || !avail(o)) return "";
+  const {n, m} = coverage(o);
+  const tip = o === "all"
+    ? `${n} of ${m} steps were last checked on Basecamp ${TARGET} on any desktop (${DESK.map(platName).join(", ")}). Main and side paths; steps Not available anywhere don't count.`
+    : `${n} of the ${m} steps that can be done on ${platName(o)} were last checked there on Basecamp ${TARGET}. Main and side paths; Not available steps don't count.`;
+  return `<span class="cov" title="${esc(tip)}">Basecamp ${esc(TARGET)} · ${n} of ${m}${steps ? " steps" : ""} checked on it</span>`;
+}
+/* A journey card's tag: its checked steps that ran on another version than the target, grouped by version. */
+function cardVerTag(j) {
+  if (!TARGET) return "";
+  const by = {};
+  for (const s of j.steps) { const v = offTarget(j, s); if (v) by[v] = (by[v] || 0) + 1; }
+  const vs = Object.keys(by).sort((a, b) => vcmp(b, a));
+  if (!vs.length) return "";
+  const txt = vs.length === 1 ? `${by[vs[0]]} step${by[vs[0]] > 1 ? "s" : ""} on ${vs[0]}` : vs.map(v => `${by[v]} on ${v}`).join(", ");
+  return `<span class="cver" title="${esc(`Steps last checked on another Basecamp than the ${TARGET} the board checks against`)}">${esc(txt)}</span>`;
+}
 const stOf = (j, s) => avail(S.os) ? view(j, s).status : "na";            // a step's status as shown
 const stepOn = (j, s, o) => !avail(o) ? "na" : hasOS(j) ? view(j, s, o).status : s.status;
 /* Small per-platform dots: worst-of colour, hollow where nobody checked, crossed where there's no Basecamp build.
@@ -863,7 +925,7 @@ function keyAsks(j) {
 /* ---------- layout ---------- */
 const NW = 184, NH = 160, PITCH = 224, DPITCH = 250, STW = 204, STH = 126, SGAP = 12, LPAD = 40, HDR = 236, ROWGAP = 74, BGAP = 26;
 let CW = 820, CH = 224; const GAPY = 36, MINLANE = 1180, TX = 44, COLX = 96;
-const TLH = 130, THH = 180, LGAP = 70, FHH = 230, FG = 36;   // track label, Today header, the line, Future header
+const TLH = 130, THH = 226, LGAP = 70, FHH = 230, FG = 36;   // track label, Today header, the line, Future header
 let narrow;
 function setNarrow(n) { narrow = n; CW = n ? 560 : 820; CH = n ? 312 : 224; document.body.classList.toggle("narrow", n); }
 setNarrow(innerWidth <= 760);
@@ -985,10 +1047,10 @@ const world = $("#world"), bgs = $("#bgs"), content = $("#content"), eg = $("#eg
 
 const nextOf = j => { const s = j.steps.find(x => x.continues_in && JM[x.continues_in]); return s ? JM[s.continues_in] : null; };
 function cardHTML(j) {
-  const st = jStatus(j), lab = platLabel(j);
+  const st = jStatus(j), lab = platLabel(j), vt = avail(S.os) ? cardVerTag(j) : "";
   return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${lab ? " on " + esc(lab) : ""}. ${esc(l0Line(j))} Open the journey.">
     <span class="cst" title="${esc(WORD[st])}">${lab ? `<small>${esc(lab)}</small>` : ""}</span>
-    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span><span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}${S.os === "all" ? cardPlats(j) : ""}</span></span></button>`;
+    <span class="cbody">${j.launch_critical || vt ? `<span class="ctop">${j.launch_critical ? `<span class="lc" title="Proposed as launch-critical: should work at launch">${icon("flag")}Launch-critical</span>` : ""}${vt}</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span><span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}${S.os === "all" ? cardPlats(j) : ""}</span></span></button>`;
 }
 /* the hand-off to another journey, as a link on the card's lower edge */
 function cxHTML(j) {
@@ -1007,12 +1069,12 @@ function fcardHTML(c) {
 function groupsHTML(part) {
   const G = L.groups, fs = Object.keys(D.future_stages || {}).map(k => D.future_stages[k]);
   if (part === "today") {
-    let h = `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Basecamp journeys: can a person do this today?</h2><p id="tsum" aria-live="polite"></p></div>`;
+    let h = `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Basecamp journeys: can a person do this today?</h2><p id="tsum" aria-live="polite"></p><p id="tcov"></p></div>`;
     for (const t of TRACKS) { const r = L.rects[t.root]; h += `<div class="trk" style="left:${r.x}px;top:${r.y - TLH + 30}px">${esc(t.name)}</div>`; }
     return h;
   }
   let h = `<div class="gline" style="left:-40px;top:${G.lineY}px;width:${G.lineW + 80}px" aria-hidden="true"><span class="gl-up">&uarr; Checked in Basecamp today</span><span class="gl-dn">&darr; Not built yet</span></div>`;
-  h += `<div class="grp" style="left:0;top:${G.futTop}px;width:${G.hdrW}px"><h2>What we're building next</h2>
+  h += `<div class="grp" style="left:0;top:${G.futTop}px;width:${G.hdrW}px"><h2>Not built yet: ideas and prototypes</h2>
     <p>Experiments and directions we're exploring. Not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a></p>
     <div class="stg">${fs.map((x, i) => `<span class="ch">${esc(x)}</span>${i < fs.length - 1 ? "&rarr;" : ""}`).join(" ")}${narrow && F.length > 1 ? `<span>&middot; ${F.length} cards, drag sideways for more</span>` : ""}</div></div>`;
   h += G.cards.map(fcardHTML).join("");
@@ -1020,7 +1082,7 @@ function groupsHTML(part) {
 }
 function nodeHTML(j, s, x, y) {
   const v = view(j, s), st = stOf(j, s), ch = v.notRun || v.na ? null : recentChange(j.id, s.id);   // no change badge where nothing ran
-  const n = v.asks.filter(a => arank(a) < 9).length;
+  const n = v.asks.filter(a => arank(a) < 9).length, off = avail(S.os) ? offTarget(j, s) : null;
   const pips = D.checks.map(c => { const val = (v.checks || {})[c] || "unchecked"; return `<span class="pip p-${val}" title="${esc(c)}: ${CHECKV[val]}"></span>`; }).join("");
   return `<button class="node s-${st}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
      aria-label="${esc(s.name)}: ${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[st])}">
@@ -1029,6 +1091,7 @@ function nodeHTML(j, s, x, y) {
     <span class="nlr" title="Last run: ${v.checked ? esc(lastRun(v.checked)) : "never"}"><span class="lrt">Last run: ${v.checked ? esc(lastRun(v.checked, true)) : "never"}</span>${S.os === "all" ? dotsHTML(j, s) : ""}</span>
     ${n ? `<span class="cnt" aria-hidden="true">${n}</span>` : ""}
     ${ch ? `<span class="chg" title="Status changed on ${ch.date}">Changed ${sd(ch.date)}</span>` : ""}
+    ${off ? `<span class="nver" title="Last checked on Basecamp ${esc(off)}${S.os === "all" && hasOS(j) ? ", on " + esc(DESK.filter(o => verOn(j, s, o) === off).map(platName).join(", ")) : ""}; the board checks against ${esc(TARGET)}">on ${esc(off)}</span>` : ""}
     </button>`;
 }
 function laneHTML(j, ln, sticks) {
@@ -1037,7 +1100,7 @@ function laneHTML(j, ln, sticks) {
   let h = `<button class="up" data-up>${icon("up")}All journeys</button>
   <div class="lh"><div class="l">
     <h2>${esc(j.name)} <span class="pill sw s-${st}" title="${esc(WORD[st])}" aria-label="${esc(WORD[st])}">${esc(platLabel(j))}</span>
-      ${j.launch_critical ? `<span class="lc" style="font-size:.55em">${icon("flag")}Launch-critical</span>` : ""}</h2>
+      ${j.launch_critical ? `<span class="lc" style="font-size:.55em">${icon("flag")}Launch-critical (proposed)</span>` : ""}</h2>
     <p class="val">${esc(j.value)}</p><p class="why">${esc(j.why)}</p></div>
     <div class="r"><h3>Fix first</h3>${(() => { const gaps = mainSteps(j).filter(s => view(j, s).status === "red" && !view(j, s).asks.some(x => arank(x) < 9));
       const items = keys.map(a => `<li><button class="lnk" data-issue="${esc(akey(a))}">${esc(ashort(a))}</button> <span class="chip ${astate(a).cls}">${unreleased(a) ? "Merged, not released" : astate(a).word}</span></li>`)
@@ -1444,6 +1507,7 @@ function crumbs() {
 /* The live summary, in the Today header on the board. */
 function summary() {
   const el = document.getElementById("tsum"); if (!el) return;
+  const cv = document.getElementById("tcov"); if (cv) cv.innerHTML = coverageHTML(S.os, true);
   if (!avail(S.os)) { el.innerHTML = `<span class="sm s-na"><span class="dot"></span>${esc(naNote())} None of these journeys can be done on ${esc(platName(S.os))} yet.</span>`; return; }
   const lc = J.filter(j => j.launch_critical), ok = lc.filter(j => jStatus(j) === "green").length, na = lc.filter(j => jStatus(j) === "na").length;
   const worst = lc.map(jStatus).sort((a, b) => RANK[a] - RANK[b])[0] || "unknown";
@@ -1481,7 +1545,8 @@ function openStep() {
   <div class="db"><h2 id="dtitle">${esc(s.name)}</h2>
    <div class="meta s-${st}"><span class="badge">${icon(st === "na" ? "na" : st)}${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}</span>
      ${since && !hasOS(j) && st !== "na" ? `<span>since ${sd(since)}</span>` : ""}
-     <span>${v.checked ? `Checked ${esc(v.checked)}${v.version ? ` on Basecamp ${esc(v.version)}` : ""}` : "Not checked yet"}${hasOS(j) && dos && !D.oses[S.os] ? ` (showing ${esc(platName(dos))}, the worst of ${DESK.length})` : ""}</span></div>
+     <span>${v.checked ? `Checked ${esc(v.checked)}${v.version ? ` on Basecamp ${esc(v.version)}` : ""}` : "Not checked yet"}${(() => { const off = st !== "na" && !v.notRun && v.checked && v.version && TARGET && vcmp(v.version, TARGET) !== 0;
+       return off ? ` <span class="vtag" title="${esc(`The board checks against Basecamp ${TARGET}; this check ran on ${v.version}`)}">target ${esc(TARGET)}</span>` : ""; })()}${hasOS(j) && dos && !D.oses[S.os] ? ` (showing ${esc(platName(dos))}, the worst of ${DESK.length})` : ""}</span></div>
    ${st === "na" ? `<p class="nab">${avail(S.os) ? esc(jNaNote(j, S.os)) : esc(naNote()) + " What follows is the step on desktop."}</p>` : ""}
    <div class="plrow" role="group" aria-label="This step on each platform">${hasOS(j)
       ? DESK.map(o => { const so = stepOn(j, s, o); return `<button data-os="${o}" aria-pressed="${o === S.os}" title="Show ${esc(platName(o))}">${pdot(o, so)}${esc(platName(o))}: ${esc(WORD[so])}</button>`; }).join("")
@@ -1572,7 +1637,7 @@ function openFuture() {
   const fs = D.future_stages || {}, lk = D.link_kinds || {};
   const li = x => { const s = x.state ? astate(x) : null;
     return `<li><div class="ak">${x.kind ? `<span class="lk">${esc(lk[x.kind] || x.kind)}</span>` : ""}${s && s.kind !== "link" ? `<span class="chip ${s.cls}">${esc(s.word)}</span>` : ""}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || x.url)}</a></div></li>`; };
-  $("#dbody").innerHTML = `<div class="dh"><nav aria-label="Where you are"><a href="#">All journeys</a>&rsaquo;<span>What we're building next</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div>
+  $("#dbody").innerHTML = `<div class="dh"><nav aria-label="Where you are"><a href="#">All journeys</a>&rsaquo;<span>Not built yet</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div>
    <div class="db"><h2 id="dtitle">${esc(f.name)}</h2>
    <div class="meta"><span class="badge s-unknown" style="border-style:dashed">Not built yet</span>${stageChip(f)}</div>
    <p class="notyet">Experiments and directions we're exploring, not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a>. Stages: ${Object.values(fs).map(esc).join(" &rarr; ")}. A shipped card moves above the line, into the journeys checked today.</p>
@@ -1611,7 +1676,7 @@ function legend() {
   $("#legend").innerHTML = (avail(S.os) ? LEG_STATUS.concat(naShown() ? ["na"] : []) : ["na"]).map(s => `<span class="s-${s}"><span class="swl"></span>${esc(WORD[s])}</span>`).join("") +
     `<span><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Not built yet</span>
      ${S.os === "all" ? `<span>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}Per platform</span>` : ""}
-     <span>${icon("flag")}Launch-critical</span>
+     <span>${icon("flag")}Launch-critical (proposed)</span>
      <span><span class="legend-pips"><span class="pip p-pass"></span><span class="pip p-friction"></span><span class="pip p-block"></span></span>Six checks</span><span><span class="cnt lg">3</span>Open issues</span>`;
 }
 /* one line from platforms.json: how many official apps ship a build for each system */
@@ -1636,7 +1701,7 @@ function openViews() {
    <h3>Issues that unblock the most steps</h3><ul class="xlist">${lev.map(({A, n}) => `<li><button data-goissue="${esc(A.k)}"><span class="chip ${astate(A.a).cls}">${esc(ashort(A.a))}</span><span>${esc(A.a.label)}<small>Unblocks ${n} steps that don't work yet</small></span></button></li>`).join("")}</ul>
    ${(D.crosscutting || []).length ? `<h3>Affects every journey</h3><ul class="asks">${D.crosscutting.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a></li>`).join("")}</ul>` : ""}
    <h3>How to read the board</h3><div class="lgd">${LEG_STATUS.map(s => `<div class="s-${s}"><span class="swl"></span><b>${esc(WORD[s])}</b></div>`).join("")}
-     <div>${icon("flag")}Launch-critical: must work when Basecamp launches</div>
+     <div>${icon("flag")}Launch-critical: what we propose must work when Basecamp launches (not a Logos commitment)</div>
      <div><span class="s-na"><span class="swl"></span></span>Not available: no Basecamp build for that platform yet, or an app the journey needs has no build there (Apps by system)</div>
      <div>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}On All: one dot per platform (${PLAT.slice(1).map(x => esc(x.name)).join(", ")}); hollow = not checked there; one wide dot = checked once, not split by system</div>
      <div><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Below the line: not built yet, with its stage</div>
@@ -1739,7 +1804,7 @@ function renderBrief() {
     return `<li><time datetime="${esc(x.date)}">${esc(sd(x.date))}</time><span class="bk s-${esc(x.tone || "none")}" aria-hidden="true">${k}</span><div>${txt}${x.journey ? ` <span class="bj">· ${esc(x.journey)}</span>` : ""}</div></li>`; }).join("");
   const waiting = (BR.waiting || []).map(w => `<li><div><p class="bq">${esc(w.question)}</p><p class="bwm">Since ${esc(sd(w.since))} · ${w.journeys.map(id => JM[id] ? `<a href="#${esc(id)}">${esc(JM[id].name)}</a>` : "").filter(Boolean).join(", ")}${w.links.length ? " · " + w.links.map(l => `<a class="bref" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.ref)}</a>`).join(", ") : ""}</p></div></li>`).join("");
   const dir = (BR.direction || []).map(d => `<div class="bds"><h3>${esc(d.name)} <span class="cnt lg">${d.cards.length}</span></h3><p>${d.cards.length ? d.cards.map(c => `<a href="#${esc(c.id)}">${esc(c.name)}</a>`).join(" · ") : "None yet"}</p></div>`).join("");
-  el.innerHTML = `<div class="bhd"><div><h1 id="btitle" tabindex="-1">Brief</h1><span class="blead"><b>${lead}</b> As of ${esc(longDate(BR.today))}.</span></div>
+  el.innerHTML = `<div class="bhd"><div><h1 id="btitle" tabindex="-1">Brief</h1><span class="blead"><b>${lead}</b> As of ${esc(longDate(BR.today))}.</span>${TARGET ? `<span class="bcov">${coverageHTML("all", false)}</span>` : ""}</div>
       <div class="bact"><a class="tbtn" href="#">Open the board</a><button class="tbtn" type="button" id="bprint">Print</button></div></div>
     <div class="bgrid">
     <section class="bs b-ready" aria-labelledby="b1"><h2 id="b1">Launch readiness <span class="hx">Main path, per system</span></h2>
@@ -1757,7 +1822,7 @@ function renderBrief() {
       <ul class="bl bch">${changed || `<li>Nothing recorded since ${esc(sd(ch.from))}.</li>`}</ul>${ch.more ? `<p class="bmore"><a class="bref" href="#log">${ch.more} more since ${esc(sd(ch.from))}, in the log</a></p>` : ""}</section>
     <section class="bs b-wait" aria-labelledby="b5"><h2 id="b5">Waiting for a decision</h2>
       <ul class="bl bwt">${waiting || "<li>Nothing waiting.</li>"}</ul></section>
-    <section class="bs b-dir" aria-labelledby="b6"><h2 id="b6">Direction: what we're building next <span class="hx">Experiments, not promises: what's committed is on the <a class="bref" href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a></span></h2>
+    <section class="bs b-dir" aria-labelledby="b6"><h2 id="b6">Direction: ideas and prototypes <span class="hx">Experiments, not promises: what's committed is on the <a class="bref" href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a></span></h2>
       <div class="bdir">${dir}</div></section>
     </div>
     <p class="bfoot">Checked on real releases with screenshots; each check shows when it last ran. Launch-critical: what must work when Basecamp launches (a proposed list).

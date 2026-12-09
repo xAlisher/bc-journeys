@@ -1,5 +1,6 @@
 #!/bin/sh
-# Private pre-publish check, kept outside this repo. Fails closed if it is missing.
-G="$HOME/.config/bc-journeys/guard.py"
-[ -f "$G" ] || { echo "pre-publish check missing: $G" >&2; exit 1; }
+# Pre-publish leak check, kept outside this repo: the script named by $BC_JOURNEYS_GUARD, else by
+# `git config journeys.guard`. Fails closed if neither names an existing file.
+G="${BC_JOURNEYS_GUARD:-$(git config --path --get journeys.guard)}"
+[ -n "$G" ] && [ -f "$G" ] || { echo "pre-publish check missing: set BC_JOURNEYS_GUARD or git config journeys.guard" >&2; exit 1; }
 exec python3 "$G"

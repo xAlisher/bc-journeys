@@ -1,6 +1,6 @@
 # Basecamp Journeys
 
-**Where Basecamp works today, where it breaks, and what we're building next.** Live pages: https://xalisher.github.io/bc-journeys/
+**Where Basecamp works today, where it breaks, and ideas for what comes next.** Live pages: https://xalisher.github.io/bc-journeys/
 
 Each journey is a goal a real user has (for example, *from install to a first chat message*), split into
 steps. Each step gets six user-experience checks, and a journey is as good as its worst step. Every step
@@ -68,6 +68,23 @@ Two journey fields say where a journey was checked and where it can be done at a
 Values: `pass` · `friction` (works, but costs the user) · `block` (can't continue) · `unchecked`.
 Step status: any block → red · any friction → yellow · all pass → green · some pass, rest unchecked →
 partly checked · nothing checked → not checked.
+
+### Target release
+
+`target: "0.4.1"` (top level of journeys.yaml) is the Basecamp release the board is checked against. It is
+switched by hand at each release, once the journeys are being rechecked on it. Each check records the
+`version` it ran on, and the board compares the two, by exception only:
+
+- The top bar shows the target after the title, and the Today header and the Brief say how many steps were
+  last checked on it: "Basecamp 0.4.1 · N of M steps checked on it". M is every step (main and side paths)
+  that can be done on the chosen platform (Not available steps don't count); on All, a step counts once, and
+  as checked on the target if it was on any desktop system.
+- A step last checked on another version gets a muted "on 0.4.0" tag; a journey card with such steps gets
+  one tag grouped by version ("3 steps on 0.4.0", or "2 on 0.4.0, 1 on 0.3.2"). Steps on the target, and
+  journeys never checked, get none. The step sheet always gives the exact "Checked <date> on Basecamp
+  <version>".
+- The lint wants a release version (`0.4.1`, three numbers) and, given the release watcher's state
+  (`--state`), warns when Basecamp has released something newer than the target.
 
 Every check records when it ran and the Basecamp version it ran against. Since 2026-12-09 a run records the time too, as local time with its offset, quoted: `checked: "2026-12-09T12:00+01:00"` (a bare date still works for older entries). The board shows it as "Last run: today 12:00", "yesterday" or a date, in the viewer's own time zone, and "Last run: never" for steps nobody has checked.
 
@@ -158,12 +175,12 @@ local cache). Every post names the journeys and steps it belongs to.
 | check | a re-check with its screenshots: the `evidence` files a step (or one OS of it) names |
 | release | Basecamp releases since the journeys began, and catalog releases a step was rechecked on |
 | decision | `decisions.yaml`: why something was chosen |
-| proposal | `decisions.yaml`: an idea prototyped on a public fork, not decided |
+| proposal | `decisions.yaml`: our idea, prototyped on a public fork or proposed on an open issue; not decided |
 
 `decisions.yaml` is hand-edited and fully public: write entries from public sources only. Each entry has
 `id`, `date`, `kind` (decision or proposal), `title`, `body`, `scope` and `links`. A choice still to be made
-adds `open: true` and `question:`, the choice itself in one line ("Ship 'Always for this app' before caller
-identity (core 0.5)?"), with no names and no owners. Such an entry shows in the log as "Waiting for a decision"
+adds `open: true` and `question:`, the choice itself in one line ("Ship 'Always for this app' while an app's
+name is self-declared?"), with no names and no owners. Such an entry shows in the log as "Waiting for a decision"
 and on the Brief under Waiting for a decision; once decided, drop `open` and `question` and say in the title and
 body what was chosen.
 
@@ -172,8 +189,8 @@ body what was chosen.
 `index.html#brief` (or `brief.html`) is one screen for people who want the state in a minute; the "Brief"
 button in the top bar opens it. It is worked out by `board.py` from the same data as the board:
 
-- **Launch readiness:** the launch-critical journeys on Linux, macOS, Windows, Android and iOS (main path, as on
-  the board), with one line each saying where it breaks.
+- **Launch readiness:** the launch-critical journeys (our proposed list, not a Logos commitment) on Linux, macOS,
+  Windows, Android and iOS (main path, as on the board), with one line each saying where it breaks.
 - **Trend:** per week (seven days ending on the build day, and each week before it back to the first history
   row), the share of launch-critical step checks that pass, from history.json. A step check is one step on one
   system; it passes when all six checks pass. Also the step checks run in the last seven days.

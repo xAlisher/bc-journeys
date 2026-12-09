@@ -250,16 +250,27 @@ def issue_key(url):
     return f"{p[0]}/{p[1]}#{p[3]}" if len(p) >= 4 and p[2] in ("issues", "pull") else None
 
 
+def decision_urls():
+    """Every link in decisions.yaml (log.py turns them into posts)."""
+    f = HERE / "decisions.yaml"
+    entries = (yaml.safe_load(f.read_text()) or []) if f.exists() else []
+    return {l["url"].split("#")[0] for d in entries for l in d.get("links") or []}
+
+
 def refresh_states(cfg, cache):
     urls = set()
     for j in today(cfg):
         for n in j.get("upstream", []):
             urls.add(f"{JOURNEYS_SITE}{n}")
-        for _, _, s, _ in records(j):
-            urls.update(a["url"] for a in s.get("asks") or [])
+        for s in j["steps"]:  # the step's own asks and each system's, Not checked panes included
+            for v in [s, *(s.get("os") or {}).values()]:
+                urls.update(a["url"] for a in (v or {}).get("asks") or [])
     for j in future(cfg):  # a future card's issue and PR links show their state too
         urls.update(x["url"] for x in (j.get("links") or []) + (j.get("help") or []))
     urls.update(c["url"] for c in cfg.get("crosscutting", []))
+    linked = {issue_key(u) for u in urls | decision_urls()}
+    for k in [k for k, v in cache.items() if isinstance(v, dict) and v.get("kind") in ("issue", "pr") and k not in linked]:
+        del cache[k]  # only what a step, card or decision still links to, so no stale title lingers
     for url in sorted(urls):
         k = issue_key(url)
         if not k: continue
@@ -584,8 +595,7 @@ def step_detail(s, cfg, cache, wstate, rows):
     checks = "".join(
         f'<div class="check c-{e(s["checks"].get(c, "unchecked"))}" title="{e(CHECK_HELP[c])}"><b>{c}</b>{e(s["checks"].get(c, "unchecked"))}</div>'
         for c in CHECKS)
-    teams = "".join(f'<span class="team">{e(t)}</span>' for t in s.get("teams", []))
-    checked = f'checked {e(s["checked"])}' + (f' on {e(s["version"])}' if s.get("version") else "") if s.get("checked") else "not checked yet"
+    checked =f'checked {e(s["checked"])}' + (f' on {e(s["version"])}' if s.get("version") else "") if s.get("checked") else "not checked yet"
     since_html = f'<span>{LABEL[st]} since {e(rows[-1]["date"])}</span>' if rows else ""
     hist_html = ""
     if len(rows) > 1:
@@ -611,7 +621,7 @@ def step_detail(s, cfg, cache, wstate, rows):
     links = " · ".join(f'<a href="{e(x)}">{e(short(x))}</a>' for x in ev if str(x).startswith("http"))
     docs = " · ".join(f'<a href="{e(u)}">{e(doc_title(u))}</a>' for u in docs_of(s))
     nxt = s.get("continues_in")
-    return f"""<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
+    return f"""<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}{rc_html}</div>
 {f'<div class="small">Docs: {docs}</div>' if docs else ''}
 {f'<div class="small"><b>Continues in:</b> <a href="{e(nxt)}.html">{e(JOURNEY_NAMES.get(nxt, nxt))}</a></div>' if nxt else ''}
 <div class="checks">{checks}</div>
@@ -848,6 +858,26 @@ def lint_future(j, errors, warns):
                 errors.append(f"{where}: {k} is for journeys checked today, not a sketched step")
 
 
+SEMVER = re.compile(r"\d+\.\d+\.\d+")
+BASECAMP_REPO = "logos-co/logos-basecamp"
+
+
+def lint_target(cfg, wstate, errors, warns):
+    """`target:` is the Basecamp release the board is checked against, switched by hand at each release. It must
+    be a release version; with a watcher state, warn when Basecamp has released something newer."""
+    t = cfg.get("target")
+    if t is None:
+        warns.append("no target: (the Basecamp release the board is checked against), so the board shows no coverage")
+        return
+    if not SEMVER.fullmatch(str(t)):
+        errors.append(f"target {t!r} isn't a release version like 0.4.1")
+        return
+    tag = (((wstate or {}).get("repos", {}).get(BASECAMP_REPO) or {}).get("release") or {}).get("tag")
+    tag = str(tag or "").lstrip("v")
+    if SEMVER.fullmatch(tag) and tuple(map(int, tag.split("."))) > tuple(map(int, str(t).split("."))):
+        warns.append(f"Basecamp {tag} is out, newer than target {t}: recheck the journeys on it, then switch target")
+
+
 def lint(cfg):
     """Errors break grounding (a status nobody can trace); warnings are things to act on."""
     errors, warns = [], []
@@ -974,7 +1004,9 @@ def lint(cfg):
 
 def status(cfg, wstate):
     """Short state of every journey, for session start: what's red, unchecked, stale or due a recheck."""
-    lines = []
+    errs, ws = [], []
+    lint_target(cfg, wstate, errs, ws)
+    lines = [f"Checked against Basecamp {cfg.get('target')} (target: in journeys.yaml)"] + [f"  - {x}" for x in errs + ws]
     now = date.today()
     for j in today(cfg):
         crit = " [launch-critical]" if j.get("launch_critical") else ""
@@ -1038,6 +1070,7 @@ def main():
     if "--status" in sys.argv:
         print(status(cfg, wstate)); return
     errors, warns = lint(cfg)
+    lint_target(cfg, wstate, errors, warns)
     for x in warns: print("warn:", x, file=sys.stderr)
     for x in errors: print("ERROR:", x, file=sys.stderr)
     if errors and "--strict" in sys.argv:

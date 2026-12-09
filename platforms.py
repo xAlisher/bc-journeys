@@ -22,6 +22,7 @@ INDEX = CACHE / "catalog-index.json"
 REPO = "logos-co/logos-modules-release"
 PLATS = [("linux-amd64", "Linux", "x86_64"), ("linux-arm64", "Linux", "ARM"),
          ("darwin-arm64", "macOS", "Apple silicon"), ("windows-x86_64", "Windows", "x86_64")]
+UNLISTED = ("tor_",)  # package-name prefixes left out of the table and platforms.json; dependency checks still see them
 
 
 def fetch():
@@ -150,8 +151,9 @@ def main():
         fetch()
     idx, pk = load()
     APP_JOURNEYS = app_journeys()
-    apps = sorted((n for n, p in pk.items() if p["type"] == "ui_qml"), key=lambda n: pk[n]["display"].lower())
-    mods = sorted((n for n, p in pk.items() if p["type"] != "ui_qml"), key=lambda n: n)
+    listed = {n: p for n, p in pk.items() if not n.startswith(UNLISTED)}
+    apps = sorted((n for n, p in listed.items() if p["type"] == "ui_qml"), key=lambda n: pk[n]["display"].lower())
+    mods = sorted((n for n, p in listed.items() if p["type"] != "ui_qml"), key=lambda n: n)
     # Summary per platform, for apps.
     summ = []
     for key, o, arch in PLATS:

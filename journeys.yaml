@@ -79,6 +79,10 @@ components:
                    repos: [logos-co/logos-zcash-wallet-ui, logos-co/logos-zebrad-ui]}
   metrics:        {name: Metrics, catalog: [openmetrics_ui, openmetrics], repos: [logos-co/openmetrics-ui]}
 
+# The Basecamp release the board is checked against. Switch it by hand at each release, once the journeys are
+# rechecked on it: steps last checked on another version show an "on <version>" tag on the board.
+target: "0.4.1"
+
 # Two tracks of Today journeys, each hanging off its root: people using Basecamp, and people building for it.
 tracks:
   user:    {name: "Using Basecamp", root: j0-install-basecamp}
@@ -556,7 +560,7 @@ journeys:
               works: "Updating an open app stops it; for Blockchain that stops the node, and whether it comes back wasn't rechecked."
               understandable: "The install dialog listed the bundled Storage module as replaced and warned that its signer changes."
               documented: "Neither the install guide nor the Install and load a module guide says how to update an installed app."
-            notes: "Rechecked 2026-12-09 after a 0.4.0 → 0.4.1 upgrade: Token Lists 0.1.0, installed from the default catalog in 0.4.0, showed an UPGRADE badge on its tile in Applications (Installed) and an UPGRADE button in Package Manager (0.1.0 → 0.2.0); the Welcome page and the sidebar show nothing, so the update is seen only by going to look. The upgrade took under a minute, moved token_list_module to 0.2.0 with it, and the app reopened from the sidebar with its data. Its confirmation fitted a 1280×800 window, says the app isn't signed with 'Not everything here is from a publisher you trust' (the release notes say catalog packages aren't signed yet), and lists what is running and will be 'temporarily unloaded' for the swap. Earlier (2026-12-08, Muster 0.3.5 → 0.9.x): the install confirmation was taller than a 900 px window and didn't scroll, so Install anyway was off-screen (#619; fixed by #624, tested 2026-12-09); the same dialog listed the bundled Storage module as replaced and warned that its signer changes (#618); and updating an open app stops it, which for Blockchain stops the node (#605; the 0.4.1 catalog upgrade dialog now names what it unloads, but whether a stopped node comes back wasn't rechecked). Neither the install guide nor the Install and load a module guide says how to update an installed app. Coming: when Logos re-publishes its packages with a new signing key, every module upgrade may say its signer changes, the warning that should stop people when a publisher really changes (raised with the package maintainers 2026-12-09)."
+            notes: "Rechecked 2026-12-09 after a 0.4.0 → 0.4.1 upgrade: Token Lists 0.1.0, installed from the default catalog in 0.4.0, showed an UPGRADE badge on its tile in Applications (Installed) and an UPGRADE button in Package Manager (0.1.0 → 0.2.0); the Welcome page and the sidebar show nothing, so the update is seen only by going to look. The upgrade took under a minute, moved token_list_module to 0.2.0 with it, and the app reopened from the sidebar with its data. Its confirmation fitted a 1280×800 window, says the app isn't signed with 'Not everything here is from a publisher you trust' (the release notes say catalog packages aren't signed yet), and lists what is running and will be 'temporarily unloaded' for the swap. Earlier (2026-12-08, Muster 0.3.5 → 0.9.x): the install confirmation was taller than a 900 px window and didn't scroll, so Install anyway was off-screen (#619; fixed by #624, tested 2026-12-09); the same dialog listed the bundled Storage module as replaced and warned that its signer changes (#618); and updating an open app stops it, which for Blockchain stops the node (#605; the 0.4.1 catalog upgrade dialog now names what it unloads, but whether a stopped node comes back wasn't rechecked). Neither the install guide nor the Install and load a module guide says how to update an installed app."
             evidence: [evidence/2026-12-09/j0-linux/j0-lin-20-041-applications-upgrade-badge.png, evidence/2026-12-09/j0-linux/j0-lin-21-041-upgrade-dialog-unloads-running.png, evidence/2026-12-09/j0-linux/j0-lin-22-041-token-lists-020-after-upgrade.png, https://docs.logos.co/basecamp/install-and-load-module-in-basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/pull/624", label: "Fix (open): let install/uninstall dialogs scroll in a short window", checks: [installs]}
@@ -646,7 +650,7 @@ journeys:
           works: "Granting took 2 to 6 min on fresh nodes, once about 3 h, and messages sent meanwhile are lost, not queued."
           understandable: "Basecamp shows nothing while the membership is on its way."
           documented: "The docs say about 15 min; on fresh nodes it took 2 to 6 min, once about 3 h."
-        notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. Design rule: invisible when it works, say what failed and what to do when it doesn't."
+        notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. This board checks it against one rule: invisible when it works; when it doesn't, say what failed and what to do (logos-rln-module#7 asks for the reason code that needs)."
         asks:
           - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)", checks: [works, understandable]}
       - id: rln-fail-notice
@@ -767,12 +771,12 @@ journeys:
         checked: 2026-12-08
         checks: {findable: pass, installs: friction, works: friction, understandable: block, documented: friction, leads-on: friction}
         reasons:
-          installs: "The official Chat app asks 'Install anyway': 'Not everything here is from a publisher you trust' (a signing outage)."
+          installs: "The official Chat app asks 'Install anyway': 'Not everything here is from a publisher you trust' (packages aren't signed yet)."
           works: "A message sent before the membership is ready is lost after 15 s, and nothing re-sends it once the membership arrives."
           understandable: "A lost message's bubble looks sent, and the header says 'Online'; Chat only logs a warning."
           documented: "The docs list RLN registration as a prerequisite, although it now happens automatically."
           leads-on: "The invitation is lost too, so the other person never sees the conversation."
-        notes: "12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (temporary: a signing infrastructure outage; recheck once signed). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
+        notes: "12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (the 0.4.0 and 0.4.1 release notes say catalog packages aren't signed yet; recheck once they are). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
         evidence: [evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
         asks:
           - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership", checks: [works, understandable, leads-on]}
@@ -2074,7 +2078,7 @@ journeys:
         question: "Did it start in an app?"
         answers: ["In an app", "From a web link"]
         rejoin: ir-answer
-        why: "A link on a web page asks Basecamp for something. Basecamp can't tell who made the link, so it never remembers a choice made from one."
+        why: "A link on a web page asks Basecamp for something. Basecamp can't tell who made the link, so a choice made from one should never be remembered (logos-basecamp#626, #630)."
     steps:
       - id: ir-start
         stage: first-app
@@ -2226,7 +2230,8 @@ journeys:
     value: "Tell the team what works and what doesn't from inside Basecamp, without an account."
     why: >-
       Feedback today needs an account somewhere else. An app inside Basecamp sends it over Logos
-      Messaging, asks for no contact details, and the sender stays anonymous.
+      Messaging and asks for no account; contact details are optional, and otherwise the sender stays
+      anonymous.
     links:
       - {kind: prototype, url: "https://github.com/xAlisher/feedback-app", label: "Feedback app on our fork"}
     help:
@@ -2272,12 +2277,12 @@ journeys:
 
   - id: f-name
     group: future
-    name: "Get a name others can pay or message"
+    name: "Share one code to get paid"
     stage: proposed
-    value: "One identifier you share so people can pay or message you, and later a name instead of a long address."
+    value: "One code you share so people can pay you, even into an account that has never received anything."
     why: >-
       Paying a never-used LEZ account needs its initial key, which apps can't pass today. A single
-      receive identifier (a LEZ Code) is proposed upstream; names could come later.
+      receive code (a LEZ Code) is proposed upstream, in the comments of logos-execution-zone#1197.
     links:
       - {kind: issue, url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "logos-execution-zone#1197: the LEZ Code proposal is in its comments"}
       - {kind: pr, url: "https://github.com/logos-blockchain/logos-execution-zone/pull/1199", label: "logos-execution-zone#1199: transfers to recipients named by their initial key"}
@@ -2290,8 +2295,10 @@ journeys:
     stage: idea
     value: "Find a group and join its chat, or join through a friend who pays for your messaging membership and sends you a chat link."
     why: >-
-      A first message needs someone to talk to. On mainnet a free messaging membership can't stop spam,
-      so one proposed way in is through a friend. It needs memberships paid by someone else to be picked up.
+      A first message needs someone to talk to. Free memberships handed out one per peer ID can be drained,
+      which the allocator guide on docs.logos.co says suits a testnet, not a network whose tokens have value.
+      One idea is to join through a friend who pays for the membership; it needs memberships paid by
+      someone else to be picked up.
     links:
       - {kind: issue, url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "logos-rln-module#9: a membership paid by someone else is never picked up"}
     help:
@@ -2335,12 +2342,14 @@ journeys:
     value: "Apps that work at phone width, down to 390 px, with controls big enough to touch."
     why: >-
       Most people's main computer is a phone. Apps built with the design system's responsive layouts
-      already work in a narrow window, so they are ready when Basecamp runs on a phone.
+      already work in a narrow window. Mobile support for Logos apps is on the public roadmap for
+      testnet v0.5.
     links:
       - {kind: pr, url: "https://github.com/xAlisher/logos-design-system/pull/1", label: "Responsive layout: window classes, app scaffold, responsive lab (our design-system fork)"}
       - {kind: pr, url: "https://github.com/xAlisher/logos-design-system/pull/2", label: "Touch targets: every control reaches 44 px (our design-system fork)"}
     help:
       - {url: "https://github.com/xAlisher/logos-design-system/pull/1", label: "Review the responsive layout PR"}
+      - {url: "https://roadmap.logos.co/logoscore/roadmap/mobile-support", label: "Mobile support on the public roadmap"}
 
   - id: f-intents-settings
     group: future
@@ -2348,8 +2357,8 @@ journeys:
     stage: proposed
     value: "One place to see which app answers which request, what Basecamp remembers for you, and to change it."
     why: >-
-      Remembered choices route requests without asking. Settings › Intents lists them with a way to
-      revoke, a directory of which app answers what, and a history.
+      Remembered choices route requests without asking. Our prototype of Settings › Intents lists them
+      with a way to revoke, a directory of which app answers what, and a history.
     links:
       - {kind: pr, url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "logos-basecamp#630: remember the choice (first change)"}
       - {kind: prototype, url: "https://github.com/xAlisher/logos-basecamp/tree/intents/settings-page", label: "Settings › Intents, the second change, on our fork"}

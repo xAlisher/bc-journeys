@@ -1,8 +1,9 @@
 #!/bin/sh
-# Private pre-publish check, then the global push guard (core.hooksPath is overridden here).
-G="$HOME/.config/bc-journeys/guard.py"
-[ -f "$G" ] || { echo "pre-publish check missing: $G" >&2; exit 1; }
+# Pre-publish leak check (as in pre-commit), then an optional pre-push hook to chain to, named by
+# $BC_JOURNEYS_PREPUSH or `git config journeys.prepush` (core.hooksPath points here, so a global one won't run).
+G="${BC_JOURNEYS_GUARD:-$(git config --path --get journeys.guard)}"
+[ -n "$G" ] && [ -f "$G" ] || { echo "pre-publish check missing: set BC_JOURNEYS_GUARD or git config journeys.guard" >&2; exit 1; }
 python3 "$G" || exit 1
-F="$HOME/fieldcraft/git-hooks/pre-push"
-[ -x "$F" ] && exec "$F" "$@"
+F="${BC_JOURNEYS_PREPUSH:-$(git config --path --get journeys.prepush)}"
+[ -n "$F" ] && [ -x "$F" ] && exec "$F" "$@"
 exit 0

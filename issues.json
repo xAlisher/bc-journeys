@@ -186,18 +186,6 @@
   "state": "open",
   "title": "LEZ app: wallet and Explorer in one app, bridge with the Blockchain app"
  },
- "logos-co/ecosystem#269": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "[Basecamp] Onboarding experiments for different cohorts and phases"
- },
- "logos-co/ecosystem#299": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Dogfood: install Basecamp on Linux, macOS and Windows"
- },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",
   "labels": [
@@ -281,12 +269,6 @@
   "state": "closed",
   "title": "Use the Logos Storage module API from an app"
  },
- "logos-co/logos-basecamp#121": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Windows support"
- },
  "logos-co/logos-basecamp#27": {
   "kind": "issue",
   "labels": [
@@ -366,7 +348,7 @@
  "logos-co/logos-basecamp#619": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window"
  },
  "logos-co/logos-basecamp#623": {
@@ -378,7 +360,7 @@
  "logos-co/logos-basecamp#624": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "fix: let install/uninstall dialogs scroll in a short window"
  },
  "logos-co/logos-basecamp#626": {
@@ -506,12 +488,6 @@
   "labels": [],
   "state": "open",
   "title": "A membership registered for this node's commitment by someone else is never picked up, and the commitment isn't stable enough to share"
- },
- "logos-co/logos-storage-module#126": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "3.1.0 migration can't move data across filesystems, so Storage never starts (\"Invalid cross-device link\")"
  },
  "logos-co/logos-storage-module#127": {
   "kind": "pr",

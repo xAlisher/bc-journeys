@@ -5,8 +5,8 @@
    "platform": "linux-amd64",
    "os": "Linux",
    "arch": "x86_64",
-   "apps": 25,
-   "available": 25,
+   "apps": 24,
+   "available": 24,
    "needs_dependency": 0,
    "no_build": 0
   },
@@ -14,8 +14,8 @@
    "platform": "linux-arm64",
    "os": "Linux",
    "arch": "ARM",
-   "apps": 25,
-   "available": 25,
+   "apps": 24,
+   "available": 24,
    "needs_dependency": 0,
    "no_build": 0
   },
@@ -23,8 +23,8 @@
    "platform": "darwin-arm64",
    "os": "macOS",
    "arch": "Apple silicon",
-   "apps": 25,
-   "available": 25,
+   "apps": 24,
+   "available": 24,
    "needs_dependency": 0,
    "no_build": 0
   },
@@ -32,8 +32,8 @@
    "platform": "windows-x86_64",
    "os": "Windows",
    "arch": "x86_64",
-   "apps": 25,
-   "available": 17,
+   "apps": 24,
+   "available": 16,
    "needs_dependency": 2,
    "no_build": 6
   }
@@ -581,31 +581,6 @@
    "journeys": [
     "j12-swap-ethereum"
    ]
-  },
-  {
-   "name": "tor_ui",
-   "display": "Tor",
-   "type": "ui_qml",
-   "version": "0.2.0",
-   "platforms": {
-    "linux-amd64": {
-     "status": "yes",
-     "missing": []
-    },
-    "linux-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "darwin-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "windows-x86_64": {
-     "status": "yes",
-     "missing": []
-    }
-   },
-   "journeys": []
   },
   {
    "name": "uniswap_ui",
@@ -1718,31 +1693,6 @@
     },
     "windows-x86_64": {
      "status": "none",
-     "missing": []
-    }
-   },
-   "journeys": []
-  },
-  {
-   "name": "tor_module",
-   "display": "Tor",
-   "type": "core",
-   "version": "0.2.0",
-   "platforms": {
-    "linux-amd64": {
-     "status": "yes",
-     "missing": []
-    },
-    "linux-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "darwin-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "windows-x86_64": {
-     "status": "yes",
      "missing": []
     }
    },

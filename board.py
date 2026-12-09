@@ -46,10 +46,12 @@ def ask(a, cache):
 
 
 def data(cfg, cache, hist, plat):
-    out = {"stages": cfg.get("stages"), "components": cfg.get("components"), "crosscutting": cfg.get("crosscutting"),
+    # `teams:` in journeys.yaml isn't published: the board names repos and issues, never teams.
+    out = {"stages": cfg.get("stages"), "components": cfg.get("components"),
+           "crosscutting": [{k: v for k, v in c.items() if k != "teams"} for c in cfg.get("crosscutting") or []],
            "checks": B.CHECKS, "labels": B.LABEL, "check_help": B.CHECK_HELP, "oses": B.OSES, "journeys": [],
            "systems": B.platforms(cfg), "future_stages": B.FUTURE_STAGES, "link_kinds": B.LINK_KINDS, "future": [],
-           "tracks": cfg.get("tracks")}
+           "tracks": cfg.get("tracks"), "target": str(cfg["target"]) if cfg.get("target") else None}
     if plat:  # one line in the Views panel: apps with a build per system
         out["platforms"] = {"generatedAt": plat.get("generatedAt"), "summary": plat.get("summary") or []}
     for j in B.future(cfg):  # cards below the line: a stage, never a status
@@ -68,7 +70,7 @@ def data(cfg, cache, hist, plat):
             jj["na"] = na
         jj["steps"] = []
         for s in j["steps"]:
-            ss = {k: v for k, v in s.items() if k != "os"}
+            ss = {k: v for k, v in s.items() if k not in ("os", "teams")}
             ss["status"] = B.step_status(s["checks"])
             ss["asks"] = [ask(a, cache) for a in s.get("asks") or []]
             ss["reasons"] = s.get("reasons") or {}  # check -> one sentence: why it isn't green
