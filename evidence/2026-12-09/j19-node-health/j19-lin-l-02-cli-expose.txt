@@ -1,0 +1,21 @@
+# expose-node-metrics guide (Testnet v0.4.0), steps 1 to 5, endpoint on 9474 (9464 is taken here)
+=== 20:48:13 expose step1
+{"affected_loaded":[],"changes":[{"action":"install","fromVersion":"","name":"openmetrics","optional":false,"repository":"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json","requiredFor":[],"rootHash":"15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb","toVersion":"0.1.2","topLevel":true}],"installed":["openmetrics"],"op":"install","opt
+{"dependencies_loaded":[],"module":"openmetrics","status":"ok","version":"0.1.2"}
+=== step2
+{"method":"collectOpenMetricsText","module":"blockchain_module","result":"# TYPE chainsync_request_tip_seconds histogram\nchainsync_request_tip_seconds_bucket{otel_scope_name=\"logos-blockchain-node\",le=\"0\"} 0\nchainsync_request_tip_seconds_bucket{otel_scope_name=\"logos-blockchain-node\",le=\"5\
+=== step3
+{"method":"start","module":"openmetrics","result":1,"status":"ok"}
+{"method":"getInfo","module":"openmetrics","result":"{\"modules\":[{\"format\":\"text\",\"name\":\"blockchain_module\"},{\"format\":\"data\",\"name\":\"storage_module\"},{\"format\":\"text\",\"name\":\"delivery_module\"}],\"port\":9474,\"running\":true}","status":"ok"}
+=== step4
+ok
+
+consensus_peers_connected{module="blockchain_module",otel_scope_name="logos-blockchain-node"} 113
+consensus_tip_height{module="blockchain_module",otel_scope_name="logos-blockchain-node"} 15722
+kad_routing_table_peers{module="delivery_module"} 45.0
+libp2p_peers{module="delivery_module"} 44.0
+logos_storage_kad_routing_table_peers{module="storage_module"} 38.0
+logos_storage_libp2p_peers{module="storage_module"} 57.0
+logos_storage_repostore_bytes_used{module="storage_module"} 31522926.0
+# EOF
+LISTEN 0      4096                       0.0.0.0:9474       0.0.0.0:*    users:(("logos_host",pid=614150,fd=9))                                          

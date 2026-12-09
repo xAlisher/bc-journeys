@@ -676,6 +676,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-approve/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-approve/macos": [
   {
    "date": "2026-12-09",
@@ -689,6 +696,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-balances/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -714,6 +728,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-done/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-done/macos": [
   {
    "date": "2026-12-09",
@@ -727,6 +748,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-install/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -754,6 +782,13 @@
    "version": ""
   }
  ],
+ "j10-send-ethereum/eth-kc-add/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j10-send-ethereum/eth-kc-add/macos": [
   {
    "date": "2026-12-09",
@@ -762,6 +797,13 @@
   }
  ],
  "j10-send-ethereum/eth-kc-unlock": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j10-send-ethereum/eth-kc-unlock/linux": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -787,6 +829,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-keystore/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-keystore/macos": [
   {
    "date": "2026-12-09",
@@ -800,6 +849,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-review/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -825,6 +881,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-rpc-endpoint/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-rpc-endpoint/macos": [
   {
    "date": "2026-12-09",
@@ -837,6 +900,13 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j10-send-ethereum/eth-rpc-verified/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j10-send-ethereum/eth-rpc-verified/macos": [
@@ -858,6 +928,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-send/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-send/macos": [
   {
    "date": "2026-12-09",
@@ -871,6 +948,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j10-send-ethereum/eth-unlock/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1898,6 +1982,13 @@
    "version": ""
   }
  ],
+ "j19-node-health/mx-cli-expose/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-cli-run": [
   {
    "date": "2026-12-09",
@@ -1905,11 +1996,25 @@
    "version": ""
   }
  ],
+ "j19-node-health/mx-cli-run/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-cli-scrape": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j19-node-health/mx-cli-scrape/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j19-node-health/mx-dashboards": [
@@ -1921,6 +2026,13 @@
   {
    "date": "2026-12-09",
    "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-dashboards/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -1943,6 +2055,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-download/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-download/macos": [
   {
    "date": "2026-12-09",
@@ -1956,6 +2075,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-install/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1988,6 +2114,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-keep/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-keep/macos": [
   {
    "date": "2026-12-09",
@@ -2007,6 +2140,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-node/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-node/macos": [
   {
    "date": "2026-12-09",
@@ -2020,6 +2160,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-summary/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",

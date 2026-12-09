@@ -1,0 +1,30 @@
+# Run record: j15-send-bitcoin on Linux, 2026-12-09 (Basecamp 0.4.1). Wave 3, lane L (Linux leftovers).
+# Scenarios drafted from this run (status: draft, not reviewed), so the verdicts are provisional until review.
+run: "2026-12-09-j15-send-bitcoin-linux-l"
+journey: "j15-send-bitcoin"
+backfilled: false
+scenario: "j15@1 (draft)"
+started: "2026-12-09T21:05+01:00"
+tester: {kind: "agent", id: "wave 3 lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "own HOME, XDG folders and user folder per run; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not started: the stop rule for node steps needs 30 GB free on the data disk and only 18 GB was free."
+  versions: |
+    not recorded (no Basecamp profile used)
+
+steps:
+  btc-node:
+    status: not_run
+    note: "Not started: running the node needs at least 30 GB free for its data and the test computer had 18 GB free on 2026-12-09. A run on a computer with more room picks it up."
+  btc-node-pick:
+    status: not_run
+    note: "Not started: it follows btc-node, which was not run (18 GB free, under the 30 GB the node step needs)."
+session: "none"

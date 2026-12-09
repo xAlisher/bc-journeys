@@ -1320,7 +1320,7 @@
   "time": null,
   "kind": "status",
   "title": "Set your own endpoint in Ethereum RPC: Not checked → Partly checked",
-  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1. Friction on documented.",
   "scope": [
    {
     "journey": "j10-send-ethereum",
@@ -2424,7 +2424,7 @@
   "time": null,
   "kind": "status",
   "title": "Open the dashboards in your browser: Not checked → Partly checked",
-  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1. Friction on documented.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -3592,6 +3592,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-approve-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Approve it in the Signer (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-approve",
+    "label": "Approve it in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-approve-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -3608,6 +3631,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-approve",
     "label": "Approve it in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-balances-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See your balances (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-balances"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-balances",
+    "label": "See your balances"
    }
   ],
   "media": [],
@@ -3638,6 +3684,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-done-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it confirmed in Activity (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-done",
+    "label": "See it confirmed in Activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-done-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -3654,6 +3723,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-done",
     "label": "See it confirmed in Activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Ethereum Wallet, the Signer and the Keystore (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-install",
+    "label": "Install the Ethereum Wallet, the Signer and the Keystore"
    }
   ],
   "media": [],
@@ -3707,6 +3799,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-keystore-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create or import an account in the Keystore (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-keystore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-keystore",
+    "label": "Create or import an account in the Keystore"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-keystore-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -3723,6 +3838,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-keystore",
     "label": "Create or import an account in the Keystore"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-review-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review what leaves, to whom and the most it can cost, then confirm (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-review",
+    "label": "Review what leaves, to whom and the most it can cost, then confirm"
    }
   ],
   "media": [],
@@ -3753,6 +3891,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-rpc-endpoint-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set your own endpoint in Ethereum RPC (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-endpoint"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-rpc-endpoint",
+    "label": "Set your own endpoint in Ethereum RPC"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-rpc-endpoint-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -3776,6 +3937,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-rpc-verified-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Or have it checked by Verified Proxy (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-verified"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-rpc-verified",
+    "label": "Or have it checked by Verified Proxy"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-send-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send: network, recipient and amount (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-send",
+    "label": "Fill in Send: network, recipient and amount"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j10-send-ethereum-eth-send-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -3792,6 +3999,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-send",
     "label": "Fill in Send: network, recipient and amount"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-unlock-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Unlock it in the Signer, once per session (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-unlock",
+    "label": "Unlock it in the Signer, once per session"
    }
   ],
   "media": [],
@@ -4558,6 +4788,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j19-node-health-mx-cli-expose-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Serve its metrics on one endpoint (Linux): Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-expose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-expose",
+    "label": "Serve its metrics on one endpoint"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-cli-run-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Run a node from the command line (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-run",
+    "label": "Run a node from the command line"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-cli-scrape-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Scrape it with your own Prometheus (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-scrape"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-scrape",
+    "label": "Scrape it with your own Prometheus"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-dashboards-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the dashboards in your browser (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-dashboards"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-dashboards",
+    "label": "Open the dashboards in your browser"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j19-node-health-mx-dashboards-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4581,6 +4903,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j19-node-health-mx-download-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Let it fetch Prometheus and Grafana on first open (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j19-node-health-mx-download-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4597,6 +4942,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
     "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Metrics app (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
    }
   ],
   "media": [],
@@ -4650,6 +5018,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j19-node-health-mx-keep-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Keep the dashboards you changed after a restart (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-keep",
+    "label": "Keep the dashboards you changed after a restart"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j19-node-health-mx-keep-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4673,6 +5064,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j19-node-health-mx-node-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Have your node running (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j19-node-health-mx-node-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4689,6 +5103,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
     "label": "Have your node running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-summary-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Read the summary: the Delivery node and the services running (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-summary",
+    "label": "Read the summary: the Delivery node and the services running"
    }
   ],
   "media": [],
@@ -10593,6 +11030,34 @@
   "public_ok": true
  },
  {
+  "id": "check-j10-send-ethereum-eth-rpc-verified-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Or have it checked by Verified Proxy (Linux)",
+  "body": "In Ethereum RPC, Sepolia, 'Route through the light-client verified proxy' turned on showed 'The verified proxy has not been set up yet' and 'Open Verified Proxy', which offered to install verified_proxy_ui 0.2.0 (with its module 0.2.1).",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-verified"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-rpc-verified",
+    "label": "Or have it checked by Verified Proxy"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-l-01-sepolia-verified-warning.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-l-02-install-offer.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-l-03-proxy-running.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-l-04-not-tracking-after-5-min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j10-send-ethereum-eth-send-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -12617,6 +13082,81 @@
   "public_ok": true
  },
  {
+  "id": "check-j19-node-health-mx-cli-run-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Run a node from the command line (Linux)",
+  "body": "Followed Run a Logos node with Blockchain, Storage, and Delivery (Testnet v0.4.0), steps 3 to 8, with logosctl 0.4.0 as a normal user with its own HOME and no systemd; ports moved (P2P 3010, API 8081, Blend 3410, Delivery 30313 and 9010) because this computer's own node.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-run",
+    "label": "Run a node from the command line"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-l-01-cli-run.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-cli-expose-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Serve its metrics on one endpoint (Linux)",
+  "body": "Followed Expose node metrics (Testnet v0.4.0), steps 1 to 5, on the node above: openmetrics 0.1.2 installed by root hash and loaded without a restart, collectOpenMetricsText returned # TYPE lines, start answered result 1 (port 9474, as 9464 is taken here), /health answe.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-expose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-expose",
+    "label": "Serve its metrics on one endpoint"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-l-02-cli-expose.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-cli-scrape-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Scrape it with your own Prometheus (Linux)",
+  "body": "Prometheus 3.5.0 with a scrape job written by hand (job_name logos-node, target the node's endpoint): up{job=\"logos-node\"} was 1 and count by (module) listed blockchain_module, storage_module and delivery_module, as the guide says.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-scrape"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-scrape",
+    "label": "Scrape it with your own Prometheus"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-l-03-cli-scrape.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j19-node-health-mx-install-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -13785,7 +14325,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 132, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 136, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -14112,6 +14652,10 @@
     "step": "eth-done"
    },
    {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-verified"
+   },
+   {
     "journey": "j11-keycard-signer",
     "step": "kc-install"
    },
@@ -14314,6 +14858,18 @@
    {
     "journey": "j19-node-health",
     "step": "mx-keep"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-run"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-expose"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-scrape"
    }
   ],
   "links": [

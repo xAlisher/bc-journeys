@@ -1,0 +1,48 @@
+# run-a-node guide (Testnet v0.4.0), steps 3 to 8, as a normal user with its own HOME; ports moved (3010, 8081, 3410, 30313, 9010) because this computer's own node holds the defaults
+=== 20:45:30 step3
+{"path":"<home>/.logosctl/daemon/config.yaml","status":"ok"}
+Daemon started (pid 609906)
+Logs: <home>/.logosctl/logs/daemon.log
+{"daemon":{"pid":609906,"status":"running","version":"1.0.0"},"modules":[{"name":"package_manager","status":"loaded","uptime_seconds":0,"version":"1.0.0"},{"name":"storage_module","status":"loaded","uptime_seconds":0,"version":"3.1.0"},{"name":"package_downloader","status":"loaded","uptime_seconds":0,"version":"1.0.0"},{"name":"modules_state","status":"loaded","uptime_seconds":0,"version":"0.1.0"}
+{"success":true}
+{"affected_loaded":[],"changes":[{"action":"install","fromVersion":"","name":"blockchain_module","optional":false,"repository":"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json","requiredFor":[],"rootHash":"79bc35e8559ad430dfa78ae2c10520d89dafe4d9d89afb2bd191c76e2e0fe6ce","toVersion":"0.4.0","topLevel":true}],"installed":["blockchain_module"],"op":"i
+{"affected_loaded":["storage_module"],"changes":[{"action":"reinstall","fromVersion":"3.1.0","name":"storage_module","optional":false,"repository":"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json","requiredFor":[],"rootHash":"8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab","toVersion":"3.1.0","topLevel":true}],"installed":["storage
+{"affected_loaded":[],"changes":[{"action":"install","fromVersion":"","name":"rln_lez_module","optional":false,"repository":"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json","requiredFor":[],"rootHash":"4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208","toVersion":"6.3.0","topLevel":false},{"action":"install","fromVersion":"","name":
+"type":"core","version":"0.20.0","view":""},{"author":"Logos Core Team","category":"protocol","dependencies":[],"description":"Storage module","displayName":"Storage Module","hashes":{"root":"8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab"},"icon":"","installDir":"<home>/.logosctl/modules/storage_module","installType":"user","license":"","mainFilePath":"<home>/.logosctl/modules/s
+
+{"message":"Daemon shutting down.","status":"ok"}
+=== 20:46:29 step4
+Daemon started (pid 611546)
+Logs: <home>/.logosctl/logs/daemon.log
+{"daemon":{"pid":611546,"status":"running","version":"1.0.0"},"modules":[{"name":"rln_module","status":"not_loaded","version":"0.20.0"},{"name":"storage_module","status":"loaded","uptime_seconds":0,"version":"3.1.0"},{"name":"package_downloader","status":"loaded","uptime_seconds":0,"version":"1.0.0"},{"name":"modules_state","status":"loaded","uptime_seconds":0,"version":"0.1.0"},{"name":"membershi
+=== 20:46:30 step5
+{"dependencies_loaded":[],"module":"blockchain_module","status":"ok","version":"0.4.0"}
+{"method":"generate_user_config","module":"blockchain_module","result":{"error":null,"success":true,"value":""},"status":"ok"}
+<home>:
+
+<home>/blockchain-module-testnet:
+user_config at: <home>/user_config.yaml
+{"method":"start","module":"blockchain_module","result":{"error":null,"success":true,"value":null},"status":"ok"}
+{"method":"get_cryptarchia_info","module":"blockchain_module","result":{"error":null,"success":true,"value":"{\"height\":2849,\"lib\":\"6e82a56ced487ec9ef2442c8734465704d184719b499f03213138993535fb8d7\",\"lib_slot\":0,\"mode\":\"Bootstrapping\",\"slot\":101951,\"tip\":\"4a96c0dec77a60bf45a65455420b8d721a049e2ed07191f79b3a04a3a76228d3\"}"},"status":"ok"}
+=== 20:46:51 step6
+{"method":"isRunning","module":"storage_module","result":false,"status":"ok"}
+{"config-version":6,"data-dir":"<home>/.logosctl/data/storage_module/bdca774ddb8e/data","log-file":"<home>/.logosctl/data/storage_module/bdca774ddb8e/storage.log","log-format":"none","mix-enabled":true,"nat-schedule-interval":"60s","network":"logos.test"}
+
+{"method":"init","module":"storage_module","result":true,"status":"ok"}
+{"method":"start","module":"storage_module","result":true,"status":"ok"}
+{"method":"isRunning","module":"storage_module","result":true,"status":"ok"}
+=== 20:46:52 step7
+{"dependencies_loaded":["rln_module","membership_allocation_client_module","libp2p_module","rln_lez_module"],"module":"delivery_module","status":"ok","version":"0.4.0"}
+{"method":"createNode","module":"delivery_module","result":{"error":null,"success":true,"value":null},"status":"ok"}
+{"method":"start","module":"delivery_module","result":{"error":null,"success":true,"value":null},"status":"ok"}
+{"method":"getNodeInfo","module":"delivery_module","result":{"error":null,"success":true,"value":"v0.41.0-g686d3b"},"status":"ok"}
+{"method":"getNodeInfo","module":"delivery_module","result":{"error":null,"success":true,"value":"/ip4/<lan-ip>/tcp/30313/p2p/16Uiu2HAm9hKXBcpG1hpC8XyStweE3dJ4R1d1j9hrTXeWypegYqGu,/ip4/<lan-ip>/udp/30313/quic-v1/p2p/16Uiu2HAm9hKXBcpG1hpC8XyStweE3dJ4R1d1j9hrTXeWypegYqGu"},"status":"ok"}
+=== 20:47:03 step8
+[{"name":"rln_module","status":"loaded","uptime_seconds":11,"version":"0.20.0"},{"name":"storage_module","status":"loaded","uptime_seconds":34,"version":"3.1.0"},{"name":"package_downloader","status":"loaded","uptime_seconds":34,"version":"1.0.0"},{"name":"modules_state","status":"loaded","uptime_seconds":34,"version":"0.1.0"},{"name":"membership_allocation_client_module","status":"loaded","uptime
+udp   UNCONN 0      0                                          0.0.0.0:3010       0.0.0.0:*    users:(("logos_host",pid=611615,fd=25),("logos_host",pid=611615,fd=24))         
+udp   UNCONN 0      0                                          0.0.0.0:9010       0.0.0.0:*    users:(("logos_host",pid=612252,fd=42))                                         
+udp   UNCONN 0      13824                                      0.0.0.0:30313      0.0.0.0:*    users:(("logos_host",pid=612252,fd=24))                                         
+tcp   LISTEN 0      128                                      127.0.0.1:8081       0.0.0.0:*    users:(("logos_host",pid=611615,fd=20))                                         
+tcp   LISTEN 0      4096                                       0.0.0.0:30313      0.0.0.0:*    users:(("logos_host",pid=612252,fd=23))                                         
+{"method":"get_cryptarchia_info","module":"blockchain_module","result":{"error":null,"success":true,"value":"{\"height\":4601,\"lib\":\"6e82a56ced487ec9ef2442c8734465704d184719b499f03213138993535fb8d7\",\"lib_slot\":0,\"mode\":\"Bootstrapping\",\"slot\":162908,\"tip\":\"2e2415a156143b77c3112f57b609d6b26dd00a5acad763e0d962f6c8bff31fa7\"}"},"status":"ok"}
+=== 20:47:04 done

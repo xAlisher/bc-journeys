@@ -32,7 +32,7 @@ level: user goal
 
 ## Extensions (the branches in journeys.yaml)
 
-1a. *Running it in Basecamp?* Command line -> branch **From the command line**: [mx-cli-run](from-the-command-line--mx-cli-run.md), mx-cli-expose, mx-cli-scrape. -> rejoin 5
+1a. *Running it in Basecamp?* Command line -> branch **From the command line**: [mx-cli-run](from-the-command-line--mx-cli-run.md), [mx-cli-expose](from-the-command-line--mx-cli-expose.md), [mx-cli-scrape](from-the-command-line--mx-cli-scrape.md). -> rejoin 5
 
 
 

@@ -1,0 +1,73 @@
+# Run record: j19-node-health on Linux, 2026-12-09 (Basecamp 0.4.1). Wave 3, lane L (Linux leftovers).
+# Scenarios drafted from this run (status: draft, not reviewed), so the verdicts are provisional until review.
+run: "2026-12-09-j19-node-health-linux-l"
+journey: "j19-node-health"
+backfilled: false
+scenario: "j19@1 (draft)"
+started: "2026-12-09T20:45+01:00"
+tester: {kind: "agent", id: "wave 3 lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "own HOME, XDG folders and user folder per run; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "No Basecamp: the command-line branch ran logosctl 0.4.0 (release tarball) as a normal user with its own HOME, no root or systemd, ports moved off the computer's own node; Prometheus 3.5.0 release binary."
+  versions: |
+    not recorded (no Basecamp profile used)
+steps:
+  mx-cli-run:
+    scenario: "j19.mx-cli-run@1"
+    checked: "2026-12-09T21:00+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "The guide needs root (a system user, runuser, sudo); run as a normal user with its own HOME it worked the same."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-01-cli-run.txt]
+  mx-cli-expose:
+    scenario: "j19.mx-cli-expose@1"
+    checked: "2026-12-09T21:00+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-02-cli-expose.txt]
+  mx-cli-scrape:
+    scenario: "j19.mx-cli-scrape@1"
+    checked: "2026-12-09T21:00+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "Step 6 says to add a scrape job and then shows nothing: its prometheus.yml block is empty in the page and in its source."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-03-cli-scrape.txt]
+  mx-dashboards:
+    scenario: "j19.mx-dashboards@1"
+    checked: "2026-12-09T21:00+01:00"
+    readiness: {preconditions_met: true}
+    task: {result: completed}
+    note: "Only documented was left unchecked; the docs.logos.co sitemap has Expose node metrics (command line) and nothing on the Metrics app."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about the Metrics app; Expose node metrics covers only the command-line node."}
+session: "none"

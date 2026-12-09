@@ -1,0 +1,16 @@
+# Prometheus 3.5.0, scrape job written by hand (the guide's prometheus.yml block is empty)
+global: {scrape_interval: 15s}
+scrape_configs:
+  - job_name: logos-node
+    static_configs:
+      - targets: ["127.0.0.1:9474"]
+# up{job="logos-node"}
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"127.0.0.1:9474","job":"logos-node"},"value":[1796845787.795,"1"]}]}}
+# count by (module) ({job="logos-node"})
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"module":"delivery_module"},"value":[1796845787.800,"766"]},{"metric":{"module":"blockchain_module"},"value":[1796845787.800,"58"]},{"metric":{"module":"storage_module"},"value":[1796845787.800,"385"]},{"metric":{},"value":[1796845787.800,"5"]}]}}
+# the guide's Step 6 in its own markdown (docs.logos.co/run-a-node/expose-node-metrics.md, lines 194-198)
+1. Add a scrape job for the node to your Prometheus configuration (`prometheus.yml`). Add it as a new item under the existing `scrape_configs:` key. A second `scrape_configs:` key makes Prometheus reject the file. Replace `<node-address>` with `127.0.0.1` if Prometheus runs on the node, or with the node's private address otherwise:
+
+   
+
+1. Reload or restart Prometheus so it reads the new job.

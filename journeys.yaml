@@ -2749,7 +2749,9 @@ journeys:
         components: [eth-rpc]
         version: "0.4.1"
         checked: "2026-12-09T16:21+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        reasons:
+          documented: "docs.logos.co has no page about the Ethereum wallet, Ethereum RPC or Verified Proxy."
         notes: "The Sepolia endpoint was changed to another public Sepolia endpoint; Test answered 'Answered for chain 11155111 (route: direct)' and the wallet then showed Sepolia 0 ETH. Scenario j10.eth-rpc-endpoint@1 (draft)."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-31-chainpicker.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-33-sepolia-alt-endpoint.png]
         os:
@@ -2767,6 +2769,19 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Verified Proxy branch not run in this wave."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T21:00+01:00"
+            checks: {findable: pass, installs: friction, works: block, understandable: friction, documented: friction, leads-on: block}
+            reasons:
+              installs: "Open Verified Proxy offers to install it, then asks 'Install anyway': it is unsigned."
+              works: "After Start the proxy stayed NOT TRACKING; every call said the light client doesn't know the sync committees (5+ min)."
+              understandable: "The switch is per chain, but Verified Proxy opens on mainnet; for Sepolia a note says free endpoints can't serve it."
+              documented: "docs.logos.co has no page about the Ethereum wallet, Ethereum RPC or Verified Proxy."
+              leads-on: "While the proxy isn't tracking, the app says 'Wallet and Uniswap are blocking verified reads'."
+            notes: "In Ethereum RPC, Sepolia, 'Route through the light-client verified proxy' turned on showed 'The verified proxy has not been set up yet' and 'Open Verified Proxy', which offered to install verified_proxy_ui 0.2.0 (with its module 0.2.1). Its defaults: mainnet, beacon_api_module providers, Fetch finalized filled the trusted root, Start gave RUNNING in about 25 s, then NOT TRACKING with 23 failed heartbeats after 5 min while its log kept printing new light-client headers. The wallet's verified balances were not seen: this profile's keystore did not unlock with the run's password. Scenario j10.eth-rpc-verified@1 (draft)."
+            evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-l-01-sepolia-verified-warning.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-l-02-install-offer.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-l-03-proxy-running.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-l-04-not-tracking-after-5-min.png]
       - id: eth-send
         stage: value
         name: "Fill in Send: network, recipient and amount"
@@ -4045,6 +4060,15 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09: the guide needs root, a public IPv4 address and about an hour of sync, and the test computer's own node holds the ports. The page is marked for Testnet v0.4.0."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T21:00+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            reasons:
+              installs: "The guide needs root (a system user, runuser, sudo); run as a normal user with its own HOME it worked the same."
+            notes: "Followed Run a Logos node with Blockchain, Storage, and Delivery (Testnet v0.4.0), steps 3 to 8, with logosctl 0.4.0 as a normal user with its own HOME and no systemd; ports moved (P2P 3010, API 8081, Blend 3410, Delivery 30313 and 9010) because this computer's own node holds the defaults. Packages installed by root hash in about 1 min; the Blockchain module started and was at height 15722 a minute later; Storage and Delivery (v0.41.0) started at the first try. Scenario j19.mx-cli-run@1 (draft)."
+            evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-01-cli-run.txt]
       - id: mx-cli-expose
         branch: "From the command line"
         stage: network
@@ -4053,6 +4077,13 @@ journeys:
         docs: "https://docs.logos.co/run-a-node/expose-node-metrics"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T21:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            notes: "Followed Expose node metrics (Testnet v0.4.0), steps 1 to 5, on the node above: openmetrics 0.1.2 installed by root hash and loaded without a restart, collectOpenMetricsText returned # TYPE lines, start answered result 1 (port 9474, as 9464 is taken here), /health answered ok and /metrics had gauges from all three modules and ended with # EOF. It listens on 0.0.0.0, as the guide's Step 5 warns. Scenario j19.mx-cli-expose@1 (draft)."
+            evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-02-cli-expose.txt]
       - id: mx-cli-scrape
         branch: "From the command line"
         stage: network
@@ -4061,6 +4092,15 @@ journeys:
         docs: "https://docs.logos.co/run-a-node/expose-node-metrics#step-6-scrape-the-node-with-prometheus"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T21:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "Step 6 says to add a scrape job and then shows nothing: its prometheus.yml block is empty in the page and in its source."
+            notes: "Prometheus 3.5.0 with a scrape job written by hand (job_name logos-node, target the node's endpoint): up{job=\"logos-node\"} was 1 and count by (module) listed blockchain_module, storage_module and delivery_module, as the guide says. Scenario j19.mx-cli-scrape@1 (draft)."
+            evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-03-cli-scrape.txt]
       - id: mx-install
         os:
           windows:
@@ -4140,7 +4180,9 @@ journeys:
         components: [metrics]
         version: "0.4.1"
         checked: "2026-12-09T16:20+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        reasons:
+          documented: "docs.logos.co has no page about the Metrics app; Expose node metrics covers only the command-line node."
         notes: "Grafana on 127.0.0.1:9467 opens read-only without a login (admin/admin to edit) and has two dashboards, Logos Delivery and Logos Modules. With a Delivery node the Delivery dashboard fills in; without one it shows 'No data'. The page was opened in a separate browser; the app's 'Open in browser' button was not clicked. Scenario j19.mx-dashboards@1 (draft)."
         evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png, evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png]
         os:
