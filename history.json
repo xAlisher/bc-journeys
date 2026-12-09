@@ -849,12 +849,26 @@
    "version": "0.4.1"
   }
  ],
+ "j13-lez-tokens/lt-connect/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j13-lez-tokens/lt-create": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j13-lez-tokens/lt-create/macos": [
   {
    "date": "2026-12-09",
    "status": "red",
@@ -873,6 +887,13 @@
    "version": "0.4.1"
   }
  ],
+ "j13-lez-tokens/lt-install/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j13-lez-tokens/lt-pool": [
   {
    "date": "2026-12-09",
@@ -880,7 +901,21 @@
    "version": ""
   }
  ],
+ "j13-lez-tokens/lt-pool/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j13-lez-tokens/lt-position": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j13-lez-tokens/lt-position/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -899,6 +934,13 @@
    "version": "0.4.1"
   }
  ],
+ "j13-lez-tokens/lt-start/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j13-lez-tokens/lt-swap": [
   {
    "date": "2026-12-09",
@@ -906,7 +948,21 @@
    "version": ""
   }
  ],
+ "j13-lez-tokens/lt-swap/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j13-lez-tokens/pv-keys": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j13-lez-tokens/pv-keys/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -925,12 +981,26 @@
    "version": "0.4.1"
   }
  ],
+ "j13-lez-tokens/pv-receive/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j13-lez-tokens/pv-send": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j13-lez-tokens/pv-send/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",

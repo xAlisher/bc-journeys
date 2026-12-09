@@ -2451,6 +2451,144 @@
   "public_ok": true
  },
  {
+  "id": "status-j13-lez-tokens-lt-connect-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Connect both apps to your LEZ wallet (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-connect",
+    "label": "Connect both apps to your LEZ wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-create-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a token, with its supply and who can mint more (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-create",
+    "label": "Create a token, with its supply and who can mint more"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-install-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Logos DEX App and Token (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-install",
+    "label": "Install the Logos DEX App and Token"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-start-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Start with tokens in your LEZ account (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
+    "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-pv-receive-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "The recipient scans for it and receives it (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-receive",
+    "label": "The recipient scans for it and receives it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-pv-send-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Send to their private account, checking the fee first (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-send",
+    "label": "Send to their private account, checking the fee first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j2-store-share-install-over-storage-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6393,6 +6531,32 @@
    "evidence/2026-12-09/j13-lez-tokens/j13-lin-c41-token-install-dialog.png",
    "evidence/2026-12-09/j13-lez-tokens/j13-lin-c42-token-create-definition.png",
    "evidence/2026-12-09/j13-lez-tokens/j13-lin-c43-dex-trade.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-install-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Logos DEX App and Token (macOS)",
+  "body": "Logos DEX App 0.3.1 is under Amm, Token 0.1.1 shows when searching Token; both unsigned.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-install",
+    "label": "Install the Logos DEX App and Token"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-macos/j13-mac-01-dex-app-downgrades-lez-core.png",
+   "evidence/2026-12-09/j13-macos/j13-mac-02-token-downgrades-lez-core.png"
   ],
   "source": "yaml",
   "public_ok": true
