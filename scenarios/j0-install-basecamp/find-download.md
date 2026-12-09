@@ -3,7 +3,8 @@ id: j0.find-download
 journey: j0-install-basecamp
 step: find-download
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -14,7 +15,7 @@ rules: [UX-NAV-01, UX-WORD-01, UX-DOC-01]
 When a friend tells me about Basecamp, I want to find the official download for my computer, so I can try it.
 Card (read as is, no hints): "A friend says you should try Basecamp, from logos.co. Find where to
 download it for this computer. Stop just before the download starts."
-Stop rule (proposed): 5 minutes or 3 dead ends. This step has no guide to fall back on: hitting it is block.
+Stop rule: 5 minutes or 3 dead ends. This step has no guide to fall back on: hitting it is block.
 
 ## Given
 - A browser with no history or cookies for logos.co; the person starts at https://logos.co.
@@ -52,10 +53,10 @@ Postcondition: the person is one action from the right file for their system.
 ## Expectations per check
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| findable | From the home page, one click reaches the download for this system (proposed) | Two clicks or more, or a detour through another site (2026-12-09: two clicks everywhere) | No route from logos.co within the stop rule | UX-NAV-01 |
+| findable | From the home page, one click reaches the download for this system | Two clicks or more, or a detour through another site (2026-12-09: two clicks everywhere) | No route from logos.co within the stop rule | UX-NAV-01 |
 | installs | Getting the file needs no account, sign-in or extra tool | An account or extra tool is asked for | The file can't be obtained | |
 | works | The link for this system points at the current release's file | It points at an older release or another system's file, the right one nearby | The link is broken | |
-| understandable | The download page says what Basecamp is, its version and which systems it runs on, and its Install button downloads | On the download page, Install opens another site instead (macOS) | Nothing says which systems are supported (proposed) | UX-NAV-01, UX-WORD-01 |
+| understandable | The download page says what Basecamp is, its version and which systems it runs on, and its Install button downloads | On the download page, Install opens another site instead (macOS) | Nothing says which systems are supported | UX-NAV-01, UX-WORD-01 |
 | documented | The site and the install guide describe the same route to the same file | Two routes (site: /basecamp; guide: GitHub release page) | The guide's route is broken | UX-DOC-01 |
 | leads-on | The step ends on a page that offers the download for this system | It ends on a page with no download; the person must go elsewhere | Dead end | |
 
@@ -77,3 +78,4 @@ find-download-01 home page with its Install button · -02 /basecamp with version
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

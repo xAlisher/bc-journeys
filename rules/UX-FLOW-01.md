@@ -6,7 +6,8 @@ level: must
 checks: [leads-on, findable]
 on_fail: friction                  # block when the step is a dead end
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Smith & Mosier 1986, 4.4/5 Guidance for Sequence Control ('At every point in a transaction sequence, provide guidance telling the user how to continue'); 3.0/7 Logical Transaction Sequences: http://hcibib.org/sam/4.html , http://hcibib.org/sam/3.html"
@@ -60,3 +61,4 @@ None yet.
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

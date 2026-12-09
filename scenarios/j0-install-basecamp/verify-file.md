@@ -3,7 +3,8 @@ id: j0.verify-file
 journey: j0-install-basecamp
 step: verify-file
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -13,7 +14,7 @@ rules: [UX-NAV-01, UX-INST-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've downloaded Basecamp, I want to be sure it's the genuine file, so I don't install something tampered with.
 Card (read as is, no hints): "Before installing, make sure the file you downloaded is the real one from Logos."
-Stop rule (proposed): 10 minutes or 3 dead ends without the guide.
+Stop rule: 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - download-file's postcondition: the file as the default browser left it, in the downloads folder.
@@ -51,7 +52,7 @@ Postcondition: the person knows the file matches the release, or knows it doesn'
 ## Expectations per check
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| findable | The system checks a signature itself, or the value and a how-to sit next to the download on logos.co (proposed) | The value is only on the GitHub release, and working out the file's value takes a terminal (all three) | No published value | UX-FLOW-01 |
+| findable | The system checks a signature itself, or the value and a how-to sit next to the download on logos.co | The value is only on the GitHub release, and working out the file's value takes a terminal (all three) | No published value | UX-FLOW-01 |
 | installs | The check needs only tools that come with the system (sha256sum, shasum, Get-FileHash) | It needs an extra tool | It can't be done on this system | |
 | works | The guide's check, on the file as the default browser saved it, says it matches | It matches only after a workaround (Safari: restore or download again) | A genuine file fails, or a changed file passes (V4) | UX-INST-01 |
 | understandable | The result says match or no match in words (`sha256sum -c` prints OK), and links lead to what they name | 64 characters compared by eye; "Checksums and signatures" leads to no signatures | | UX-NAV-01 |
@@ -77,3 +78,4 @@ verify step.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

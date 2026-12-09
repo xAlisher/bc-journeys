@@ -6,7 +6,8 @@ level: must
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Nielsen, 10 Usability Heuristics, #9 ('expressed in plain language (no error codes), precisely indicate the problem, and constructively suggest a solution'): https://www.nngroup.com/articles/ten-usability-heuristics/"
@@ -65,3 +66,4 @@ None yet.
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

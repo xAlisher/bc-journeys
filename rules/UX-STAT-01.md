@@ -6,7 +6,8 @@ level: must
 checks: [works, understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Nielsen, Response Times: The 3 Important Limits (0.1 s, 1 s, 10 s): https://www.nngroup.com/articles/response-times-3-important-limits/"
@@ -60,3 +61,4 @@ a run shows it can't be met with a splash.
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

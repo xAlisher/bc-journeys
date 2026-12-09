@@ -4,7 +4,8 @@ journey: j0-install-basecamp
 step: upgrade
 branch: Upgrading Basecamp
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -14,7 +15,7 @@ rules: [UX-INST-01, UX-INST-02, UX-INST-03, UX-ERR-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've got the new Basecamp, I want it to replace the old one, so I keep opening one Basecamp from the same place.
 Card (read as is, no hints): "You've downloaded and checked the new Basecamp. Replace the version you have with it."
-Stop rule (proposed): 10 minutes or 3 dead ends without the guide.
+Stop rule: 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - The previous release installed as install-app left it (Linux: the AppImage in the downloads folder;
@@ -57,7 +58,7 @@ Postcondition: one Basecamp, the new release, in the old place, opened by the ol
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
 | findable | Basecamp says a new version is out and how to get it | The person hears of it only outside Basecamp (all three, 2026-12-09) | | UX-INST-02 |
-| installs | One action replaces the old version in place, nothing to redo (proposed) | Steps repeat or old files stay (chmod again; Terminal commands again; the tray abort; leftover files) | It can't replace the old one without losing it or the profile | UX-INST-01, UX-INST-03 |
+| installs | One action replaces the old version in place, nothing to redo | Steps repeat or old files stay (chmod again; Terminal commands again; the tray abort; leftover files) | It can't replace the old one without losing it or the profile | UX-INST-01, UX-INST-03 |
 | works | The new version opens on the old profile, and the launcher entry opens the new version | The entry still opens the old version, or none | It doesn't open, or the minimal guarantee breaks (V5) | UX-INST-03 |
 | understandable | The installer says it is upgrading from X to Y; a refusal says where Basecamp is running | It looks like a fresh install; the refusal doesn't mention the tray; "damaged" again, with nothing saying the commands are needed again; only the sidebar shows the change | | UX-INST-03, UX-ERR-01 |
 | documented | The guide or the release notes say how to upgrade on this system | Neither does (logos-docs#695) | Their upgrade steps fail | UX-DOC-01 |
@@ -82,3 +83,4 @@ upgrade-01 the replace prompt or installer screen · -02 every refusal · -03 th
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

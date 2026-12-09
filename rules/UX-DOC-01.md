@@ -6,7 +6,8 @@ level: must
 checks: [documented]
 on_fail: friction                  # block when the guide's steps fail on the current release
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Nielsen, 10 Usability Heuristics, #10 Help and documentation ('focused on the user's task ... list concrete steps'): https://www.nngroup.com/articles/ten-usability-heuristics/"
@@ -34,7 +35,7 @@ developers, unless the product points people to them.
 2. Record each step that fails, each file name that differs, and each prompt or warning met that the guide doesn't mention.
 3. List the routes the step offers (install, upgrade, reopen); check the guide has each.
 Expected: a failing step in 1 fails (block); anything in 2 or a missing route in 3 is friction.
-A version label older than the release, with steps that still work, is a note, not friction (proposed).
+A version label older than the release, with steps that still work, is a note, not friction.
 
 ## Passes
 - Windows: the guide's install steps match the installer: Install (recommended), Start menu entry, no administrator rights ([guide](../evidence/2026-12-09/j0-windows/j0-win-45-guide-next-step-run-setup.png), [installer](../evidence/2026-12-09/j0-windows/j0-win-15-installer-type.png)).
@@ -61,3 +62,4 @@ None yet.
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

@@ -67,7 +67,7 @@ Basecamp?") and rejoin at 6, or keep 3a and read 3a1 as "the notice that started
 | Main path, 1-6 | must | must | must | n/a: no build | n/a: no build |
 | 3a Upgrading Basecamp | must | must | must | n/a | n/a |
 
-Both are `must` on every release (proposed): every release is an upgrade for everyone who has
+Both are `must` on every release: every release is an upgrade for everyone who has
 Basecamp. Variants per step are in each step's own matrix. Last runs: 2026-12-09
 ([Linux](../../runs/2026-12-09/j0-linux.yaml), [macOS](../../runs/2026-12-09/j0-macos.yaml),
 [Windows](../../runs/2026-12-09/j0-windows.yaml)), ad hoc, before these scenarios existed.
@@ -86,3 +86,4 @@ upgrade with the old one in the tray (Windows) were seen on one system only.
 ## Change log
 
 - v1 2026-12-09: first draft, from journeys.yaml and the 2026-12-09 runs on Linux, macOS and Windows.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

@@ -2,7 +2,7 @@
 
 A journey check on the board says whether a person can do a step today. Until now each run improvised
 its own test. This folder holds the test itself: written once, reviewed once by a person, reused by
-every run after, and versioned so a result says which test it passed. Status: **draft**, j0 only.
+every run after, and versioned so a result says which test it passed. Status: j0 reviewed 2026-12-09; other journeys to follow.
 
 ```
 scenarios/j0-install-basecamp/

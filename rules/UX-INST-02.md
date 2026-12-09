@@ -6,7 +6,8 @@ level: must
 checks: [findable, works, installs, understandable, leads-on]
 on_fail: friction                  # the j0 upgrade-notice scenario grades "nothing at all" as block
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Smith & Mosier 1986, 4.6/2 Notifying Users of Design Changes; 4.1/1 Indicating Status: http://hcibib.org/sam/4.html"
@@ -57,3 +58,4 @@ to check without tracking (a fixed public file, no identifiers) and whether to a
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

@@ -4,7 +4,8 @@ journey: j0-install-basecamp
 step: upgrade-apps
 branch: Upgrading Basecamp
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -14,7 +15,7 @@ rules: [UX-INST-02, UX-INST-03, UX-ERR-02, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When Basecamp has been upgraded, I want my apps updated to versions that work with it, so they keep working.
 Card (read as is, no hints): "After updating Basecamp, make sure your apps are up to date too."
-Stop rule (proposed): 5 minutes or 3 dead ends.
+Stop rule: 5 minutes or 3 dead ends.
 
 ## Given
 - upgrade-data's postcondition, with an app whose newer version is in the default catalog
@@ -55,8 +56,8 @@ Postcondition: the app and its modules are at the catalog's newest compatible ve
 ## Expectations per check
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| findable | After the upgrade, the home screen or sidebar says which apps have updates (proposed) | Only a badge in Applications or Package Manager | No update shows anywhere (Windows) | UX-INST-02 |
-| installs | One confirmation, reachable at 900 px or taller, finishes the update within 1 minute (proposed) | The confirm button is out of reach in a short window (V3), or extra steps | No app can be updated (Windows) | UX-INST-03 |
+| findable | After the upgrade, the home screen or sidebar says which apps have updates | Only a badge in Applications or Package Manager | No update shows anywhere (Windows) | UX-INST-02 |
+| installs | One confirmation, reachable at 900 px or taller, finishes the update within 1 minute | The confirm button is out of reach in a short window (V3), or extra steps | No app can be updated (Windows) | UX-INST-03 |
 | works | The app reopens at the new version with its data | It stops something running (a node) without bringing it back or saying whether it will (V4) | Retrying fails the same way (Windows, also after a restart) | UX-INST-03 |
 | understandable | The confirmation says what will change and stop; counts and messages are true | Untrue counts or warnings (Required Packages 0 / 2 while installed; a signer change for the bundled Storage module, #618); untrue causes (Windows) | | UX-INST-03, UX-ERR-02 |
 | documented | A guide says how to update an installed app | None does (install guide; Install and load a module guide) | | UX-DOC-01 |
@@ -80,3 +81,4 @@ with its version and data · -04 (Windows) every catalog message.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs and the 2026-12-08 dialog finding. Matches every recorded verdict.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

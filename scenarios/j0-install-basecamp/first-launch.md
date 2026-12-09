@@ -3,7 +3,8 @@ id: j0.first-launch
 journey: j0-install-basecamp
 step: first-launch
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -13,7 +14,7 @@ rules: [UX-INST-01, UX-STAT-01, UX-WORD-01, UX-ERR-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When Basecamp is installed, I want to open it and see it working, with nothing else left open, so I can start using it.
 Card (read as is, no hints): "Basecamp is installed. Open it and get to its home screen."
-Stop rule (proposed): 10 minutes or 3 dead ends without the guide.
+Stop rule: 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - install-app's postcondition. A fresh profile: no earlier Basecamp data for this user. Network on.
@@ -57,7 +58,7 @@ Postcondition: Basecamp runs on its own on the home screen (Discover Application
 |---|---|---|---|---|
 | findable | The system's normal start (double-click, launcher, installer finish page) opens it | Only a terminal command is described (Linux); a double-click shows only "damaged" until the Terminal commands (macOS) | No way to start it within the stop rule | UX-INST-01 |
 | installs | It runs on every system the download page lists, with nothing else to install first | It needs more than the page says, met as an error (glibc 2.39 and FUSE 3; Apple silicon, macOS 14) | It won't run on a system the page lists | UX-INST-01, UX-ERR-01 |
-| works | A window or progress shows within 10 s (proposed) and the home screen is reached | Nothing shows for over 10 s, or the window opens behind others (Windows: 35 s to 4 min) | No window after 5 minutes (proposed) | UX-STAT-01 |
+| works | A window or progress shows within 10 s and the home screen is reached | Nothing shows for over 10 s, or the window opens behind others (Windows: 35 s to 4 min) | No window after 5 minutes | UX-STAT-01 |
 | understandable | Starting is visible, nothing must stay open beside it, and any first-start prompt says why | A terminal that must stay open, filling with log lines; Firewall asks about logos_host unexplained; "Portable" on an installed build | | UX-STAT-01, UX-WORD-01 |
 | documented | The guide says how to start it the normal way, what the first screen is, and the prompts met | Only a terminal command (Linux); the slow first start and the Firewall prompt are missing (Windows) | The guide's way to start it fails | UX-DOC-01 |
 | leads-on | Let's go leads to the home screen | More setup is needed first | Stuck before the home screen | UX-FLOW-01 |
@@ -83,3 +84,4 @@ screen · -04 the home screen · -05 every system prompt.
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict; the 10 s
   threshold is new and was only timed on Windows.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

@@ -3,7 +3,8 @@ id: j0.app-menu
 journey: j0-install-basecamp
 step: app-menu
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -13,7 +14,7 @@ rules: [UX-INST-01, UX-WORD-01, UX-ERR-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I want Basecamp again another day, I want to open it from where my other apps are, so I don't have to remember where the file is.
 Card (read as is, no hints): "You closed Basecamp earlier. Open it again the way you open your other apps."
-Stop rule (proposed): 5 minutes or 3 dead ends. The guide doesn't cover this step: hitting it is block.
+Stop rule: 5 minutes or 3 dead ends. The guide doesn't cover this step: hitting it is block.
 
 ## Given
 - first-launch done once on this profile (Linux: the first launch writes the menu entry).
@@ -55,7 +56,7 @@ Postcondition: Basecamp opened from the launcher, on the profile first-launch ma
 |---|---|---|---|---|
 | findable | The launcher lists it by name with its own icon | Listed without its icon (Linux), or among look-alikes | Not listed | UX-INST-01 |
 | installs | The entry appears with nothing for the person to set up | The person has to create it | | UX-INST-01 |
-| works | The entry opens Basecamp on the home screen, also after the file moved (proposed) | The entry breaks after a move until Basecamp is started from the new place (Linux) | The entry never opens it | UX-INST-01 |
+| works | The entry opens Basecamp on the home screen, also after the file moved | The entry breaks after a move until Basecamp is started from the new place (Linux) | The entry never opens it | UX-INST-01 |
 | understandable | It has one name everywhere, the product's (Logos Basecamp), and a broken entry says so | Another name in some places (LogosBasecamp on macOS); a broken entry vanishes silently (Linux) | | UX-WORD-01, UX-ERR-01 |
 | documented | The guide says where Basecamp appears after installing and how to open it again | It doesn't (Linux, macOS; logos-docs#695) | | UX-DOC-01 |
 | leads-on | It opens on the home screen, where the next journeys start | | It opens somewhere the person can't continue from | UX-FLOW-01 |
@@ -79,3 +80,4 @@ app-menu-01 the launcher with Basecamp listed · -02 the entry opened (home scre
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

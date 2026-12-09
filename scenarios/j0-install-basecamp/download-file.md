@@ -3,7 +3,8 @@ id: j0.download-file
 journey: j0-install-basecamp
 step: download-file
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -13,7 +14,7 @@ rules: [UX-NAV-01, UX-INST-01, UX-WORD-01, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've found the Basecamp download, I want the right file for my computer, so I can install it.
 Card (read as is, no hints): "Download Basecamp for this computer, then find the file you got."
-Stop rule (proposed): 5 minutes or 3 dead ends without the guide.
+Stop rule: 5 minutes or 3 dead ends without the guide.
 
 ## Given
 - find-download's postcondition: one action from the download, in the system's default browser
@@ -50,7 +51,7 @@ Postcondition: the file for this system, as published, is in the downloads folde
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
 | findable | The file for this system is the one handed over, or marked among others | Picked from a list with no marker (macOS: one of seven) | The person can't tell which file is theirs | UX-NAV-01 |
-| installs | The browser keeps the file as published, with at most one confirmation (proposed) | The browser changes or holds it: Safari unpacks it; Edge needs three clicks to keep it (proposed) | The browser deletes it with no way to keep it | UX-INST-01 |
+| installs | The browser keeps the file as published, with at most one confirmation | The browser changes or holds it: Safari unpacks it; Edge needs three clicks to keep it | The browser deletes it with no way to keep it | UX-INST-01 |
 | works | The file is complete and from this release | | Incomplete, or another system's file | |
 | understandable | The file name and the page say what it is in plain words: system and version | Jargon or no version: AppImage, aarch64, unsigned; a warning to read past (Publisher: Unknown) | | UX-WORD-01, UX-INST-01 |
 | documented | The guide names the file the person ends up with and the warnings met on the way | It names another file (Safari's `.tar`; a 0.4.0 example) or skips a warning (Edge) | The guide's file isn't in the release | UX-DOC-01 |
@@ -75,3 +76,4 @@ names and sizes · -04 the page after the download.
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Re-grades one cell: Windows installs
   (Edge's three clicks to keep the file) would be friction; the run said pass and graded it under understandable.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

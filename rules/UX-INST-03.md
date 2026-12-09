@@ -6,7 +6,8 @@ level: must
 checks: [installs, works, understandable]
 on_fail: friction                  # block when the profile, keys, apps or their data are lost
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Smith & Mosier 1986, 6.0/17 Warning Users of Potential Data Loss; 6.0/18 User Confirmation of Destructive Actions: http://hcibib.org/sam/6.html"
@@ -63,3 +64,4 @@ None yet.
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

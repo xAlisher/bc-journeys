@@ -6,7 +6,8 @@ level: must
 checks: [findable, understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "WCAG 2.2 SC 2.4.4 Link Purpose (In Context) (A): https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
@@ -34,7 +35,7 @@ Doesn't: links that name a page rather than an action ("Guides", "View all versi
 2. Activate it once; record what happens: the named action starts, a page opens, or nothing.
 3. If a page opens, count the further activations until the named action happens.
 Expected: passes when 2 is the named action. One further activation on a page that offers only
-that action is friction (proposed); more, or a result that never matches the label, fails.
+that action is friction; more, or a result that never matches the label, fails.
 
 ## Passes
 - logos.co/basecamp on Windows: Install Basecamp downloads `logos-basecamp-0.4.1-x86_64-setup.exe` at once ([screenshot](../evidence/2026-12-09/j0-windows/j0-win-02-basecamp-page-install-link.png)).
@@ -60,3 +61,4 @@ Whether a detour through another site (GitHub) should count as one extra step or
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

@@ -6,7 +6,8 @@ level: must
 checks: [installs, works, findable]
 on_fail: friction                  # block only when it can't be made to run on a supported system
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Nielsen, 10 Usability Heuristics, #4 Consistency and standards ('Follow platform and industry conventions'): https://www.nngroup.com/articles/ten-usability-heuristics/"
@@ -66,3 +67,4 @@ None yet.
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

@@ -4,7 +4,8 @@ journey: j0-install-basecamp
 step: upgrade-notice
 branch: Upgrading Basecamp
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -16,7 +17,7 @@ When a new Basecamp release comes out, I want Basecamp to tell me, so I don't ke
 Card (read as is, no hints): "You've used Basecamp for a week. Is there a newer version you should
 have? If there is, get it." (The run watches whether Basecamp answers; going to the website is a
 finding, not a pass.)
-Stop rule (proposed): 5 minutes inside Basecamp with no sign of the new version: findable is block.
+Stop rule: 5 minutes inside Basecamp with no sign of the new version: findable is block.
 
 ## Given
 - The previous release installed and opened at least once on this profile; network on, catalog reachable.
@@ -48,9 +49,9 @@ Postcondition: the person knows a new version is out and has the way to get it i
 ## Expectations per check
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
-| findable | On the first screen after start, or as a notification, Basecamp says a newer version is out (proposed) | Only in Settings, where the person must go and look | Nothing in Basecamp says so | UX-INST-02 |
+| findable | On the first screen after start, or as a notification, Basecamp says a newer version is out | Only in Settings, where the person must go and look | Nothing in Basecamp says so | UX-INST-02 |
 | installs | Basecamp offers to get it: download and install, or open the right file's download | It links to a release page; the person downloads by hand | No way to get it from inside Basecamp | UX-INST-02 |
-| works | The notice shows within one start after the release is published (proposed) | It shows late, or only after a manual check | It never shows (five days, 2026-12-09) | UX-INST-02 |
+| works | The notice shows within one start after the release is published | It shows late, or only after a manual check | It never shows (five days, 2026-12-09) | UX-INST-02 |
 | understandable | The version shows with "latest" or "update available"; V2 says it's up to date; V3 says it couldn't check | The version shows with no word on whether it's the latest | | UX-INST-02, UX-WORD-01 |
 | documented | The guide or the release notes say how people hear of new releases | Neither does | | UX-DOC-01 |
 | leads-on | The notice leads into the upgrade (a button or a link to the right file) | It leads to a general page where the file must be found | Nothing leads there | UX-FLOW-01 |
@@ -72,3 +73,4 @@ where it leads (or the tray menu, if none).
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Matches every recorded verdict.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.

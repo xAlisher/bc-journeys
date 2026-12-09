@@ -6,7 +6,8 @@ level: must
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
+reviewed: {by: alisher, on: 2026-12-09}
 since: 2026-12-09
 sources:
   - "Nielsen, 10 Usability Heuristics, #2 Match between system and the real world ('The design should speak the users' language'); #4 Consistency and standards: https://www.nngroup.com/articles/ten-usability-heuristics/"
@@ -60,3 +61,4 @@ Which architecture words, if any, newcomers recognise ("Apple silicon" yes; "aar
 
 ## Change log
 - v1 2026-12-09: first draft, from the j0 runs of 2026-12-09.
+- v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
