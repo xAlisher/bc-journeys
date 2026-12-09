@@ -1977,6 +1977,13 @@
    "version": "0.4.1"
   }
  ],
+ "j6-find-community-apps/add-install/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j6-find-community-apps/add-install/windows": [
   {
    "date": "2026-12-09",
@@ -1996,12 +2003,26 @@
    "version": "0.4.1"
   }
  ],
+ "j6-find-community-apps/find-directory/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j6-find-community-apps/remove-repo": [
   {
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j6-find-community-apps/remove-repo/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2015,12 +2036,26 @@
    "version": ""
   }
  ],
+ "j6-find-community-apps/repo-updates/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j6-find-community-apps/trust-repo": [
   {
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j6-find-community-apps/trust-repo/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",

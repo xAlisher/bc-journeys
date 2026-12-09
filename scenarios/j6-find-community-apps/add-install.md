@@ -29,7 +29,7 @@ None seen yet.
 ## Variants
 | ID | Variant | Grounding |
 |---|---|---|
-| V1 | URL pasted in Settings | Run 2026-12-09 |
+| V1 | URL pasted in Settings | Runs 2026-12-09 (Linux, macOS) |
 | V2 | One link | Not available in 0.4.1 |
 
 ## Coverage matrix

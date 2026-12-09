@@ -3633,6 +3633,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j6-find-community-apps-add-install-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add a repository and install from one link (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
+    "label": "Add a repository and install from one link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j6-find-community-apps-add-install-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -3649,6 +3672,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
     "label": "Add a repository and install from one link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-find-directory-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come across a community directory or starter pack (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#find-directory",
+    "label": "Come across a community directory or starter pack"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-remove-repo-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Remove the repository and its apps cleanly (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "remove-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#remove-repo",
+    "label": "Remove the repository and its apps cleanly"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-trust-repo-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See who runs it and what is signed, before adding it (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#trust-repo",
+    "label": "See who runs it and what is signed, before adding it"
    }
   ],
   "media": [],
@@ -5927,6 +6019,57 @@
   "public_ok": true
  },
  {
+  "id": "check-j6-find-community-apps-find-directory-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Come across a community directory or starter pack (macOS)",
+  "body": "Mac (Apple silicon), Basecamp 0.4.1 from the release download, fresh profile, 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#find-directory",
+    "label": "Come across a community directory or starter pack"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-02-community-directory.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j6-find-community-apps-trust-repo-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See who runs it and what is signed, before adding it (macOS)",
+  "body": "Same as on Linux: Add takes the URL at once and the card shows the repository's name, URL and its own description.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#trust-repo",
+    "label": "See who runs it and what is signed, before adding it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-05-repo-added.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-09-install-dialog.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j6-find-community-apps-add-install-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -5953,6 +6096,34 @@
   "public_ok": true
  },
  {
+  "id": "check-j6-find-community-apps-add-install-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add a repository and install from one link (macOS)",
+  "body": "Copy repo URL in Safari, Cmd+V into Settings › Package Repositories, Add.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
+    "label": "Add a repository and install from one link"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-07-finance.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-10-installing.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-11-installed.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-13-kym-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j6-find-community-apps-remove-repo-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -5974,6 +6145,32 @@
   "media": [
    "evidence/2026-12-09/j6-find-community-apps/j6-lin-c32-repo-removed-no-confirmation.png",
    "evidence/2026-12-09/j6-find-community-apps/j6-lin-c33-installed-question-tiles.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j6-find-community-apps-remove-repo-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Remove the repository and its apps cleanly (macOS)",
+  "body": "Same as on Linux: one click, no confirmation.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "remove-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#remove-repo",
+    "label": "Remove the repository and its apps cleanly"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-14-repo-removed.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-mac-15-installed-tab.png"
   ],
   "source": "yaml",
   "public_ok": true

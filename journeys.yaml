@@ -1353,7 +1353,7 @@ journeys:
     name: "Find apps beyond the default catalog"
     persona: non-technical
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     value: "Apps that communities pick and vouch for, installed and kept up to date as easily as official ones."
     why: >-
       Community-curated directories are how the ecosystem reaches people beyond what Logos ships.
@@ -1370,6 +1370,16 @@ journeys:
           findable: "Basecamp points to no community directory; a person has to hear of one elsewhere."
           documented: "docs.logos.co only mentions Settings › Package Repositories in a module guide; no page on adding a repository."
         notes: "A community directory found by web search has 'Copy repo URL' and 'How to install' on its front page. Other community catalogs exist, but nothing in Basecamp leads to any of them. Scenario j6.find-directory@1 (draft)."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:44+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Basecamp points to no community directory; a person has to hear of one elsewhere."
+              documented: "docs.logos.co only mentions Settings › Package Repositories in a module guide; no page on adding a repository."
+            notes: "Mac (Apple silicon), Basecamp 0.4.1 from the release download, fresh profile, 2026-12-09. Same as on Linux. The community directory opened in Safari has Copy repo URL and How to install on its front page, and each app card says which systems it runs on (macOS among them for KYM). Scenario j6.find-directory@1 (draft)."
+            evidence: ["evidence/2026-12-09/j6-find-community-apps/j6-mac-02-community-directory.png"]
       - id: trust-repo
         stage: explore
         name: See who runs it and what is signed, before adding it
@@ -1383,6 +1393,18 @@ journeys:
         notes: "The repository card shows the name, URL and the repository's own description. The signer's name and key appear first in an app's install dialog. Scenario j6.trust-repo@1 (draft)."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:45+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "Adding a repository shows no owner or signer and asks for no confirmation; the card has only its name, URL and own description."
+              understandable: "Who signed an app shows only later, in each install dialog (signer name and key)."
+            notes: "Same as on Linux: Add takes the URL at once and the card shows the repository's name, URL and its own description. The publisher's name and key show first in the install dialog. Scenario j6.trust-repo@1 (draft)."
+            evidence: ["evidence/2026-12-09/j6-find-community-apps/j6-mac-05-repo-added.png", "evidence/2026-12-09/j6-find-community-apps/j6-mac-09-install-dialog.png"]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/623", checks: ["understandable"]}
       - id: add-install
         os:
           windows:
@@ -1394,6 +1416,18 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:48+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "There is no one link: copy the URL, open Settings › Package Repositories, paste, Add, then find the app in Applications."
+              installs: "The community app is unsigned by anyone Basecamp trusts, so it asks 'Install anyway'."
+              documented: "No docs page walks through adding a repository and installing from it."
+            notes: "Copy repo URL in Safari, Cmd+V into Settings › Package Repositories, Add. Unlike the Linux run, the repository's apps showed in Applications without Reload (KYM under Finance). KYM 0.7.0 with kym_core and loam_core installed in about 2 min, progress on the tile; the dialog said rln_lez_module and rln_module come from Logos Official. While installing, the details line read 'Couldn't check who signed it', then went back to 'Not signed: nobody vouches for it'. Open put a spinner in the sidebar; the app opened from its sidebar entry (Your budget is empty, Seed a starter budget). Details then showed both Open and Install, as on Linux. Scenario j6.add-install@1 (draft)."
+            evidence: ["evidence/2026-12-09/j6-find-community-apps/j6-mac-07-finance.png", "evidence/2026-12-09/j6-find-community-apps/j6-mac-10-installing.png", "evidence/2026-12-09/j6-find-community-apps/j6-mac-11-installed.png", "evidence/2026-12-09/j6-find-community-apps/j6-mac-13-kym-open.png"]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: ["findable", "installs"]}
         stage: explore
         name: Add a repository and install from one link
         components: [basecamp, catalog-infra]
@@ -1430,6 +1464,17 @@ journeys:
           leads-on: "There is no way from here to remove the repository's apps together."
         notes: "No confirmation: one click removed it. KYM stayed installed and kept working. No issue found yet; draft filing kept with the run. Scenario j6.remove-repo@1 (draft)."
         evidence: [evidence/2026-12-09/j6-find-community-apps/j6-lin-c32-repo-removed-no-confirmation.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-c33-installed-question-tiles.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T18:49+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              works: "The trash icon removes the repository at once, but its installed apps stay, and nothing offers to remove them."
+              understandable: "Installed then shows those apps as '?' tiles with an Install badge, though they are installed and still run."
+              leads-on: "There is no way from here to remove the repository's apps together."
+            notes: "Same as on Linux: one click, no confirmation. KYM stayed in the sidebar; Installed showed two '?' tiles with Install badges. Scenario j6.remove-repo@1 (draft)."
+            evidence: ["evidence/2026-12-09/j6-find-community-apps/j6-mac-14-repo-removed.png", "evidence/2026-12-09/j6-find-community-apps/j6-mac-15-installed-tab.png"]
 
   # ---- Open a link: the user side of every shared link (j5 hands off here) ----------------------
   - id: j7-open-link
