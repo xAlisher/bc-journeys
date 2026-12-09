@@ -1,0 +1,102 @@
+# Run record: Open a link to Basecamp on Windows, 2026-12-09 (Basecamp 0.4.1). Wave 3, lane W (Windows leftovers).
+# Run on a CLEAN Windows with the catalog's two TLS roots fetched first (see build.root_workaround): a workaround run.
+# On a fresh Windows the catalog doesn't load (logos-package-downloader#61); verdicts that depend on it stay blocked.
+run: "2026-12-09-j7-windows-w"
+journey: "j7-open-link"
+backfilled: false
+scenario: "j7@1 (draft)"
+started: "2026-12-09T20:23+01:00"
+tester: {kind: "agent", id: "wave3 lane w", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro"
+  arch: "x86_64"
+  machine: "a virtual machine on miner (QEMU/KVM, user-mode NAT), local user, en-GB; snapshot clean-install, Basecamp installed in this session"
+  display: "1280x800"
+  start_method: "the Start menu shortcut; basecamp:// links from a local test page in Edge"
+  browser: "Edge"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe (installed with /S)", sha256: "42205b73491a9d084cc5ef2f471ea574707ea5e86369ae4cefb950bbbef4ebf9", sha256_source: "the release's SHA256SUMS.txt, matched by Get-FileHash in the VM", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  # from: python3 tools/versions.py <profile copied out of the VM> --app <install folder copied out of the VM>, at the end of the session
+
+  modules:
+    beacon_api_module: {"version": "0.2.0", "type": "core", "root_hash": "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", "source": "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
+    eth_rpc_module: {"version": "0.2.0", "type": "core", "root_hash": "c862b7a48b73ccf51302a79a28726da3ce52db0dc46c9fb9ed837fa01d1d5a3b", "source": "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx"}
+    eth_wallet_backend: {"version": "0.2.0", "type": "core", "name": "Ethereum Wallet Backend", "root_hash": "f86aaffa4221bc357c6a6a0eeadf27bc25200b304b85b040b248a6411a55b888", "source": "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx"}
+    evm_assets_module: {"version": "0.2.0", "type": "core", "name": "EVM Assets", "root_hash": "d072e3a3f799e4f6552fd3b9ed62d7e3956bade8d78abd9224c42d0933ba852f", "source": "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.0/evm_assets_module-0.2.0.lgx"}
+    fee_module: {"version": "0.2.0", "type": "core", "name": "EVM Fee Estimator", "root_hash": "c3e1be7c27878c7ad1b2c0ccbbf1e97c40131bb27ff4d6760448355030f23208", "source": "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx"}
+    keycard_module: {"version": "0.2.0", "type": "core", "root_hash": "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", "source": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+    keycard_shell_module: {"version": "0.2.0", "type": "core", "root_hash": "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", "source": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+    keystore_module: {"version": "0.2.1", "type": "core", "root_hash": "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", "source": "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+    openmetrics: {"version": "0.1.2", "type": "core", "root_hash": "15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb", "source": "logos:logos.test:zDvZRwzkzmwyvg9hMwccA8vHtd9h9FPLex6EJcqAhRBfZ1bmb431"}
+    signer_manager_module: {"version": "0.2.1", "type": "core", "root_hash": "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", "source": "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+    storage_module: {"version": "3.1.0", "type": "core", "name": "Storage Module", "root_hash": "8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab", "source": "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx"}
+    token_list_module: {"version": "0.2.0", "type": "core", "root_hash": "391028398d7b35a040d2c7716223cc86aceb882d1949ac6fbd256fef1fb7e140", "source": "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx"}
+    tx_sender_module: {"version": "0.2.0", "type": "core", "name": "EVM Transaction Sender", "root_hash": "c6b89f226685a73bd09da33ae556e60eb01875356ec255205c10ed70d32e20ff", "source": "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx"}
+    verified_proxy_module: {"version": "0.2.1", "type": "core", "name": "Verified Proxy Module", "root_hash": "f0e2ccf6065d7dcdbd6cc7f407b86084f164ad8e76eee2e0a97ca798589462bf", "source": "https://github.com/logos-co/logos-modules-release/releases/download/verified_proxy_module-v0.2.1/verified_proxy_module-0.2.1.lgx"}
+  apps:
+    eth_wallet_ui: {"version": "0.2.0", "type": "ui_qml", "name": "Ethereum Wallet", "root_hash": "f6001ab2eb7357bcafa1d0931191aa2464f13af27f160aeb81bb3320cd4fa8f9", "source": "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx"}
+    evm_keystore_ui: {"version": "0.2.0", "type": "ui_qml", "name": "Keystore", "root_hash": "7880e12a2c172fdb482e799ddef96fee684541f26d3df22f1355d921dfd4a00d", "source": "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.0/evm_keystore_ui-0.2.0.lgx"}
+    keycard_ui: {"version": "0.2.0", "type": "ui_qml", "name": "Keycard", "root_hash": "069a7c5932d5cc719f2b34c4358e14f1f85df9702e25a483605067fc941e7ac1", "source": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx"}
+    openmetrics_ui: {"version": "0.1.0", "type": "ui_qml", "name": "Metrics", "root_hash": "b10f34321678de73a38dbd421f7b5cc04acc0aa7aa26bd31603ee4814ab28cdf", "source": "logos:logos.test:zDvZRwzmCdtAFSFyVZYycubANWm4FiLg8xoMoZQciGMFrxNhmJg3"}
+    storage_ui: {"version": "3.1.0", "type": "ui_qml", "name": "Storage", "root_hash": "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", "source": "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx"}
+  bundled:
+    modules:
+      capability_module: {"version": "1.0.0", "type": "core", "name": "Capabilities", "root_hash": "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+      intents_module: {"version": "0.1.0", "type": "core", "name": "Intents", "root_hash": "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+      modules_state: {"version": "0.1.0", "type": "core", "name": "Module State", "root_hash": "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+      package_downloader: {"version": "1.0.0", "type": "core", "name": "Package Downloader", "root_hash": "720a454ef2e9bf083a407da50e3654f43fafd04f9e22c75a5c7a88a01d01f47e"}
+      package_manager: {"version": "1.0.0", "type": "core", "name": "Package Manager", "root_hash": "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+      storage_module: {"version": "3.1.0", "type": "core", "name": "Storage Module", "root_hash": "81348f4dd65d69c853132f203fac2b4fd7561bad30891354c90e2d0fd8c338ca"}
+    apps:
+      app_manager_ui: {"version": "1.0.0", "type": "ui_qml", "name": "App Manager", "root_hash": "914fe174bfbcab64d9bb6b68e8f5c42ecb14a3d66ba66f3c805ebb5f4c7adc42"}
+      package_manager_ui: {"version": "1.0.0", "type": "ui_qml", "name": "Package Manager", "root_hash": "901fa593b30bd34d014503624e1f2f2d49acc65cad4d250dbce706ae6003b6c3"}
+  catalog: {index: "logos-repo.json on raw.githubusercontent.com (logos-co/logos-modules-release); index.json on github.com", packages: 75, fetched: "20:36 failed (curl error 60), 20:43 OK after the roots were fetched", index_sha256_same_day_from_linux: "1c147975e597e04b975d86b5625e85939ba0cd62ac435cd8f46d2aa211ecd6ce"}
+  root_workaround: {before: "16 roots in LocalMachine\\Root, no ISRG Root X1", edge: "opening the raw URL in Edge added nothing; Basecamp restarted: still curl error 60", powershell_raw: "Invoke-WebRequest of the raw logos-repo.json added ISRG Root X1 (17); Try again: repository read, then index.json on github.com failed with curl error 60", powershell_index: "Invoke-WebRequest of that index.json added USERTrust ECC Certification Authority (18); Reload, no restart: 19 apps", evidence: [evidence/2026-12-09/windows-w/win-w-root-store.txt, evidence/2026-12-09/windows-w/win-w-01-clean-catalog-couldnt-reach.png, evidence/2026-12-09/windows-w/win-w-02-clean-repo-curl-error-60.png, evidence/2026-12-09/windows-w/win-w-03-edge-opens-raw-url.png, evidence/2026-12-09/windows-w/win-w-04-after-edge-and-restart-still-unreachable.png, evidence/2026-12-09/windows-w/win-w-05-isrg-fetched-no-apps-in-repositories.png, evidence/2026-12-09/windows-w/win-w-06-usertrust-fetched-catalog-loads.png]}
+steps:
+  ol-start-app:
+    scenario: "j7.ol-start-app@1"
+    checked: "2026-12-09T21:12+01:00"
+    readiness: {preconditions_met: true, note: "only with the roots fetched first"}
+    checks:
+      findable: {value: pass}
+      installs: {value: unchecked, actual: "On a fresh Windows no app installs from the catalog (#61); with the roots fetched first Storage installed from the link's offer."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Checked with Storage, installed from a downloaded file (2026-12-09). With Basecamp closed, Storage's Load app started Basecamp in front, on the Storage tab, about 12 s after the click. With Basecamp running, the link switched Basecamp to the Storage tab, but its window stayed behind the browser until clicked in the taskbar. Rerun on a clean Windows 2026-12-09 21:00 with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): Storage's Load app link, with Storage not installed, first showed 'Couldn't Load App ... The shared library was not found.', then after OK 'Install an app for this?'; Install opened the gate (storage_module will be swapped, 'Something here changes who signed it'), and Install anyway installed Storage 3.1.0 in about 60 s. The app didn't open; the link clicked again opened Storage on its Guided setup, which ended on Storage's main screen with the node running. On a fresh Windows the catalog doesn't load (#61), so installs stays as recorded."
+    evidence: [evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png, evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png, evidence/2026-12-09/link/j7-win-w-02-install-offer.png, evidence/2026-12-09/link/j7-win-w-04-installed-app-not-opened.png, evidence/2026-12-09/link/j7-win-w-05-link-again-opens-storage-setup.png]
+    asks: []
+  ol-setup:
+    scenario: "j7.ol-setup@1"
+    checked: "2026-12-09T21:12+01:00"
+    readiness: {preconditions_met: true, note: "only with the roots fetched first"}
+    checks:
+      findable: {value: pass}
+      installs: {value: unchecked, actual: "On a fresh Windows no app installs from the catalog (#61); with the roots fetched first Storage installed from the link's offer."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Checked with Storage on a profile where it was installed but never set up (2026-12-09): its link lands on Storage's own Network Configuration setup (Guided or Advanced), two screens ending in Continue. LEZ Wallet has no Windows build. Rerun on a clean Windows 2026-12-09 21:00 with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): Storage's Load app link, with Storage not installed, first showed 'Couldn't Load App ... The shared library was not found.', then after OK 'Install an app for this?'; Install opened the gate (storage_module will be swapped, 'Something here changes who signed it'), and Install anyway installed Storage 3.1.0 in about 60 s. The app didn't open; the link clicked again opened Storage on its Guided setup, which ended on Storage's main screen with the node running. On a fresh Windows the catalog doesn't load (#61), so installs stays as recorded."
+    evidence: [evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png, evidence/2026-12-09/link/j7-win-w-05-link-again-opens-storage-setup.png]
+    asks: []
+  ol-back:
+    scenario: "j7.ol-back@1"
+    checked: "2026-12-09T21:12+01:00"
+    readiness: {preconditions_met: true, note: "only with the roots fetched first"}
+    checks:
+      findable: {value: pass}
+      installs: {value: unchecked, actual: "On a fresh Windows no app installs from the catalog (#61); with the roots fetched first Storage installed from the link's offer."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "For an app link the request is the app itself: after Storage's setup the person is on Storage's main screen (node running, Upload), where the link pointed. A link that carries a request wasn't checked: none of the links on logos.co/basecamp carries one. Rerun on a clean Windows 2026-12-09 21:00 with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): Storage's Load app link, with Storage not installed, first showed 'Couldn't Load App ... The shared library was not found.', then after OK 'Install an app for this?'; Install opened the gate (storage_module will be swapped, 'Something here changes who signed it'), and Install anyway installed Storage 3.1.0 in about 60 s. The app didn't open; the link clicked again opened Storage on its Guided setup, which ended on Storage's main screen with the node running. On a fresh Windows the catalog doesn't load (#61), so installs stays as recorded."
+    evidence: [evidence/2026-12-09/link/j7-win-11-storage-after-setup.png, evidence/2026-12-09/link/j7-win-w-06-storage-running.png]
+    asks: []
+  ol-install:
+    status: not_run
+    note: "Basecamp was installed silently from the setup file to reach the catalog question, not from the website, so the newcomer's install was not judged here (see Install Basecamp)."
+session: "none (no charter session; time went to the #61 root question and the leftover steps)"

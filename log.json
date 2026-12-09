@@ -10005,7 +10005,10 @@
   "media": [
    "evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png",
    "evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png",
-   "evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png"
+   "evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png",
+   "evidence/2026-12-09/link/j7-win-w-02-install-offer.png",
+   "evidence/2026-12-09/link/j7-win-w-04-installed-app-not-opened.png",
+   "evidence/2026-12-09/link/j7-win-w-05-link-again-opens-storage-setup.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -10080,7 +10083,8 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png"
+   "evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png",
+   "evidence/2026-12-09/link/j7-win-w-05-link-again-opens-storage-setup.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -10156,7 +10160,8 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/link/j7-win-11-storage-after-setup.png"
+   "evidence/2026-12-09/link/j7-win-11-storage-after-setup.png",
+   "evidence/2026-12-09/link/j7-win-w-06-storage-running.png"
   ],
   "source": "yaml",
   "public_ok": true

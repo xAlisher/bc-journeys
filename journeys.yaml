@@ -2084,12 +2084,12 @@ journeys:
             asks: []
           windows:
             version: "0.4.1"
-            checked: "2026-12-09T16:26+01:00"
+            checked: "2026-12-09T21:12+01:00"
             checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
             reasons:
-              installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
-            notes: "Checked with Storage, installed from a downloaded file (2026-12-09). With Basecamp closed, Storage's Load app started Basecamp in front, on the Storage tab, about 12 s after the click. With Basecamp running, the link switched Basecamp to the Storage tab, but its window stayed behind the browser until clicked in the taskbar."
-            evidence: [evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png, evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png]
+              installs: "On a fresh Windows no app installs from the catalog (#61); with the roots fetched first Storage installed from the link's offer."
+            notes: "Checked with Storage, installed from a downloaded file (2026-12-09). With Basecamp closed, Storage's Load app started Basecamp in front, on the Storage tab, about 12 s after the click. With Basecamp running, the link switched Basecamp to the Storage tab, but its window stayed behind the browser until clicked in the taskbar. Rerun on a clean Windows 2026-12-09 21:00 with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): Storage's Load app link, with Storage not installed, first showed 'Couldn't Load App ... The shared library was not found.', then after OK 'Install an app for this?'; Install opened the gate (storage_module will be swapped, 'Something here changes who signed it'), and Install anyway installed Storage 3.1.0 in about 60 s. The app didn't open; the link clicked again opened Storage on its Guided setup, which ended on Storage's main screen with the node running. On a fresh Windows the catalog doesn't load (#61), so installs stays as recorded."
+            evidence: [evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png, evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png, evidence/2026-12-09/link/j7-win-w-02-install-offer.png, evidence/2026-12-09/link/j7-win-w-04-installed-app-not-opened.png, evidence/2026-12-09/link/j7-win-w-05-link-again-opens-storage-setup.png]
             asks: []
           macos:
             version: "0.4.1"
@@ -2118,12 +2118,12 @@ journeys:
             asks: []
           windows:
             version: "0.4.1"
-            checked: "2026-12-09T16:34+01:00"
+            checked: "2026-12-09T21:12+01:00"
             checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
             reasons:
-              installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
-            notes: "Checked with Storage on a profile where it was installed but never set up (2026-12-09): its link lands on Storage's own Network Configuration setup (Guided or Advanced), two screens ending in Continue. LEZ Wallet has no Windows build."
-            evidence: [evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png]
+              installs: "On a fresh Windows no app installs from the catalog (#61); with the roots fetched first Storage installed from the link's offer."
+            notes: "Checked with Storage on a profile where it was installed but never set up (2026-12-09): its link lands on Storage's own Network Configuration setup (Guided or Advanced), two screens ending in Continue. LEZ Wallet has no Windows build. Rerun on a clean Windows 2026-12-09 21:00 with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): Storage's Load app link, with Storage not installed, first showed 'Couldn't Load App ... The shared library was not found.', then after OK 'Install an app for this?'; Install opened the gate (storage_module will be swapped, 'Something here changes who signed it'), and Install anyway installed Storage 3.1.0 in about 60 s. The app didn't open; the link clicked again opened Storage on its Guided setup, which ended on Storage's main screen with the node running. On a fresh Windows the catalog doesn't load (#61), so installs stays as recorded."
+            evidence: [evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png, evidence/2026-12-09/link/j7-win-w-05-link-again-opens-storage-setup.png]
             asks: []
           macos:
             version: "0.4.1"
@@ -2152,12 +2152,12 @@ journeys:
             asks: []
           windows:
             version: "0.4.1"
-            checked: "2026-12-09T16:35+01:00"
+            checked: "2026-12-09T21:12+01:00"
             checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
             reasons:
-              installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
-            notes: "For an app link the request is the app itself: after Storage's setup the person is on Storage's main screen (node running, Upload), where the link pointed. A link that carries a request wasn't checked: none of the links on logos.co/basecamp carries one."
-            evidence: [evidence/2026-12-09/link/j7-win-11-storage-after-setup.png]
+              installs: "On a fresh Windows no app installs from the catalog (#61); with the roots fetched first Storage installed from the link's offer."
+            notes: "For an app link the request is the app itself: after Storage's setup the person is on Storage's main screen (node running, Upload), where the link pointed. A link that carries a request wasn't checked: none of the links on logos.co/basecamp carries one. Rerun on a clean Windows 2026-12-09 21:00 with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): Storage's Load app link, with Storage not installed, first showed 'Couldn't Load App ... The shared library was not found.', then after OK 'Install an app for this?'; Install opened the gate (storage_module will be swapped, 'Something here changes who signed it'), and Install anyway installed Storage 3.1.0 in about 60 s. The app didn't open; the link clicked again opened Storage on its Guided setup, which ended on Storage's main screen with the node running. On a fresh Windows the catalog doesn't load (#61), so installs stays as recorded."
+            evidence: [evidence/2026-12-09/link/j7-win-11-storage-after-setup.png, evidence/2026-12-09/link/j7-win-w-06-storage-running.png]
             asks: []
           macos:
             version: "0.4.1"
