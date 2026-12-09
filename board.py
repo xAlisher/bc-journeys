@@ -46,7 +46,7 @@ def ask(a, cache):
 
 
 def data(cfg, cache, hist, plat):
-    # `teams:` in journeys.yaml isn't published: the board names repos and issues, never teams.
+    # The board names repos and issues, never teams or owners.
     out = {"stages": cfg.get("stages"), "components": cfg.get("components"),
            "crosscutting": [{k: v for k, v in c.items() if k != "teams"} for c in cfg.get("crosscutting") or []],
            "checks": B.CHECKS, "labels": B.LABEL, "check_help": B.CHECK_HELP, "oses": B.OSES, "journeys": [],

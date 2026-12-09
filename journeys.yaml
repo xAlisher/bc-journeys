@@ -117,7 +117,6 @@ journeys:
         stage: install
         name: Find the download on logos.co
         components: [website]
-        teams: [website]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -156,7 +155,6 @@ journeys:
         stage: install
         name: Download the right file
         components: [website, basecamp]
-        teams: [website, basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -203,7 +201,6 @@ journeys:
         stage: install
         name: Verify the download
         components: [website, basecamp]
-        teams: [website, basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -249,7 +246,6 @@ journeys:
         stage: install
         name: "Install it: executable, in a stable place"
         components: [basecamp, docs]
-        teams: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -292,7 +288,6 @@ journeys:
         stage: orientation
         name: First launch, without a terminal that has to stay open
         components: [basecamp, docs]
-        teams: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -339,7 +334,6 @@ journeys:
         stage: install
         name: Open it again from the app menu, with its icon
         components: [basecamp]
-        teams: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -381,7 +375,6 @@ journeys:
         name: Learn there's a new version
         branch: "Upgrading Basecamp"
         components: [basecamp]
-        teams: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -439,7 +432,6 @@ journeys:
         name: Replace the old version
         branch: "Upgrading Basecamp"
         components: [basecamp, docs]
-        teams: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked yet. The install guide (v0.4.0) has no section on upgrading."
         asks:
@@ -500,7 +492,6 @@ journeys:
         name: Keep your profile, apps and settings
         branch: "Upgrading Basecamp"
         components: [basecamp]
-        teams: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -542,7 +533,6 @@ journeys:
         name: Update installed apps and modules
         branch: "Upgrading Basecamp"
         components: [basecamp, catalog-infra]
-        teams: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
@@ -629,7 +619,6 @@ journeys:
         stage: orientation
         name: First launch, know what to do next
         components: [basecamp]
-        teams: [basecamp]
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
@@ -642,7 +631,6 @@ journeys:
         stage: network
         name: Get a messaging membership (RLN, automatic)
         components: [rln, delivery]
-        teams: [messaging, zones]
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
@@ -658,7 +646,6 @@ journeys:
         stage: network
         name: See that the free membership failed
         components: [rln, basecamp]
-        teams: [messaging, basecamp]
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
@@ -676,7 +663,6 @@ journeys:
         stage: network
         name: Try the free membership again
         components: [rln]
-        teams: [messaging]
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: block}
@@ -695,7 +681,6 @@ journeys:
         stage: network
         name: Fund the node's own payer account
         components: [rln, lez]
-        teams: [messaging, zones]
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
@@ -715,7 +700,6 @@ journeys:
         stage: network
         name: Membership registers after funding
         components: [rln, lez]
-        teams: [messaging, zones]
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
         reasons:
           documented: "The guide's funding step doesn't say how to send to the payer account (docs#688)."
@@ -728,7 +712,6 @@ journeys:
         stage: first-app
         name: Find someone to talk to
         components: [chat]
-        teams: [messaging, basecamp]
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: block, installs: pass, works: unchecked, understandable: friction, documented: friction, leads-on: unchecked}
@@ -766,7 +749,6 @@ journeys:
         stage: first-app
         name: Send a first chat message
         components: [chat, delivery, rln]
-        teams: [messaging, docs, core]
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: friction, works: friction, understandable: block, documented: friction, leads-on: friction}
@@ -810,7 +792,6 @@ journeys:
         stage: first-app
         name: Keep a conversation going after a restart
         components: [chat]
-        teams: [messaging]
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: pass, installs: pass, works: friction, understandable: pass, documented: pass, leads-on: friction}
@@ -836,7 +817,6 @@ journeys:
         stage: network
         name: Run a Logos Blockchain node (Quick start)
         components: [blockchain]
-        teams: [blockchain]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
@@ -849,7 +829,6 @@ journeys:
         stage: network
         name: Earn test tokens (Empowering claim)
         components: [blockchain]
-        teams: [blockchain]
         version: "0.4.1"
         checked: 2026-12-03
         checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: friction}
@@ -876,7 +855,6 @@ journeys:
         stage: network
         name: Stake (automatic, no user action)
         components: [blockchain]
-        teams: [blockchain]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
@@ -886,7 +864,6 @@ journeys:
         stage: value
         name: Bridge to LEZ and back
         components: [lez, blockchain]
-        teams: [blockchain, zones]
         version: "0.4.0"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: friction, understandable: block, documented: block, leads-on: pass}
@@ -933,7 +910,6 @@ journeys:
         stage: data
         name: Storage starts
         components: [storage]
-        teams: [storage]
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
@@ -948,7 +924,6 @@ journeys:
         stage: explore
         name: Install apps over Logos Storage
         components: [storage, catalog-infra]
-        teams: [storage, core]
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
@@ -962,7 +937,6 @@ journeys:
         stage: data
         name: Upload a file and share it
         components: [storage]
-        teams: [storage]
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: unchecked}
@@ -994,7 +968,6 @@ journeys:
         stage: network
         name: Earn the minimum stake (25 TestToken)
         components: [blockchain]
-        teams: [blockchain]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -1007,7 +980,6 @@ journeys:
         stage: value
         name: Move the stake to a LEZ public account
         components: [blockchain, lez]
-        teams: [blockchain, zones]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
@@ -1023,7 +995,6 @@ journeys:
         stage: network
         name: Run a LEZ sequencer
         components: [lez, docs]
-        teams: [zones, docs]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: friction, installs: friction, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
@@ -1039,7 +1010,6 @@ journeys:
         stage: network
         name: Stake and join the committee
         components: [lez, docs]
-        teams: [zones]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
@@ -1053,7 +1023,6 @@ journeys:
         stage: value
         name: Earn producer rewards
         components: [lez]
-        teams: [zones]
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
@@ -1077,14 +1046,12 @@ journeys:
         name: Package the app as a .lgx
         components: [builder-tools, docs]
         docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
-        teams: [core, docs]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
       - id: publish-repo
         stage: publish
         name: Publish it in your own repository (logos-repo.json)
         components: [catalog-infra, docs]
-        teams: [core, docs]
         notes: "docs.logos.co has no procedure for publishing to your own repository yet: its index (https://docs.logos.co/llms.txt) has only the LGX package format reference."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -1094,7 +1061,6 @@ journeys:
         stage: publish
         name: Sign it, so people aren't asked to install anyway
         components: [builder-tools, basecamp]
-        teams: [core]
         docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
         notes: "docs.logos.co has no step-by-step procedure for signing yet; the LGX reference describes the lgx tool that signs packages."
         checked: null
@@ -1103,7 +1069,6 @@ journeys:
         stage: publish
         name: Share one link that installs it
         components: [basecamp]
-        teams: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         reasons:
@@ -1131,14 +1096,12 @@ journeys:
         stage: explore
         name: Come across a community directory or starter pack
         components: [basecamp]
-        teams: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
       - id: trust-repo
         stage: explore
         name: See who runs it and what is signed, before adding it
         components: [basecamp]
-        teams: [basecamp, core]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
@@ -1147,7 +1110,6 @@ journeys:
         stage: explore
         name: Add a repository and install from one link
         components: [basecamp, catalog-infra]
-        teams: [basecamp]
         notes: "Reached from a link to an app, this is the 'No repository yet' side path of Open a link to Basecamp."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -1157,7 +1119,6 @@ journeys:
         stage: explore
         name: Keep getting updates from that repository
         components: [basecamp, catalog-infra]
-        teams: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
@@ -1166,7 +1127,6 @@ journeys:
         stage: explore
         name: Remove the repository and its apps cleanly
         components: [basecamp]
-        teams: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
 
@@ -2571,4 +2531,4 @@ journeys:
       - {url: "https://github.com/xAlisher/logos-web/tree/proto/basecamp-download-thanks", label: "Try the prototype branch"}
 
 crosscutting:
-  - {url: "https://github.com/logos-co/logos-basecamp/issues/603", label: "App settings live outside the profile: a reset isn't a reset", teams: [basecamp]}
+  - {url: "https://github.com/logos-co/logos-basecamp/issues/603", label: "App settings live outside the profile: a reset isn't a reset"}
