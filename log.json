@@ -1839,6 +1839,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j14-atomic-swap-as-fund-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Send test ETH to the address it shows: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-fund",
+    "label": "Send test ETH to the address it shows"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j14-atomic-swap-as-install-1",
   "date": "2026-12-09",
   "time": null,
@@ -7711,7 +7734,33 @@
    "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-08-swap-open.png",
    "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-09-key-generated.png",
    "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-10-lez-account.png",
-   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-13-activate-retry.png"
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-13-activate-retry.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-p2-as-02-activate-retry.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-fund-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send test ETH to the address it shows",
+  "body": "Funded by the j10 send (0.01 SepoliaETH, transaction 0xd3e9630ec3f55995e81b011f1823e7ba75229d5c37390d5a04f8e7113003ee2a); after a restart the app's header showed 0.01 ETH, and its settings had been kept.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-fund",
+    "label": "Send test ETH to the address it shows"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j14-atomic-swap/j14-lin-p2-as-01-open.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9148,7 +9197,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 113, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 114, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -9517,6 +9566,10 @@
    {
     "journey": "j14-atomic-swap",
     "step": "as-setup"
+   },
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-fund"
    },
    {
     "journey": "j15-send-bitcoin",

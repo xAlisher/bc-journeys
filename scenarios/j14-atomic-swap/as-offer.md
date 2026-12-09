@@ -10,11 +10,8 @@ persona: non-technical
 rules: [UX-FLOW-01, UX-WORD-01]
 ---
 
-## Task card
-Card: to be written when the step is run with test funds.
-
 ## Status
-Paused on 2026-12-09: After as-fund and a successful activation (as-setup retried): take a live offer in the Market..
+Not run on 2026-12-09: blocked: the LEZ account could not be activated (as-setup).
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).

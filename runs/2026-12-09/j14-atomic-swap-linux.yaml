@@ -21,9 +21,12 @@ build:
     basecamp:
       version: "0.4.1"
       build: "portable build"
-      started: "2026-12-09 16:13:39"
+      started: "2026-12-09 18:40:56"
       log: "logs/basecamp.log"
       commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_161339.log", version: "0.4.1", started: "2026-12-09 16:13:39"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 18:40:56"}
     modules:
       beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
       bitcoin_node_module: {version: "0.2.0", type: "core", name: "Bitcoin Sources", root_hash: "bbdff889d0f669d17ea07861cceee7f6742b3b787f8ac55c70c4193dee7056a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx"}
@@ -60,9 +63,9 @@ build:
       uniswap_ui: {version: "0.2.0", type: "ui_qml", name: "Uniswap", root_hash: "cadeb3622121100beb8256280c58da67d0957a2c51557b6278bc353402d0c4e4", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx"}
     bundled: "not recorded (pass --app <install-dir> to read them)"
     catalog:  # the first catalog read logged in the newest log
-      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
-      packages: 75
-      logged_after: "2026-12-09 16:14:24"  # time of the last timestamped log line before it
+      url: "https://raw.githubusercontent.com/logos-co/eth-lez-atomic-swaps/master/logos-repo.json"
+      packages: 2
+      logged_after: "2026-12-09 18:41:15"  # time of the last timestamped log line before it
 steps:
   as-add-repo:
     scenario: "j14.as-add-repo@1"
@@ -94,7 +97,7 @@ steps:
     evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-04-search-swap.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-05-install-dialog.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-06-installed.png]
   as-setup:
     scenario: "j14.as-setup@1"
-    checked: "2026-12-09T16:33+01:00"
+    checked: "2026-12-09T18:47+01:00"
     readiness: {preconditions_met: true}
     variants: [V1]
     task: {result: blocked}
@@ -105,31 +108,30 @@ steps:
       understandable: {value: friction, actual: "Advanced settings shows the swap's private key in a plain text field; the docs say you never see it."}
       documented: {value: friction, actual: "The docs ask for about 0.01 Sepolia ETH; the app says 'a few hundredths is plenty'."}
       leads-on: {value: block, actual: "With the LEZ account not activated, the swap can't go on to trading."}
-    evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-08-swap-open.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-09-key-generated.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-10-lez-account.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-13-activate-retry.png]
+    evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-08-swap-open.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-09-key-generated.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-10-lez-account.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-13-activate-retry.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-p2-as-02-activate-retry.png]
   as-fund:
     scenario: "j14.as-fund@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "funds from Alisher arrive at 0x905aedd6a5E2249Ce4cD70dFa5F975F582d5EDbe"
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:45+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-p2-as-01-open.png]
   as-offer:
-    scenario: "j14.as-offer@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After as-fund and a successful activation (as-setup retried): take a live offer in the Market."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "blocked: the LEZ account could not be activated (as-setup)."
   as-watch:
-    scenario: "j14.as-watch@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After as-offer: the swap runs and the LEZ balance arrives."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "blocked: the LEZ account could not be activated (as-setup)."
   as-refund:
     status: not_run
     note: "Only if a swap stops halfway."
   as-receipt:
-    scenario: "j14.as-receipt@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After as-watch: read the receipt and check both sides on an explorer."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    status: not_run
+    note: "blocked: the LEZ account could not be activated (as-setup)."

@@ -35,7 +35,7 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 | leads-on | With the LEZ account not activated, the swap can't go on to trading. |
 
 ## Walkthrough
-- 2026-12-09 Linux: Opens on Setup, as the docs say. 'Generate a key' gives the app's own Ethereum key 0x905aedd6a5E2249Ce4cD70dFa5F975F582d5EDbe, separate from the Keystore. A LEZ account was created. Activation failed at 16:29 and 16:32 while the LEZ testnet endpoint answered. To retry once funded. Draft filing kept with the run.
+- 2026-12-09 Linux: Opens on Setup, as the docs say. 'Generate a key' gives the app's own Ethereum key 0x905aedd6a5E2249Ce4cD70dFa5F975F582d5EDbe, separate from the Keystore. A LEZ account was created. Activation failed at 16:29 and 16:32 while the LEZ testnet endpoint answered. To retry once funded. Draft filing kept with the run. A third try at 18:45, after a restart and with the key funded, failed the same way.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).

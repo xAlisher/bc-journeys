@@ -32,7 +32,5 @@ level: user goal
 | 7 | as-refund | [as-refund](as-refund.md) |
 | 8 | as-receipt | [as-receipt](as-receipt.md) |
 
-as-fund, as-offer, as-watch, as-receipt are paused for test funds on 2026-12-09 (see the run record).
-
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).

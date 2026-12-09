@@ -1118,6 +1118,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j14-atomic-swap/as-install": [
