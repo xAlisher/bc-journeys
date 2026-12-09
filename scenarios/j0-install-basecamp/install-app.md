@@ -3,7 +3,8 @@ id: j0.install-app
 journey: j0-install-basecamp
 step: install-app
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -13,7 +14,7 @@ rules: [UX-INST-01, UX-ERR-01, UX-ERR-02, UX-DOC-01, UX-FLOW-01]
 ## Task card
 When I've downloaded Basecamp and checked the file, I want to install it like any other app, so I can open it.
 Card (read as is, no hints): "You downloaded Basecamp and checked the file. Install it on this computer."
-Stop rule (proposed): 10 minutes or 3 dead ends without the guide.
+Stop rule: 10 minutes or 3 dead ends without the guide.
 
 ## Given
 - The file from download-file, its checksum matched (verify-file), untouched in the downloads folder.
@@ -53,10 +54,10 @@ Postcondition: Basecamp sits in a stable place (not only the downloads folder) a
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|
 | findable | Opening it the system's normal way is all it takes, or where the file is handed over it says what else to do | Only the guide or release notes say how (chmod; Terminal commands) | Nothing the person can reach says how | UX-FLOW-01 |
-| installs | The system's normal open action installs it, plus at most one standard confirmation (proposed) | One or more extra documented actions (chmod; password and two commands), or it stays in the downloads folder | Can't be installed on a supported system | UX-INST-01 |
+| installs | The system's normal open action installs it, plus at most one standard confirmation | One or more extra documented actions (chmod; password and two commands), or it stays in the downloads folder | Can't be installed on a supported system | UX-INST-01 |
 | works | Once installed, the system starts it with its normal open action | Starts only after the extra actions | Never starts on a supported system | UX-INST-01 |
-| understandable | Any refusal says what happened and what to do, in plain words | A raw or untrue refusal (Permission denied; "damaged") | Nothing happens and nothing says why (proposed) | UX-ERR-01, UX-ERR-02 |
-| documented | The guide's steps for this system work as written on this version, and name every prompt met (proposed) | Steps work but a prompt the person meets isn't in the guide | The guide's steps fail | UX-DOC-01 |
+| understandable | Any refusal says what happened and what to do, in plain words | A raw or untrue refusal (Permission denied; "damaged") | Nothing happens and nothing says why | UX-ERR-01, UX-ERR-02 |
+| documented | The guide's steps for this system work as written on this version, and name every prompt met | Steps work but a prompt the person meets isn't in the guide | The guide's steps fail | UX-DOC-01 |
 | leads-on | The first window, or an offer to start Basecamp, follows | The person goes back to the guide to learn how to start it | Dead end | UX-FLOW-01 |
 
 ## Walkthrough
@@ -79,3 +80,4 @@ refusal · -04 where Basecamp ends up · terminal output, if any.
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 runs. Re-grades one cell: macOS documented
   (the Finder password prompt isn't in the guide) would be friction; the run said pass.
+- v1 reviewed 2026-12-09 by alisher: thresholds accepted (stop rule, one system confirmation, silent failure = block, guide names every prompt).
