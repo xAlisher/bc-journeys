@@ -107,6 +107,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
+          - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
         os:
           linux:
             version: "0.4.1"
@@ -114,7 +115,8 @@ journeys:
             checks: {findable: friction, installs: unchecked, works: pass, understandable: friction, documented: pass, leads-on: unchecked}
             notes: "On 2026-12-09 the 0.4.1 x86_64 AppImage matched SHA256SUMS.txt, with the guide's command (sha256sum -c SHA256SUMS.txt --ignore-missing). Still there on 0.4.1: the checksum is only in the GitHub release, not on the site. The site's Checksums and signatures link opens the release page, which has a checksum file but no signatures, and checking it takes a terminal. KeePassXC, Signal, Electrum and Sparrow put the SHA-256 or signature, with a how-to-verify link, next to each download. The install guide (still marked for v0.4.0) gives the command, and it works unchanged for 0.4.1."
             evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1, https://docs.logos.co/basecamp/install-logos-basecamp]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
           macos:
             notes: "From the install guide, not yet checked: run shasum -a 256 on the archive in Terminal and compare the result by eye with its line in SHA256SUMS.txt. The release notes ask for this before the command that opens the unsigned app."
           windows:

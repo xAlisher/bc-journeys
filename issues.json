@@ -343,5 +343,11 @@
   "labels": [],
   "state": "merged",
   "title": "fix: copy the old data when the move crosses filesystems"
+ },
+ "logos-co/logos-web#417": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Basecamp page: \"Checksums and signatures\" links to a release with no signatures"
  }
 }
