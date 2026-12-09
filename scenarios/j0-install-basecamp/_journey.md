@@ -2,7 +2,8 @@
 id: j0
 journey: j0-install-basecamp
 version: 1
-status: draft
+status: reviewed
+reviewed: {by: alisher, on: 2026-12-09}
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
