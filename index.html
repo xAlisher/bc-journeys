@@ -130,6 +130,9 @@ a.tbtn{color:var(--ink);text-decoration:none}
 .node .nt{font-size:19px;line-height:1.22;font-weight:600;padding:8px 10px 0;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .node .nf{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 8px;font-size:14px;color:var(--ink-3)}
 .pips{display:flex;gap:3px}
+.card .lr{font-size:19px;color:var(--ink-3)}
+.node .nlr{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px 9px;margin-top:-4px}
+#world.far .node .nlr{display:none}
 .pips .ic{width:15px;height:15px}
 .c-pass{color:var(--st-green)} .c-friction{color:var(--st-yellow)} .c-block{color:var(--st-red)} .c-unchecked{color:var(--st-unknown)}
 .node{overflow:visible}.node .nst{border-radius:12px 12px 0 0}
@@ -480,6 +483,24 @@ if (!D.oses[S.os]) S.os = Object.keys(D.oses)[0];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icon = (st, cls="ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${st}"/></svg>`;
 const sd = d => d ? String(d).slice(5) : "";   // 2026-12-08 -> 12-08
+/* "Last run": today (with the time when one is recorded), yesterday, or the date in the viewer's own format. */
+function lastRun(d, short) {
+  if (!d) return "";
+  const t = String(d), day = t.slice(0, 10), tm = t.length > 10 ? t.slice(11, 16) : "";
+  const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+  const now = new Date(), yest = new Date(now); yest.setDate(now.getDate() - 1);
+  if (day === iso(now)) return "today" + (tm ? " " + tm : "");
+  if (day === iso(yest)) return "yesterday";
+  const [y, m, dd] = day.split("-").map(Number), dt = new Date(y, m - 1, dd);
+  if (short) return dt.toLocaleDateString(undefined, y === now.getFullYear() ? {day: "numeric", month: "short"} : {day: "numeric", month: "short", year: "2-digit"});
+  return dt.toLocaleDateString();
+}
+/* A journey's last run is its most recent checked date across its steps, on the system shown. */
+function jLastRun(j) {
+  let last = "";
+  for (const s of j.steps) { const c = view(j, s).checked; if (c && String(c) > last) last = String(c); }
+  return last;
+}
 const hasOS = j => (j.oses || []).length > 0;
 function jStatus(j) { return typeof j.status === "string" ? j.status : (j.status[S.os] || "unknown"); }
 function view(j, s) {
@@ -565,10 +586,10 @@ function keyAsks(j) {
 }
 
 /* ---------- layout ---------- */
-const NW = 184, NH = 142, PITCH = 224, DPITCH = 210, STW = 204, STH = 126, SGAP = 12, LPAD = 40, HDR = 236, ROWGAP = 74, BGAP = 26;
-let CW = 820, CH = 200; const GAPY = 36, MINLANE = 1180, TX = 44, COLX = 96;
+const NW = 184, NH = 160, PITCH = 224, DPITCH = 210, STW = 204, STH = 126, SGAP = 12, LPAD = 40, HDR = 236, ROWGAP = 74, BGAP = 26;
+let CW = 820, CH = 224; const GAPY = 36, MINLANE = 1180, TX = 44, COLX = 96;
 let narrow;
-function setNarrow(n) { narrow = n; CW = n ? 560 : 820; CH = n ? 256 : 200; document.body.classList.toggle("narrow", n); }
+function setNarrow(n) { narrow = n; CW = n ? 560 : 820; CH = n ? 312 : 224; document.body.classList.toggle("narrow", n); }
 setNarrow(innerWidth <= 760);
 let L = null;                // current layout
 const HH = {};               // measured lane header heights
@@ -672,7 +693,7 @@ function cardHTML(j) {
   const st = jStatus(j);
   return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${hasOS(j) ? " on " + esc(D.oses[S.os]) : ""}. ${esc(l0Line(j))} Open the journey.">
     <span class="cst" title="${esc(WORD[st])}">${hasOS(j) ? `<small>${esc(D.oses[S.os])}</small>` : ""}</span>
-    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span></span></button>`;
+    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span>${jLastRun(j) ? `<span class="lr">Last run: ${esc(lastRun(jLastRun(j)))}</span>` : ""}</span></button>`;
 }
 function nodeHTML(j, s, x, y) {
   const v = view(j, s), ch = recentChange(j.id, s.id);
@@ -682,6 +703,7 @@ function nodeHTML(j, s, x, y) {
      aria-label="${esc(s.name)}: ${esc(WORD[v.status])}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[v.status])}">
     <span class="nt">${esc(s.name)}</span>
     <span class="nf"><span class="pips" aria-hidden="true">${pips}</span></span>
+    ${v.checked ? `<span class="nlr" title="Last run: ${esc(lastRun(v.checked))}">Last run: ${esc(lastRun(v.checked, true))}</span>` : ""}
     ${n ? `<span class="cnt" aria-hidden="true">${n}</span>` : ""}
     ${ch ? `<span class="chg" title="Status changed on ${ch.date}">Changed ${sd(ch.date)}</span>` : ""}
     </button>`;
