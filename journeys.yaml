@@ -1975,6 +1975,7 @@ journeys:
     name: "Create and swap tokens on LEZ"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui, amm_ui, token_ui]
     value: "Your own token on LEZ, traded or pooled on the Logos DEX, or sent privately, from the account your node's tokens went to."
     why: >-
@@ -1995,7 +1996,7 @@ journeys:
         components: [lez]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Where Mine tokens and bridge them to LEZ ends."
+        notes: "Where Mine tokens and bridge them to LEZ ends. Paused on 12-09 (Linux): the DEX App's new account was empty; tokens requested, to resume after LEZ finality. The LEZ Faucet app (its own repository, not in the catalog) installed but couldn't load: 'Timeout waiting for ui-host'."
       - id: pv-keys
         branch: "Send privately"
         stage: value
@@ -2004,6 +2005,7 @@ journeys:
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-1-publish-a-keypair-as-the-recipient"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09: the private send is a command-line path that needs about 6,000,000 native tokens."
       - id: pv-send
         branch: "Send privately"
         stage: value
@@ -2024,38 +2026,56 @@ journeys:
         stage: first-app
         name: Install the Logos DEX App and Token
         components: [lez-dex]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:26+01:00"
+        checks: {findable: pass, installs: block, works: pass, understandable: friction, documented: unchecked, leads-on: block}
+        reasons:
+          installs: "Installing the DEX App downgrades LEZ Core from 0.8.0 to 0.4.3, after which the installed LEZ Wallet refuses to load."
+          understandable: "The dialog lists the downgrade among its changes but doesn't say it breaks the LEZ Wallet."
+          leads-on: "With LEZ Core at 0.4.3 the LEZ Wallet can't run beside the DEX and Token apps."
+        notes: "Logos DEX App 0.3.1 (Amm category) and Token 0.1.1 (Token category) both install from the catalog, unsigned. The DEX App's dialog lists lez_core 0.8.0 → 0.4.3. After it, LEZ Wallet 1.4.0 shows 'Incompatible Dependencies … requires >=0.8.0, found 0.4.3'. Both new apps open. No issue found yet; draft filing kept with the run. Scenario j13.lt-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/j13-lin-c37-dex-install-downgrades-lez-core.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c39-lez-wallet-incompatible.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c41-token-install-dialog.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c42-token-create-definition.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c43-dex-trade.png]
       - id: lt-connect
         stage: first-app
         name: Connect both apps to your LEZ wallet
         components: [lez-dex, lez]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:29+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          works: "The LEZ Wallet's own account can't be used (it won't load), and Token offers to create a wallet that already exists."
+          understandable: "Token's Connect answers 'Wallet could not be created.' while the DEX App has the wallet open."
+          leads-on: "Token reached the DEX App's account only after a Basecamp restart."
+        notes: "Connect in the DEX App created a new wallet (password, then a recovery phrase to back up) with one public account. Token's Connect then asked to create a wallet in the same place and failed ('Wallet could not be created.'; the log says the wallet is already open). After a restart Token connected to the same account. Scenario j13.lt-connect@1 (draft)."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/j13-lin-c47-dex-wallet-account.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c49-token-wallet-could-not-be-created.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c51-token-connected-after-restart.png]
       - id: lt-create
         stage: value
         name: Create a token, with its supply and who can mint more
         components: [lez-dex]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): Token's Create definition form (fungible or not, name, supply, mint authority, metadata) is reachable; creating it needs native tokens for the fee (requested)."
       - id: lt-pool
         stage: value
         name: Create a pool for it on the Logos DEX
         components: [lez-dex]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09: needs native tokens in the account (requested), then a token from the step before."
       - id: lt-swap
         stage: value
         name: Swap on the Logos DEX
         components: [lez-dex]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09: needs a funded account and a pool."
       - id: lt-position
         stage: value
         name: See your position, and take your liquidity out
         components: [lez-dex]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09: needs a pool position first."
 
   - id: j14-atomic-swap
     name: "Swap ETH and LEZ tokens"
@@ -2366,6 +2386,7 @@ journeys:
     persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     value: "You decide which app answers another app's request, once or for good, and can change your mind later."
     why: >-
       Apps ask each other for things: the Blockchain app's Bridge asks the LEZ Wallet for an account, a
@@ -2467,6 +2488,7 @@ journeys:
     name: "Watch your node's health"
     persona: operator
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [openmetrics_ui]
