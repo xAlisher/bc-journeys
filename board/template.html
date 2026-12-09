@@ -1073,7 +1073,7 @@ function fcardHTML(c) {
 function groupsHTML(part) {
   const G = L.groups, fs = Object.keys(D.future_stages || {}).map(k => D.future_stages[k]);
   if (part === "today") {
-    let h = `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Basecamp journeys: can a person do this today?</h2><p id="tsum" aria-live="polite"></p><p id="tcov"></p></div>`;
+    let h = `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Today: what works, what breaks</h2><p id="tsum" aria-live="polite"></p><p id="tcov"></p></div>`;
     for (const t of TRACKS) { const r = L.rects[t.root]; h += `<div class="trk" style="left:${r.x}px;top:${r.y - TLH + 30}px">${esc(t.name)}</div>`; }
     return h;
   }
@@ -1505,7 +1505,7 @@ function crumbs() {
   if (S.jid && !S.map) parts.push(S.level === 1 ? `<span class="cur">${esc(JM[S.jid].name)}</span>` : `<a href="#${S.jid}">${esc(JM[S.jid].name)}</a>`);
   if (S.level >= 2 && S.sid) parts.push(`<span class="cur">${esc(stepOf(S.jid, S.sid).name)}</span>`);
   if (S.log) parts.push(`<span class="cur">Log</span>`);
-  if (S.level === 0 && !S.map && !S.log) parts[0] = `<span class="cur">Basecamp journeys: can a person do this today?</span>`;
+  if (S.level === 0 && !S.map && !S.log) parts[0] = `<span class="cur">Today: what works, what breaks</span>`;
   $("#crumbs").innerHTML = parts.join(`<span class="sep" aria-hidden="true">&rsaquo;</span>`);
 }
 /* The live summary, in the Today header on the board. */
