@@ -1,0 +1,65 @@
+# Run records
+
+One YAML file per journey x platform x session: `runs/<date>/<journey>-<platform>.yaml` (add `-b`, `-c`
+for a second session that day). Append-only: a record is never edited after review, except to add the
+review. A later run is a new file. journeys.yaml keeps the current verdict per step; the run record
+keeps what one run saw, on what, against which scenario.
+
+A verdict is current only when it cites the latest reviewed scenario version and the board's target
+release. A closed ask triggers a confirmation run of the checks it maps to; a release triggers a
+regression run of every `must` cell of the journeys that block a launch.
+
+## Fields
+
+```yaml
+run: 2026-12-09-j0-linux            # <date>-<journey>-<platform>[-b]
+journey: j0-install-basecamp
+backfilled: false                   # true: written after the fact from journeys.yaml, not during the run
+scenario: j0@1                      # the journey scenario version; steps name their own below
+started: "2026-12-09T10:05+01:00"   # local time with offset
+tester: {kind: agent | person, id: "...", reviewed_by: "...", reviewed_on: 2026-12-10}
+environment:
+  os: linux | macos | windows
+  version: "Ubuntu 24.04"           # distribution or OS version
+  arch: x86_64 | arm64
+  display: "Xvfb 1280x800"          # or the real screen and its size
+  start_method: terminal            # how Basecamp was started
+  browser: "Firefox 133"            # for steps on the web
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256: "...", commit: "..."}
+  previous: {version: "0.4.0", ...} # upgrade runs: the version upgraded from
+  modules: ...                      # from `python3 tools/versions.py <profile> --app <install dir>`, never typed by hand
+  catalog: {index: "...", fetched: "...", sha256: "..."}
+  website: {url: "https://logos.co/basecamp", fetched: "..."}
+steps:
+  install-app:
+    scenario: j0.install-app@1
+    checked: "2026-12-09T10:20+01:00"
+    readiness: {preconditions_met: true}          # the step's Given held; if not, say which line didn't
+    variants: [V1, V2]                            # the rows of the step's matrix this run covered
+    extensions_hit: [1a]
+    task: {result: completed-with-docs, minutes: 6, dead_ends: 1}   # completed | completed-with-docs | completed-with-workaround | failed
+    checks:
+      installs: {value: friction, rules: [UX-INST-01], actual: "Permission denied until chmod +x"}
+    evidence: [evidence/2026-12-09/j0-linux/j0-lin-08-terminal-permission-denied-then-logs.png]
+    deviations: "V3 not run: no file manager in the test session."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/613", checks: [findable, installs, works, understandable]}]
+session:                            # the journey charter's session sheet; "none" if no charter ran
+  charter: "Explore installing, moving, starting and replacing Basecamp ..."
+  minutes: 30
+  on_charter_vs_opportunity: 80/20
+  bugs: ["..."]
+  issues: ["..."]                   # questions the session raised
+```
+
+## Rules
+
+- Anything not recorded is written `not recorded`. Never fill a version, hash or time from memory.
+- Module and app versions come from `tools/versions.py`, which reads the profile's installed manifests
+  and its newest log, read-only. Run it on the test profile at the end of the session.
+- `checks` use the six check names; `actual` says what the person met, in one plain sentence, and
+  `rules` cites rule IDs from `rules/`.
+- Evidence paths are relative to the repository root, as in journeys.yaml.
+- Backfilled records (written before scenarios existed) say `backfilled: true` and
+  `scenario: none (ad-hoc run before scenarios existed)`, and copy results from journeys.yaml as it
+  stood after the run.

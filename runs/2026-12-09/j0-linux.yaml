@@ -1,0 +1,279 @@
+# Backfilled run record: j0 Install Basecamp on Linux, 2026-12-09 (0.4.1; upgrade branch from 0.4.0).
+# Written after the run from journeys.yaml as it stood after it, before scenarios existed.
+# Anything the run didn't record is "not recorded".
+run: "2026-12-09-j0-linux"
+journey: "j0-install-basecamp"
+backfilled: true
+scenario: "none (ad-hoc run before scenarios existed)"
+started: "not recorded"   # every step was checked on 2026-12-09; times weren't kept
+tester: {kind: "agent", id: "not recorded", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "not recorded"
+  arch: "x86_64"
+  display: "Xvfb, 1280x800"
+  isolation: "a fresh home folder and XDG folders per run; Basecamp driven with xdotool"
+  start_method: "terminal, as the install guide says (a file manager wasn't tried)"
+  launcher: "gtk-launch, as GNOME-style menus start entries (app-menu)"
+  browser: "Chromium, headless, for the web pages"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256: "5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6", sha256_source: "the release's SHA256SUMS.txt, which the file matched (verify-file)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360", commit_source: "the build line Basecamp prints at start (evidence j0-lin-08)"}
+  previous: {version: "0.4.0", file: "logos-basecamp-x86_64.AppImage", sha256: "df56b2420534f82ca76c597b808efced050c248e95aed6444ea4a7b642e06593", sha256_source: "the 0.4.0 release's SHA256SUMS.txt, which the file matched"}
+  modules: "not recorded"
+  apps: {token_list_ui: {before: "0.1.0", after: "0.2.0"}, token_list_module: {before: "not recorded", after: "0.2.0"}}   # from the upgrade-data and upgrade-apps notes
+  catalog: {index: "default catalog (logos-co/logos-modules-release)", fetched: "not recorded", sha256: "not recorded"}
+  website: {url: "https://logos.co/basecamp", fetched: "2026-12-09, time not recorded"}
+steps:
+  find-download:
+    name: "Find the download on logos.co"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "Every Install Basecamp button on the home page goes to /basecamp, which has its own Install button: two clicks to a download."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The install guide, still marked for v0.4.0, sends people to the GitHub release page instead of logos.co/basecamp."}
+      leads-on: {value: pass}
+    notes: "Updated for 0.4.1 (2026-12-09): logos.co/basecamp shows Basecamp v0.4.1, and on Linux x86_64 its Install Basecamp button downloads the 0.4.1 AppImage straight from the release (ARM gets the aarch64 one). Still there: two clicks to a download, since every Install Basecamp button on the home page goes to /basecamp, which has its own Install button; the page is otherwise the same as on 2026-12-03. The page says what Basecamp is, which version it is (Basecamp v0.4.1, Testnet v0.4) and which systems it runs on, and the download needs no account or extra tool. The install guide (still marked accurate for v0.4.0) sends people to the GitHub release page instead of logos.co/basecamp, so the site and the guide describe two different routes to the same file. Firefox's home page starts the download from its own button."
+    evidence:
+      - "https://logos.co/basecamp"
+      - "evidence/2026-12-09/j0-linux/j0-lin-01-logos-home-install-button.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-02-basecamp-page-v041.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-11-guide-says-v040.png"
+    asks: []
+  download-file:
+    name: "Download the right file"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The button says Install Basecamp but hands over an AppImage with no version in its name, and nothing says what an AppImage is."}
+      documented: {value: pass}
+      leads-on: {value: friction, actual: "After the download the page stays where it was and says nothing about what to do next."}
+    notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-09 the 0.4.1 x86_64 AppImage downloaded from the release: 116 MB, down from 299 MB in 0.4.0 (aarch64: 115 MB, from 291 MB), because Qt WebEngine was dropped. The button says Install Basecamp but hands over a file, logos-basecamp-x86_64.AppImage, with no version in its name, and nothing on the page says what an AppImage is or that it has to be made executable. The install guide names the same Linux files and SHA256SUMS.txt as the 0.4.1 release. Still there on 0.4.1: nothing after the download says what to do next. The page stays where it was; the install guide is linked further down, under Get started > Guides. Firefox opens a thanks page with the next step for your system."
+    evidence:
+      - "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1"
+      - "evidence/2026-12-09/j0-linux/j0-lin-03-release-041-assets-sha256.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-04-basecamp-page-get-started-links.png"
+    asks: []
+  verify-file:
+    name: "Verify the download"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "The checksum is only on the GitHub release, not on the site, and working out the file's own value takes a terminal."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The site's Checksums and signatures link opens a release page with a checksum file but no signatures."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "On 2026-12-09 the 0.4.1 x86_64 AppImage matched SHA256SUMS.txt, with the guide's command (sha256sum -c SHA256SUMS.txt --ignore-missing, which prints the file name and OK). It needs only sha256sum, which every Linux system has. The GitHub release page now also shows each file's SHA-256 next to it (shortened, with a copy button), so the value can be compared without opening SHA256SUMS.txt, but working out the local file's value still takes a terminal. Still there on 0.4.1: the checksum is only in the GitHub release, not on the site. The site's Checksums and signatures link opens the release page, which has a checksum file but no signatures. KeePassXC, Signal, Electrum and Sparrow put the SHA-256 or signature, with a how-to-verify link, next to each download. The install guide (still marked for v0.4.0) gives the command, it works unchanged for 0.4.1, and its next step is installing."
+    evidence:
+      - "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1"
+      - "https://docs.logos.co/basecamp/install-logos-basecamp"
+      - "evidence/2026-12-09/j0-linux/j0-lin-05-guide-download-and-verify-steps.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-06-terminal-sha256sum-ok.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures", checks: [understandable]}
+  install-app:
+    name: "Install it: executable, in a stable place"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "Only the install guide and the release notes say to make the file executable; the download page and its button don't."}
+      installs: {value: friction, actual: "It has to be made executable (chmod +x) by hand, and nothing moves it out of the Downloads folder."}
+      works: {value: friction, actual: "Started as it comes from the browser, the AppImage doesn't run."}
+      understandable: {value: friction, actual: "The terminal only says Permission denied, which doesn't tell a person the file has to be made executable."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "Still there on 0.4.1 (2026-12-09): the AppImage won't run until it is made executable (chmod +x); started as it comes from the browser, the terminal only says Permission denied. The install guide (still marked for v0.4.0) and the 0.4.1 release notes say so; the download page and its button don't, so a user learns it only from the guide linked at the bottom of /basecamp or from GitHub. Once it is executable, the guide's next line starts it. Nothing moves the file out of the Downloads folder, so that is where Basecamp lives (first seen on Arch, 2026-12-03)."
+    evidence:
+      - "https://docs.logos.co/basecamp/install-logos-basecamp"
+      - "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1"
+      - "evidence/2026-12-09/j0-linux/j0-lin-07-guide-linux-chmod-and-launch.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-08-terminal-permission-denied-then-logs.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Ship the Linux AppImage in a .tar.gz with a README, so it runs without chmod", checks: [findable, installs, works, understandable]}
+  first-launch:
+    name: "First launch, without a terminal that has to stay open"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "The only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal."}
+      installs: {value: friction, actual: "It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all."}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Basecamp lives only as long as its terminal, which fills with about 150 log lines in the first 25 seconds."}
+      documented: {value: friction, actual: "The guide gives only a terminal command to start it; starting it from a file manager isn't described."}
+      leads-on: {value: pass}
+    notes: "On 2026-12-09 the 0.4.1 AppImage, started with a fresh profile, opened on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes; Let's go led to the home screen with Discover Applications and Manage Packages. Still there on 0.4.1: the only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal (starting it from a file manager is not described, and wasn't tried here). Basecamp then lives only as long as that terminal: closing it quit Basecamp and all its module processes, and the terminal filled with about 150 log lines in the first 25 seconds. It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all; the guide covers both in its prerequisites and troubleshooting, but a user meets them only as an error (not run on such a system here). The first launch adds Basecamp to the app menu (next step)."
+    evidence:
+      - "evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png"
+      - "https://docs.logos.co/basecamp/install-logos-basecamp"
+      - "evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-10-041-home-after-lets-go.png"
+    asks: []
+  app-menu:
+    name: "Open it again from the app menu, with its icon"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "The menu shows Logos Basecamp with an empty icon: the entry names logos-basecamp, but nothing installs that icon."}
+      installs: {value: pass}
+      works: {value: friction, actual: "Move the AppImage and the menu entry still points at the old place until Basecamp is started from the new one."}
+      understandable: {value: friction, actual: "When the entry breaks, GNOME-style menus drop it without a message (gtk-launch: no such application)."}
+      documented: {value: friction, actual: "The install guide doesn't mention the app menu."}
+      leads-on: {value: pass}
+    notes: "Still there on 0.4.1 (2026-12-09, fresh profile): the first launch writes the menu entry, Logos Basecamp, into .local/share/applications in the home folder and registers basecamp:// links, with nothing for the user to do. Started from that entry (gtk-launch, as GNOME-style menus do), Basecamp opened on its home screen. The entry points at wherever the file is (the Downloads folder). Moved to another folder, the entry still points at the old place until Basecamp is started from the new one: GNOME-style menus then drop the entry without a message (gtk-launch: no such application). The entry names an icon, logos-basecamp, but nothing installs one: the AppImage carries a 256 px logos-basecamp.png inside and doesn't copy it out, so the menu shows Logos Basecamp with an empty icon next to apps that have one. The code that writes the entry is the same as in 0.4.0. The install guide doesn't mention the app menu. Minor: on distros that ship the 37signals Basecamp web app (Omarchy), the menu shows two Basecamp entries."
+    evidence:
+      - "https://github.com/logos-co/logos-basecamp/blob/0.4.1/app/links/SchemeRegistrar.cpp"
+      - "https://docs.logos.co/basecamp/install-logos-basecamp"
+      - "evidence/2026-12-09/j0-linux/j0-lin-12-app-menu-entry-no-icon.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-13-terminal-menu-entry-after-move.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [findable, works, understandable]}
+  upgrade-notice:
+    name: "Learn there's a new version"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: block, actual: "Basecamp never says a new release is out; people find out from the site, GitHub or chat."}
+      installs: {value: block, actual: "Basecamp offers no way to get or install the new version from inside it."}
+      works: {value: block, actual: "A fresh 0.4.0, five days after 0.4.1 shipped, showed nothing on the home screen or in Settings; 0.4.1 has no update check either."}
+      understandable: {value: friction, actual: "The version shows in the sidebar and in Settings > Dashboard, with nothing saying whether it is the latest."}
+      documented: {value: friction, actual: "Neither the install guide nor the release notes say how to learn about new releases."}
+      leads-on: {value: block, actual: "Nothing in Basecamp leads to the new release, so the upgrade has to start outside it."}
+    notes: "Basecamp never says a new release is out. Rechecked 2026-12-09: a fresh 0.4.0, with the catalog reachable and 0.4.1 out for five days, showed nothing on the home screen or in Settings, and offers no way to get or install the new version from inside Basecamp; 0.4.1 has no update check either. People find out from the site, GitHub or chat. The version shows at the bottom of the sidebar (0.4.0 · Portable) and in Settings > Dashboard (Version 0.4.0, Portable build), with nothing saying whether it is the latest. Neither the install guide nor the release notes say how to learn about new releases."
+    evidence:
+      - "evidence/2026-12-09/j0-linux/j0-lin-14-040-home-no-update-notice.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-15-040-settings-version-no-update-check.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
+  upgrade:
+    name: "Replace the old version"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "Nothing in Basecamp says a new release is out, so people hear of it from the site or GitHub."}
+      installs: {value: friction, actual: "Download the new AppImage, make it executable again and start it; the old 299 MB file stays next to it."}
+      works: {value: pass}
+      understandable: {value: friction, actual: "After the upgrade only 0.4.1 · Portable at the bottom of the sidebar shows that anything changed."}
+      documented: {value: friction, actual: "Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."}
+      leads-on: {value: pass}
+    notes: "0.4.0 → 0.4.1, rechecked 2026-12-09 with an app installed. Nothing in Basecamp says a new release is out: 0.4.1 has no update notice, so people hear of it from the site or GitHub. To upgrade, download the new AppImage, make it executable again and start it. Every release has the same file name, so a second download into the same folder gets a browser's (1) suffix (simulated with Firefox's naming, not walked in a browser): the old 299 MB 0.4.0 file stays next to it, and 0.4.1 rewrites the menu entry to point at the (1) file. 0.4.1 opened the profile made by 0.4.0 straight to the home screen, skipping the setup screen as the guide says, with the installed app (Token Lists) still in the sidebar. After the upgrade only 0.4.1 · Portable at the bottom of the sidebar shows the change; the release notes warn that some apps no longer open in 0.4.1. Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
+    evidence:
+      - "evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png"
+      - "https://docs.logos.co/basecamp/install-logos-basecamp"
+      - "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1"
+      - "evidence/2026-12-09/j0-linux/j0-lin-16-041-opens-040-profile-with-app.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-17-terminal-upgrade-leaves-old-file.png"
+    asks:
+      - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [installs]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [installs]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs]}
+  upgrade-data:
+    name: "Keep your profile, apps and settings"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The install guide doesn't say an upgrade keeps the profile and apps, only that 0.4.1 skips setup for an earlier profile."}
+      leads-on: {value: pass}
+    notes: "Rechecked 2026-12-09 with an app and its data: in 0.4.0, Token Lists 0.1.0 (with its token_list_module) was installed from the default catalog and one token (1INCH) switched on. After the upgrade, 0.4.1 opened the same profile on its own, without the setup screen; Token Lists was still installed and in the sidebar, opened, and still had 1INCH on. Nothing needed explaining for this app. Right after the upgrade, Applications and Package Manager offered the app's own update (next step). Limits: one small app; the 0.4.1 release notes warn that apps importing Qt modules outside the new allowed list no longer open, and no such app was tried here. The install guide doesn't say that an upgrade keeps the profile and apps, only that 0.4.1 skips the setup screen for an earlier profile."
+    evidence:
+      - "evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-18-040-token-lists-with-1inch-enabled.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-19-041-token-lists-data-kept.png"
+    asks: []
+  upgrade-apps:
+    name: "Update installed apps and modules"
+    branch: "Upgrading Basecamp"
+    scenario: "none"
+    checked: "2026-12-09"   # date only; time not recorded
+    basecamp: "0.4.1"
+    readiness: "not recorded"
+    variants: "not recorded"
+    extensions_hit: "not recorded"
+    task: "not recorded"
+    deviations: "not recorded"
+    checks:
+      findable: {value: friction, actual: "An update shows only as an UPGRADE badge in Applications and Package Manager; the Welcome page and sidebar show nothing."}
+      installs: {value: friction, actual: "In a 900 px window Install anyway sat below the edge of a dialog that didn't scroll; the fix (#624) is still open."}
+      works: {value: friction, actual: "Updating an open app stops it; for Blockchain that stops the node, and whether it comes back wasn't rechecked."}
+      understandable: {value: friction, actual: "The install dialog listed the bundled Storage module as replaced and warned that its signer changes."}
+      documented: {value: friction, actual: "Neither the install guide nor the Install and load a module guide says how to update an installed app."}
+      leads-on: {value: pass}
+    notes: "Rechecked 2026-12-09 after a 0.4.0 → 0.4.1 upgrade: Token Lists 0.1.0, installed from the default catalog in 0.4.0, showed an UPGRADE badge on its tile in Applications (Installed) and an UPGRADE button in Package Manager (0.1.0 → 0.2.0); the Welcome page and the sidebar show nothing, so the update is seen only by going to look. The upgrade took under a minute, moved token_list_module to 0.2.0 with it, and the app reopened from the sidebar with its data. Its confirmation fitted a 1280×800 window, says the app isn't signed with 'Not everything here is from a publisher you trust' (the release notes say catalog packages aren't signed yet), and lists what is running and will be 'temporarily unloaded' for the swap. Earlier (2026-12-08, Muster 0.3.5 → 0.9.x): the install confirmation was taller than a 900 px window and didn't scroll, so Install anyway was off-screen (#619; fixed by #624, tested 2026-12-09); the same dialog listed the bundled Storage module as replaced and warned that its signer changes (#618); and updating an open app stops it, which for Blockchain stops the node (#605; the 0.4.1 catalog upgrade dialog now names what it unloads, but whether a stopped node comes back wasn't rechecked). Neither the install guide nor the Install and load a module guide says how to update an installed app."
+    evidence:
+      - "evidence/2026-12-09/j0-linux/j0-lin-20-041-applications-upgrade-badge.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-21-041-upgrade-dialog-unloads-running.png"
+      - "evidence/2026-12-09/j0-linux/j0-lin-22-041-token-lists-020-after-upgrade.png"
+      - "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp"
+    asks:
+      - {url: "https://github.com/logos-co/logos-basecamp/pull/624", label: "Fix (open): let install/uninstall dialogs scroll in a short window", checks: [installs]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes", checks: [understandable]}
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)", checks: [works, understandable]}
+session: "none (no exploratory charter was run)"
