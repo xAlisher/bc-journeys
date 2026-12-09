@@ -2031,6 +2031,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-cli-expose/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-cli-run": [
   {
    "date": "2026-12-09",
@@ -2045,6 +2052,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-cli-run/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-cli-scrape": [
   {
    "date": "2026-12-09",
@@ -2056,6 +2070,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-cli-scrape/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
    "version": "0.4.1"
   }
  ],
@@ -2193,6 +2214,13 @@
   {
    "date": "2026-12-09",
    "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-node/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],

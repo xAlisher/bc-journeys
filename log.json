@@ -269,6 +269,10 @@
    },
    {
     "journey": "j19-node-health",
+    "step": "mx-node"
+   },
+   {
+    "journey": "j19-node-health",
     "step": "mx-install"
    }
   ],
@@ -4976,6 +4980,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j19-node-health-mx-cli-run-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Run a node from the command line (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-run",
+    "label": "Run a node from the command line"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j19-node-health-mx-cli-scrape-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -5235,6 +5262,29 @@
   "kind": "status",
   "title": "Have your node running (macOS): Not checked → Partly checked",
   "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-node-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Have your node running (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -13376,6 +13426,32 @@
   ],
   "media": [
    "evidence/2026-12-09/j19-node-health/j19-mac-07-running.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-node-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Have your node running (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-win-w-01-grafana-starting.png",
+   "evidence/2026-12-09/j19-node-health/j19-win-w-02-metrics-storage-reporting.png"
   ],
   "source": "yaml",
   "public_ok": true
