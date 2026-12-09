@@ -24,6 +24,46 @@
   "state": "open"
  },
  {
+  "id": "issue-logos-docs-695-filed",
+  "date": "2026-12-09",
+  "time": "06:56",
+  "kind": "issue",
+  "title": "logos-docs#695 filed",
+  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/695",
+    "label": "logos-docs#695"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-632-filed",
   "date": "2026-12-09",
   "time": "06:56",
@@ -44,38 +84,6 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/issues/632",
     "label": "logos-basecamp#632"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
-  "id": "issue-logos-docs-695-filed",
-  "date": "2026-12-09",
-  "time": "06:56",
-  "kind": "issue",
-  "title": "logos-docs#695 filed",
-  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "app-menu"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/695",
-    "label": "logos-docs#695"
    }
   ],
   "media": [],

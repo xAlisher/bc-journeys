@@ -278,6 +278,36 @@
   "state": "open",
   "title": "Linux: the app-menu entry has no icon (Icon=logos-basecamp is never installed), and moving the AppImage breaks it"
  },
+ "logos-co/logos-basecamp#633": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows installer: upgrading while Basecamp is in the tray aborts with \"still running\" and doesn't say where it is"
+ },
+ "logos-co/logos-basecamp#634": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows"
+ },
+ "logos-co/logos-basecamp#635": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder"
+ },
+ "logos-co/logos-basecamp#636": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch"
+ },
+ "logos-co/logos-basecamp#637": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Labels: installed builds say \"Portable\"; on macOS the app shows as \"LogosBasecamp\""
+ },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
   "labels": [],
@@ -331,6 +361,12 @@
   "labels": [],
   "state": "open",
   "title": "No catalog package can be downloaded over Logos Storage: every `logos:` URL answers \"Key doesn't exist\" on logos.dev and logos.test"
+ },
+ "logos-co/logos-package-downloader#61": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed"
  },
  "logos-co/logos-rln-module#7": {
   "kind": "issue",

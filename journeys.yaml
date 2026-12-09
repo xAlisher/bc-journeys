@@ -121,6 +121,7 @@ journeys:
             evidence: [evidence/2026-12-09/j0-windows/j0-win-03-edge-not-commonly-downloaded.png, evidence/2026-12-09/j0-windows/j0-win-05-edge-publisher-unknown.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
       - id: verify-file
         stage: install
         name: Verify the download
@@ -147,6 +148,7 @@ journeys:
             evidence: [evidence/2026-12-09/j0-macos/j0-macos-verify-file-shasum-output-text.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -155,6 +157,7 @@ journeys:
             evidence: [evidence/2026-12-09/j0-windows/j0-win-09-guide-verify-step.png, evidence/2026-12-09/j0-windows/j0-win-13-powershell-hash-match.png]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
       - id: install-app
         stage: install
         name: "Install it: executable, in a stable place"
@@ -220,6 +223,9 @@ journeys:
             evidence: [evidence/2026-12-09/j0-windows/j0-win-19-taskmgr-details-stuck.png, evidence/2026-12-09/j0-windows/j0-win-20-first-launch-welcome.png, evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/121", label: "Windows support"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/634", label: "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/637", label: "Labels: installed builds say Portable; on macOS the app shows as LogosBasecamp"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
       - id: app-menu
         stage: install
@@ -246,6 +252,7 @@ journeys:
             notes: "A Mac has no menu entry to write: Basecamp is wherever the person leaves the .app. Spotlight indexed every copy, wherever it was; Launchpad (the Apps view in macOS 26) lists apps in Applications, not checked on screen here. The guide makes moving it optional ('To keep Basecamp in /Applications'). The app carries its icon (the orange λ tile, logos.icns, up to 1024 px). While it runs, the Dock names it LogosBasecamp, the file name without a space, and Spotlight shows the same name; only the menu bar says Logos Basecamp. Not checked on screen (no screenshots of the Dock or Launchpad were possible): how the icon looks there, and keeping it in the Dock. Checked on macOS 26.5.1, 2026-12-09."
             evidence: [evidence/2026-12-09/j0-macos/j0-macos-app-menu-icon.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/637", label: "Labels: installed builds say Portable; on macOS the app shows as LogosBasecamp"}
               - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
           windows:
             version: "0.4.1"
@@ -321,6 +328,8 @@ journeys:
             notes: "0.4.0 → 0.4.1 on Windows, 2026-12-09: download the new installer from logos.co (the same Edge warnings) and run it over the old one; no uninstall needed. It looks like a fresh install: nothing says 0.4.0 is there or will be replaced, and it offers the same folder. With 0.4.0 closed by its window's X, which leaves it running in the tray, Install stops at 'Logos Basecamp is still running. Close it and run this again.', then 'Installation Aborted: Logos Basecamp is running; nothing was changed.' Nothing points at the tray icon's Quit. After Quit the installer has to be started again; it then replaced 0.4.0 in place (one installed app, Logos Basecamp 0.4.1) and opened 0.4.1 on the old profile. It leaves files 0.4.1 no longer ships: 1,742 files in the folder afterwards, where a fresh 0.4.1 install unpacks 461 (0.4.0: 1,644). Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
             evidence: [evidence/2026-12-09/j0-windows/j0-win-34-upgrade-still-running-error.png, evidence/2026-12-09/j0-windows/j0-win-35-upgrade-aborted.png, evidence/2026-12-09/j0-windows/j0-win-39-upgrade-leftover-files-and-apps-entry.png]
             asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/633", label: "Windows installer: upgrading while Basecamp is in the tray aborts with still running and doesn't say where it is"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/635", label: "Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder"}
               - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
               - {url: "https://github.com/logos-co/logos-basecamp/pull/523", label: "PR (open): Check for updates button and a New version available notice"}
@@ -396,6 +405,7 @@ journeys:
             notes: "Not possible on Windows on 2026-12-09: in 0.4.0 and 0.4.1, fresh or upgraded, Discover Applications says 'Couldn't reach the repositories. Couldn't read logos-co/logos-modules-release. Check your connection, then try again.', and Try again fails the same way. Settings, Package Repositories shows why: fetching logos-repo.json from raw.githubusercontent.com fails with 'SSL peer certificate or SSH remote key was not OK (curl error 60)', while Edge on the same machine opens that URL. So Basecamp's downloader can't check GitHub's certificate on Windows, the catalog stays empty, and no app can be installed or updated. The message blames the connection."
             evidence: [evidence/2026-12-09/j0-windows/j0-win-37-041-catalog-unreachable.png, evidence/2026-12-09/j0-windows/j0-win-38-041-repo-curl-error-60.png, evidence/2026-12-09/j0-windows/j0-win-41-edge-reaches-same-url.png]
             asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/121", label: "Windows support"}
           macos:
             version: "0.4.1"
