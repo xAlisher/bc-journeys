@@ -2516,6 +2516,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-add-repo/macos": [
@@ -2543,6 +2548,11 @@
   {
    "date": "2026-12-09",
    "status": "partial",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -2605,6 +2615,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-confirm/macos": [
@@ -2632,6 +2647,11 @@
   {
    "date": "2026-12-09",
    "status": "partial",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -2689,6 +2709,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-install/macos": [
@@ -2816,6 +2841,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-prefilled/macos": [
@@ -2843,6 +2873,11 @@
   {
    "date": "2026-12-09",
    "status": "partial",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -2877,6 +2912,11 @@
    "date": "2026-12-09",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-start-app/macos": [
@@ -2910,6 +2950,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-trust/macos": [

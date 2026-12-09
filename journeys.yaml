@@ -1755,15 +1755,17 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: block, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: friction}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: block, installs: friction, works: block, understandable: block, documented: friction, leads-on: friction}
             reasons:
               findable: "There is no landing page: Load app is a bare basecamp:// link, so without Basecamp the click goes nowhere."
+              installs: "The page's Install Basecamp button opens GitHub's release page, with the files listed under the release notes, not a download."
               works: "Firefox does nothing at all; Chromium asks to open xdg-open, and after Open nothing happens."
               understandable: "Nothing says that Basecamp is needed or that the click didn't work."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
               leads-on: "An Install Basecamp card closes the same grid, but nothing points to it after a click that did nothing."
-            notes: "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09). Every Load app → link is a bare basecamp://app/<package> link, with no web page in front of it that could explain it. In Firefox 159 a click on Chat's Load app does nothing: no dialog, no message, and the page stays as it was. Chromium 153 asks 'Open xdg-open? https://logos.co wants to open this application.'; after Open xdg-open nothing happens. The page's Install Basecamp buttons (top right, and a card at the end of the apps grid) are the only way on, and nothing points to them."
-            evidence: [evidence/2026-12-09/link/j7-lin-02-firefox-no-basecamp-nothing-happens.png, evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png]
+            notes: "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09). Every Load app \u2192 link is a bare basecamp://app/<package> link, with no web page in front of it that could explain it. In Firefox 159 a click on Chat's Load app does nothing: no dialog, no message, and the page stays as it was. Chromium 153 asks 'Open xdg-open? https://logos.co wants to open this application.'; after Open xdg-open nothing happens. The page's Install Basecamp buttons (top right, and a card at the end of the apps grid) are the only way on, and nothing points to them. Lane L (20:35): Install Basecamp on logos.co/basecamp goes to github.com/logos-co/logos-basecamp/releases/latest; a sweep of all 104 docs.logos.co pages finds basecamp:// links nowhere."
+            evidence: [evidence/2026-12-09/link/j7-lin-02-firefox-no-basecamp-nothing-happens.png, evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png, evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [findable, works, understandable, leads-on]}
           windows:
@@ -1800,6 +1802,20 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "The install itself is its own journey, Install Basecamp."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: friction}
+            reasons:
+              findable: "Install Basecamp opens GitHub's 0.4.1 release page: the Linux file is named in the notes and listed under Assets, among five files."
+              installs: "The AppImage has to be made executable (chmod +x) before it runs; the release page says so in one line."
+              understandable: "Nothing on the release page or in the download says that the link clicked earlier needs Basecamp opened once, then a second click."
+              leads-on: "After the install nothing leads back to the link: the person has to remember the page and click Load app again."
+            notes: "Release AppImage 0.4.1 (sha256 matches SHA256SUMS.txt) on a fresh HOME. The release page's Download section names the Linux file (x86_64 or aarch64 AppImage) and says to chmod +x it first. The docs install guide gives the same steps, file names and checksum check. Once made executable, the AppImage runs from Downloads or from any other folder."
+            evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux: the downloaded AppImage must be made executable by hand", checks: [installs]}
       - id: ol-keep
         branch: "No Basecamp yet"
         stage: orientation
@@ -1812,13 +1828,15 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: unchecked, installs: unchecked, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
             reasons:
+              findable: "Nothing tells the person that the link they clicked before installing has to be clicked again after the first launch."
               works: "On Linux the link only works after Basecamp's first launch, and a click from before is lost: the person must click again."
               understandable: "Nothing says to click the link again; a first launch that does carry it shows a 'shared library' error first."
-            notes: "On Linux the AppImage registers basecamp:// only when it first runs: it writes logos-basecamp.desktop into .local/share/applications, with the AppImage's path. Until then, even with Basecamp downloaded, a link goes nowhere, as with no Basecamp, and the first launch opens the Welcome screen with nothing about the link, so the person has to go back to the page and click again. When a first launch does carry the link (started with --uri=basecamp://app/chat_ui on a fresh profile), the request survives onboarding: 'Couldn't Load App' ('chat_ui' failed to load. Details: The shared library was not found.) shows over the Welcome screen first, and after Let's go the 'Install an app for this?' offer appears. On Windows the installer doesn't register it either (checked 2026-12-09); macOS not checked."
-            evidence: [evidence/2026-12-09/link/j7-lin-14-first-launch-with-link-error.png, evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png]
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+            notes: "On Linux the AppImage registers basecamp:// only when it first runs: it writes logos-basecamp.desktop into .local/share/applications, with the AppImage's path. Until then, even with Basecamp downloaded, a link goes nowhere, as with no Basecamp, and the first launch opens the Welcome screen with nothing about the link, so the person has to go back to the page and click again. When a first launch does carry the link (started with --uri=basecamp://app/chat_ui on a fresh profile), the request survives onboarding: 'Couldn't Load App' ('chat_ui' failed to load. Details: The shared library was not found.) shows over the Welcome screen first, and after Let's go the 'Install an app for this?' offer appears. On Windows the installer doesn't register it either (checked 2026-12-09); macOS not checked. Lane L re-check with the release AppImage (20:30): the first launch writes logos-basecamp.desktop (MimeType x-scheme-handler/basecamp, Exec with --uri=%u) and lists Basecamp in the app menu. Moved to another folder, the next launch rewrites the path, so links follow the file. A second click during onboarding shows 'Couldn't Load App' over Welcome; after OK and Let's go the request carries on to the install offer and Storage's install gate."
+            evidence: [evidence/2026-12-09/link/j7-lin-14-first-launch-with-link-error.png, evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png, evidence/2026-12-09/j7-open-link/j7-lin-l-04-first-launch-no-link.png, evidence/2026-12-09/j7-open-link/j7-lin-l-05-second-click-during-onboarding.png, evidence/2026-12-09/j7-open-link/j7-lin-l-06-request-survives-to-install-gate.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
           windows:
@@ -1851,10 +1869,11 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
             reasons:
               understandable: "The offer says 'chat_ui can handle this' by package name, not that a link asked, and a developer error waits behind it."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
             notes: "Basecamp 0.4.1 AppImage (2026-12-09). With Basecamp running, the link goes to the running Basecamp (a second launch prints 'Basecamp is already running ...; asked it to come forward. The URL was handed over.'), and its window comes to the front; this ran without a window manager, so whether GNOME raises it too is unchecked. With Basecamp closed, the link starts it and the request is handled about a second after the window opens. For an installed app there is no dialog: the app opens. For an app that isn't installed, Basecamp shows 'Install an app for this? chat_ui can handle this, but it is not installed yet. You will be asked to confirm the install, then can try the action again.' (Not now, Install). It names the package, not Chat, and doesn't say that a link from a web page asked. Behind it sits 'Couldn't Load App: 'chat_ui' failed to load. Details: The shared library was not found.', which shows again once the offer is gone."
             evidence: [evidence/2026-12-09/link/j7-lin-05-install-an-app-for-this.png, evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png]
             asks:
@@ -1890,6 +1909,21 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Doesn't apply to the 15 Load app links on logos.co/basecamp: they name apps from the official repository, which Basecamp has by default. A basecamp://app/ link can't name a repository today; on Linux (2026-12-09) a link to an app that no added repository has only shows 'Couldn't Load App ... The shared library was not found.'"
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: block, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              findable: "A link can't name a repository today, so there is nothing to see about who runs one before adding it."
+              works: "The closest link, basecamp://intent/basecamp.repositories.manage, opens Package Repositories and drops the repository it carried."
+              understandable: "The page doesn't say a link sent the person there, or which repository it meant."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "The person has to find the repository's URL somewhere else and paste it in by hand."
+            notes: "Checked on a 0.4.1 profile (inspector build) with the link handed over the way a browser does (a second launch with --uri=). basecamp://intent/basecamp.repositories.manage?p=<{add: <url>}> brought up Settings > Package Repositories with the Add field empty: the parameter is ignored. Added repositories show a name, URL and description; signing is under Trusted Publishers."
+            evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [findable, works, understandable, leads-on]}
       - id: ol-add-repo
         branch: "No repository yet"
         stage: explore
@@ -1900,6 +1934,20 @@ journeys:
         notes: "The same moment as 'Add a repository and install from one link' in Find apps beyond the default catalog, reached from a link to an app. Not checked on 2026-12-09: the 15 links on logos.co/basecamp all name apps from the official repository."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs, understandable]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              works: "No link can add a repository: the repositories link opens Settings with the Add field empty, whatever it carries."
+              understandable: "Nothing on the page says a link asked to add a repository, or which one."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "After adding a repository by hand, nothing goes on to the app the link was for."
+            notes: "basecamp://intent/basecamp.repositories.manage opens Settings > Package Repositories at once (findable). An add parameter in the link is ignored on 0.4.1."
+            evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, understandable, leads-on]}
       - id: ol-find
         stage: explore
         name: Basecamp finds the app that answers the link
@@ -1910,8 +1958,10 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
             notes: "All 15 Load app links on logos.co/basecamp name packages in the default catalog (the official repository's index, 2026-12-09): accounts_ui, blockchain_ui, chat_ui, delivery_demo, eth_rpc_ui, eth_wallet_ui, evm_keystore_ui, evm_signer_ui, lez_explorer_ui, lez_wallet_ui, monerod_ui, monero_wallet_ui, storage_ui, token_list_ui and verified_proxy_ui, and every one has a build for Linux (x86_64 and ARM) and for macOS. On Linux Basecamp found chat_ui and lez_wallet_ui from their links and offered to install them, after its catalog had loaded. A link to an app that no added repository has gets only 'Couldn't Load App ... The shared library was not found.'"
             evidence: [https://xalisher.github.io/bc-journeys/platforms.html, evidence/2026-12-09/link/j7-lin-05-install-an-app-for-this.png, evidence/2026-12-09/link/j7-lin-16-unknown-app-link.png]
             asks: []
@@ -1948,11 +1998,12 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: friction}
             reasons:
               works: "After the install the app doesn't open: Basecamp stays on Applications, with the link's 'Couldn't Load App' error on top."
               understandable: "The gate says the official app isn't signed or from a publisher you trust, so the person picks Install anyway."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
               leads-on: "To reach the app the person presses Open or clicks the link again; the offer only said 'then can try the action again'."
             notes: "Install on the offer opens Applications on the app's details and Basecamp's usual install gate: 'Install App? Install 'chat_ui' v0.4.0, which isn't signed. Installing it also applies the dependency changes listed below', five modules to install, an optional libp2p module already ticked, and 'Not everything here is from a publisher you trust. Install only if you trust its source.' (Cancel, Install anyway). Install anyway installed Chat and its modules in about 40 seconds (LEZ Wallet and lez_core in about 25). The app didn't open afterwards: Basecamp stays on Applications with an Open button, and the 'Couldn't Load App ... The shared library was not found.' error from the link is back on top until OK. The 0.4.0 and 0.4.1 release notes say catalog packages aren't signed yet."
             evidence: [evidence/2026-12-09/link/j7-lin-06-install-gate-chat.png, evidence/2026-12-09/link/j7-lin-07-couldnt-load-app-after-install.png, evidence/2026-12-09/link/j7-lin-08-installed-app-not-opened.png]
@@ -1993,8 +2044,10 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
             notes: "With the app installed, the link opens it directly, with no dialog. With Basecamp running, Chat opened in its own tab from the Applications page. With Basecamp closed, the link started Basecamp and Chat was open within about three seconds of the click, online shortly after; the LEZ Wallet link opened the wallet's unlock screen. A second launch hands the link to the running Basecamp, and no second window opens."
             evidence: [evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png, evidence/2026-12-09/link/j7-lin-10-cold-start-link-opens-chat.png, evidence/2026-12-09/link/j7-lin-13-cold-start-lez-wallet-unlock.png]
             asks: []
@@ -2025,8 +2078,10 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
             notes: "Checked with LEZ Wallet, which needs a wallet before it can be used. The LEZ Wallet link, clicked again after the install, lands on the wallet's own start screen, 'Set up your wallet', and its four steps (Setup, Network, Password, Keys) end with Open Wallet once the person confirms the recovery phrase is saved. Chat has no setup step: its link lands in the chat list, with 'Add your name' and the connection status."
             evidence: [evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
             asks: []
@@ -2057,8 +2112,10 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-09T14:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
             notes: "For an app link the request is the app itself: after setup the person is in LEZ Wallet's main screen (Accounts, Send), where the link pointed. A link that carries a request (a payment, say) wasn't checked: none of the links on logos.co/basecamp carries one."
             evidence: [evidence/2026-12-09/link/j7-lin-12-lez-wallet-after-setup.png]
             asks: []
@@ -2087,6 +2144,21 @@ journeys:
         notes: "Not checked on 2026-12-09: the 15 links on logos.co/basecamp only open apps (basecamp://app/<package>), and none carries a request to fill in."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [works]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: block, installs: pass, works: block, understandable: block, documented: friction, leads-on: block}
+            reasons:
+              findable: "No app in the official catalog accepts a request from a link: none marks an intent as reachable from the web."
+              works: "A donation link to the Ethereum Wallet (basecamp://intent/evm.transactions.send) is refused; the wallet never opens."
+              understandable: "Basecamp comes to the front and shows nothing: no message that the link was refused or why."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "Nothing offers a way on; the person is left where Basecamp was."
+            notes: "Checked on a 0.4.1 profile with the Ethereum Wallet installed, a Sepolia account unlocked and funded. The link carried a Sepolia send of 0.001 ETH with a purpose and one call (the wallet's documented request shape). Basecamp waited for the catalog, then the log says 'link-1 failed - not_declared', and nothing appeared on screen. The Ethereum Wallet provides evm.transactions.send but without \"web\": true, and no package in the official index (2026-12-09) sets it."
+            evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [findable, works]}
       - id: ol-confirm
         stage: value
         name: Check it and confirm
@@ -2096,6 +2168,19 @@ journeys:
         notes: "Not checked on 2026-12-09: the links on logos.co/basecamp carry no request to confirm."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "A first payment to a never-used LEZ account fails", checks: [works]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T20:35+01:00"
+            checks: {findable: block, installs: pass, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
+            reasons:
+              findable: "No link-started request reaches an app on 0.4.1, so there is no request to check and confirm."
+              works: "The donation link is refused before any app opens (see the step before)."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+            notes: "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1."
+            evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [findable, works]}
 
   # ---- Builder track: Build for Basecamp → Build your first app → Get your app to people -----------
   - id: j8-build-for-basecamp

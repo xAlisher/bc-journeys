@@ -31,6 +31,11 @@ person's say.
 | Open the app | [ol-start-app](ol-start-app.md) |
 | Set the app up | [ol-setup](ol-setup.md) |
 | Come back to the request after setup | [ol-back](ol-back.md) |
+| Download and install Basecamp | [ol-install](ol-install.md) |
+| See who runs the repository | [ol-trust](ol-trust.md) |
+| Add the repository, with one confirmation | [ol-add-repo](ol-add-repo.md) |
+| The app opens with the request filled in | [ol-prefilled](ol-prefilled.md) |
+| Check it and confirm | [ol-confirm](ol-confirm.md) |
 
 The other steps (ol-click to ol-install-app) have no scenario yet; their board entries come from
 free runs on Linux and Windows.
@@ -52,4 +57,5 @@ Last runs: Windows 2026-12-09 ([run record](../../runs/2026-12-09/j7-windows.yam
 
 ## Change log
 
+- v1 2026-12-09: ol-install, ol-trust, ol-add-repo, ol-prefilled and ol-confirm drafted from the Linux run (lane L, wave 3).
 - v1 2026-12-09: first draft, from the Windows run of 2026-12-09 (lane E, wave 1). Not reviewed.

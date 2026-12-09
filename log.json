@@ -2626,6 +2626,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-add-repo-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add the repository, with one confirmation (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-add-repo",
+    "label": "Add the repository, with one confirmation"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-back-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come back to the request after setup (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-back-windows-1",
   "date": "2026-12-09",
   "time": null,
@@ -2642,6 +2688,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
     "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-confirm-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Check it and confirm (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-confirm",
+    "label": "Check it and confirm"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-find-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp finds the app that answers the link (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-install-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Download and install Basecamp (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install",
+    "label": "Download and install Basecamp"
    }
   ],
   "media": [],
@@ -2718,6 +2833,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-prefilled-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "The app opens with the request filled in (a donation, say) (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable, leads-on. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-prefilled",
+    "label": "The app opens with the request filled in (a donation, say)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-setup-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set the app up (an account or a wallet) (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-setup-windows-1",
   "date": "2026-12-09",
   "time": null,
@@ -2741,6 +2902,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-start-app-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the app (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-start-app-windows-1",
   "date": "2026-12-09",
   "time": null,
@@ -2757,6 +2941,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
     "label": "Open the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-trust-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See who runs the repository and what is signed (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-trust"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-trust",
+    "label": "See who runs the repository and what is signed"
    }
   ],
   "media": [],
@@ -5230,7 +5437,7 @@
   "time": null,
   "kind": "status",
   "title": "Install the app (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented, leads-on.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -5299,7 +5506,7 @@
   "time": null,
   "kind": "status",
   "title": "First launch picks up the link's request (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -5322,7 +5529,7 @@
   "time": null,
   "kind": "status",
   "title": "Land on a page that says what the link does and how to get Basecamp (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on leads-on.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on installs, documented, leads-on.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -5368,7 +5575,7 @@
   "time": null,
   "kind": "status",
   "title": "Basecamp opens and says what the link asks for (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -8435,7 +8642,8 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-lin-02-firefox-no-basecamp-nothing-happens.png",
-   "evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png"
+   "evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png",
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8491,6 +8699,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-install-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download and install Basecamp (Linux)",
+  "body": "Release AppImage 0.4.1 (sha256 matches SHA256SUMS.txt) on a fresh HOME.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install",
+    "label": "Download and install Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-keep-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -8511,7 +8744,10 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-lin-14-first-launch-with-link-error.png",
-   "evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png"
+   "evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png",
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-04-first-launch-no-link.png",
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-05-second-click-during-onboarding.png",
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-06-request-survives-to-install-gate.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8649,6 +8885,56 @@
   "media": [
    "evidence/2026-12-09/link/j7-mac-03-install-offer.png",
    "evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-trust-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See who runs the repository and what is signed (Linux)",
+  "body": "Checked on a 0.4.1 profile (inspector build) with the link handed over the way a browser does (a second launch with --uri=).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-trust"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-trust",
+    "label": "See who runs the repository and what is signed"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-add-repo-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add the repository, with one confirmation (Linux)",
+  "body": "basecamp://intent/basecamp.repositories.manage opens Settings > Package Repositories at once (findable).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-add-repo",
+    "label": "Add the repository, with one confirmation"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9035,6 +9321,56 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-mac-10-lez-wallet-accounts.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-prefilled-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The app opens with the request filled in (a donation, say) (Linux)",
+  "body": "Checked on a 0.4.1 profile with the Ethereum Wallet installed, a Sepolia account unlocked and funded.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-prefilled",
+    "label": "The app opens with the request filled in (a donation, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-confirm-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Check it and confirm (Linux)",
+  "body": "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1..",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-confirm",
+    "label": "Check it and confirm"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -12606,6 +12942,10 @@
    },
    {
     "journey": "j7-open-link",
+    "step": "ol-trust"
+   },
+   {
+    "journey": "j7-open-link",
     "step": "ol-add-repo"
    },
    {
@@ -13083,7 +13423,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 124, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 129, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -13275,11 +13615,23 @@
    },
    {
     "journey": "j7-open-link",
+    "step": "ol-install"
+   },
+   {
+    "journey": "j7-open-link",
     "step": "ol-keep"
    },
    {
     "journey": "j7-open-link",
     "step": "ol-open"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-trust"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-add-repo"
    },
    {
     "journey": "j7-open-link",
@@ -13300,6 +13652,14 @@
    {
     "journey": "j7-open-link",
     "step": "ol-back"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
    },
    {
     "journey": "j8-build-for-basecamp",
@@ -14060,6 +14420,10 @@
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install"
    }
   ],
   "links": [
@@ -15440,6 +15804,10 @@
    {
     "journey": "j7-open-link",
     "step": "ol-prefilled"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
    }
   ],
   "links": [

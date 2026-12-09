@@ -1,0 +1,270 @@
+# Run record: j7 Open a Basecamp link on Linux, 2026-12-09 (Basecamp 0.4.1). Wave 3, lane L (Linux leftovers).
+# Scenarios drafted from this run (status: draft, not reviewed), so the verdicts are provisional until review.
+run: "2026-12-09-j7-linux-l"
+journey: "j7-open-link"
+backfilled: false
+scenario: "j7@1 (draft)"
+started: "2026-12-09T20:15+01:00"
+tester: {kind: "agent", id: "wave 3 lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "release AppImage on a private Xvfb 1280x800; inspector build on a private headless Wayland compositor (sway) 1280x800"
+  isolation: "own HOME, XDG folders and user folder per run; the computer's own Basecamp untouched"
+  start_method: "links handed over as a browser does: a second launch with --uri=<link> (the Exec line Basecamp registers)"
+  browser: "Firefox 159 (headless) for the release page; links not clicked in a browser this run"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256: "5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6", commit: "eb28eda"}
+  deviation: "ol-trust, ol-add-repo, ol-prefilled and ol-confirm ran on the 0.4.1 inspector build (tag eb28eda) with a copy of the wave 1 Ethereum profile (Sepolia account funded), since they need installed wallets."
+  versions_release: |
+    # Read by tools/versions.py at 2026-12-09T20:29+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 20:26:08"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_202523.log", version: "0.4.1", started: "2026-12-09 20:25:23"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 20:26:08"}
+    modules: {}  # none installed
+    apps: {}  # none installed
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 20:26:08"  # time of the last timestamped log line before it
+  versions_inspector_profile: |
+    # Read by tools/versions.py at 2026-12-09T20:29+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 20:23:07"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_161339.log", version: "0.4.1", started: "2026-12-09 16:13:39"}
+        - {log: "logs/basecamp_20261209_184056.log", version: "0.4.1", started: "2026-12-09 18:40:56"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 20:23:07"}
+    modules:
+      beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
+      bitcoin_node_module: {version: "0.2.0", type: "core", name: "Bitcoin Sources", root_hash: "bbdff889d0f669d17ea07861cceee7f6742b3b787f8ac55c70c4193dee7056a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx"}
+      bitcoin_wallet_backend: {version: "0.2.0", type: "core", name: "Bitcoin Wallet Backend", root_hash: "aa5c001e33fef229b6a96dff090c68746e3b08fc2df55fe259ab279692b700c2", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_backend-v0.2.0/bitcoin_wallet_backend-0.2.0.lgx"}
+      bitcoin_wallet_core_module: {version: "0.2.0", type: "core", name: "Bitcoin Wallet Core", root_hash: "7be7be2054833ef3a8e793cf507ad006b10c255bceff5cc5471332a8bb434442", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_core_module-v0.2.0/bitcoin_wallet_core_module-0.2.0.lgx"}
+      bitcoind_module: {version: "0.2.1", type: "core", name: "Bitcoin Node (local)", root_hash: "7c35fa3dd05e22c4bf0cc3d6090e46742a9f1e38dd7ad6267d1419abd9e31cd0", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_module-v0.2.1/bitcoind_module-0.2.1.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      eth_rpc_module: {version: "0.2.0", type: "core", root_hash: "c862b7a48b73ccf51302a79a28726da3ce52db0dc46c9fb9ed837fa01d1d5a3b", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx"}
+      eth_wallet_backend: {version: "0.2.0", type: "core", name: "Ethereum Wallet Backend", root_hash: "f86aaffa4221bc357c6a6a0eeadf27bc25200b304b85b040b248a6411a55b888", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx"}
+      evm_assets_module: {version: "0.2.0", type: "core", name: "EVM Assets", root_hash: "d072e3a3f799e4f6552fd3b9ed62d7e3956bade8d78abd9224c42d0933ba852f", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.0/evm_assets_module-0.2.0.lgx"}
+      fee_module: {version: "0.2.0", type: "core", name: "EVM Fee Estimator", root_hash: "c3e1be7c27878c7ad1b2c0ccbbf1e97c40131bb27ff4d6760448355030f23208", source: "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx"}
+      keycard_module: {version: "0.2.0", type: "core", root_hash: "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+      keycard_shell_module: {version: "0.2.0", type: "core", root_hash: "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+      keystore_module: {version: "0.2.1", type: "core", root_hash: "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", source: "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      signer_manager_module: {version: "0.2.1", type: "core", root_hash: "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", source: "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+      swap: {version: "0.5.0", type: "core", name: "ETH ↔ LEZ Atomic Swap", root_hash: "ce31e6f5ce850b38199a83c6cf6ac18e9e14e54de0768f3c2fc5bee40ffc171d", source: "https://github.com/logos-co/atomic-swaps-poc/releases/download/swap-v0.5.0/swap-0.5.0.lgx"}
+      token_list_module: {version: "0.2.0", type: "core", root_hash: "391028398d7b35a040d2c7716223cc86aceb882d1949ac6fbd256fef1fb7e140", source: "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx"}
+      tor_module: {version: "0.2.0", type: "core", name: "Tor", root_hash: "e0d7f444004a8ed63bff89f7139fd22be67c5f755313278e1cb8fbb90ef0ddac", source: "https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.0/tor_module-0.2.0.lgx"}
+      tx_sender_module: {version: "0.2.0", type: "core", name: "EVM Transaction Sender", root_hash: "c6b89f226685a73bd09da33ae556e60eb01875356ec255205c10ed70d32e20ff", source: "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx"}
+      uniswap_backend: {version: "0.2.0", type: "core", name: "Uniswap Backend", root_hash: "23461c0c0e1691148ff4a87c8d4964c5817d6c30703cad7f25bfb06d049ae9f8", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_backend-v0.2.0/uniswap_backend-0.2.0.lgx"}
+      uniswap_module: {version: "0.2.0", type: "core", root_hash: "cb85b61e0ae47db40caf3a44c0abee66a41a7fcce2d76d8fdc7a2a7f6b57d8e3", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_module-v0.2.0/uniswap_module-0.2.0.lgx"}
+      verified_proxy_module: {version: "0.2.1", type: "core", name: "Verified Proxy Module", root_hash: "f0e2ccf6065d7dcdbd6cc7f407b86084f164ad8e76eee2e0a97ca798589462bf", source: "https://github.com/logos-co/logos-modules-release/releases/download/verified_proxy_module-v0.2.1/verified_proxy_module-0.2.1.lgx"}
+    apps:
+      bitcoin_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Bitcoin Wallet", root_hash: "33c7e78d8a63ee8f856cc992fd5ce1ff2b7dbacf8515cfbcbdd60266e5246d7a", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_ui-v0.2.0/bitcoin_wallet_ui-0.2.0.lgx"}
+      eth_rpc_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum RPC", root_hash: "eb2292ec0a807a18adbe3699fabfd89918c8195470ec5780f8ce8a4a6ec11987", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.0/eth_rpc_ui-0.2.0.lgx"}
+      eth_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum Wallet", root_hash: "f6001ab2eb7357bcafa1d0931191aa2464f13af27f160aeb81bb3320cd4fa8f9", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx"}
+      evm_keystore_ui: {version: "0.2.0", type: "ui_qml", name: "Keystore", root_hash: "7880e12a2c172fdb482e799ddef96fee684541f26d3df22f1355d921dfd4a00d", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.0/evm_keystore_ui-0.2.0.lgx"}
+      evm_signer_ui: {version: "0.2.1", type: "ui_qml", name: "Signer", root_hash: "f6c56c08fea831edbd9b962ed27b72436981d00dae9fd0c5664afaa37e194a00", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx"}
+      swap_ui: {version: "0.5.0", type: "ui_qml", name: "ETH ↔ LEZ Atomic Swap", root_hash: "6d24d38213072ee8a05ab1eefa914d7d15a9185c4db97e3493444d28dd411638", source: "https://github.com/logos-co/atomic-swaps-poc/releases/download/swap_ui-v0.5.0/swap_ui-0.5.0.lgx"}
+      token_list_ui: {version: "0.2.0", type: "ui_qml", name: "Token Lists", root_hash: "e0dc2fe5012a8b3d4b475be5b456b76fa1ee6b15dfed5ff22c974e926293129c", source: "https://github.com/logos-co/logos-modules-release/releases/download/token_list_ui-v0.2.0/token_list_ui-0.2.0.lgx"}
+      uniswap_ui: {version: "0.2.0", type: "ui_qml", name: "Uniswap", root_hash: "cadeb3622121100beb8256280c58da67d0957a2c51557b6278bc353402d0c4e4", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/eth-lez-atomic-swaps/master/logos-repo.json"
+      packages: 2
+      logged_after: "2026-12-09 20:23:08"  # time of the last timestamped log line before it
+  catalog: {index: "logos-co/logos-modules-release, release index, index.json", fetched: "2026-12-09T20:18+01:00", note: "no package sets \"web\": true on any provides entry"}
+  website: {url: "https://logos.co/basecamp", fetched: "2026-12-09T20:24+01:00"}
+steps:
+  ol-landing:
+    scenario: "j7.ol-landing@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      installs: {value: friction, actual: "The page's Install Basecamp button opens GitHub's release page, with the files listed under the release notes, not a download."}
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png]
+  ol-install:
+    scenario: "j7.ol-install@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: friction, actual: "Install Basecamp opens GitHub's 0.4.1 release page: the Linux file is named in the notes and listed under Assets, among five files."}
+      installs: {value: friction, actual: "The AppImage has to be made executable (chmod +x) before it runs; the release page says so in one line."}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Nothing on the release page or in the download says that the link clicked earlier needs Basecamp opened once, then a second click."}
+      documented: {value: pass}
+      leads-on: {value: friction, actual: "After the install nothing leads back to the link: the person has to remember the page and click Load app again."}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/613", checks: [installs]}]
+  ol-keep:
+    scenario: "j7.ol-keep@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      findable: {value: friction, actual: "Nothing tells the person that the link they clicked before installing has to be clicked again after the first launch."}
+      installs: {value: pass}
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-04-first-launch-no-link.png, evidence/2026-12-09/j7-open-link/j7-lin-l-05-second-click-during-onboarding.png, evidence/2026-12-09/j7-open-link/j7-lin-l-06-request-survives-to-install-gate.png]
+  ol-open:
+    scenario: "j7.ol-open@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+  ol-find:
+    scenario: "j7.ol-find@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+  ol-install-app:
+    scenario: "j7.ol-install-app@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+  ol-start-app:
+    scenario: "j7.ol-start-app@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+  ol-setup:
+    scenario: "j7.ol-setup@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+  ol-back:
+    scenario: "j7.ol-back@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    note: "Finished the checks left unchecked by the earlier run; the others are as recorded before."
+    checks:
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+  ol-trust:
+    scenario: "j7.ol-trust@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: failed}
+    checks:
+      findable: {value: block, actual: "A link can't name a repository today, so there is nothing to see about who runs one before adding it."}
+      installs: {value: pass}
+      works: {value: block, actual: "The closest link, basecamp://intent/basecamp.repositories.manage, opens Package Repositories and drops the repository it carried."}
+      understandable: {value: friction, actual: "The page doesn't say a link sent the person there, or which repository it meant."}
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+      leads-on: {value: friction, actual: "The person has to find the repository's URL somewhere else and paste it in by hand."}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: [findable, works, understandable, leads-on]}]
+  ol-add-repo:
+    scenario: "j7.ol-add-repo@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed-with-workaround}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: block, actual: "No link can add a repository: the repositories link opens Settings with the Add field empty, whatever it carries."}
+      understandable: {value: friction, actual: "Nothing on the page says a link asked to add a repository, or which one."}
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+      leads-on: {value: friction, actual: "After adding a repository by hand, nothing goes on to the app the link was for."}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: [works, understandable, leads-on]}]
+  ol-prefilled:
+    scenario: "j7.ol-prefilled@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: failed}
+    checks:
+      findable: {value: block, actual: "No app in the official catalog accepts a request from a link: none marks an intent as reachable from the web."}
+      installs: {value: pass}
+      works: {value: block, actual: "A donation link to the Ethereum Wallet (basecamp://intent/evm.transactions.send) is refused; the wallet never opens."}
+      understandable: {value: block, actual: "Basecamp comes to the front and shows nothing: no message that the link was refused or why."}
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+      leads-on: {value: block, actual: "Nothing offers a way on; the person is left where Basecamp was."}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", checks: [findable, works]}]
+  ol-confirm:
+    scenario: "j7.ol-confirm@1"
+    checked: "2026-12-09T20:35+01:00"
+    readiness: {preconditions_met: false}
+    variants: []
+    task: {result: failed}
+    checks:
+      findable: {value: block, actual: "No link-started request reaches an app on 0.4.1, so there is no request to check and confirm."}
+      installs: {value: pass}
+      works: {value: block, actual: "The donation link is refused before any app opens (see the step before)."}
+      understandable: {value: unchecked}
+      documented: {value: friction, actual: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", checks: [findable, works]}]
+session: "none"
