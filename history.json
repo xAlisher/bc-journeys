@@ -1380,6 +1380,11 @@
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j6-find-community-apps/find-directory": [
@@ -1387,6 +1392,11 @@
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j6-find-community-apps/remove-repo": [
@@ -1394,6 +1404,11 @@
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j6-find-community-apps/repo-updates": [
@@ -1408,6 +1423,11 @@
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-add-repo": [

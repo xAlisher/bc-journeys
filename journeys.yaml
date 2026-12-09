@@ -1164,6 +1164,7 @@ journeys:
     name: "Find apps beyond the default catalog"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     value: "Apps that communities pick and vouch for, installed and kept up to date as easily as official ones."
     why: >-
       Community-curated directories are how the ecosystem reaches people beyond what Logos ships.
@@ -1173,39 +1174,63 @@ journeys:
         stage: explore
         name: Come across a community directory or starter pack
         components: [basecamp]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:14+01:00"
+        checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        reasons:
+          findable: "Basecamp points to no community directory; a person has to hear of one elsewhere."
+          documented: "docs.logos.co only mentions Settings › Package Repositories in a module guide; no page on adding a repository."
+        notes: "A community directory found by web search has 'Copy repo URL' and 'How to install' on its front page. Other community catalogs exist, but nothing in Basecamp leads to any of them. Scenario j6.find-directory@1 (draft)."
       - id: trust-repo
         stage: explore
         name: See who runs it and what is signed, before adding it
         components: [basecamp]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:15+01:00"
+        checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          findable: "Adding a repository shows no owner or signer and asks for no confirmation; the card has only its name, URL and own description."
+          understandable: "Who signed an app shows only later, in each install dialog (signer name and key)."
+        notes: "The repository card shows the name, URL and the repository's own description. The signer's name and key appear first in an app's install dialog. Scenario j6.trust-repo@1 (draft)."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
       - id: add-install
         stage: explore
         name: Add a repository and install from one link
         components: [basecamp, catalog-infra]
-        notes: "Reached from a link to an app, this is the 'No repository yet' side path of Open a link to Basecamp."
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Reached from a link to an app, this is the 'No repository yet' side path of Open a link to Basecamp. 12-09 (Linux, 0.4.1): the URL pasted in Settings › Package Repositories added 23 apps after Reload. KYM (Finance) installed in about 1 min and opened; the dialog said two of its dependencies come from Logos Official. Afterwards its details showed both Open and Install. Scenario j6.add-install@1 (draft)."
+        version: "0.4.1"
+        checked: "2026-12-09T16:16+01:00"
+        checks: {findable: friction, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        reasons:
+          findable: "There is no one link: copy the URL, open Settings › Package Repositories, paste, Add, then Reload in Applications."
+          installs: "The community app is unsigned by anyone Basecamp trusts, so it asks 'Install anyway'."
+          documented: "No docs page walks through adding a repository and installing from it."
+        evidence: [evidence/2026-12-09/j6-find-community-apps/j6-lin-c25-package-repositories.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-c31-kym-open.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [findable, installs, works, understandable]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [findable, installs]}
       - id: repo-updates
         stage: explore
         name: Keep getting updates from that repository
         components: [basecamp, catalog-infra]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on 12-09: no newer version of an app from the added repository was out during the run."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action", checks: [works]}
       - id: remove-repo
         stage: explore
         name: Remove the repository and its apps cleanly
         components: [basecamp]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:16+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          works: "The trash icon removes the repository at once, but its installed apps stay, and nothing offers to remove them."
+          understandable: "Installed then shows those apps as '?' tiles with an Install badge, though they are installed and still run."
+          leads-on: "There is no way from here to remove the repository's apps together."
+        notes: "No confirmation: one click removed it. KYM stayed installed and kept working. No issue found yet; draft filing kept with the run. Scenario j6.remove-repo@1 (draft)."
+        evidence: [evidence/2026-12-09/j6-find-community-apps/j6-lin-c32-repo-removed-no-confirmation.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-c33-installed-question-tiles.png]
 
   # ---- Open a link: the user side of every shared link (j5 hands off here) ----------------------
   - id: j7-open-link
@@ -1976,6 +2001,7 @@ journeys:
     persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui, amm_ui, token_ui]
     value: "Your own token on LEZ, traded or pooled on the Logos DEX, or sent privately, from the account your node's tokens went to."
     why: >-
@@ -2387,6 +2413,7 @@ journeys:
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     value: "You decide which app answers another app's request, once or for good, and can change your mind later."
     why: >-
       Apps ask each other for things: the Blockchain app's Bridge asks the LEZ Wallet for an account, a
@@ -2488,6 +2515,7 @@ journeys:
     name: "Watch your node's health"
     persona: operator
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
