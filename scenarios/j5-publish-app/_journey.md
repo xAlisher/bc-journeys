@@ -1,10 +1,10 @@
 ---
 id: j5
 journey: j5-publish-app
-version: 1
+version: 2
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [linux, macos]
+platforms: [linux, macos, windows]
 persona: builder
 level: user goal
 ---
@@ -40,11 +40,14 @@ journeys.yaml lists publish-repo before sign; proposed: swap them.
 3a. The index is hosted as a GitHub release asset: its icon path is relative, so icons would need the same folder.
    The 2026-12-09 run hosted index.json and icons/ on the repository's main branch instead. Release-asset hosting not run.
 
+1w. *On Windows:* the package is a core module built in WSL2 (j9 1b); `lgx` builds and signs there too. Publishing (3)
+  not run on Windows; a fresh Windows Basecamp can't load catalogs (logos-package-downloader#61). Run 2026-12-09 Windows.
+
 ## Coverage (branches x platforms)
 
-|  | Linux | macOS |
-|---|---|---|
-| Main path, 1-3 | must | must |
+|  | Linux | macOS | Windows |
+|---|---|---|---|
+| Main path, 1-3 | must | must | 1-2 must (core module, WSL2); 3 not run |
 
 Last run: 2026-12-09 Linux ([run](../../runs/2026-12-09/j5-publish-app-linux.yaml)), with a throwaway public
 repository, https://github.com/xAlisher/journeys-test-catalog.
@@ -59,3 +62,4 @@ Not run on 2026-12-09.
 ## Change log
 
 - v1 2026-12-09: first draft, from the 2026-12-09 Linux run (lane b, wave 1).
+- v2 2026-12-09: Windows added from the 2026-12-09 Windows run (lane i, wave 2): the core-module route via WSL2.

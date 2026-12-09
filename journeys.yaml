@@ -1302,6 +1302,15 @@ journeys:
               documented: "The Chat and Delivery guides say nix build .#lgx packages for Basecamp; a released Basecamp refuses that dev package."
             notes: "On the Mac, nix build .#lgx-portable (or lgs basecamp build-portable, 5 s) made a darwin-arm64 package that the released 0.4.1 installs; nix build .#lgx made darwin-arm64-dev, refused with Install Failed. With the portable copy already installed, the dev package was offered as 'Reinstall ... The current version will be removed first'; after the refusal the app was no longer installed. A package built on one system has only that system's variant; lgx add puts a second system's build into the same package (used for the repository test below). Scenario j5.package@1 (draft)."
             evidence: ["evidence/2026-12-09/j5-publish-app/j5-mac-01-dev-install.png", "evidence/2026-12-09/j5-publish-app/j5-mac-02-dev-refused.png", "evidence/2026-12-09/j5-publish-app/j5-mac-03-after-failed-reinstall.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:28+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "On Windows only the core module guide shows how to build a portable package (in WSL2)."
+              documented: "No guide shows a Windows package of an app with a UI; only core modules have Windows build steps."
+            notes: "The portable Windows package of a core module, built in WSL2 with nix build '.#packages.x86_64-windows.lgx-portable' (see j9 fa-core), installed in Windows Basecamp 0.4.1 and logosctl. An app with a UI wasn't packaged: no Windows guide. Scenario j5.package@1 (draft)."
+            evidence: ["evidence/2026-12-09/j5-windows/j5-win-01-portable-windows-lgx.png"]
       - id: publish-repo
         stage: publish
         name: Publish it in your own repository (logos-repo.json)
@@ -1363,6 +1372,15 @@ journeys:
               documented: "The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps."
             notes: "nix build github:logos-co/logos-package#lgx gave lgx 0.1.0 on the Mac at once (binary cache); lgx add, lgx sign with the repository's throwaway key, then lgx verify printed Signature is valid. On the Mac the install dialog named the signer and its key and offered Install or Trust & install, as on Linux. Scenario j5.sign@1 (draft)."
             evidence: ["https://github.com/logos-co/logos-package#command-reference", "evidence/2026-12-09/j5-publish-app/j5-mac-12-signed-dialog.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:37+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: unchecked, documented: friction, leads-on: unchecked}
+            reasons:
+              findable: "docs.logos.co has no signing procedure; lgx keygen and lgx sign are only in the logos-package README on GitHub."
+              documented: "The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps."
+            notes: "In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: 'Signature is valid' with a throwaway key. The signed package wasn't installed in Windows Basecamp (time). Scenario j5.sign@1 (draft)."
+            evidence: ["evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png"]
       - id: share-link
         stage: publish
         name: Share one link that installs it

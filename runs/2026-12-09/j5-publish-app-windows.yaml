@@ -1,0 +1,86 @@
+# Run record: j5-publish-app on Windows, 2026-12-09 (Basecamp 0.4.1), as a builder following docs.logos.co. Wave 2, lane I.
+# Scenarios are drafts; verdicts provisional until review.
+run: 2026-12-09-j5-publish-app-windows
+journey: j5-publish-app
+backfilled: false
+scenario: j5@1 (draft)
+started: 2026-12-09T19:28+01:00
+tester:
+  kind: agent
+  id: wave 2 lane i
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: windows
+  version: Windows 11 Pro (image 10.0.26300)
+  arch: x86_64
+  machine: a virtual machine on miner (QEMU/KVM, 4 vCPU, 8 GiB, nested virtualisation on, user-mode NAT), local user, en-GB; snapshot basecamp-041 (0.4.1 installed by the j0 Windows run)
+  display: 1280x800
+  start_method: Start menu path of the installed Basecamp; terminals in Windows Terminal
+  browser: Edge
+  tools: WSL 3.0.5, Ubuntu 24.04 LTS (WSL2), Nix 2.36.0 (multi-user, flakes, the Logos binary cache as the guide says), logosctl 0.4.0 for Windows (install-logosctl.ps1)
+build:
+  basecamp:
+    version: 0.4.1
+    file: logos-basecamp-0.4.1-x86_64-setup.exe
+    sha256: not recorded (installed in the snapshot; see j0-windows)
+    commit: eb28eda096c3759eb34ab0d22556370bc8986360
+  module:
+    name: hello_win
+    version: 1.0.0
+    template: github:logos-co/logos-module-builder/0.3.2 (default)
+    output: .#packages.x86_64-windows.lgx-portable
+    file: logos-hello_win-module-lib.lgx (2,269,652 bytes, variant windows-x86_64)
+  modules: 'not recorded (tools/versions.py not run: the VM was handed to another lane)'
+steps:
+  package:
+    scenario: j5.package@1
+    checked: 2026-12-09T19:28+01:00
+    basecamp: 0.4.1
+    checks:
+      findable:
+        value: friction
+        actual: On Windows only the core module guide shows how to build a portable package (in WSL2).
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: friction
+        actual: No guide shows a Windows package of an app with a UI; only core modules have Windows build steps.
+      leads-on:
+        value: pass
+    notes: 'The portable Windows package of a core module, built in WSL2 with nix build ''.#packages.x86_64-windows.lgx-portable'' (see j9 fa-core), installed in Windows Basecamp 0.4.1 and logosctl. An
+      app with a UI wasn''t packaged: no Windows guide. Scenario j5.package@1 (draft).'
+    evidence:
+    - evidence/2026-12-09/j5-windows/j5-win-01-portable-windows-lgx.png
+    asks: []
+  sign:
+    scenario: j5.sign@1
+    checked: 2026-12-09T19:37+01:00
+    basecamp: 0.4.1
+    checks:
+      findable:
+        value: friction
+        actual: docs.logos.co has no signing procedure; lgx keygen and lgx sign are only in the logos-package README on GitHub.
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: unchecked
+      documented:
+        value: friction
+        actual: The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps.
+      leads-on:
+        value: unchecked
+    notes: 'In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: ''Signature is valid'' with a throwaway key. The signed package
+      wasn''t installed in Windows Basecamp (time). Scenario j5.sign@1 (draft).'
+    evidence:
+    - evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png
+    asks: []
+not_run:
+  publish-repo: 'not run on Windows: the VM was needed by another lane; the installing side would also need the catalog, which a fresh Windows can''t load (logos-package-downloader#61).'
+session: none
