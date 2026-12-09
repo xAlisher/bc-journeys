@@ -4645,34 +4645,6 @@
   "state": "closed"
  },
  {
-  "id": "issue-logos-basecamp-121-filed",
-  "date": "2026-04-01",
-  "time": "14:47",
-  "kind": "issue",
-  "title": "logos-basecamp#121 filed",
-  "body": "Filed: \"Windows support\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/121",
-    "label": "logos-basecamp#121"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
   "id": "issue-logos-basecamp-28-filed",
   "date": "2026-01-07",
   "time": "15:07",
@@ -4683,10 +4655,6 @@
    {
     "journey": "j0-install-basecamp",
     "step": "download-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
    },
    {
     "journey": "j0-install-basecamp",

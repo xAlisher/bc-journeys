@@ -192,7 +192,6 @@ journeys:
             evidence: [evidence/2026-12-09/j0-windows/j0-win-09-guide-verify-step.png, evidence/2026-12-09/j0-windows/j0-win-13-powershell-hash-match.png, evidence/2026-12-09/j0-windows/j0-win-44-powershell-get-filehash-built-in.png, evidence/2026-12-09/j0-windows/j0-win-45-guide-next-step-run-setup.png]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures", checks: [understandable]}
-              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: []}
             reasons:
               findable: "The checksum is only on the GitHub release, under Assets below the release notes, not next to the download on logos.co."
               understandable: "Get-FileHash prints 64 capitals to compare by eye with a lower-case line; the guide doesn't say how to open PowerShell there."
@@ -239,7 +238,6 @@ journeys:
             notes: "On 2026-12-09 (Windows 11 Pro, a new local user) the 0.4.1 installer opened about 25 s after a double-click on it in Downloads. The SmartScreen screen the guide warns about, 'Windows protected your PC', didn't appear in two runs, both after Edge's Keep anyway (0.4.0 the same). Four screens with stock installer artwork: Welcome; Installation type, with Install (recommended) selected (current user only, no administrator prompt, a Start Menu entry and an uninstaller) or Portable (extract only), and Create a desktop shortcut ticked; Choose Install Location (Programs, Logos Basecamp in the user's AppData, 678.7 MB); then about 50 s of copying and a finish page with Run Logos Basecamp ticked. No licence screen, no administrator prompt. It matches the install guide."
             evidence: [evidence/2026-12-09/j0-windows/j0-win-15-installer-type.png, evidence/2026-12-09/j0-windows/j0-win-17-installer-finish.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate", checks: []}
       - id: first-launch
         stage: orientation
         name: First launch, without a terminal that has to stay open
@@ -279,7 +277,6 @@ journeys:
             notes: "On 2026-12-09 the installer's finish page started 0.4.1 on a fresh profile, but nothing showed for about 4 minutes, with no splash or progress: Task Manager listed LogosBasecamp as a background process with no window while its module hosts started. A second fresh install opened in about 1 minute, behind the browser (0.4.0 the same); later starts take about 10 s. A third run (uninstalled, then installed again over the kept profile) took about 35 s from the finish page and again opened behind the window in front. It opens on Welcome to Basecamp with Let's go and Advanced setup, and Let's go reaches the home screen. At that moment Windows Firewall asks whether logos_host (Publisher: Unknown) may use public and private networks, and neither Basecamp nor the guide says why (Cancel was chosen here; Basecamp carried on). Nothing else has to be installed first: on a fresh Windows 11 the installer brings everything, and Settings, Module Inspector lists the six core modules that come with it (Capabilities, Intents, Module State, Package Downloader, Package Manager, Storage Module) as Loaded. The guide asks only for Windows 10 or 11 on x86_64 (Windows 10 wasn't tried). The slow first start counts under works. The sidebar says 0.4.1 · Portable, though it was installed with Install (recommended). The guide notes that some apps aren't built for Windows yet; on Windows the catalog doesn't load at all (see Update installed apps)."
             evidence: [evidence/2026-12-09/j0-windows/j0-win-19-taskmgr-details-stuck.png, evidence/2026-12-09/j0-windows/j0-win-20-first-launch-welcome.png, evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png, evidence/2026-12-09/j0-windows/j0-win-46-041-module-inspector-core-modules-loaded.png, evidence/2026-12-09/j0-windows/j0-win-43-guide-prereqs-windows-no-tooling.png, evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/121", label: "Windows support", checks: []}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/634", label: "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows", checks: [works, understandable]}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch", checks: [understandable, documented]}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/637", label: "Labels: installed builds say Portable; on macOS the app shows as LogosBasecamp", checks: [understandable]}
@@ -527,7 +524,6 @@ journeys:
             evidence: [evidence/2026-12-09/j0-windows/j0-win-37-041-catalog-unreachable.png, evidence/2026-12-09/j0-windows/j0-win-38-041-repo-curl-error-60.png, evidence/2026-12-09/j0-windows/j0-win-41-edge-reaches-same-url.png, evidence/2026-12-09/j0-windows/j0-win-55-041-package-manager-nothing-for-windows.png, evidence/2026-12-09/j0-windows/j0-win-56-041-curl-error-60-after-edge-and-restart.png, evidence/2026-12-09/j0-windows/j0-win-57-guide-apps-available-on-windows.png, evidence/2026-12-09/j0-windows/j0-win-58-start-opens-041-after-reinstall.png, https://xalisher.github.io/bc-journeys/platforms.html]
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs, works, understandable]}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/121", label: "Windows support", checks: []}
             reasons:
               findable: "No app and no update shows anywhere: Applications and Package Manager can't load the catalog."
               installs: "No app can be installed or updated on Windows: fetching the catalog fails with curl error 60."
