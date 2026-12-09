@@ -82,7 +82,32 @@ table.plat td.v{white-space:nowrap}
 .warnbox{border:1px solid #b5650066;background:#b5650012;border-radius:10px;padding:10px 14px;margin:12px 0}
 @media (prefers-color-scheme:dark){.pv.yes{color:#5fd47f}.pv.needs{color:#f0a64a}table.plat th{background:#111}}
 .tw{overflow-x:auto}
+.pf{display:inline-flex;border:1px solid var(--line,#8884);border-radius:999px;padding:3px;gap:2px;margin:6px 0 14px}
+.pf button{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.pf button[aria-pressed=true]{background:#8883;font-weight:650}
 """
+
+
+def n_absent(pk, names):
+    return sum(1 for n in names if any(cell(pk, n, key)[0] != "yes" for key, _, _ in PLATS))
+
+
+FILTER_JS = """<script>
+(function(){
+  const btns = document.querySelectorAll('.pf button');
+  function apply(mode){
+    document.querySelectorAll('table.plat tr[data-absent]').forEach(tr => {
+      tr.hidden = mode === 'absent' && tr.dataset.absent !== '1';
+    });
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
+    const u = new URL(location.href);
+    if (mode === 'absent') u.searchParams.set('show', 'absent'); else u.searchParams.delete('show');
+    history.replaceState(null, '', u);
+  }
+  btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.mode)));
+  apply(new URL(location.href).searchParams.get('show') === 'absent' ? 'absent' : 'all');
+})();
+</script>"""
 
 
 def table(pk, names, journeys_by_app):
@@ -98,7 +123,8 @@ def table(pk, names, journeys_by_app):
             cells += f"<td class='p'><span class='pv {cls}'{title}>{B.e(word)}</span>{extra}</td>"
         js = journeys_by_app.get(n, [])
         jl = ", ".join(f"<a href='{B.e(j)}.html'>{B.e(j.split('-')[0])}</a>" for j in js) or "<span class='muted'>-</span>"
-        rows += (f"<tr><td><b>{B.e(p['display'])}</b><br><span class='small muted'>{B.e(n)}</span></td>"
+        absent = any(cell(pk, n, key)[0] != "yes" for key, _, _ in PLATS)
+        rows += (f"<tr data-absent='{1 if absent else 0}'><td><b>{B.e(p['display'])}</b><br><span class='small muted'>{B.e(n)}</span></td>"
                  f"<td class='v'>{B.e(p['version'])}<br><span class='small muted'>{B.e(p['released'])}</span></td>{cells}<td>{jl}</td></tr>")
     return f"<div class='tw'><table class='plat'>{head}{rows}</table></div>"
 
@@ -140,11 +166,13 @@ depends on doesn't, so it can't be installed there yet. <b>No build</b> means th
 (<a href="https://github.com/logos-co/logos-package-downloader/issues/61">logos-package-downloader#61</a>),
 so none of these can be installed there until that's fixed. The table shows what the catalog ships, not what a
 Windows user can install right now.</div>
-<h2>Apps ({len(apps)})</h2>{table(pk, apps, APP_JOURNEYS)}
-<h2>Modules ({len(mods)})</h2>
+<div class="pf" role="group" aria-label="Show"><button type="button" data-mode="all">All ({len(apps) + len(mods)})</button><button type="button" data-mode="absent">Absent ({n_absent(pk, apps) + n_absent(pk, mods)})</button></div>
+<p class="small muted" style="margin-top:-6px">Absent: no build, or missing modules, on at least one system.</p>
+<h2>Apps ({len(apps)}<span class="small muted">, absent somewhere: {n_absent(pk, apps)}</span>)</h2>{table(pk, apps, APP_JOURNEYS)}
+<h2>Modules ({len(mods)}<span class="small muted">, absent somewhere: {n_absent(pk, mods)}</span>)</h2>
 <p class="small muted">The parts apps are built on. Most aren't opened directly.</p>{table(pk, mods, {})}
 <p class="small muted" style="margin-top:32px">From the default catalog's index, generated {B.e(gen)} UTC
-(<a href="https://github.com/{REPO}/releases/tag/index">{REPO}</a>). Built by platforms.py.</p>"""
+(<a href="https://github.com/{REPO}/releases/tag/index">{REPO}</a>). Built by platforms.py.</p>{FILTER_JS}"""
     (HERE / "platforms.html").write_text(B.page("Official apps by system", body,
                                                  "Which official Basecamp apps run on Linux, macOS and Windows", CSS))
     out = {"generatedAt": idx.get("generatedAt"), "summary": summ,
