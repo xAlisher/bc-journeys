@@ -28,9 +28,27 @@ partly checked · nothing checked → not checked.
 Every check records the date and the Basecamp version it ran against.
 
 A step that differs per operating system (installing, for example) adds an `os:` map with any of
-`linux`, `macos`, `windows`. Each OS can carry its own checks, notes, evidence, asks, checked date and
-version; anything it leaves out falls back to the step's own. Such a journey gets an OS switcher, and
-its status is worked out per OS the same way: as good as its worst step on that OS.
+`linux`, `macos`, `windows`. Each OS can carry its own checks, notes, evidence, asks, reasons, checked
+date and version; anything it leaves out falls back to the step's own. Such a journey gets an OS
+switcher, and its status is worked out per OS the same way: as good as its worst step on that OS.
+
+## Why a check isn't green
+
+Every check that is `friction` or `block` has an issue mapped to it, a reason, or both (both is best).
+A `pass` needs neither.
+
+- **Issues:** each ask (an issue or PR under `asks:`) lists the checks it would turn green:
+  `- {url: "…", label: "…", checks: [works, understandable]}`. A related link that turns none green
+  has `checks: []`.
+- **Reasons:** a step, or one OS of it, maps a check to one short plain sentence (at most 140
+  characters, no em dashes) saying what a person hits:
+  `reasons: {understandable: "Sends fail silently while the header says Online."}`.
+  An `unchecked` check may carry a reason saying why it couldn't be judged ("Can't be checked: the
+  catalog doesn't load on Windows, #61"). An OS that doesn't set `reasons` uses the step's.
+
+Both name only the six checks above; any other name is a lint error. `python3 build.py --status`
+lists the friction and block checks that have neither, and the build prints them as warnings: they
+never stop a publish.
 
 ## Relation to journeys.logos.co
 

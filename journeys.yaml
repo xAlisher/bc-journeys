@@ -7,8 +7,12 @@
 # A journey is as good as its worst step.
 #
 # A step that differs per operating system adds `os:` with any of linux / macos / windows. Each OS
-# can carry its own checks, notes, evidence, asks, checked and version; a field it leaves out falls
-# back to the step's own. Such a journey rolls up per OS (worst step on that OS) and gets an OS switcher.
+# can carry its own checks, notes, evidence, asks, reasons, checked and version; a field it leaves out
+# falls back to the step's own. Such a journey rolls up per OS (worst step on that OS) and gets an OS switcher.
+#
+# Every friction or block check has an ask mapped to it, a reason, or both (README: Why a check isn't green):
+#   asks:    - {url: "...", label: "...", checks: [works, understandable]}   # checks the issue would turn green
+#   reasons: {understandable: "One plain sentence, at most 140 characters: what a person hits."}
 
 stages:
   - {id: install,     name: Install}
@@ -72,6 +76,9 @@ journeys:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Every Install Basecamp button on the home page goes to /basecamp, which has its own Install button: two clicks to a download."
+              documented: "The install guide, still marked for v0.4.0, sends people to the GitHub release page instead of logos.co/basecamp."
             notes: "Updated for 0.4.1 (2026-12-09): logos.co/basecamp shows Basecamp v0.4.1, and on Linux x86_64 its Install Basecamp button downloads the 0.4.1 AppImage straight from the release (ARM gets the aarch64 one). Still there: two clicks to a download, since every Install Basecamp button on the home page goes to /basecamp, which has its own Install button; the page is otherwise the same as on 2026-12-03. The page says what Basecamp is, which version it is (Basecamp v0.4.1, Testnet v0.4) and which systems it runs on, and the download needs no account or extra tool. The install guide (still marked accurate for v0.4.0) sends people to the GitHub release page instead of logos.co/basecamp, so the site and the guide describe two different routes to the same file. Firefox's home page starts the download from its own button."
             evidence: [https://logos.co/basecamp, evidence/2026-12-09/j0-linux/j0-lin-01-logos-home-install-button.png, evidence/2026-12-09/j0-linux/j0-lin-02-basecamp-page-v041.png, evidence/2026-12-09/j0-linux/j0-lin-11-guide-says-v040.png]
             asks: []
@@ -102,6 +109,9 @@ journeys:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: friction}
+            reasons:
+              understandable: "The button says Install Basecamp but hands over an AppImage with no version in its name, and nothing says what an AppImage is."
+              leads-on: "After the download the page stays where it was and says nothing about what to do next."
             notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-09 the 0.4.1 x86_64 AppImage downloaded from the release: 116 MB, down from 299 MB in 0.4.0 (aarch64: 115 MB, from 291 MB), because Qt WebEngine was dropped. The button says Install Basecamp but hands over a file, logos-basecamp-x86_64.AppImage, with no version in its name, and nothing on the page says what an AppImage is or that it has to be made executable. The install guide names the same Linux files and SHA256SUMS.txt as the 0.4.1 release. Still there on 0.4.1: nothing after the download says what to do next. The page stays where it was; the install guide is linked further down, under Get started > Guides. Firefox opens a thanks page with the next step for your system."
             evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1, evidence/2026-12-09/j0-linux/j0-lin-03-release-041-assets-sha256.png, evidence/2026-12-09/j0-linux/j0-lin-04-basecamp-page-get-started-links.png]
             asks: []
@@ -130,16 +140,19 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
+          - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures", checks: [understandable]}
         os:
           linux:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              findable: "The checksum is only on the GitHub release, not on the site, and working out the file's own value takes a terminal."
+              understandable: "The site's Checksums and signatures link opens a release page with a checksum file but no signatures."
             notes: "On 2026-12-09 the 0.4.1 x86_64 AppImage matched SHA256SUMS.txt, with the guide's command (sha256sum -c SHA256SUMS.txt --ignore-missing, which prints the file name and OK). It needs only sha256sum, which every Linux system has. The GitHub release page now also shows each file's SHA-256 next to it (shortened, with a copy button), so the value can be compared without opening SHA256SUMS.txt, but working out the local file's value still takes a terminal. Still there on 0.4.1: the checksum is only in the GitHub release, not on the site. The site's Checksums and signatures link opens the release page, which has a checksum file but no signatures. KeePassXC, Signal, Electrum and Sparrow put the SHA-256 or signature, with a how-to-verify link, next to each download. The install guide (still marked for v0.4.0) gives the command, it works unchanged for 0.4.1, and its next step is installing."
             evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1, https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j0-linux/j0-lin-05-guide-download-and-verify-steps.png, evidence/2026-12-09/j0-linux/j0-lin-06-terminal-sha256sum-ok.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
+              - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures", checks: [understandable]}
           macos:
             version: "0.4.1"
             checked: 2026-12-09
@@ -166,16 +179,21 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [findable, installs, works, understandable]}
         os:
           linux:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              findable: "Only the install guide and the release notes say to make the file executable; the download page and its button don't."
+              installs: "It has to be made executable (chmod +x) by hand, and nothing moves it out of the Downloads folder."
+              works: "Started as it comes from the browser, the AppImage doesn't run."
+              understandable: "The terminal only says Permission denied, which doesn't tell a person the file has to be made executable."
             notes: "Still there on 0.4.1 (2026-12-09): the AppImage won't run until it is made executable (chmod +x); started as it comes from the browser, the terminal only says Permission denied. The install guide (still marked for v0.4.0) and the 0.4.1 release notes say so; the download page and its button don't, so a user learns it only from the guide linked at the bottom of /basecamp or from GitHub. Once it is executable, the guide's next line starts it. Nothing moves the file out of the Downloads folder, so that is where Basecamp lives (first seen on Arch, 2026-12-03)."
             evidence: [https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1, evidence/2026-12-09/j0-linux/j0-lin-07-guide-linux-chmod-and-launch.png, evidence/2026-12-09/j0-linux/j0-lin-08-terminal-permission-denied-then-logs.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Ship the Linux AppImage in a .tar.gz with a README, so it runs without chmod"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Ship the Linux AppImage in a .tar.gz with a README, so it runs without chmod", checks: [findable, installs, works, understandable]}
           macos:
             version: "0.4.1"
             checked: 2026-12-09
@@ -205,6 +223,11 @@ journeys:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "The only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal."
+              installs: "It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all."
+              understandable: "Basecamp lives only as long as its terminal, which fills with about 150 log lines in the first 25 seconds."
+              documented: "The guide gives only a terminal command to start it; starting it from a file manager isn't described."
             notes: "On 2026-12-09 the 0.4.1 AppImage, started with a fresh profile, opened on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes; Let's go led to the home screen with Discover Applications and Manage Packages. Still there on 0.4.1: the only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal (starting it from a file manager is not described, and wasn't tried here). Basecamp then lives only as long as that terminal: closing it quit Basecamp and all its module processes, and the terminal filled with about 150 log lines in the first 25 seconds. It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all; the guide covers both in its prerequisites and troubleshooting, but a user meets them only as an error (not run on such a system here). The first launch adds Basecamp to the app menu (next step)."
             evidence: [evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png, https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png, evidence/2026-12-09/j0-linux/j0-lin-10-041-home-after-lets-go.png]
             asks: []
@@ -235,16 +258,21 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [findable, works, understandable]}
         os:
           linux:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "The menu shows Logos Basecamp with an empty icon: the entry names logos-basecamp, but nothing installs that icon."
+              works: "Move the AppImage and the menu entry still points at the old place until Basecamp is started from the new one."
+              understandable: "When the entry breaks, GNOME-style menus drop it without a message (gtk-launch: no such application)."
+              documented: "The install guide doesn't mention the app menu."
             notes: "Still there on 0.4.1 (2026-12-09, fresh profile): the first launch writes the menu entry, Logos Basecamp, into .local/share/applications in the home folder and registers basecamp:// links, with nothing for the user to do. Started from that entry (gtk-launch, as GNOME-style menus do), Basecamp opened on its home screen. The entry points at wherever the file is (the Downloads folder). Moved to another folder, the entry still points at the old place until Basecamp is started from the new one: GNOME-style menus then drop the entry without a message (gtk-launch: no such application). The entry names an icon, logos-basecamp, but nothing installs one: the AppImage carries a 256 px logos-basecamp.png inside and doesn't copy it out, so the menu shows Logos Basecamp with an empty icon next to apps that have one. The code that writes the entry is the same as in 0.4.0. The install guide doesn't mention the app menu. Minor: on distros that ship the 37signals Basecamp web app (Omarchy), the menu shows two Basecamp entries."
             evidence: [https://github.com/logos-co/logos-basecamp/blob/0.4.1/app/links/SchemeRegistrar.cpp, https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j0-linux/j0-lin-12-app-menu-entry-no-icon.png, evidence/2026-12-09/j0-linux/j0-lin-13-terminal-menu-entry-after-move.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [findable, works, understandable]}
           macos:
             version: "0.4.1"
             checked: 2026-12-09
@@ -270,16 +298,23 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
         os:
           linux:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: block, installs: block, works: block, understandable: friction, documented: friction, leads-on: block}
+            reasons:
+              findable: "Basecamp never says a new release is out; people find out from the site, GitHub or chat."
+              installs: "Basecamp offers no way to get or install the new version from inside it."
+              works: "A fresh 0.4.0, five days after 0.4.1 shipped, showed nothing on the home screen or in Settings; 0.4.1 has no update check either."
+              understandable: "The version shows in the sidebar and in Settings > Dashboard, with nothing saying whether it is the latest."
+              documented: "Neither the install guide nor the release notes say how to learn about new releases."
+              leads-on: "Nothing in Basecamp leads to the new release, so the upgrade has to start outside it."
             notes: "Basecamp never says a new release is out. Rechecked 2026-12-09: a fresh 0.4.0, with the catalog reachable and 0.4.1 out for five days, showed nothing on the home screen or in Settings, and offers no way to get or install the new version from inside Basecamp; 0.4.1 has no update check either. People find out from the site, GitHub or chat. The version shows at the bottom of the sidebar (0.4.0 · Portable) and in Settings > Dashboard (Version 0.4.0, Portable build), with nothing saying whether it is the latest. Neither the install guide nor the release notes say how to learn about new releases."
             evidence: [evidence/2026-12-09/j0-linux/j0-lin-14-040-home-no-update-notice.png, evidence/2026-12-09/j0-linux/j0-lin-15-040-settings-version-no-update-check.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -306,21 +341,26 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked yet. The install guide (v0.4.0) has no section on upgrading."
         asks:
-          - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
+          - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [installs]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [installs]}
         os:
           linux:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Nothing in Basecamp says a new release is out, so people hear of it from the site or GitHub."
+              installs: "Download the new AppImage, make it executable again and start it; the old 299 MB file stays next to it."
+              understandable: "After the upgrade only 0.4.1 · Portable at the bottom of the sidebar shows that anything changed."
+              documented: "Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
             notes: "0.4.0 → 0.4.1, rechecked 2026-12-09 with an app installed. Nothing in Basecamp says a new release is out: 0.4.1 has no update notice, so people hear of it from the site or GitHub. To upgrade, download the new AppImage, make it executable again and start it. Every release has the same file name, so a second download into the same folder gets a browser's (1) suffix (simulated with Firefox's naming, not walked in a browser): the old 299 MB 0.4.0 file stays next to it, and 0.4.1 rewrites the menu entry to point at the (1) file. 0.4.1 opened the profile made by 0.4.0 straight to the home screen, skipping the setup screen as the guide says, with the installed app (Token Lists) still in the sidebar. After the upgrade only 0.4.1 · Portable at the bottom of the sidebar shows the change; the release notes warn that some apps no longer open in 0.4.1. Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
             evidence: [evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1, evidence/2026-12-09/j0-linux/j0-lin-16-041-opens-040-profile-with-app.png, evidence/2026-12-09/j0-linux/j0-lin-17-terminal-upgrade-leaves-old-file.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [installs]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [installs]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -357,6 +397,8 @@ journeys:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "The install guide doesn't say an upgrade keeps the profile and apps, only that 0.4.1 skips setup for an earlier profile."
             notes: "Rechecked 2026-12-09 with an app and its data: in 0.4.0, Token Lists 0.1.0 (with its token_list_module) was installed from the default catalog and one token (1INCH) switched on. After the upgrade, 0.4.1 opened the same profile on its own, without the setup screen; Token Lists was still installed and in the sidebar, opened, and still had 1INCH on. Nothing needed explaining for this app. Right after the upgrade, Applications and Package Manager offered the app's own update (next step). Limits: one small app; the 0.4.1 release notes warn that apps importing Qt modules outside the new allowed list no longer open, and no such app was tried here. The install guide doesn't say that an upgrade keeps the profile and apps, only that 0.4.1 skips the setup screen for an earlier profile."
             evidence: [evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png, evidence/2026-12-09/j0-linux/j0-lin-18-040-token-lists-with-1inch-enabled.png, evidence/2026-12-09/j0-linux/j0-lin-19-041-token-lists-data-kept.png]
             asks: []
@@ -384,20 +426,26 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/619", label: "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window"}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes"}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/619", label: "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window", checks: [installs]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes", checks: [understandable]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)", checks: [works, understandable]}
         os:
           linux:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "An update shows only as an UPGRADE badge in Applications and Package Manager; the Welcome page and sidebar show nothing."
+              installs: "In a 900 px window Install anyway sat below the edge of a dialog that didn't scroll; the fix (#624) is still open."
+              works: "Updating an open app stops it; for Blockchain that stops the node, and whether it comes back wasn't rechecked."
+              understandable: "The install dialog listed the bundled Storage module as replaced and warned that its signer changes."
+              documented: "Neither the install guide nor the Install and load a module guide says how to update an installed app."
             notes: "Rechecked 2026-12-09 after a 0.4.0 → 0.4.1 upgrade: Token Lists 0.1.0, installed from the default catalog in 0.4.0, showed an UPGRADE badge on its tile in Applications (Installed) and an UPGRADE button in Package Manager (0.1.0 → 0.2.0); the Welcome page and the sidebar show nothing, so the update is seen only by going to look. The upgrade took under a minute, moved token_list_module to 0.2.0 with it, and the app reopened from the sidebar with its data. Its confirmation fitted a 1280×800 window, says the app isn't signed with 'Not everything here is from a publisher you trust' (the release notes say catalog packages aren't signed yet), and lists what is running and will be 'temporarily unloaded' for the swap. Earlier (2026-12-08, Muster 0.3.5 → 0.9.x): the install confirmation was taller than a 900 px window and didn't scroll, so Install anyway was off-screen (#619; fixed by #624, tested 2026-12-09); the same dialog listed the bundled Storage module as replaced and warned that its signer changes (#618); and updating an open app stops it, which for Blockchain stops the node (#605; the 0.4.1 catalog upgrade dialog now names what it unloads, but whether a stopped node comes back wasn't rechecked). Neither the install guide nor the Install and load a module guide says how to update an installed app. Coming: when Logos re-publishes its packages with a new signing key, every module upgrade may say its signer changes, the warning that should stop people when a publisher really changes (raised with the package maintainers 2026-12-09)."
             evidence: [evidence/2026-12-09/j0-linux/j0-lin-20-041-applications-upgrade-badge.png, evidence/2026-12-09/j0-linux/j0-lin-21-041-upgrade-dialog-unloads-running.png, evidence/2026-12-09/j0-linux/j0-lin-22-041-token-lists-020-after-upgrade.png, https://docs.logos.co/basecamp/install-and-load-module-in-basecamp]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/pull/624", label: "Fix (open): let install/uninstall dialogs scroll in a short window"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"}
+              - {url: "https://github.com/logos-co/logos-basecamp/pull/624", label: "Fix (open): let install/uninstall dialogs scroll in a short window", checks: [installs]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)", checks: [works, understandable]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -442,6 +490,9 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          understandable: "After first launch nothing says what to do next."
+          leads-on: "After first launch there is no path or guide to a next step."
         notes: "After first launch there is no path or guide to what to do next."
         asks:
       - id: rln-membership
@@ -452,9 +503,13 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          works: "Granting took 2 to 6 min on fresh nodes, once about 3 h, and messages sent meanwhile are lost, not queued."
+          understandable: "Basecamp shows nothing while the membership is on its way."
+          documented: "The docs say about 15 min; on fresh nodes it took 2 to 6 min, once about 3 h."
         notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. Design rule: invisible when it works, say what failed and what to do when it doesn't."
         asks:
-          - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)"}
+          - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)", checks: [works, understandable]}
       - id: rln-fail-notice
         branch: "If the free membership fails"
         stage: network
@@ -464,9 +519,14 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+        reasons:
+          findable: "Basecamp shows nothing: the state is only in the node's log ('falling back to a funded registration')."
+          understandable: "Messages just don't send, and Chat keeps showing 'Online' the whole time."
+          documented: "Not stated why; the notes say the failure shows only in the node's log."
+          leads-on: "An app can read the state from rln_module only as free text, so it can't say whether waiting, restarting or paying helps."
         notes: "Basecamp itself shows nothing: messages just don't send, and Chat keeps showing 'Online' the whole time (12-08). The state is only in the node's log ('falling back to a funded registration'). An app can read it from rln_module, but only as free text, so it can't reliably say whether waiting, restarting or paying will help."
         asks:
-          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)"}
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)", checks: [understandable, leads-on]}
       - id: rln-fail-retry
         branch: "If the free membership fails"
         stage: network
@@ -476,11 +536,16 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: block}
+        reasons:
+          findable: "The node stops asking the allocator by itself, and trying again meant a restart."
+          works: "A timeout or a sequencer rejection is taken as a final refusal, and a retry can't recover the membership."
+          understandable: "A retry is answered 'credential already used': the request that timed out had used the one free membership."
+          leads-on: "A retry can't recover the free membership, which leaves funding the payer account (next step)."
         notes: "On a macOS Basecamp the allocator's reply came after the client's read limit (about 196 s). The node counted the timeout as a refusal and stopped asking. After a restart the allocator answered 'credential already used': the late request had already used this node's one free membership. A retry can't recover it. Another cause on 12-08: the allocator's own registration was rejected by the LEZ sequencer (2 s after it registered another node) and rln_module took that as final too; this time a restart did get the membership, 4.5 min later."
         asks:
-          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential"}
-          - {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", label: "Allocator: a sequencer rejection is answered as a final refusal"}
-          - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "rln_module: a membership registered by someone else (or granted late) is never picked up"}
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential", checks: [works, leads-on]}
+          - {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", label: "Allocator: a sequencer rejection is answered as a final refusal", checks: [works, leads-on]}
+          - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "rln_module: a membership registered by someone else (or granted late) is never picked up", checks: [works, leads-on]}
       - id: rln-fail-fund
         branch: "If the free membership fails"
         stage: network
@@ -490,10 +555,16 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
+        reasons:
+          findable: "No app shows the payer's initial key; rln_lez_module reports it only as payer_public_key."
+          works: "The LEZ app's Send takes an address only, so it can't make the first transfer into the new payer account."
+          understandable: "The LEZ app refuses with 'This account hasn't received anything yet', asking for an initial key no app shows."
+          documented: "Only the command-line wallet can make that first transfer (auth-transfer send --to-initial-key), verified 12-07."
+          leads-on: "For a non-technical person the step stays blocked until the LEZ app can send to an initial key."
         notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer: verified 12-07 (wallet auth-transfer send --to-initial-key, run on a copy of a LEZ app wallet), and the node then registered. A test build of the RLN status app shows the payer's initial key (checked against the payer's account id) and the exact command; for a non-technical person the step stays blocked until the LEZ app can send to an initial key."
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer"}
-          - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths"}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer", checks: [works, leads-on]}
+          - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths", checks: [documented]}
       - id: rln-fail-register
         branch: "If the free membership fails"
         stage: network
@@ -501,6 +572,8 @@ journeys:
         components: [rln, lez]
         teams: [messaging, zones]
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+        reasons:
+          documented: "Not stated why; the notes say it registered by itself after a first transfer by initial key from the wallet CLI."
         version: "0.4.1"
         checked: 2026-12-07
         notes: "After a first transfer by initial key from the wallet CLI (0.1878 TestToken, LEZ tx d30efe61…, block 8340), the macOS node registered its Messaging membership by itself within minutes and the RLN app showed it active. Nothing to click."
@@ -512,6 +585,10 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: block, installs: pass, works: unchecked, understandable: friction, documented: friction, leads-on: unchecked}
+        reasons:
+          findable: "A direct message needs the other person's 64-character address, obtained outside Basecamp."
+          understandable: "There's no directory, invite link, QR code or address book, and names show only for an address you already have."
+          documented: "The docs assume you run both sides yourself."
         notes: "A new user has nobody to message. A direct message needs the other person's 64-character address, obtained outside Basecamp. There's no directory, invite link, QR code or address book: the chat registry is keyed by address, and display names go from address to name only. The docs assume you run both sides yourself. Ideas: a share-my-address link (Basecamp already handles basecamp:// links), a default help contact, a QR code, a shared contacts module."
         asks: []
       - id: first-message
@@ -522,12 +599,18 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: friction, works: friction, understandable: block, documented: friction, leads-on: friction}
+        reasons:
+          installs: "The official Chat app asks 'Install anyway': 'Not everything here is from a publisher you trust' (a signing outage)."
+          works: "A message sent before the membership is ready is lost after 15 s, and nothing re-sends it once the membership arrives."
+          understandable: "A lost message's bubble looks sent, and the header says 'Online'; Chat only logs a warning."
+          documented: "The docs list RLN registration as a prerequisite, although it now happens automatically."
+          leads-on: "The invitation is lost too, so the other person never sees the conversation."
         notes: "12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (temporary: a signing infrastructure outage; recheck once signed). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically."
         evidence: [evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership"}
-          - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does"}
-          - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite"}
+          - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership", checks: [works, understandable, leads-on]}
+          - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does", checks: [documented]}
+          - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite", checks: [documented]}
       - id: keep-talking
         stage: first-app
         name: Keep a conversation going after a restart
@@ -536,6 +619,9 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-01
         checks: {findable: pass, installs: pass, works: friction, understandable: pass, documented: pass, leads-on: friction}
+        reasons:
+          works: "After a restart old conversations are read-only under Previous sessions ('restoring is being worked on')."
+          leads-on: "There's no 'Message again' action: the workaround is a new conversation with the same address."
         notes: "The address and name survive a restart. Old conversations become read-only under Previous sessions ('restoring is being worked on'). The documented workaround is a new conversation with the same address, which the old conversation's Details panel still shows with Copy, but there's no 'Message again' action."
         evidence: [evidence/2026-12-01/c9-prev.png]
 
@@ -557,6 +643,8 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        reasons:
+          understandable: "Not stated why; the notes say only that the app is in the default catalog and Quick start reaches Online and syncs."
         notes: "The Blockchain app is in the default catalog. Quick start reaches Online and syncs."
       - id: empowering
         stage: network
@@ -566,6 +654,10 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-03
         checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: friction}
+        reasons:
+          installs: "The 0.4.1 upgrade is unsigned, so Package Manager offers Upgrade anyway, and upgrading stops a running node."
+          understandable: "Ready to Claim counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree (7 vs 0)."
+          leads-on: "Each claim is its own tiny note and one transfer spends at most 32 notes, so a mined balance can't move in one go."
         notes:
           - "Works in the catalog's blockchain_ui 0.4.1 (fix for logos-basecamp#602 via blockchain-ui#113, published 2026-12-02)."
           - "**Rechecked 2026-12-03** on a mining node upgraded from 0.4.0: the claim box starts empty and lists every account by name; Claim paid exactly the picked one (claim tx 4c58109b, slot 4741052, its one output to the Stake account, where 0.4.0 paid PoWClaim)."
@@ -576,10 +668,10 @@ journeys:
           - "**Documented:** the run-a-node and claim-rewards guides (v0.4.0) describe mining and claiming."
         evidence: [evidence/2026-12-03/j4-empowering-claim-picked-account.png, evidence/2026-12-03/j4-empowering-change-targets.png, evidence/2026-12-03/j4-empowering-upgrade-unsigned.png, evidence/2026-12-03/j4-empowering-node-tab-ready-to-claim.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (fixed in blockchain_ui 0.4.1)"}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Warn before updating an open app (Blockchain update stops the node)"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", label: "Ready to Claim means vouchers on one tab, tickets on another"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (fixed in blockchain_ui 0.4.1)", checks: [works]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Warn before updating an open app (Blockchain update stops the node)", checks: [installs]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", label: "Ready to Claim means vouchers on one tab, tickets on another", checks: [understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
 
       - id: stake
         stage: network
@@ -599,6 +691,11 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-07
         checks: {findable: friction, installs: pass, works: friction, understandable: block, documented: block, leads-on: pass}
+        reasons:
+          findable: "In the released app (0.4.0) a deposit is the Channel Deposit form; the new Bridge section isn't released yet."
+          works: "A deposit is credited only at L1 finality, about 7.5 to 10 hours on testnet."
+          understandable: "The form wants whole notes, a channel ID and base58 metadata; Metadata says optional, but without it nothing is credited."
+          documented: "The bridge guide targets Basecamp 0.3.2, names the old 0303… channel and puts the account ID in Metadata, never credited now."
         notes:
           - "Works end to end with the open PRs; the released app still needs expert knowledge."
           - "**Released app (0.4.0):** a deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and paste base58 metadata (01 00 00 + the LEZ account's key commitment since LEZ v0.4.0). The field says optional, but a deposit without it is never credited, and nothing says it arrives only at L1 finality."
@@ -612,14 +709,14 @@ journeys:
           - "**Merged 2026-12-07:** logos-blockchain-ui#121 (Bridge section) and logos-execution-zone-wallet-ui#70 (the LEZ app answers lez.choose_deposit_account, deposit channel shipped with the app) are in master, not yet released. Until both ship together, the released apps still have only the Channel Deposit form. The LEZ app itself (#71) and Combine (#126) are still in review."
           - "**Not rechecked on blockchain_module 0.4.2:** the testbed is still on 0.4.0."
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged: Bridge to LEZ (fixes this step once released)"}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent"}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "Merged: LEZ wallet answers the deposit-account intent (the other half of #121)"}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71", label: "PR: the LEZ app, which starts L1 to LEZ and builds on #70"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126", label: "PR: Combine shows the exact rounds left and Combine until it fits (on #121)"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101", label: "LEZ channel preset went stale (related)"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged: Bridge to LEZ (fixes this step once released)", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent", checks: [understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "Merged: LEZ wallet answers the deposit-account intent (the other half of #121)", checks: [understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71", label: "PR: the LEZ app, which starts L1 to LEZ and builds on #70", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126", label: "PR: Combine shows the exact rounds left and Combine until it fits (on #121)", checks: [works, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101", label: "LEZ channel preset went stale (related)", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included", checks: [works]}
 
   - id: j2-store-share
     name: "Store and share a file"
@@ -639,9 +736,13 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          works: "Storage never starts when an older Storage folder is in the home folder and the profile is on another disk."
+          understandable: "When it doesn't start, the error is 'Invalid cross-device link'."
+          documented: "The docs put the config in a .logos_storage folder in the home folder; storage_module 3.1.0 keeps it in the profile."
         notes: "12-08 (0.4.1, storage_module 3.1.0): on a fresh profile on the same disk as the home folder, Storage starts within a second of first-run setup and reaches the network through a relay after about 17 s. It still never starts when an older Storage folder exists in the home folder and the profile is on another disk ('Invalid cross-device link'): the fix is merged (12-02) but not released, and 0.4.1 ships storage_module 3.1.0. The docs still put the config in a .logos_storage folder in the home folder; 3.1.0 keeps it in the Basecamp profile."
         asks:
-          - {url: "https://github.com/logos-co/logos-storage-module/pull/127", label: "Release the cross-disk fix (merged, not released)"}
+          - {url: "https://github.com/logos-co/logos-storage-module/pull/127", label: "Release the cross-disk fix (merged, not released)", checks: [works]}
       - id: install-over-storage
         stage: explore
         name: Install apps over Logos Storage
@@ -650,9 +751,12 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+        reasons:
+          works: "Only 14 of 75 catalog packages carry a Storage link, and Storage itself always installs from GitHub."
+          understandable: "Nothing shows where a package came from."
         notes: "12-08 (0.4.1): packages with a logos.test Storage link now download over Storage (Metrics + openmetrics, 44 MB, in 26 s; checksums match). But only 14 of 75 catalog packages carry a Storage link, the Storage app itself has none, and storage_module is stopped before its own download, so installing Storage always comes from GitHub (about 17 s). Nothing shows where a package came from. 12-01 (0.4.0): every Storage link answered 'Key doesn't exist'."
         asks:
-          - {url: "https://github.com/logos-co/logos-modules-release-action/issues/34", label: "Catalog Storage links don't resolve"}
+          - {url: "https://github.com/logos-co/logos-modules-release-action/issues/34", label: "Catalog Storage links don't resolve", checks: [works]}
       - id: upload-share
         stage: data
         name: Upload a file and share it
@@ -661,10 +765,15 @@ journeys:
         version: "0.4.1"
         checked: 2026-12-08
         checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: unchecked}
+        reasons:
+          installs: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled storage_module for an unsigned copy."
+          works: "When the sharer is behind a home router the download never starts, and over a relay nothing over about 64 KB arrives."
+          understandable: "A stuck download keeps saying 'Looking for peers...' at 0 bytes, with no error."
+          documented: "The docs say an unreachable node can still share through a relay, but over a relay nothing over about 64 KB arrives."
         notes: "Storage is under Applications. Installing it warns 'Something here changes who signed it' (it swaps the bundled storage_module for an unsigned copy of the same version). Uploading is instant (200 KB and 5 MB) and shows the file's address with a copy button. On a second Basecamp the file's details arrive in 2 to 8 s, but when the sharer is behind a home router the download never starts: 'Looking for peers...' at 0 bytes for 7 minutes, twice, with no error. With the sharer directly reachable it took under 5 s; a private download of 5 MB took 4 min 42 s; files survive a restart. Across two real networks (home and a cloud runner, both behind NAT, same Storage version and settings), hole punching connected the nodes directly and 1 MB and 5 MB files arrived in 6 to 7 s, both ways. When only the relay can join them (a strict router, or both nodes behind the same one), nothing over about 64 KB ever arrives: the relay's 128 KiB limit resets the connection on the first 2-block reply, and the app keeps saying 'Looking for peers...'. The docs say an unreachable node can still share through a relay."
         evidence: [evidence/2026-12-08/j2-share-stuck-looking-for-peers.png, evidence/2026-12-08/j2-share-direct-done.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes", checks: [installs]}
 
 # Issues that cut across journeys.
 
@@ -686,9 +795,11 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        reasons:
+          works: "Mining stops at the auto-claim threshold, 2 TestToken per target by default, so reaching 25 means raising it."
         notes: "The public testnet's minimum sequencer stake is 25000000000 (25 TestToken). Mining stops at the auto-claim threshold, 2 TestToken per target by default, so reaching 25 means raising it; the Mining tab sets it as a fixed amount (a stake-share cap and schedule are proposed). Nothing in the app says how much a sequencer seat needs."
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule", checks: [works]}
       - id: seq-bridge-stake
         stage: value
         name: Move the stake to a LEZ public account
@@ -697,10 +808,14 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
+        reasons:
+          findable: "The released app has no bridge action: a deposit is the Channel Deposit form (same bridge as j4)."
+          understandable: "In the released app a deposit is the expert-only Channel Deposit form."
+          documented: "Same bridge as j4, whose guide targets Basecamp 0.3.2 and puts the account ID in Metadata, never credited now."
         notes: "Same bridge as the mine-and-bridge journey (j4, see its bridge step): in the released app a deposit is the expert-only Channel Deposit form, and the amount-based deposit in the 0.4.0 C API is never included. The stake must land in a public LEZ account the sequencer's wallet controls."
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer"}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included"}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included", checks: [works]}
       - id: seq-run
         stage: network
         name: Run a LEZ sequencer
@@ -709,10 +824,14 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: friction, installs: friction, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+        reasons:
+          findable: "There's no Basecamp app for it; the way in is the guide 'Run a decentralised LEZ sequencer'."
+          installs: "The guide builds sequencer_service and submit_stake from source with cargo."
+          documented: "The guide targets v0.3.2 while testnet runs 0.4, and names channel 0101…01 where the live sequencer reports 0404…04."
         notes: "There's no Basecamp app for it: the guide 'Run a decentralised LEZ sequencer' builds sequencer_service and submit_stake from source with cargo. The guide targets the v0.3.2 release, while testnet runs 0.4; its testnet channel ID is 0101…01, but the live sequencer reports 0404…04."
         asks:
-          - {url: "https://github.com/logos-co/logos-docs/blob/main/docs/lez/sequencing/run-decentralised-lez-sequencer.md", label: "Guide: Run a decentralised LEZ sequencer"}
-          - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel"}
+          - {url: "https://github.com/logos-co/logos-docs/blob/main/docs/lez/sequencing/run-decentralised-lez-sequencer.md", label: "Guide: Run a decentralised LEZ sequencer", checks: []}
+          - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel", checks: [documented]}
       - id: seq-join
         stage: network
         name: Stake and join the committee
@@ -721,9 +840,12 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
+        reasons:
+          works: "The public testnet's joining config isn't published, and every node must agree on it, so it can't be guessed."
+          documented: "The guide says the joining config isn't published yet and to ask the LEZ team for it."
         notes: "The guide says the joining config for the public testnet isn't published yet and to ask the LEZ team for it; every node on the channel must agree on genesis and channel parameters, so it can't be guessed. With it, submit_stake stakes the key and accreditation is automatic within minutes. Invalid or misplaced blocks burn the whole stake; being offline doesn't."
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config"}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config", checks: [works, documented]}
       - id: seq-earn
         stage: value
         name: Earn producer rewards
@@ -732,6 +854,8 @@ journeys:
         version: "0.4.0"
         checked: 2026-12-02
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+        reasons:
+          documented: "The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned."
         notes: "Rewards go to the stake's ownership account. The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned; a missed turn earns nothing. Leaving takes an unstake request and an exit delay before the stake returns."
 
   - id: j5-publish-app
@@ -759,7 +883,7 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/500", label: "Custom catalog: the rough edges of shipping a community app"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/500", label: "Custom catalog: the rough edges of shipping a community app", checks: [documented, installs]}
       - id: sign
         stage: publish
         name: Sign it, so people aren't asked to install anyway
@@ -774,9 +898,16 @@ journeys:
         teams: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        reasons:
+          findable: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
+          installs: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
+          works: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
+          understandable: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
+          documented: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
+          leads-on: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
         notes: "Same moment as j6 'Add a repository and install from one link'; checked there, from the side of the person who clicks."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs]}
 
   - id: j6-find-community-apps
     name: "Find apps beyond the default catalog"
@@ -802,7 +933,7 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
       - id: add-install
         stage: explore
         name: Add a repository and install from one link
@@ -811,7 +942,7 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [findable, installs, works, understandable]}
       - id: repo-updates
         stage: explore
         name: Keep getting updates from that repository
@@ -820,7 +951,7 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action", checks: [works]}
       - id: remove-repo
         stage: explore
         name: Remove the repository and its apps cleanly

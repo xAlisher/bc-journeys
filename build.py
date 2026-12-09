@@ -8,8 +8,11 @@
 Every step has a stable anchor: <journey>.html#<step-id>.
 
 A step can differ per operating system: its optional `os:` map (linux, macos, windows) holds
-per-OS checks, notes, evidence, asks, checked and version, each falling back to the step's own
-field when absent. A journey with such steps is rolled up per OS and gets an OS switcher.
+per-OS checks, notes, evidence, asks, reasons, checked and version, each falling back to the step's
+own field when absent. A journey with such steps is rolled up per OS and gets an OS switcher.
+
+Every friction or block check is explained by an ask mapped to it (`checks: [...]` on the ask), a
+`reasons:` sentence for it, or both. --status lists those with neither; the build warns about them.
 """
 import html
 import json
@@ -35,7 +38,8 @@ CHECK_HELP = {
 }
 JOURNEYS_SITE = "https://github.com/logos-co/journeys.logos.co/issues/"
 OSES = {"linux": "Linux", "macos": "macOS", "windows": "Windows"}
-OS_FIELDS = {"checks", "notes", "evidence", "asks", "checked", "version"}
+OS_FIELDS = {"checks", "notes", "evidence", "asks", "reasons", "checked", "version"}
+REASON_MAX = 140  # characters in one reason: a short plain sentence
 
 
 def on_os(s, o):
@@ -530,6 +534,39 @@ step by step, and links each step to the journeys.logos.co issues it builds on.<
 STALE_DAYS = 21
 
 
+def unexplained(s):
+    """Friction and block checks of a step (as seen on one OS) with no ask mapped to them and no reason."""
+    mapped = {c for a in s.get("asks") or [] for c in a.get("checks") or []}
+    reasons = s.get("reasons") or {}
+    return [(c, s["checks"].get(c)) for c in CHECKS
+            if s["checks"].get(c) in ("friction", "block") and c not in mapped and not reasons.get(c)]
+
+
+def lint_explained(where, blk, errors, warns):
+    """`reasons:` and an ask's `checks:` may name only the six checks; a reason is one short plain sentence."""
+    r = blk.get("reasons")
+    if r is not None and not isinstance(r, dict):
+        errors.append(f"{where}: reasons must map a check to a sentence")
+        r = None
+    for c, t in (r or {}).items():
+        if c not in CHECKS:
+            errors.append(f"{where}: reason for unknown check {c!r} (use {', '.join(CHECKS)})")
+        if not isinstance(t, str) or not t.strip():
+            errors.append(f"{where}: reason for {c} is empty or not text")
+        elif len(t) > REASON_MAX:
+            warns.append(f"{where}: reason for {c} is {len(t)} characters (at most {REASON_MAX})")
+        elif "—" in t:
+            warns.append(f"{where}: reason for {c} has an em dash")
+    for a in blk.get("asks") or []:
+        cs = a.get("checks")
+        if cs is not None and not isinstance(cs, list):
+            errors.append(f"{where}: ask {short(a['url'])}: checks must be a list")
+            continue
+        for c in cs or []:
+            if c not in CHECKS:
+                errors.append(f"{where}: ask {short(a['url'])} names unknown check {c!r} (use {', '.join(CHECKS)})")
+
+
 def lint(cfg):
     """Errors break grounding (a status nobody can trace); warnings are things to act on."""
     errors, warns = [], []
@@ -540,11 +577,13 @@ def lint(cfg):
         if not str(j.get("value", "")).strip():
             errors.append(f"{j['id']}: no value (what the person gets at the end)")
         for s in j["steps"]:
+            lint_explained(f"{j['id']}#{s['id']}", s, errors, warns)
             for o, v in (s.get("os") or {}).items():
                 if o not in OSES:
                     errors.append(f"{j['id']}#{s['id']}: unknown OS {o!r} (use {', '.join(OSES)})")
                 for k in set(v or {}) - OS_FIELDS:
                     errors.append(f"{j['id']}#{s['id']}: {o}.{k} can't vary by OS (only {', '.join(sorted(OS_FIELDS))})")
+                lint_explained(f"{j['id']}#{s['id']} on {o}", v or {}, errors, warns)
         for o, _, s, _ in views(j):
             where = f"{j['id']}#{s['id']}" + (f" on {o}" if o else "")
             for a in s.get("asks") or []:
@@ -561,6 +600,9 @@ def lint(cfg):
                     errors.append(f"{where}: evidence file missing: {x}")
             if st == "red" and not s.get("asks"):
                 warns.append(f"{where}: red with no issue filed")
+            miss = unexplained(s)
+            if miss:
+                warns.append(f"{where}: no issue or reason for " + ", ".join(f"{c} ({v})" for c, v in miss))
             if s.get("checked"):
                 age = (today - date.fromisoformat(str(s["checked"]))).days
                 if age > STALE_DAYS:
@@ -592,6 +634,14 @@ def status(cfg, wstate):
             if o and len(flags) > 1 and all(why == ["never checked"] for _, why in flags) and len(flags) == len(sts):
                 flags = [("all steps", ["never checked"])]
             lines += [f"  - {sid}: " + "; ".join(why) for sid, why in flags]
+    # Every friction or block check needs an ask mapped to it or a reason (README: Why a check isn't green).
+    miss = [(f"{j['id']}#{s['id']}" + (f" on {o}" if o else ""), unexplained(v))
+            for j in cfg["journeys"] for o, s, v, _ in views(j)]
+    miss = [(w, m) for w, m in miss if m]
+    n = sum(len(m) for _, m in miss)
+    lines.append(f"No issue or reason: {n} friction/block check(s) on {len(miss)} step(s)" if n
+                 else "No issue or reason: none (every friction/block check has one)")
+    lines += [f"  - {w}: " + ", ".join(f"{c} ({v})" for c, v in m) for w, m in miss]
     return "\n".join(lines)
 
 
