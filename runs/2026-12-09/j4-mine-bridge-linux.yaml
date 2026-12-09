@@ -1,0 +1,126 @@
+# Run record: j4 Mine tokens and bridge them to LEZ on Linux, 2026-12-09 (Basecamp 0.4.1). Bridge step paused for L1 finality.
+run: "2026-12-09-j4-mine-bridge-linux"
+journey: "j4-mine-bridge"
+backfilled: false
+scenario: "j4@1 (draft)"
+started: "2026-12-09T16:01+01:00"
+tester: {kind: "agent", id: "wave 1 lane C", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Omarchy (Arch-based), machine miner"
+  arch: "x86_64"
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "a copy of the miner testbed profile (funded L1 node, LEZ wallet) made from Basecamp 0.4.0; its own XDG folders; the testbed itself stopped with SIGTERM for the run"
+  start_method: "terminal (systemd user unit)"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source", sha256: "not recorded", commit: "not recorded"}
+  previous: {version: "0.4.0", note: "the profile was last opened by the 0.4.0 testbed, with PR builds of the Blockchain app and LEZ Wallet; those two were removed and reinstalled from the catalog for this run"}
+  versions: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 16:01:26"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261208_111734.3.log", version: "not recorded", started: "2026-12-08 20:13:23"}
+        - {log: "logs/basecamp_20261208_111734.2.log", version: "not recorded", started: "2026-12-09 01:45:45"}
+        - {log: "logs/basecamp_20261208_111734.1.log", version: "not recorded", started: "2026-12-09 07:31:04"}
+        - {log: "logs/basecamp_20261208_111734.log", version: "not recorded", started: "2026-12-09 13:12:01"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 16:01:26"}
+    modules:
+      blockchain_module: {version: "0.4.2", type: "core", name: "Blockchain Module", root_hash: "47725aa0782f093cce4b6736aa630f1178e228d39af776efca4ed5b19ac91539"}
+      lez_core: {version: "0.8.0", type: "core", name: "LEZ Core Module", root_hash: "52c320d772dfa7543c753f94ceb0d40018116a491e2d7bb95e493bf81af2f6a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx"}
+    apps:
+      blockchain_ui: {version: "0.4.2", type: "ui_qml", name: "Blockchain", root_hash: "e19806b5ce120cc1e6e2a70a00ccf75cc5b751728e6534129bac945d08799721", source: "logos:logos.test:zDvZRwzmBm42LnZLKUZrXSTneen1tfXgW9FCB5GtDFHNcYF2x9JF"}
+      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "7098be964477f49e5a9e41b5dbc8a2d64371b118f600cf18362abe998d793e10"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "7934b247181c36a8b16fecab751a1cebacef0796403a68f73bc27b936915dfb6"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "5c1ef26a08cfe6409eb6b3848414b382596d8a745bc111a07b448ef14312182b"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "e3d42d2941bc937d4c2924ae6e92f9689f9f00d44dbf80e313427f93ade381f4"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 16:02:17"  # time of the last timestamped log line before it
+  catalog: {index: "logos-co/logos-modules-release index.json", fetched: "2026-12-09T16:02+01:00", generated: "2026-12-09T12:32:10Z"}
+steps:
+  run-node:
+    scenario: "j4.run-node@1"
+    checked: "2026-12-09T16:05+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V2]
+    extensions_hit: [2a]
+    task: {result: completed, minutes: 3, dead_ends: 0}
+    waits: {install: "about 15 s", online: "about 20 s from Start Node (node data already synced)"}
+    checks:
+      findable: {value: pass, actual: "Blockchain is under the catalog's Blockchain category."}
+      installs: {value: pass, actual: "The install dialog says blockchain_ui v0.4.2 is signed by Logos and nothing else changes."}
+      works: {value: pass, actual: "Online about 20 seconds after Start Node."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "The mining button still says Fund."}
+      documented: {value: pass, actual: "Not reread this run; the run-a-node guide (v0.4.0) matched on 2026-12-02."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-005-install-bui.png, evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png]
+    deviations: "V1 (fresh Quick start) not run: the run reused the testbed's synced node."
+    asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", checks: [understandable]}]
+  empowering:
+    scenario: "j4.empowering@1"
+    checked: "2026-12-09T16:06+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V2]
+    extensions_hit: [2b]
+    task: {result: completed, minutes: 2, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass, actual: "Signed install; updating an open app (logos-basecamp#605) not rechecked, nothing newer to update to."}
+      works: {value: pass, actual: "Not re-exercised: the node wasn't mining; History shows 1013 claims to PoWClaim, last checked working 2026-12-03."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "Ready to Claim reads 19 on the Node tab and 0 on the Mining tab."}
+      documented: {value: pass}
+      leads-on: {value: friction, actual: "6.69 TestToken in notes of about 0.002 each; one transfer spends at most 32 notes."}
+    notes: "History lists one claim (same slot, tx and block) several times in a row."
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-014-mining.png, evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", checks: [understandable]}, {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", checks: [leads-on]}]
+  stake:
+    scenario: "j4.stake@1"
+    checked: "2026-12-09T16:05+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed, minutes: 1, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass, actual: "Stage track ticks Started to Proposing, Earning highlighted; Rewards shows 19 vouchers ready."}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png, evidence/2026-12-09/j4-mine-bridge/c-041-rewards.png]
+  bridge:
+    scenario: "j4.bridge@1"
+    checked: "2026-12-09T16:08+01:00"
+    status: waiting
+    resume_after: "2026-12-10T02:30+01:00"
+    resume_check: "LEZ Wallet, Accounts, Refresh: public account FjTMPsBPsV5J82mDf3XJQizFAcvb7mJz6qdfRGXZbj9e held 0.647004768 TestToken at 16:08 and should gain 0.00999554 from deposit tx 8152dfdd225521fac6715016c65f7a3eaddf411f7a1cda88b53a5e6271602d7e. Then fill works and leads-on and clear status."
+    readiness: {preconditions_met: true}
+    variants: [V1, V3]
+    extensions_hit: [1a, 1b, 5a]
+    task: {result: completed-with-docs, minutes: 12, dead_ends: 1, note: "the dead end: the LEZ Wallet's Bridge tab, which only withdraws"}
+    waits: {inclusion: "under 3 minutes (PoWClaim 6.696695941 to 6.686692654 by 16:10)", credit: "calendar wait, pending"}
+    checks:
+      findable: {value: friction, rules: [UX-WORD-01], actual: "No bridge action in the released apps; the Channel Deposit wizard is the way."}
+      installs: {value: friction, rules: [UX-INST-01], actual: "LEZ Wallet 1.4.0 installs only after an untrusted-publisher warning (Install anyway)."}
+      works: {value: unchecked, actual: "Waiting for L1 finality."}
+      understandable: {value: block, rules: [UX-WORD-01, UX-ERR-01], actual: "Metadata says optional but must be 01 00 + the initial key, shown by neither app; nothing says when it arrives."}
+      documented: {value: pass, actual: "The bridge guide (Testnet v0.4.0, 2026-12-04) matches the wizard and builds the metadata with the wallet CLI."}
+      leads-on: {value: unchecked, actual: "Waiting."}
+    notes: "Deposit: 5 notes, 0.00999554 TestToken, LEZ testnet tick filled 0404…04, max fee 0.01, metadata 6nfWqVZUo1ur9fime3E12qnG6bkkhYGrodCKfwSmJYcNUv7 (01 00 00 + FjTMPs…bj9e's initial key; read for this run from the wallet module, as the guide's CLI would). Withdraw: 0.01 from 8n5C5b…xE18 to PoWClaim's key, refused at fee review: would revert, Withdraws are disabled in the current version of LEZ (estimated fee 0.080005152); cancelled."
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png, evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png, evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png, evidence/2026-12-09/j4-mine-bridge/c-029-after-deposit.png, evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png, evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png]
+    deviations: "The metadata was computed by the tester from the wallet module's initial key, not with the guide's CLI wallet (no CLI wallet on the testbed)."
+    asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", checks: [findable, understandable]}, {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", checks: [understandable]}]
+session: "none"

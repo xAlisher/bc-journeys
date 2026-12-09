@@ -1,0 +1,67 @@
+# Run record: j3 Earn by sequencing LEZ on Linux, 2026-12-09 (Basecamp 0.4.1). Steps 1-2 in the apps (shared with the j4 run), 3-5 against the guide.
+run: "2026-12-09-j3-sequence-lez-linux"
+journey: "j3-sequence-lez"
+backfilled: false
+scenario: "j3@1 (draft)"
+started: "2026-12-09T16:05+01:00"
+tester: {kind: "agent", id: "wave 1 lane C", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment: "same as runs/2026-12-09/j4-mine-bridge-linux.yaml (miner, Basecamp 0.4.1 on a copy of the testbed profile)"
+build: "same as runs/2026-12-09/j4-mine-bridge-linux.yaml (Blockchain app 0.4.2, blockchain_module 0.4.2, LEZ Wallet 1.4.0, lez_core 0.8.0)"
+docs:
+  sequencer_guide: {url: "https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer", read: "2026-12-09T16:20+01:00", says: "accurate for Testnet v0.3.2; CHANNEL_ID 0101…01; testnet minimum stake 25000000000; joining config not published, ask the LEZ team"}
+  testnet_endpoints: {url: "https://docs.logos.co/get-started/testnet-endpoints", read: "2026-12-09T16:30+01:00", says: "0.4 (current), LEZ v0.4.1, channel 0404…04"}
+steps:
+  seq-hold-stake:
+    scenario: "j3.seq-hold-stake@1"
+    checked: "2026-12-09T16:30+01:00"
+    variants: [V1]
+    task: {result: failed, minutes: 3, dead_ends: 0, note: "the testbed holds 6.69 TestToken after weeks of light mining; 25 not reached"}
+    checks:
+      findable: {value: unchecked, actual: "Not played: whether a newcomer finds the sequencer path."}
+      installs: {value: pass}
+      works: {value: friction, actual: "Auto-claim defaults to 2 TestToken per target; No cap is a per-target switch."}
+      understandable: {value: friction, actual: "No word of the 25 TestToken sequencer minimum in the app."}
+      documented: {value: unchecked}
+      leads-on: {value: friction, actual: "Tiny notes, at most 32 per transfer."}
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-014-mining.png, evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png]
+  seq-bridge-stake:
+    scenario: "j3.seq-bridge-stake@1"
+    checked: "2026-12-09T16:08+01:00"
+    status: waiting
+    resume_after: "2026-12-10T02:30+01:00"
+    resume_check: "Same deposit as the j4 bridge step (tx 8152dfdd…): fill works and leads-on from that result."
+    variants: [V1]
+    checks:
+      findable: {value: friction}
+      installs: {value: friction}
+      works: {value: unchecked}
+      understandable: {value: block}
+      documented: {value: pass}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
+  seq-run:
+    scenario: "j3.seq-run@1"
+    checked: "2026-12-09T16:30+01:00"
+    variants: []
+    task: {result: failed, minutes: 5, dead_ends: 0, note: "guide only; not built"}
+    checks:
+      findable: {value: friction}
+      installs: {value: friction}
+      works: {value: unchecked, actual: "Not run: the guide builds v0.3.2, testnet runs 0.4."}
+      understandable: {value: unchecked}
+      documented: {value: friction, actual: "Guide still v0.3.2 and channel 0101…01."}
+      leads-on: {value: unchecked}
+    notes: "lez_core 0.8.0's interface lists setup_sequencer and start_sequencer."
+    deviations: "Not built or run."
+  seq-join:
+    scenario: "j3.seq-join@1"
+    checked: "2026-12-09T16:30+01:00"
+    checks:
+      works: {value: block, actual: "Joining config unpublished (logos-execution-zone#1183 open)."}
+      documented: {value: friction}
+  seq-earn:
+    scenario: "j3.seq-earn@1"
+    checked: "2026-12-09T16:30+01:00"
+    checks:
+      documented: {value: friction}
+session: "none"

@@ -819,12 +819,16 @@ journeys:
         stage: network
         name: Run a Logos Blockchain node (Quick start)
         components: [blockchain]
-        version: "0.4.0"
-        checked: 2026-12-02
+        version: "0.4.1"
+        checked: "2026-12-09T16:05+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
         reasons:
-          understandable: "The mining button says Fund, and stays disabled with no reason until the node is synced."
-        notes: "The Blockchain app is in the default catalog. Quick start reaches Online and syncs."
+          understandable: "The mining button still says Fund (Blockchain app 0.4.2), not Start mining."
+        notes:
+          - "**Rechecked 2026-12-09 on Basecamp 0.4.1** with the catalog's Blockchain app 0.4.2 (now signed by Logos: the install dialog says \"signed by Logos. No other packages need to change\") and blockchain_module 0.4.2, on a profile carried over from 0.4.0 with its node data. Start Node reached Online in about 20 seconds; the header shows Fund and Stop Node, and a new banner asks to back up the keys."
+          - "Quick start on a fresh profile was not re-run on 0.4.1 (this run reused a synced node), so whether Fund stays disabled until sync wasn't seen."
+          - "The Blockchain app is in the default catalog, under Blockchain."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-005-install-bui.png, evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
       - id: empowering
@@ -832,24 +836,20 @@ journeys:
         name: Earn test tokens (Empowering claim)
         components: [blockchain]
         version: "0.4.1"
-        checked: 2026-12-03
-        checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: friction}
+        checked: "2026-12-09T16:06+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: friction}
         reasons:
-          installs: "The 0.4.1 upgrade is unsigned, so Package Manager offers Upgrade anyway, and upgrading stops a running node."
-          understandable: "Ready to Claim counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree (7 vs 0)."
+          understandable: "Ready to Claim counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree (19 vs 0)."
           leads-on: "Each claim is its own tiny note and one transfer spends at most 32 notes, so a mined balance can't move in one go."
         notes:
-          - "Works in the catalog's blockchain_ui 0.4.1 (fix for logos-basecamp#602 via blockchain-ui#113, published 2026-12-02)."
-          - "**Rechecked 2026-12-03** on a mining node upgraded from 0.4.0: the claim box starts empty and lists every account by name; Claim paid exactly the picked one (claim tx 4c58109b, slot 4741052, its one output to the Stake account, where 0.4.0 paid PoWClaim)."
-          - "**Auto-claim:** when every target is already at its threshold, the Mining tab says nothing is claiming the tickets and why; switching auto-claim on asks to change the targets first."
-          - "**Installs, friction:** the 0.4.1 upgrade is unsigned, so Package Manager warns about an untrusted publisher and offers Upgrade anyway; upgrading stops a running node, which has to be started again."
-          - "**Understandable, friction:** Ready to Claim counts leader-reward vouchers on the Node tab and mining tickets on the Mining tab, so the two disagree (7 vs 0 on the same node)."
-          - "**Leads on, friction:** each claim is its own tiny note, and one transfer spends at most 32 notes (one ZK signing key per input; the ledger's 255 is never reached). On 2026-12-03 an account held 15.33 TestToken in 4,795 notes and one transfer could carry about 5.6."
+          - "**Rechecked 2026-12-09** on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2: it installs signed by Logos, so the 0.4.1 untrusted-publisher warning is gone. Updating an open app while the node runs (logos-basecamp#605) wasn't rechecked: there was no newer version to update to."
+          - "**Mining tab:** Auto-claim on, \"every 10 second(s)\", with \"On, but there is nothing to claim until mining is running\"; the target row shows the PoWClaim account at 6.7 TestToken with no cap. The default cap is still 2 TestToken per target; a No cap switch is new. History lists 1013 claims, the same claim (one slot, tx and block) shown several times in a row."
+          - "**Understandable, friction:** Ready to Claim reads 19 on the Node tab (leader-reward vouchers) and 0 on the Mining tab (tickets) on the same node."
+          - "**Leads on, friction:** the PoWClaim account holds 6.69 TestToken in notes of about 0.002 each; one transfer spends at most 32 notes (one ZK signing key per input). On 2026-12-03 an account held 15.33 TestToken in 4,795 notes and one transfer could carry about 5.6."
+          - "Works was last exercised 2026-12-03 (claim tx 4c58109b paid the picked account); this node wasn't mining on 2026-12-09."
           - "**Documented:** the run-a-node and claim-rewards guides (v0.4.0) describe mining and claiming."
-        evidence: [evidence/2026-12-03/j4-empowering-claim-picked-account.png, evidence/2026-12-03/j4-empowering-change-targets.png, evidence/2026-12-03/j4-empowering-upgrade-unsigned.png, evidence/2026-12-03/j4-empowering-node-tab-ready-to-claim.png]
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-014-mining.png, evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png, evidence/2026-12-03/j4-empowering-claim-picked-account.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/602", label: "PoW claim: wrong account / auto-claim (fixed in blockchain_ui 0.4.1)", checks: [works]}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Warn before updating an open app (Blockchain update stops the node)", checks: [installs]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", label: "Ready to Claim means vouchers on one tab, tickets on another", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
 
@@ -857,44 +857,44 @@ journeys:
         stage: network
         name: Stake (automatic, no user action)
         components: [blockchain]
-        version: "0.4.0"
-        checked: 2026-12-02
+        version: "0.4.1"
+        checked: "2026-12-09T16:05+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-        notes: "Staking happens on its own. The Node tab shows a stage track (Started, Online, Funded, Aged, Proposing, Earning) and Stake/Earned tiles; the Stake info explains why a freshly funded node stakes nothing for a while, and the claim-rewards guide (v0.4.0) describes the track. Leads on: Wallet is one tab away. Nit: the Aging stage gives no time estimate (up to two epochs)."
-        evidence: [evidence/2026-12-01/s2-node.png]
+        notes:
+          - "Staking happens on its own. **Rechecked 2026-12-09** on Basecamp 0.4.1 (Blockchain app 0.4.2): the Node tab's stage track ticks Started, Online, Funded, Aged and Proposing and highlights Earning; Total stake 1.2776242 TestToken in 640 notes across 3 keys; Earned 0, \"None claimed, 19 waiting\". Leads on: Wallet is one tab away."
+          - "The Stake info explains why a freshly funded node stakes nothing for a while, and the claim-rewards guide (v0.4.0) describes the track. Nit: the Aging stage gives no time estimate (up to two epochs)."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png]
       - id: bridge
         stage: value
         name: Bridge to LEZ and back
         components: [lez, blockchain]
-        version: "0.4.0"
-        checked: 2026-12-07
-        checks: {findable: friction, installs: pass, works: friction, understandable: block, documented: block, leads-on: pass}
+        version: "0.4.1"
+        checked: "2026-12-09T16:08+01:00"
+        checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: pass, leads-on: unchecked}
         reasons:
-          findable: "In the released app (0.4.0) a deposit is the Channel Deposit form; the new Bridge section isn't released yet."
-          works: "A deposit is credited only at L1 finality, about 7.5 to 10 hours on testnet."
-          understandable: "The form wants whole notes, a channel ID and base58 metadata; Metadata says optional, but without it nothing is credited."
-          documented: "The bridge guide targets Basecamp 0.3.2, names the old 0303… channel and puts the account ID in Metadata, never credited now."
+          findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form; the LEZ Wallet's Bridge tab only withdraws."
+          installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
+          works: "Waiting: the 0.4.1 deposit (tx 8152dfdd, 2026-12-09 16:08) is credited only at L1 finality, about 10 hours."
+          understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
+          leads-on: "Waiting for the same deposit to show in the LEZ Wallet."
         notes:
-          - "Works end to end with the open PRs; the released app still needs expert knowledge."
-          - "**Released app (0.4.0):** a deposit is the Channel Deposit form: tick whole notes, paste a channel ID, pick change and fee accounts, and paste base58 metadata (01 00 00 + the LEZ account's key commitment since LEZ v0.4.0). The field says optional, but a deposit without it is never credited, and nothing says it arrives only at L1 finality."
-          - "**Amount-based deposits** in the 0.4.0 C API are accepted but never included in a block (logos-blockchain#4337), so the new flow deposits whole notes, making an exact-value note first when needed."
-          - "**New flow (open PRs):** logos-blockchain-ui#121 with the LEZ app (logos-execution-zone-wallet-ui#71, built on #70). L1 to LEZ starts in the LEZ app; the Blockchain app opens Bridge with the account filled in, says which app named it, checks the LEZ channel, then deposits. Both apps are in the default catalog; until the PRs ship, the released app has only the form."
-          - "**Proven on testnet:** 2026-12-02 the first deposit through the new flow was credited the same evening; 2026-12-03 both PR builds were tested together and the deposit was credited 12-04; 2026-12-05/06 the flow was filmed end to end, with 0.5 TestToken credited to a new LEZ account about 7.5 hours after the deposit."
-          - "**Combine:** one transfer spends at most 32 notes, so a mined balance needs Combine first. When the largest notes are small mining rewards each round adds little (6.36 to 6.42 TestToken; 18 rounds to send 7 from a 920-note account). logos-blockchain-ui#126 shows the exact rounds left and adds Combine until it fits."
-          - "**LEZ to L1:** built in the LEZ app but greyed out, because LEZ v0.4.1's bridge program refuses withdrawals."
-          - "**Works, friction:** a deposit is credited only at L1 finality, about 7.5 to 10 hours on testnet."
-          - "**Documented, block:** the bridge guide targets Basecamp 0.3.2, says to paste the LEZ account ID into Metadata (never credited since LEZ v0.4.0, which wants the deposit code) and names the old 0303… channel."
-          - "**Merged 2026-12-07:** logos-blockchain-ui#121 (Bridge section) and logos-execution-zone-wallet-ui#70 (the LEZ app answers lez.choose_deposit_account, deposit channel shipped with the app) are in master, not yet released. Until both ship together, the released apps still have only the Channel Deposit form. The LEZ app itself (#71) and Combine (#126) are still in review."
-          - "**Not rechecked on blockchain_module 0.4.2:** the testbed is still on 0.4.0."
+          - "**Rechecked 2026-12-09 on Basecamp 0.4.1** with the catalog's Blockchain app 0.4.2 and LEZ Wallet 1.4.0, both installed from Package Manager. Neither has the merged Bridge flow: Blockchain app 0.4.2 was cut on 2026-12-03, before logos-blockchain-ui#121 merged (2026-12-07), and the newest LEZ Wallet in the catalog is 1.4.0 (2026-11-30), before logos-execution-zone-wallet-ui#70."
+          - "**Deposit (released app):** Wallet, Channel Deposit is a four-step wizard. Step 1 lists the account's notes (unsorted, about 0.002 TestToken each here) to tick; step 2 has a LEZ testnet tick that fills channel 0404…04 (the live one), change and fee accounts, Max tx fee and \"Metadata (base58, optional)\"; step 3 shows the exact payload; step 4 says Deposit submitted with the tx hash. Nothing says when it arrives. 5 notes (0.00999554 TestToken) to account FjTMPs…bj9e: tx 8152dfdd225521fac6715016c65f7a3eaddf411f7a1cda88b53a5e6271602d7e, included within 3 minutes (PoWClaim went from 6.696695941 to 6.686692654)."
+          - "**Metadata:** for a LEZ account it is 01 00 + the account's initial key (66 hex characters, starting 00) in base58. Neither app shows that key; the guide reads it with the wallet CLI from a copy of the app's wallet folder and encodes it with a python one-liner."
+          - "**LEZ to L1:** the LEZ Wallet's Bridge tab offers Withdraw to a \"Bedrock (L1) public key\". The fee review says \"This transaction would revert: … Withdraws are disabled in the current version of LEZ\" and offers Send anyway (the fee is still charged)."
+          - "**Documented, pass:** the bridge guide was updated for Testnet v0.4.0 (2026-12-04): the four-step wizard, the LEZ testnet tick, the metadata built from the initial key with the wallet CLI, and that a deposit is credited once its block is final (no time given)."
+          - "**Resume (after 2026-12-10T02:30+01:00):** Refresh the LEZ Wallet's Accounts; FjTMPs…bj9e held 0.647004768 TestToken before the deposit and should gain 0.00999554."
+          - "**Proven earlier with the merged PRs (unreleased):** 2026-12-02 to 12-06 the new flow (LEZ app starts L1 to LEZ, the Blockchain app opens Bridge with the account filled in) was credited about 7.5 hours after the deposit."
+          - "**Combine:** one transfer spends at most 32 notes, so a mined balance needs Combine first; logos-blockchain-ui#126 shows the exact rounds left."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png, evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png, evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png, evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png, evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png]
+        docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer (three fields)", checks: [findable, understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged: Bridge to LEZ (fixes this step once released)", checks: [findable, understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69", label: "LEZ wallet answers a deposit-target intent", checks: [understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "Merged: LEZ wallet answers the deposit-account intent (the other half of #121)", checks: [understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Closed by #121: Bridge to LEZ from Transfer (not in a released app yet)", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged 12-07, not in Blockchain app 0.4.2: Bridge to LEZ", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", label: "Merged 12-07, not in LEZ Wallet 1.4.0: answers the deposit-account intent", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71", label: "PR: the LEZ app, which starts L1 to LEZ and builds on #70", checks: [findable, understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126", label: "PR: Combine shows the exact rounds left and Combine until it fits (on #121)", checks: [works, understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101", label: "LEZ channel preset went stale (related)", checks: [works]}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126", label: "PR: Combine shows the exact rounds left and Combine until it fits (on #121)", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included (the form deposits whole notes)", checks: [works]}
 
   - id: j2-store-share
     name: "Store and share a file"
@@ -970,67 +970,84 @@ journeys:
         stage: network
         name: Earn the minimum stake (25 TestToken)
         components: [blockchain]
-        version: "0.4.0"
-        checked: 2026-12-02
-        checks: {findable: unchecked, installs: unchecked, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
+        checks: {findable: unchecked, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
         reasons:
-          works: "Mining stops at the auto-claim threshold, 2 TestToken per target by default, so reaching 25 means raising it."
-        notes: "The public testnet's minimum sequencer stake is 25000000000 (25 TestToken). Mining stops at the auto-claim threshold, 2 TestToken per target by default, so reaching 25 means raising it; the Mining tab sets it as a fixed amount (a stake-share cap and schedule are proposed). Nothing in the app says how much a sequencer seat needs."
+          findable: "Not judged: whether a newcomer finds the sequencer path at all was not played in this run."
+          works: "Auto-claim stops at 2 TestToken per target by default, so reaching 25 means switching on No cap or raising it."
+          understandable: "Nothing in the Blockchain app says a sequencer seat needs 25 TestToken."
+          documented: "Not judged: no guide covers earning the stake; the sequencer guide only says to hold the minimum."
+          leads-on: "Mined tokens are tiny notes and one transfer spends at most 32, so moving 25 to LEZ takes many Combine rounds."
+        notes:
+          - "**Rechecked 2026-12-09** on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2. The Mining tab's auto-claim targets default to the PoWClaim account up to 2 TestToken; a No cap switch per target is new, and this testbed's target shows \"6.7 TestToken, no cap\". The public testnet's minimum sequencer stake is 25000000000 (25 TestToken), per the sequencer guide; nothing in the app mentions it."
+          - "This testbed holds 6.69 TestToken on PoWClaim after weeks of light mining, in notes of about 0.002 each; one transfer spends at most 32 notes."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-014-mining.png, evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
       - id: seq-bridge-stake
         stage: value
         name: Move the stake to a LEZ public account
         components: [blockchain, lez]
-        version: "0.4.0"
-        checked: 2026-12-02
-        checks: {findable: friction, installs: unchecked, works: unchecked, understandable: block, documented: friction, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:08+01:00"
+        checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: pass, leads-on: unchecked}
         reasons:
-          findable: "The released app has no bridge action: a deposit is the Channel Deposit form (same bridge as j4)."
-          understandable: "In the released app a deposit is the expert-only Channel Deposit form."
-          documented: "Same bridge as j4, whose guide targets Basecamp 0.3.2 and puts the account ID in Metadata, never credited now."
-        notes: "Same bridge as the mine-and-bridge journey (j4, see its bridge step): in the released app a deposit is the expert-only Channel Deposit form, and the amount-based deposit in the 0.4.0 C API is never included. The stake must land in a public LEZ account the sequencer's wallet controls."
+          findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form (same bridge as j4)."
+          installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
+          works: "Waiting, as in j4: a 0.4.1 deposit (tx 8152dfdd) is credited only at L1 finality, about 10 hours."
+          understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
+          leads-on: "Waiting for the j4 deposit; the sequencer then needs the stake in its own CLI wallet's public account."
+        notes:
+          - "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0. The bridge guide (v0.4.0) now describes the Channel Deposit wizard and the metadata."
+          - "The stake must land in a public LEZ account the sequencer's CLI wallet controls (the guide's stake-funding-account), not the Basecamp LEZ Wallet's."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
+        docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Bridge to LEZ from Transfer", checks: [findable, understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged 12-07, not in Blockchain app 0.4.2: Bridge to LEZ", checks: [findable, understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included", checks: [works]}
       - id: seq-run
         stage: network
         name: Run a LEZ sequencer
         components: [lez, docs]
-        version: "0.4.0"
-        checked: 2026-12-02
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
         checks: {findable: friction, installs: friction, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
         reasons:
           findable: "There's no Basecamp app for it; the way in is the guide 'Run a decentralised LEZ sequencer'."
           installs: "The guide builds sequencer_service and submit_stake from source with cargo."
-          documented: "The guide targets v0.3.2 while testnet runs 0.4, and names channel 0101…01 where the live sequencer reports 0404…04."
-        notes: "There's no Basecamp app for it: the guide 'Run a decentralised LEZ sequencer' builds sequencer_service and submit_stake from source with cargo. The guide targets the v0.3.2 release, while testnet runs 0.4; its testnet channel ID is 0101…01, but the live sequencer reports 0404…04."
+          works: "Not run: the guide builds the v0.3.2 release, while testnet runs 0.4, so its result wouldn't apply."
+          documented: "The guide is still marked for v0.3.2 and names channel 0101…01; testnet runs 0.4 on channel 0404…04."
+        notes:
+          - "**Rechecked 2026-12-09:** the guide 'Run a decentralised LEZ sequencer' still says it is accurate for Testnet v0.3.2, checks out v0.3.2 and sets CHANNEL_ID 0101…01; Testnet endpoints lists 0.4 (current) with LEZ v0.4.1 and channel 0404…04."
+          - "lez_core 0.8.0 (installed with the LEZ Wallet) lists setup_sequencer and start_sequencer methods in its interface, so a sequencer could run as a Basecamp module; no app uses them yet."
+        docs: https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer
         asks:
-          - {url: "https://github.com/logos-co/logos-docs/blob/main/docs/lez/sequencing/run-decentralised-lez-sequencer.md", label: "Guide: Run a decentralised LEZ sequencer", checks: []}
           - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel", checks: [documented]}
       - id: seq-join
         stage: network
         name: Stake and join the committee
         components: [lez, docs]
-        version: "0.4.0"
-        checked: 2026-12-02
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
         checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
         reasons:
           works: "The public testnet's joining config isn't published, and every node must agree on it, so it can't be guessed."
           documented: "The guide says the joining config isn't published yet and to ask the LEZ team for it."
-        notes: "The guide says the joining config for the public testnet isn't published yet and to ask the LEZ team for it; every node on the channel must agree on genesis and channel parameters, so it can't be guessed. With it, submit_stake stakes the key and accreditation is automatic within minutes. Invalid or misplaced blocks burn the whole stake; being offline doesn't."
+        notes: "**Rechecked 2026-12-09:** logos-execution-zone#1183 is still open and the guide still says the joining config for the public testnet isn't published with the release and to ask the LEZ team. With it, submit_stake stakes the key and accreditation is automatic; invalid or misplaced blocks burn the whole stake, being offline doesn't."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config", checks: [works, documented]}
       - id: seq-earn
         stage: value
         name: Earn producer rewards
         components: [lez]
-        version: "0.4.0"
-        checked: 2026-12-02
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
         reasons:
           documented: "The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned."
-        notes: "Rewards go to the stake's ownership account. The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned; a missed turn earns nothing. Leaving takes an unstake request and an exit delay before the stake returns."
+        notes: "**Rechecked 2026-12-09** (guide only; joining is blocked one step earlier). Rewards go to the stake's ownership account. The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned; a missed turn earns nothing. Leaving takes an unstake request and an exit delay before the stake returns."
 
   - id: j5-publish-app
     name: "Get your app to people"

@@ -2373,6 +2373,166 @@
   "public_ok": true
  },
  {
+  "id": "check-j4-mine-bridge-run-node-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Run a Logos Blockchain node (Quick start)",
+  "body": "Rechecked 2026-12-09 on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2 (now signed by Logos: the install dialog says \"signed by Logos.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-005-install-bui.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-empowering-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn test tokens (Empowering claim)",
+  "body": "Rechecked 2026-12-09 on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2: it installs signed by Logos, so the 0.4.1 untrusted-publisher warning is gone.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-014-mining.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-stake-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Stake (automatic, no user action)",
+  "body": "Staking happens on its own.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-bridge-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Bridge to LEZ and back",
+  "body": "Rechecked 2026-12-09 on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2 and LEZ Wallet 1.4.0, both installed from Package Manager.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-024-step3.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-025-step4.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j3-sequence-lez-seq-hold-stake-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn the minimum stake (25 TestToken)",
+  "body": "Rechecked 2026-12-09 on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-hold-stake",
+    "label": "Earn the minimum stake (25 TestToken)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-014-mining.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j3-sequence-lez-seq-bridge-stake-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Move the stake to a LEZ public account",
+  "body": "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-bridge-stake",
+    "label": "Move the stake to a LEZ public account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-024-step3.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-025-step4.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j5-publish-app-package-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -3450,30 +3610,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-execution-zone-wallet-ui-69-closed",
-  "date": "2026-12-07",
-  "time": "13:11",
-  "kind": "issue",
-  "title": "logos-execution-zone-wallet-ui#69 closed",
-  "body": "Closed: \"Answer a 'deposit target' intent so the Blockchain app can bridge into a LEZ account\". Filed on 2026-12-01.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69",
-    "label": "logos-execution-zone-wallet-ui#69"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-execution-zone-wallet-ui-70-merged",
   "date": "2026-12-07",
   "time": "13:11",
@@ -3508,10 +3644,6 @@
    {
     "journey": "j4-mine-bridge",
     "step": "bridge"
-   },
-   {
-    "journey": "j3-sequence-lez",
-    "step": "seq-bridge-stake"
    }
   ],
   "links": [
@@ -3536,6 +3668,10 @@
    {
     "journey": "j4-mine-bridge",
     "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
    }
   ],
   "links": [
@@ -3830,7 +3966,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 39, in Install Basecamp; Chat with someone; Store and share a file; Get your app to people; Open a link to Basecamp; Build for Basecamp; Build your first app.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 48, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Open a link to Basecamp; Build for Basecamp; Build your first app.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -3897,6 +4033,22 @@
     "step": "first-message"
    },
    {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
     "journey": "j2-store-share",
     "step": "storage-start"
    },
@@ -3907,6 +4059,26 @@
    {
     "journey": "j2-store-share",
     "step": "upload-share"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-run"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-join"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-earn"
    },
    {
     "journey": "j5-publish-app",
@@ -4160,7 +4332,7 @@
   "time": null,
   "kind": "status",
   "title": "Earn test tokens (Empowering claim): Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs, understandable, leads-on.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -4335,10 +4507,7 @@
    }
   ],
   "media": [
-   "evidence/2026-12-03/j4-empowering-claim-picked-account.png",
-   "evidence/2026-12-03/j4-empowering-change-targets.png",
-   "evidence/2026-12-03/j4-empowering-upgrade-unsigned.png",
-   "evidence/2026-12-03/j4-empowering-node-tab-ready-to-claim.png"
+   "evidence/2026-12-03/j4-empowering-claim-picked-account.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -4403,6 +4572,10 @@
    {
     "journey": "j4-mine-bridge",
     "step": "bridge"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
    }
   ],
   "links": [
@@ -4506,6 +4679,10 @@
    {
     "journey": "j4-mine-bridge",
     "step": "empowering"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
    }
   ],
   "links": [
@@ -4518,30 +4695,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-blockchain-ui-101-closed",
-  "date": "2026-12-02",
-  "time": "11:31",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#101 closed",
-  "body": "Closed: \"LEZ testnet preset in Channel Deposit points at retired channel 0303…03; deposits are never credited\". Filed on 2026-10-21.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101",
-    "label": "logos-blockchain-ui#101"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-docs-679-filed",
@@ -4765,7 +4918,7 @@
   "time": null,
   "kind": "status",
   "title": "Move the stake to a LEZ public account: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable. Friction on findable, installs.",
   "scope": [
    {
     "journey": "j3-sequence-lez",
@@ -4811,7 +4964,7 @@
   "time": null,
   "kind": "status",
   "title": "Earn the minimum stake (25 TestToken): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on works.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on works, understandable, leads-on.",
   "scope": [
    {
     "journey": "j3-sequence-lez",
@@ -5095,10 +5248,6 @@
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade-apps"
-   },
-   {
-    "journey": "j4-mine-bridge",
-    "step": "empowering"
    }
   ],
   "links": [
@@ -5113,54 +5262,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-basecamp-602-closed",
-  "date": "2026-12-01",
-  "time": "16:51",
-  "kind": "issue",
-  "title": "logos-basecamp#602 closed",
-  "body": "Closed: \"bug: PoW claim fails with 'no claim address given...' and Auto-claim cannot be toggled on (0.4.0-rc.3)\". Filed on 2026-12-01.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "empowering"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/602",
-    "label": "logos-basecamp#602"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-execution-zone-wallet-ui-69-filed",
-  "date": "2026-12-01",
-  "time": "13:53",
-  "kind": "issue",
-  "title": "logos-execution-zone-wallet-ui#69 filed",
-  "body": "Filed: \"Answer a 'deposit target' intent so the Blockchain app can bridge into a LEZ account\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/69",
-    "label": "logos-execution-zone-wallet-ui#69"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-blockchain-ui-112-filed",
   "date": "2026-12-01",
   "time": "13:52",
@@ -5171,10 +5272,6 @@
    {
     "journey": "j4-mine-bridge",
     "step": "bridge"
-   },
-   {
-    "journey": "j3-sequence-lez",
-    "step": "seq-bridge-stake"
    }
   ],
   "links": [
@@ -5282,30 +5379,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-basecamp-602-filed",
-  "date": "2026-12-01",
-  "time": "01:42",
-  "kind": "issue",
-  "title": "logos-basecamp#602 filed",
-  "body": "Filed: \"bug: PoW claim fails with 'no claim address given...' and Auto-claim cannot be toggled on (0.4.0-rc.3)\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "empowering"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/602",
-    "label": "logos-basecamp#602"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "release-logos-basecamp-0.4.0",
@@ -5454,7 +5527,7 @@
   "time": null,
   "kind": "status",
   "title": "Bridge to LEZ and back: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable, documented. Friction on findable, works.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable. Friction on findable, installs.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -5777,31 +5850,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j4-mine-bridge-stake-2026-12-01",
-  "date": "2026-12-01",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Stake (automatic, no user action)",
-  "body": "Staking happens with no user action. The Node tab shows the stage track (Started, Online, Funded, Aged, Proposing, Earning) with Stake and Earned tiles.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "stake"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
-    "label": "Stake (automatic, no user action)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-01/s2-node.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "decision-journeys-default-catalog",
   "date": "2026-12-01",
   "time": null,
@@ -5999,30 +6047,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-blockchain-ui-101-filed",
-  "date": "2026-10-21",
-  "time": "15:21",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#101 filed",
-  "body": "Filed: \"LEZ testnet preset in Channel Deposit points at retired channel 0303…03; deposits are never credited\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/101",
-    "label": "logos-blockchain-ui#101"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-500-filed",
