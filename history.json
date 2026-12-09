@@ -28,6 +28,11 @@
    "date": "2026-12-09",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/download-file/linux": [
@@ -218,6 +223,11 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
