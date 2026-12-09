@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Coverage matrix: coverage.html, a bird's-eye view of every step of every journey on every desktop system.
+
+One row per journey, one square per step on Linux, macOS and Windows, coloured by status. A square links to
+that step on the board with the system selected. A step last checked on an older Basecamp than the target
+is drawn faded. Side-path steps sit after a small gap.
+
+  python3 coverage.py
+"""
+import datetime, html, json
+from pathlib import Path
+
+import yaml
+
+import build as B
+
+HERE = Path(__file__).resolve().parent
+DESK = [("linux", "Linux"), ("macos", "macOS"), ("windows", "Windows")]
+WORD = {"green": "Works", "yellow": "Friction", "red": "Blocked", "partial": "Partly checked",
+        "unknown": "Not checked", "na": "Not available"}
+e = html.escape
+
+
+def cells(j, o, target):
+    out = []
+    for s in j["steps"]:
+        v = B.on_os(s, o, j) if B.journey_oses(j) else s  # one record stands for all three systems
+        st = B.view_status(v)
+        ver = str(v.get("version") or "")
+        stale = st not in ("unknown", "na") and target and ver and ver != target
+        out.append({"id": s["id"], "name": s.get("name") or s["id"], "branch": bool(s.get("branch")),
+                    "st": st, "ver": ver, "stale": bool(stale),
+                    "checked": str(v.get("checked") or "")[:16].replace("T", " ")})
+    return out
+
+
+def square(j, o, c):
+    tip = f'{c["name"]}: {WORD[c["st"]]}'
+    if c["checked"]:
+        tip += f' · checked {c["checked"]}' + (f' on {c["ver"]}' if c["ver"] else "")
+    href = f'index.html?os={o}#{j["id"]}/{c["id"]}'
+    cls = f'sq s-{c["st"]}' + (" stale" if c["stale"] else "") + (" br" if c["branch"] else "")
+    return f'<a class="{cls}" href="{e(href)}" title="{e(tip)}" aria-label="{e(tip)}"></a>'
+
+
+def main():
+    cfg = yaml.safe_load(open(HERE / "journeys.yaml"))
+    target = str(cfg.get("target") or "")
+    rows, tot = [], {o: {"all": 0, "checked": 0, "on": 0, "works": 0} for o, _ in DESK}
+    groups = {}
+    for j in B.today(cfg):
+        groups.setdefault(j.get("track") or "user", []).append(j)
+    body = []
+    for track, title in (("user", "Using Basecamp"), ("builder", "Building for Basecamp")):
+        js = groups.get(track) or []
+        if not js:
+            continue
+        body.append(f'<tr class="grp"><th colspan="4">{title}</th></tr>')
+        for j in js:
+            tds = []
+            for o, _ in DESK:
+                cs = cells(j, o, target)
+                for c in cs:
+                    if c["st"] == "na":
+                        continue
+                    t = tot[o]; t["all"] += 1
+                    if c["st"] != "unknown":
+                        t["checked"] += 1; t["on"] += not c["stale"]; t["works"] += c["st"] == "green"
+                if all(c["st"] == "na" for c in cs):
+                    tds.append('<td class="na">Not available</td>')
+                    continue
+                main_ = "".join(square(j, o, c) for c in cs if not c["branch"])
+                side = "".join(square(j, o, c) for c in cs if c["branch"])
+                tds.append(f'<td class="sqs">{main_}{"<i class=gap></i>" + side if side else ""}</td>')
+            lc = ' <span class="lc" title="Launch-critical (proposed)">⚑</span>' if j.get("launch_critical") else ""
+            body.append(f'<tr><th scope="row"><a href="index.html#{e(j["id"])}">{e(j["name"])}</a>{lc}</th>{"".join(tds)}</tr>')
+    head = "".join(
+        f'<th scope="col">{n}<span class="sum">{tot[o]["checked"]} of {tot[o]["all"]} checked · {tot[o]["works"]} work'
+        f'<span class="bar"><span style="width:{(100 * tot[o]["checked"] // max(tot[o]["all"], 1))}%"></span></span></span></th>'
+        for o, n in DESK)
+    allc = sum(t["checked"] for t in tot.values()); alln = sum(t["all"] for t in tot.values())
+    today = datetime.date.today().isoformat()
+    legend = "".join(f'<span><i class="sq s-{k}"></i>{w}</span>' for k, w in WORD.items() if k != "na")
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Coverage: Basecamp Journeys</title>
+<style>
+:root{{--bg:#f5f4ef;--surface:#fff;--ink:#1c1c1f;--ink-3:#85878d;--line:#d8d5cc;--link:#6a45f0;
+--st-red:#bf3328;--st-yellow:#c98a12;--st-partial:#2d6bb0;--st-unknown-bg:#e7e7ea;--st-green:#2b7a37;color-scheme:light}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#141518;--surface:#1e2024;--ink:#ececef;--ink-3:#83868d;--line:#363940;--link:#a993ff;
+--st-red:#ff7d72;--st-yellow:#f0b649;--st-partial:#82b4ef;--st-unknown-bg:#2c2f35;--st-green:#72cf7e;color-scheme:dark}}}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}}
+main{{max-width:1180px;margin:0 auto;padding:20px 16px 40px}}
+a{{color:var(--link)}} h1{{font-size:22px;margin:0 0 4px}} .sub{{color:var(--ink-3);margin:0 0 14px}}
+.wrap{{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}}
+table{{border-collapse:collapse;width:100%;min-width:760px}}
+th,td{{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}}
+thead th{{font-size:13px;position:sticky;top:0;background:var(--surface)}}
+th[scope=row]{{font-weight:600;white-space:nowrap;font-size:13px}} th[scope=row] a{{color:var(--ink);text-decoration:none}}
+th[scope=row] a:hover{{text-decoration:underline}} .lc{{color:var(--ink-3);font-size:11px}}
+tr.grp th{{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)}}
+.sum{{display:block;font-weight:400;color:var(--ink-3);font-size:12px}}
+.bar{{display:block;height:4px;background:var(--st-unknown-bg);border-radius:2px;margin-top:4px;max-width:200px}}
+.bar span{{display:block;height:100%;background:var(--link);border-radius:2px}}
+.sqs{{line-height:0}} .sq{{display:inline-block;width:14px;height:14px;margin:1px;border-radius:3px;vertical-align:middle}}
+.sq:focus-visible,.sq:hover{{outline:2px solid var(--ink);outline-offset:1px}}
+.s-green{{background:var(--st-green)}} .s-yellow{{background:var(--st-yellow)}} .s-red{{background:var(--st-red)}}
+.s-partial{{background:var(--st-partial)}} .s-unknown{{background:var(--st-unknown-bg);box-shadow:inset 0 0 0 1px var(--line)}}
+.sq.stale{{opacity:.45}} .gap{{display:inline-block;width:8px}} td.na{{color:var(--ink-3);font-size:12px}}
+.legend{{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;color:var(--ink-3);font-size:12px}}
+.legend span{{display:inline-flex;align-items:center;gap:5px}} .legend .sq{{margin:0}}
+</style></head><body><main>
+<p><a href="index.html">← Basecamp Journeys</a></p>
+<h1>Coverage</h1>
+<p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked. Each square links to its step. As of {today}.</p>
+<div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
+<div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>
+</main></body></html>'''
+    (HERE / "coverage.html").write_text(page)
+    print(f"coverage.html: {allc} of {alln} step checks done; " + ", ".join(f"{n} {tot[o]['checked']}/{tot[o]['all']}" for o, n in DESK))
+
+
+if __name__ == "__main__":
+    main()

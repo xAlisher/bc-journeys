@@ -411,6 +411,8 @@ def main():
         (HERE / f"{j['id']}.html").write_text(redirect(j))
     (HERE / "brief.html").write_text(BRIEF_PAGE)  # a clean link to the Brief
     print(f"index.html {len(page)} bytes; {len(tj)} journey links redirect to it; {len(B.future(cfg))} future cards")
+    import coverage  # the matrix page reads the same data, so it is rebuilt with the board
+    coverage.main()
 
 
 if __name__ == "__main__":

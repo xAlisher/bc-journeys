@@ -144,6 +144,7 @@ journeys.logos.co issues it builds on.
 | `brief.html` | A clean link to the Brief: sends the browser to `index.html#brief` | `board.py` |
 | `classic/` | The same journeys as plain list pages, one per journey, and the future cards on the index (linked from the board's Views panel) | `build.py` |
 | `platforms.html` | Which official apps ship a build for Linux, macOS and Windows | `platforms.py` |
+| `coverage.html` | Every step of every journey on Linux, macOS and Windows, one square each, linking to the step | `coverage.py` (run by `board.py`) |
 | `<journey>.html` | The old journey links: each sends the browser to the journey (and `#<step-id>`) on the board | `board.py` |
 
 ## Updating
