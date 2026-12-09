@@ -61,41 +61,93 @@ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.osj:has(.os-seg input[value="linux"]:checked) .osp:not(.os-linux){display:none}
+.osj:has(.os-seg input[value="macos"]:checked) .osp:not(.os-macos){display:none}
+.osj:has(.os-seg input[value="windows"]:checked) .osp:not(.os-windows){display:none}
+
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
 </style></head><body><main><div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#j19-node-health">This journey on the board</a></div>
 <h1>Watch your node&#x27;s health</h1>
-<div class="meta"><span>Persona: operator</span><span class="chip unknown">Not checked</span></div>
+<div class="meta"><span>Persona: operator</span><span class="oss"><span class="osc">Linux <span class="chip yellow">Friction</span></span><span class="osc">macOS <span class="chip unknown">Not checked</span></span><span class="osc">Windows <span class="chip unknown">Not checked</span></span></span></div>
 <p><b>Value:</b> See what your node and its modules are doing, on dashboards on your own computer, and spot trouble early.</p>
 <p>The Metrics app collects every loaded module&#x27;s numbers and shows them on Grafana dashboards, with one for Logos Delivery out of the box. A node run from the command line can serve the same metrics to your own Prometheus.</p>
-<div class="flow"><a class="node unknown" href="#mx-node">Have your node running<small>Not checked</small></a><div class="arrow">↓</div><div class="fork"><div class="diamond">Running it in Basecamp?</div><div class="paths"><div class="path yes"><div class="lbl">In Basecamp ↓</div><a class="node unknown" href="#mx-install">Install the Metrics app<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#mx-download">Let it fetch Prometheus and Grafana on first open<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#mx-summary">Read the summary: the Delivery node and the services running<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#mx-dashboards">Open the dashboards in your browser<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#mx-keep">Keep the dashboards you changed after a restart<small>Not checked</small></a></div><div class="path no"><div class="lbl">Command line ↓ From the command line</div><a class="node unknown" href="#mx-cli-run">Run a node from the command line<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#mx-cli-expose">Serve its metrics on one endpoint<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#mx-cli-scrape">Scrape it with your own Prometheus<small>Not checked</small></a><div class="arrow">↓</div><a class="node rejoin" href="#mx-dashboards">↩ Back to: Open the dashboards in your browser</a></div></div></div></div>
+<div class="osj"><fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg"><input type="radio" name="os-j19-node-health" id="os-j19-node-health-linux" value="linux" checked><label for="os-j19-node-health-linux">Linux</label><input type="radio" name="os-j19-node-health" id="os-j19-node-health-macos" value="macos"><label for="os-j19-node-health-macos">macOS</label><input type="radio" name="os-j19-node-health" id="os-j19-node-health-windows" value="windows"><label for="os-j19-node-health-windows">Windows</label></div></fieldset><div class="osp os-linux"><span class="os-tag">Linux</span><div class="strip"><a class="yellow" href="#mx-node" title="Friction">Have your node running</a><a class="yellow" href="#mx-install" title="Friction">Install the Metrics app</a><a class="yellow" href="#mx-download" title="Friction">Let it fetch Prometheus and Grafana on first open</a><a class="yellow" href="#mx-summary" title="Friction">Read the summary: the Delivery node and the services running</a><a class="partial" href="#mx-dashboards" title="Partly checked">Open the dashboards in your browser</a><a class="yellow" href="#mx-keep" title="Friction">Keep the dashboards you changed after a restart</a></div><div class="branch"><span class="branch-tag">↳ From the command line</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#mx-cli-run" title="Not checked">Run a node from the command line</a><a class="unknown" href="#mx-cli-expose" title="Not checked">Serve its metrics on one endpoint</a><a class="unknown" href="#mx-cli-scrape" title="Not checked">Scrape it with your own Prometheus</a></div></div></div><div class="osp os-macos"><span class="os-tag">macOS</span><div class="strip"><a class="unknown" href="#mx-node" title="Not checked">Have your node running</a><a class="unknown" href="#mx-install" title="Not checked">Install the Metrics app</a><a class="unknown" href="#mx-download" title="Not checked">Let it fetch Prometheus and Grafana on first open</a><a class="unknown" href="#mx-summary" title="Not checked">Read the summary: the Delivery node and the services running</a><a class="unknown" href="#mx-dashboards" title="Not checked">Open the dashboards in your browser</a><a class="unknown" href="#mx-keep" title="Not checked">Keep the dashboards you changed after a restart</a></div><div class="branch"><span class="branch-tag">↳ From the command line</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#mx-cli-run" title="Not checked">Run a node from the command line</a><a class="unknown" href="#mx-cli-expose" title="Not checked">Serve its metrics on one endpoint</a><a class="unknown" href="#mx-cli-scrape" title="Not checked">Scrape it with your own Prometheus</a></div></div></div><div class="osp os-windows"><span class="os-tag">Windows</span><div class="strip"><a class="unknown" href="#mx-node" title="Not checked">Have your node running</a><a class="unknown" href="#mx-install" title="Not checked">Install the Metrics app</a><a class="unknown" href="#mx-download" title="Not checked">Let it fetch Prometheus and Grafana on first open</a><a class="unknown" href="#mx-summary" title="Not checked">Read the summary: the Delivery node and the services running</a><a class="unknown" href="#mx-dashboards" title="Not checked">Open the dashboards in your browser</a><a class="unknown" href="#mx-keep" title="Not checked">Keep the dashboards you changed after a restart</a></div><div class="branch"><span class="branch-tag">↳ From the command line</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#mx-cli-run" title="Not checked">Run a node from the command line</a><a class="unknown" href="#mx-cli-expose" title="Not checked">Serve its metrics on one endpoint</a><a class="unknown" href="#mx-cli-scrape" title="Not checked">Scrape it with your own Prometheus</a></div></div></div>
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
 <h2>Steps</h2><section class="card step" id="mx-node">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-node" style="color:inherit;text-decoration:none">Have your node running</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-node" style="color:inherit;text-decoration:none">Have your node running</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-09T16:12+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics. A Blockchain node started with Quick start on a computer where another node already held its ports crashed at once (&#x27;Failed to listen on …udp/3000&#x27;), and the app kept showing &#x27;Bootstrapping…&#x27; and &#x27;Status unavailable, retrying in 10s&#x27;. No issue found yet; draft filing kept with the run. Scenario j19.mx-node@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: From the command line <span class="chip unknown">Not checked</span></h3><p class="small">Run the node with logosctl and serve its Blockchain, Storage and Delivery metrics on one endpoint for Prometheus.</p><section class="card step" id="mx-cli-run">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-cli-run" style="color:inherit;text-decoration:none">Run a node from the command line</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-cli-run" style="color:inherit;text-decoration:none">Run a node from the command line</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/run-a-node">Run a Logos node with Blockchain, Storage, and Delivery</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not run on 12-09: the guide needs root, a public IPv4 address and about an hour of sync, and the test computer&#x27;s own node holds the ports. The page is marked for Testnet v0.4.0.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/run-a-node">Run a Logos node with Blockchain, Storage, and Delivery</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/run-a-node">Run a Logos node with Blockchain, Storage, and Delivery</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mx-cli-expose">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-cli-expose" style="color:inherit;text-decoration:none">Serve its metrics on one endpoint</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-cli-expose" style="color:inherit;text-decoration:none">Serve its metrics on one endpoint</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/run-a-node/expose-node-metrics">Expose Logos node metrics to Prometheus</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -103,11 +155,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/run-a-node/expose-node-metrics">Expose Logos node metrics to Prometheus</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/run-a-node/expose-node-metrics">Expose Logos node metrics to Prometheus</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mx-cli-scrape">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-cli-scrape" style="color:inherit;text-decoration:none">Scrape it with your own Prometheus</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-cli-scrape" style="color:inherit;text-decoration:none">Scrape it with your own Prometheus</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/run-a-node/expose-node-metrics#step-6-scrape-the-node-with-prometheus">Expose Logos node metrics to Prometheus</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -115,66 +183,162 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/run-a-node/expose-node-metrics#step-6-scrape-the-node-with-prometheus">Expose Logos node metrics to Prometheus</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/run-a-node/expose-node-metrics#step-6-scrape-the-node-with-prometheus">Expose Logos node metrics to Prometheus</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="mx-install">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-install" style="color:inherit;text-decoration:none">Install the Metrics app</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-install" style="color:inherit;text-decoration:none">Install the Metrics app</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-09T16:05+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-friction" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>friction</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2). It came through Logos Storage (&#x27;Finding peers…&#x27;) and installed in about 1.5 min, on two profiles. Scenario j19.mx-install@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mx-download">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-download" style="color:inherit;text-decoration:none">Let it fetch Prometheus and Grafana on first open</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-download" style="color:inherit;text-decoration:none">Let it fetch Prometheus and Grafana on first open</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-09T16:06+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-friction" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>friction</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>First open shows Exporter › Prometheus › Grafana with &#x27;Downloading Grafana 13.3.2 (… MB, first run only)&#x27;; all three were running about 1 min later (Prometheus 3.16.0). Scenario j19.mx-download@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/openmetrics-ui/issues/3">logos-co/openmetrics-ui#3</a> Metrics: Prometheus and Grafana downloaded without a checksum</li></ul>
+
+<div class="ev"><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mx-summary">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-summary" style="color:inherit;text-decoration:none">Read the summary: the Delivery node and the services running</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-summary" style="color:inherit;text-decoration:none">Read the summary: the Delivery node and the services running</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-09T16:20+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>With Chat installed the summary shows Logos Delivery v0.41.0, uptime, 56 peers, 62.9 msgs/min and Mix pool 11, and the modules reporting (delivery, libp2p, storage). Without Delivery it lists only storage. Scenario j19.mx-summary@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/openmetrics-module/issues/13">logos-co/openmetrics-module#13</a> openmetrics: /metrics listens on every interface, unauthenticated</li></ul>
+
+<div class="ev"><a href="../evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mx-dashboards">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-dashboards" style="color:inherit;text-decoration:none">Open the dashboards in your browser</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-dashboards" style="color:inherit;text-decoration:none">Open the dashboards in your browser</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip partial">Partly checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-09T16:20+01:00 on 0.4.1</span><span>Partly checked since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Grafana on 127.0.0.1:9467 opens read-only without a login (admin/admin to edit) and has two dashboards, Logos Delivery and Logos Modules. With a Delivery node the Delivery dashboard fills in; without one it shows &#x27;No data&#x27;. The page was opened in a separate browser; the app&#x27;s &#x27;Open in browser&#x27; button was not clicked. Scenario j19.mx-dashboards@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png"><img src="../evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Partly checked</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mx-keep">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mx-keep" style="color:inherit;text-decoration:none">Keep the dashboards you changed after a restart</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#mx-keep" style="color:inherit;text-decoration:none">Keep the dashboards you changed after a restart</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-09T16:09+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-friction" title="The outcome actually happens"><b>works</b>friction</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>A new dashboard made in Grafana was still there after restarting Basecamp. A change saved to the bundled Logos Modules dashboard (its title) was undone on restart. The stack starts only once the Metrics app is opened. No issue found yet; draft filing kept with the run. Scenario j19.mx-keep@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
-</section>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section></div>
 <p class="small muted" style="margin-top:40px">Built 2026-12-09 15:41 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>

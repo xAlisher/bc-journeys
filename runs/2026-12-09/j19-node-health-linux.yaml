@@ -1,0 +1,202 @@
+# Run record: j19 Watch your node's health on Linux, 2026-12-09 (Basecamp 0.4.1).
+run: "2026-12-09-j19-node-health-linux"
+journey: "j19-node-health"
+backfilled: false
+scenario: "j19@1 (draft)"
+started: "2026-12-09T16:04+01:00"
+tester: {kind: "agent", id: "wave 1 lane A", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profiles, each Basecamp with its own HOME and user folder (alice, carol); the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda; Settings shows it as dirty)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Same version and bundled modules."
+  note: "Metrics on Carol (storage only) and on Alice (with Chat and Delivery). Grafana was read with a separate headless browser; the app's Open in browser was not clicked."
+  versions_alice: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 15:58:35"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      openmetrics: {version: "0.1.2", type: "core", root_hash: "15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb", source: "logos:logos.test:zDvZRwzkzmwyvg9hMwccA8vHtd9h9FPLex6EJcqAhRBfZ1bmb431"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+    apps:
+      chat_ui: {version: "0.4.0", type: "ui_qml", name: "Chat", root_hash: "e63d6cf0acd52b303483e86cfb681dcff826a958ff50898bac1dee597186edc2", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx"}
+      openmetrics_ui: {version: "0.1.0", type: "ui_qml", name: "Metrics", root_hash: "b10f34321678de73a38dbd421f7b5cc04acc0aa7aa26bd31603ee4814ab28cdf", source: "logos:logos.test:zDvZRwzmCdtAFSFyVZYycubANWm4FiLg8xoMoZQciGMFrxNhmJg3"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "7098be964477f49e5a9e41b5dbc8a2d64371b118f600cf18362abe998d793e10"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "7934b247181c36a8b16fecab751a1cebacef0796403a68f73bc27b936915dfb6"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "5c1ef26a08cfe6409eb6b3848414b382596d8a745bc111a07b448ef14312182b"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "e3d42d2941bc937d4c2924ae6e92f9689f9f00d44dbf80e313427f93ade381f4"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 15:59:12"  # time of the last timestamped log line before it
+  versions_carol: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 16:31:42"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_160336.log", version: "0.4.1", started: "2026-12-09 16:03:36"}
+        - {log: "logs/basecamp_20261209_160829.log", version: "0.4.1", started: "2026-12-09 16:08:29"}
+        - {log: "logs/basecamp_20261209_162036.log", version: "0.4.1", started: "2026-12-09 16:20:36"}
+        - {log: "logs/basecamp_20261209_162856.log", version: "0.4.1", started: "2026-12-09 16:28:56"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 16:31:42"}
+    modules:
+      amm_module: {version: "0.3.1", type: "core", name: "Logos DEX Core", root_hash: "b508a3d94aaaa10637370de4b9c7757b9e4ce68b23d8e44e45c781a9b21d6611", source: "logos:logos.test:zDvZRwzmAe9i7DhChAgEkzfx4x86tfhsSPpH8FeBo1UooXoBxu5P"}
+      blockchain_module: {version: "0.4.2", type: "core", name: "Blockchain Module", root_hash: "47725aa0782f093cce4b6736aa630f1178e228d39af776efca4ed5b19ac91539", source: "logos:logos.test:zDvZRwzm54Z2AR8AUMCqYSrZTpbE54B2F9HdqmBAVsvQe1onmdzh"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      keycard: {version: "1.1.0", type: "core", root_hash: "2d52f293e44145c634ac80deab4619f638dce38049178712f0109c4e29ebd45f", source: "a community repository"}
+      kym_core: {version: "0.8.1", type: "core", root_hash: "682ae8f4216a276323fda81daf4cc6b8e57a4f150820bf37f21cb6c5b314c93c", source: "a community repository"}
+      lez_core: {version: "0.4.3", type: "core", name: "LEZ Core Module", root_hash: "481040ca27bb12e4b49d97d728caf8aa145e4f5b25480c31f3cd495880941b3d", source: "logos:logos.test:zDvZRwzm4Tpdvrz3UWokJpobKw3FYbHkBinfPyYbVVm3thVhENNq"}
+      lez_faucet: {version: "0.5.0", type: "core", name: "LEZ Faucet", root_hash: "7c9b3a066b11f705d7f5bd32fdb7d7da0d4273b7fc260d187a0c0db2b93b8ffe", source: "https://github.com/logos-co/lez-faucet/releases/download/lez_faucet-v0.5.0/lez_faucet-0.5.0.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      loam_core: {version: "0.9.0", type: "core", root_hash: "ed7f594f34315cf67d47cb002cfeba3ce5ff5445f737ee7c82029826ce5bc7f6", source: "a community repository"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      openmetrics: {version: "0.1.2", type: "core", root_hash: "15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb", source: "logos:logos.test:zDvZRwzkzmwyvg9hMwccA8vHtd9h9FPLex6EJcqAhRBfZ1bmb431"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      token_module: {version: "0.1.1", type: "core", root_hash: "d46607881c69ead0b02b4693cd0889aad9bcd5eb9487d35343c86b1a5331b0f6", source: "logos:logos.test:zDvZRwzm4HSFBMvZeGy8FtiNmViQvDkcH2wkBhJ5eX5ZD84Kwb5P"}
+    apps:
+      amm_ui: {version: "0.3.1", type: "ui_qml", name: "Logos DEX App", root_hash: "50f814cb632937f0899ea77fcb06525b54fba552e8daf04ed075208f6f40d1ba", source: "https://github.com/logos-co/logos-modules-release/releases/download/amm_ui-v0.3.1/amm_ui-0.3.1.lgx"}
+      blockchain_ui: {version: "0.4.2", type: "ui_qml", name: "Blockchain", root_hash: "e19806b5ce120cc1e6e2a70a00ccf75cc5b751728e6534129bac945d08799721", source: "logos:logos.test:zDvZRwzmBm42LnZLKUZrXSTneen1tfXgW9FCB5GtDFHNcYF2x9JF"}
+      kym: {version: "0.7.0", type: "ui_qml", name: "KYM - Know Your Money", root_hash: "d5c1b82f031b5854e5e7ffd833b3504592520c5696f1d7a258a93561d66d66cf", source: "a community repository"}
+      lez_faucet_ui: {version: "0.5.0", type: "ui_qml", name: "LEZ Faucet", root_hash: "a058d4a020cc2af74a88d67ec4fae4830a104239a4c9b8a9633ba539ed7da573", source: "https://github.com/logos-co/lez-faucet/releases/download/lez_faucet_ui-v0.5.0/lez_faucet_ui-0.5.0.lgx"}
+      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
+      openmetrics_ui: {version: "0.1.0", type: "ui_qml", name: "Metrics", root_hash: "b10f34321678de73a38dbd421f7b5cc04acc0aa7aa26bd31603ee4814ab28cdf", source: "logos:logos.test:zDvZRwzmCdtAFSFyVZYycubANWm4FiLg8xoMoZQciGMFrxNhmJg3"}
+      token_ui: {version: "0.1.1", type: "ui_qml", name: "Token", root_hash: "605f41a125486839a0dd49d78f797d8a1b7ee83ffff5855104bb4b9a40b33dab", source: "logos:logos.test:zDvZRwzkyd8QFGQhf2QBdKmvSYbUpfPTxVJAKZtZPHJ17wdL8gQz"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "7098be964477f49e5a9e41b5dbc8a2d64371b118f600cf18362abe998d793e10"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "7934b247181c36a8b16fecab751a1cebacef0796403a68f73bc27b936915dfb6"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "5c1ef26a08cfe6409eb6b3848414b382596d8a745bc111a07b448ef14312182b"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "e3d42d2941bc937d4c2924ae6e92f9689f9f00d44dbf80e313427f93ade381f4"}
+    catalog: "not recorded"
+steps:
+  mx-node:
+    scenario: "j19.mx-node@1"
+    checked: "2026-12-09T16:12+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2]
+    extensions_hit: [2a]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "When the Blockchain node crashed (its port was taken), the app kept saying 'Status unavailable, retrying' with no reason."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png, evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png, evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png]
+  mx-install:
+    scenario: "j19.mx-install@1"
+    checked: "2026-12-09T16:05+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway', and its catalog icon is a crossed-out placeholder."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png, evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png, evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png]
+  mx-download:
+    scenario: "j19.mx-download@1"
+    checked: "2026-12-09T16:06+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    waits: {first-run: "about 1 min"}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Prometheus and Grafana are downloaded and run without a checksum check."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png]
+    asks: [{url: "https://github.com/logos-co/openmetrics-ui/issues/3", checks: [installs]}]
+  mx-summary:
+    scenario: "j19.mx-summary@1"
+    checked: "2026-12-09T16:20+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The exporter is shown as 127.0.0.1:9465 but listens on every interface, without a login."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png]
+    asks: [{url: "https://github.com/logos-co/openmetrics-module/issues/13", checks: [understandable]}]
+  mx-dashboards:
+    scenario: "j19.mx-dashboards@1"
+    checked: "2026-12-09T16:20+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png, evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png]
+  mx-keep:
+    scenario: "j19.mx-keep@1"
+    checked: "2026-12-09T16:09+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: friction, actual: "A new dashboard survives a restart, but an edit saved to a bundled dashboard is put back on restart."}
+      understandable: {value: friction, actual: "Grafana lets you save the bundled dashboard and says nothing about the edit being replaced later."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+  mx-cli-run:
+    status: not_run
+    note: "Needs root, a public IPv4 and about an hour of sync; the test computer's own node holds the ports."
+  mx-cli-expose:
+    status: not_run
+    note: "Follows mx-cli-run."
+  mx-cli-scrape:
+    status: not_run
+    note: "Follows mx-cli-run."

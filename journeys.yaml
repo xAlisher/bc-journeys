@@ -2445,6 +2445,7 @@ journeys:
     name: "Watch your node's health"
     persona: operator
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [openmetrics_ui]
     value: "See what your node and its modules are doing, on dashboards on your own computer, and spot trouble early."
     why: >-
@@ -2463,8 +2464,13 @@ journeys:
         stage: network
         name: Have your node running
         components: [blockchain, storage, delivery]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:12+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "When the Blockchain node crashed (its port was taken), the app kept saying 'Status unavailable, retrying' with no reason."
+        notes: "Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics. A Blockchain node started with Quick start on a computer where another node already held its ports crashed at once ('Failed to listen on …udp/3000'), and the app kept showing 'Bootstrapping…' and 'Status unavailable, retrying in 10s'. No issue found yet; draft filing kept with the run. Scenario j19.mx-node@1 (draft)."
+        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png, evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png, evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png]
       - id: mx-cli-run
         branch: "From the command line"
         stage: network
@@ -2473,6 +2479,7 @@ journeys:
         docs: "https://docs.logos.co/run-a-node"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09: the guide needs root, a public IPv4 address and about an hour of sync, and the test computer's own node holds the ports. The page is marked for Testnet v0.4.0."
       - id: mx-cli-expose
         branch: "From the command line"
         stage: network
@@ -2493,32 +2500,59 @@ journeys:
         stage: first-app
         name: Install the Metrics app
         components: [metrics]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:05+01:00"
+        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        reasons:
+          installs: "Unsigned, so it asks 'Install anyway', and its catalog icon is a crossed-out placeholder."
+        notes: "Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2). It came through Logos Storage ('Finding peers…') and installed in about 1.5 min, on two profiles. Scenario j19.mx-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png, evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png, evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png]
       - id: mx-download
         stage: first-app
         name: Let it fetch Prometheus and Grafana on first open
         components: [metrics]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:06+01:00"
+        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        reasons:
+          installs: "Prometheus and Grafana are downloaded and run without a checksum check."
+        notes: "First open shows Exporter › Prometheus › Grafana with 'Downloading Grafana 13.3.2 (… MB, first run only)'; all three were running about 1 min later (Prometheus 3.16.0). Scenario j19.mx-download@1 (draft)."
+        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png]
+        asks:
+          - {url: "https://github.com/logos-co/openmetrics-ui/issues/3", label: "Metrics: Prometheus and Grafana downloaded without a checksum", checks: [installs]}
       - id: mx-summary
         stage: network
         name: "Read the summary: the Delivery node and the services running"
         components: [metrics]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:20+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The exporter is shown as 127.0.0.1:9465 but listens on every interface, without a login."
+        notes: "With Chat installed the summary shows Logos Delivery v0.41.0, uptime, 56 peers, 62.9 msgs/min and Mix pool 11, and the modules reporting (delivery, libp2p, storage). Without Delivery it lists only storage. Scenario j19.mx-summary@1 (draft)."
+        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png]
+        asks:
+          - {url: "https://github.com/logos-co/openmetrics-module/issues/13", label: "openmetrics: /metrics listens on every interface, unauthenticated", checks: [understandable]}
       - id: mx-dashboards
         stage: network
         name: Open the dashboards in your browser
         components: [metrics]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:20+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Grafana on 127.0.0.1:9467 opens read-only without a login (admin/admin to edit) and has two dashboards, Logos Delivery and Logos Modules. With a Delivery node the Delivery dashboard fills in; without one it shows 'No data'. The page was opened in a separate browser; the app's 'Open in browser' button was not clicked. Scenario j19.mx-dashboards@1 (draft)."
+        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png, evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png]
       - id: mx-keep
         stage: network
         name: Keep the dashboards you changed after a restart
         components: [metrics]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:09+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          works: "A new dashboard survives a restart, but an edit saved to a bundled dashboard is put back on restart."
+          understandable: "Grafana lets you save the bundled dashboard and says nothing about the edit being replaced later."
+        notes: "A new dashboard made in Grafana was still there after restarting Basecamp. A change saved to the bundled Logos Modules dashboard (its title) was undone on restart. The stack starts only once the Metrics app is opened. No issue found yet; draft filing kept with the run. Scenario j19.mx-keep@1 (draft)."
 
   # ---- Future: below the line, not built yet -------------------------------------------------------
   - id: f-feedback
