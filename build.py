@@ -16,6 +16,7 @@ own field when absent. A journey with such steps is rolled up per OS and gets an
 Every friction or block check is explained by an ask mapped to it (`checks: [...]` on the ask), a
 `reasons:` sentence for it, or both. --status lists those with neither; the build warns about them.
 """
+import re
 import html
 import json
 import subprocess
@@ -91,7 +92,7 @@ def update_history(cfg, hist, today):
             st = step_status(s["checks"])
             rows = hist.setdefault(key, [])
             if not rows or rows[-1]["status"] != st:
-                rows.append({"date": str(s.get("checked") or today), "status": st,
+                rows.append({"date": str(s.get("checked") or today)[:10], "status": st,
                              "version": s.get("version") or ""})
                 changed = True
     return changed
@@ -155,7 +156,7 @@ def short(url):
 
 def recheck(step, cfg, wstate):
     if not wstate: return []
-    since = str(step.get("checked") or "")
+    since = str(step.get("checked") or "")[:10]
     hits = []
     for cid in step["components"]:
         comp = cfg["components"][cid]
@@ -597,6 +598,9 @@ def lint_explained(where, blk, errors, warns):
                 errors.append(f"{where}: ask {short(a['url'])} names unknown check {c!r} (use {', '.join(CHECKS)})")
 
 
+# A check's time: a date, or (from 2026-12-09) a date and local time with its offset, quoted in the yaml:
+# checked: "2026-12-09T12:00+01:00". The board shows "today 12:00" in the viewer's own time zone.
+CHECKED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?)?$")
 ISSUE_CACHE = json.loads((HERE / "issues.json").read_text()) if (HERE / "issues.json").exists() else {}
 
 
@@ -622,6 +626,8 @@ def lint(cfg):
             for a in s.get("asks") or []:
                 if "://" not in a["url"] and a["url"] not in journeys:
                     errors.append(f"{where}: ask links to no journey: {a['url']}")
+            if s.get("checked") and not CHECKED_RE.match(str(s["checked"])):
+                errors.append(f"{where}: checked must be a date or a date and time, e.g. \"2026-12-09T12:00+01:00\" (got {s['checked']!r})")
             checked_any = any(v != "unchecked" for v in s["checks"].values())
             if checked_any and not (s.get("checked") and s.get("version")):
                 errors.append(f"{where}: has results but no checked date + version")
@@ -639,7 +645,7 @@ def lint(cfg):
             if miss:
                 warns.append(f"{where}: no issue or reason for " + ", ".join(f"{c} ({v})" for c, v in miss))
             if s.get("checked"):
-                age = (today - date.fromisoformat(str(s["checked"]))).days
+                age = (today - date.fromisoformat(str(s["checked"])[:10])).days
                 if age > STALE_DAYS:
                     warns.append(f"{where}: checked {age} days ago")
     return errors, warns
@@ -661,7 +667,7 @@ def status(cfg, wstate):
                 why = []
                 rc = recheck(s, cfg, wstate)
                 if rc: why.append("recheck: " + ", ".join(rc[:2]) + " shipped since")
-                if s.get("checked") and (today - date.fromisoformat(str(s["checked"]))).days > STALE_DAYS:
+                if s.get("checked") and (today - date.fromisoformat(str(s["checked"])[:10])).days > STALE_DAYS:
                     why.append("stale")
                 if x == "unknown": why.append("never checked")
                 if x == "red" and not s.get("asks"): why.append("red, no issue filed")

@@ -26,7 +26,7 @@ Values: `pass` · `friction` (works, but costs the user) · `block` (can't conti
 Step status: any block → red · any friction → yellow · all pass → green · some pass, rest unchecked →
 partly checked · nothing checked → not checked.
 
-Every check records the date and the Basecamp version it ran against.
+Every check records when it ran and the Basecamp version it ran against. Since 2026-12-09 a run records the time too, as local time with its offset, quoted: `checked: "2026-12-09T12:00+01:00"` (a bare date still works for older entries). The board shows it as "Last run: today 12:00", "yesterday" or a date, in the viewer's own time zone, and "Last run: never" for steps nobody has checked.
 
 A step that differs per operating system (installing, for example) adds an `os:` map with any of
 `linux`, `macos`, `windows`. Each OS can carry its own checks, notes, evidence, asks, reasons, checked

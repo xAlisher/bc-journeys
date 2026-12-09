@@ -486,8 +486,12 @@ const sd = d => d ? String(d).slice(5) : "";   // 2026-12-08 -> 12-08
 /* "Last run": today (with the time when one is recorded), yesterday, or the date in the viewer's own format. */
 function lastRun(d, short) {
   if (!d) return "";
-  const t = String(d), day = t.slice(0, 10), tm = t.length > 10 ? t.slice(11, 16) : "";
   const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+  let t = String(d), day = t.slice(0, 10), tm = "";
+  if (t.length > 10) {  // a recorded time: show it in the viewer's own time zone
+    const at = new Date(t.replace(" ", "T"));
+    if (!isNaN(at)) { day = iso(at); tm = `${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}`; }
+  }
   const now = new Date(), yest = new Date(now); yest.setDate(now.getDate() - 1);
   if (day === iso(now)) return "today" + (tm ? " " + tm : "");
   if (day === iso(yest)) return "yesterday";
