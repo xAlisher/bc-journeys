@@ -167,6 +167,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
         os:
           linux:
             version: "0.4.1"
@@ -187,6 +188,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked yet. The install guide (v0.4.0) has no section on upgrading."
         asks:
+          - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
         os:
           linux:

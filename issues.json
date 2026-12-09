@@ -248,6 +248,12 @@
   "state": "open",
   "title": "A link that adds a repository and installs one or more apps, with one confirmation"
  },
+ "logos-co/logos-basecamp#632": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Linux: the app-menu entry has no icon (Icon=logos-basecamp is never installed), and moving the AppImage breaks it"
+ },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
   "labels": [],
@@ -283,6 +289,12 @@
   "labels": [],
   "state": "open",
   "title": "Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't"
+ },
+ "logos-co/logos-docs#695": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
  },
  "logos-co/logos-membership-allocation-module#3": {
   "kind": "issue",
