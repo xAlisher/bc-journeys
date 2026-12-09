@@ -1,9 +1,9 @@
 ---
 id: j0
 journey: j0-install-basecamp
-version: 1
-status: reviewed
-reviewed: {by: alisher, on: 2026-12-09}
+version: 2
+status: draft
+reviewed: {by: alisher, on: 2026-12-09}   # v1 reviewed; v2 awaits review
 applies_to: {basecamp: ">=0.4.0"}
 platforms: [linux, macos, windows]
 persona: newcomer
@@ -36,8 +36,10 @@ On 2026-12-09 the Windows installer kept it ("nothing was changed"); Finder's Re
 | 2 | Download the right file | [download-file](download-file.md) |
 | 3 | Verify the download | [verify-file](verify-file.md) |
 | 4 | Install it: executable, in a stable place | [install-app](install-app.md) |
-| 5 | First launch, without a terminal that has to stay open | [first-launch](first-launch.md) |
-| 6 | Open it again from the app menu, with its icon | [app-menu](app-menu.md) |
+| 5 | Start it: open Basecamp the way you open other apps | [first-launch](first-launch.md) |
+| 6 | Welcome: choose how to start | [welcome](welcome.md) |
+| 7 | Home: know what Basecamp is for and what to do first | [home-screen](home-screen.md) |
+| 8 | Open it again from the app menu, with its icon | [app-menu](app-menu.md) |
 
 ## Extensions (the branches in journeys.yaml)
 
@@ -46,31 +48,40 @@ On 2026-12-09 the Windows installer kept it ("nothing was changed"); Finder's Re
   3a2. Replace the old version ([upgrade](upgrading-basecamp--upgrade.md)).
   3a3. Keep your profile, apps and settings ([upgrade-data](upgrading-basecamp--upgrade-data.md)).
   3a4. Update installed apps and modules ([upgrade-apps](upgrading-basecamp--upgrade-apps.md)).
-  -> **rejoin 6** (app-menu).
+  -> **rejoin 8** (app-menu).
+
+6a. *Let's go?* No: the person picks Advanced setup. -> branch **Advanced setup**:
+  6a1. Choose where apps come from, and go back if needed ([welcome-advanced](advanced-setup--welcome-advanced.md)).
+  -> **rejoin 7** (home-screen).
 
 Failure endings seen inside steps, not branches in journeys.yaml (proposed as extensions):
 
 - 5a. The system is below the release's minimum (Linux glibc older than 2.39 or no FUSE 3; an Intel
   Mac, or macOS older than 14): -> **end** "Basecamp can't run on this computer". From the guide's
   prerequisites and troubleshooting; not run on 2026-12-09.
+- 7a. Windows: the first action on the home screen, Discover Applications, never loads the catalog
+  (logos-package-downloader#61): -> **end** "Can't install any app on Windows". Run 2026-12-09.
 - 3a1a. Nothing tells the person a new release is out (all three systems, 2026-12-09): -> **end**
   "Stays on the old version without knowing", unless they hear of it elsewhere and start again at 1.
 
 Open question for review: the branch leaves at step 3 in journeys.yaml, but learning about a new
 release (3a1) happens before step 1 in practice. Proposed: leave from step 1 ("Already have
-Basecamp?") and rejoin at 6, or keep 3a and read 3a1 as "the notice that started this visit".
+Basecamp?") and rejoin at 8, or keep 3a and read 3a1 as "the notice that started this visit".
 
 ## Coverage (branches x platforms)
 
 |  | Linux | macOS | Windows | Android | iOS |
 |---|---|---|---|---|---|
-| Main path, 1-6 | must | must | must | n/a: no build | n/a: no build |
+| Main path, 1-8 | must | must | must | n/a: no build | n/a: no build |
 | 3a Upgrading Basecamp | must | must | must | n/a | n/a |
+| 6a Advanced setup | must | must | must | n/a | n/a |
 
-Both are `must` on every release: every release is an upgrade for everyone who has
-Basecamp. Variants per step are in each step's own matrix. Last runs: 2026-12-09
+All are `must` on every release: every release is an upgrade for everyone who has
+Basecamp, and every new person meets the Welcome choice. Variants per step are in each step's own matrix. Last runs: 2026-12-09
 ([Linux](../../runs/2026-12-09/j0-linux.yaml), [macOS](../../runs/2026-12-09/j0-macos.yaml),
-[Windows](../../runs/2026-12-09/j0-windows.yaml)), ad hoc, before these scenarios existed.
+[Windows](../../runs/2026-12-09/j0-windows.yaml)), ad hoc, before these scenarios existed; steps 5 to 7 and 6a also
+[Linux](../../runs/2026-12-09/j0-linux-b.yaml), [macOS](../../runs/2026-12-09/j0-macos-b.yaml),
+[Windows](../../runs/2026-12-09/j0-windows-b.yaml) against the draft scenarios.
 
 ## Charter (30 min; session sheet in the run record)
 
@@ -87,3 +98,4 @@ upgrade with the old one in the tray (Windows) were seen on one system only.
 
 - v1 2026-12-09: first draft, from journeys.yaml and the 2026-12-09 runs on Linux, macOS and Windows.
 - v1 reviewed 2026-12-09 by alisher: approved as a whole; thresholds accepted, to be tuned from real runs.
+- v2 2026-12-09: onboarding split, decided by Alisher: step 5 (first-launch) is now "Start it"; new steps 6 welcome and 7 home-screen on the main path, and the side path 6a Advanced setup (welcome-advanced), rejoining at 7. App menu becomes step 8; 7a added from the Windows run. Draft, for review.

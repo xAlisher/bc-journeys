@@ -172,54 +172,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-basecamp-633-filed",
-  "date": "2026-12-09",
-  "time": "09:43",
-  "kind": "issue",
-  "title": "logos-basecamp#633 filed",
-  "body": "Filed: \"Windows installer: upgrading while Basecamp is in the tray aborts with 'still running' and doesn't say where it is\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/633",
-    "label": "logos-basecamp#633"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
-  "id": "issue-logos-basecamp-635-filed",
-  "date": "2026-12-09",
-  "time": "09:43",
-  "kind": "issue",
-  "title": "logos-basecamp#635 filed",
-  "body": "Filed: \"Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/635",
-    "label": "logos-basecamp#635"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
   "id": "issue-logos-package-downloader-61-filed",
   "date": "2026-12-09",
   "time": "09:43",
@@ -227,6 +179,10 @@
   "title": "logos-package-downloader#61 filed",
   "body": "Filed: \"Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed\". Still open.",
   "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   },
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade-data"
@@ -292,6 +248,54 @@
    {
     "url": "https://github.com/logos-co/logos-package-downloader/issues/61",
     "label": "logos-package-downloader#61"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-633-filed",
+  "date": "2026-12-09",
+  "time": "09:43",
+  "kind": "issue",
+  "title": "logos-basecamp#633 filed",
+  "body": "Filed: \"Windows installer: upgrading while Basecamp is in the tray aborts with 'still running' and doesn't say where it is\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/633",
+    "label": "logos-basecamp#633"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-635-filed",
+  "date": "2026-12-09",
+  "time": "09:43",
+  "kind": "issue",
+  "title": "logos-basecamp#635 filed",
+  "body": "Filed: \"Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/635",
+    "label": "logos-basecamp#635"
    }
   ],
   "media": [],
@@ -463,7 +467,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
-  "title": "First launch, without a terminal that has to stay open (macOS): Partly checked → Friction",
+  "title": "Start it: open Basecamp the way you open other apps (macOS): Partly checked → Friction",
   "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on findable, installs.",
   "scope": [
    {
@@ -474,7 +478,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [],
@@ -670,7 +674,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
-  "title": "First launch, without a terminal that has to stay open (macOS): Not checked → Partly checked",
+  "title": "Start it: open Basecamp the way you open other apps (macOS): Not checked → Partly checked",
   "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
   "scope": [
    {
@@ -681,7 +685,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [],
@@ -693,7 +697,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
-  "title": "First launch, without a terminal that has to stay open (Windows): Not checked → Friction",
+  "title": "Start it: open Basecamp the way you open other apps (Windows): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented.",
   "scope": [
    {
@@ -704,7 +708,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [],
@@ -2736,6 +2740,75 @@
   "public_ok": true
  },
  {
+  "id": "status-j0-install-basecamp-home-screen-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Home: know what Basecamp is for and what to do first (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-home-screen-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Home: know what Basecamp is for and what to do first (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-home-screen-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Home: know what Basecamp is for and what to do first (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on leads-on. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-upgrade-data-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -2775,6 +2848,144 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
     "label": "Learn there's a new version"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-welcome-advanced-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Advanced setup: choose where apps come from (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-welcome-advanced-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Advanced setup: choose where apps come from (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-welcome-advanced-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Advanced setup: choose where apps come from (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-welcome-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Welcome: choose how to start (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-welcome-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Welcome: choose how to start (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-welcome-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Welcome: choose how to start (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
    }
   ],
   "media": [],
@@ -5524,7 +5735,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "check",
-  "title": "Checked: First launch, without a terminal that has to stay open (Linux)",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (Linux)",
   "body": "The 0.4.1 AppImage with a fresh profile opens on Welcome to Basecamp. Still friction: the install guide starts it from a terminal that has to stay open, and the glibc and FUSE needs show up only as errors.",
   "scope": [
    {
@@ -5535,13 +5746,12 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [
    "evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-10-041-home-after-lets-go.png"
+   "evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -5551,8 +5761,8 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "check",
-  "title": "Checked: First launch, without a terminal that has to stay open (macOS)",
-  "body": "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (2026-12-09, macOS 26.5.1).",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (macOS)",
+  "body": "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on the Welcome screen (next step) (2026-12-09, macOS 26.5.1); a second fresh profile at 19:41 opened the same way, with no system prompt.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5562,7 +5772,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [
@@ -5577,7 +5787,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "check",
-  "title": "Checked: First launch, without a terminal that has to stay open (Windows)",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (Windows)",
   "body": "On 2026-12-09 the installer's finish page started 0.4.1 on a fresh profile, but nothing showed for about 4 minutes, with no splash or progress: Task Manager listed LogosBasecamp as a background process with no window while its module hosts started.",
   "scope": [
    {
@@ -5588,7 +5798,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [
@@ -5597,7 +5807,249 @@
    "evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png",
    "evidence/2026-12-09/j0-windows/j0-win-46-041-module-inspector-core-modules-loaded.png",
    "evidence/2026-12-09/j0-windows/j0-win-43-guide-prereqs-windows-no-tooling.png",
-   "evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png"
+   "evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png",
+   "evidence/2026-12-09/j0-onboarding/j0-win-start-menu-search.png",
+   "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (Linux)",
+  "body": "A fresh profile opens on 'Welcome to Basecamp,' with 'Let's get you set up, it'll only take a moment.' and two buttons, Let's go and Advanced setup; nothing says what either does.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-lin-welcome.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (macOS)",
+  "body": "Same screen and the same result as on Linux, on a second fresh profile beside this Mac's own Basecamp: Let's go saved the source 'any' and reached the home screen.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-mac-welcome.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (Windows)",
+  "body": "Same screen and the same result as on Linux, on a fresh profile in the Windows 11 VM: Let's go reached the home screen in about a second.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-home-screen-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (Linux)",
+  "body": "The home screen shows 'Welcome to Basecamp' with an ALPHA tag, a search field and two tiles, Discover Applications and Manage Packages; the sidebar holds icons only, with the version and 'Portable' at the bottom.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-lin-home.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-home-discover-applications.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-home-screen-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (macOS)",
+  "body": "The same home screen as on Linux; Discover Applications lists the 25 official apps.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-mac-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-home-screen-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (Windows)",
+  "body": "The same home screen as on Linux.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-win-home.png",
+   "evidence/2026-12-09/j0-onboarding/j0-win-home-discover-catalog-fails.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (Linux)",
+  "body": "Set up Basecamp has two steps.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-downloads.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-running.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-none-ticked.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-back-to-welcome.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-github-only-home.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-settings-package-repositories.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-only.png",
+   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-only-apps-11.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (macOS)",
+  "body": "Same two steps as on Linux with both sources ticked: 'Logos Storage is running' within about a second, Back twice returned to Welcome, and Start Basecamp reached the home screen (source 'any').",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-downloads.png",
+   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-storage-running.png",
+   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-back-to-welcome.png",
+   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (Windows)",
+  "body": "Same two steps as on Linux with both sources ticked: 'Logos Storage is running' within 2 s, Back twice returned to Welcome, and Start Basecamp reached the home screen.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-downloads.png",
+   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-storage-running.png",
+   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-back-to-welcome.png",
+   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-home.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11121,7 +11573,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 121, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 124, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -11142,6 +11594,18 @@
    {
     "journey": "j0-install-basecamp",
     "step": "first-launch"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
    },
    {
     "journey": "j0-install-basecamp",
@@ -11878,7 +12342,7 @@
   "date": "2026-12-03",
   "time": null,
   "kind": "status",
-  "title": "First launch, without a terminal that has to stay open (Linux): Not checked → Friction",
+  "title": "Start it: open Basecamp the way you open other apps (Linux): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, understandable, documented.",
   "scope": [
    {
@@ -11889,7 +12353,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "First launch, without a terminal that has to stay open"
+    "label": "Start it: open Basecamp the way you open other apps"
    }
   ],
   "media": [],

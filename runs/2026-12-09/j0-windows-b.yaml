@@ -1,0 +1,88 @@
+# Run record: j0 Install Basecamp on Windows, 2026-12-09 (Basecamp 0.4.1), wave 2 lane J:
+# the onboarding steps after the split (first-launch, welcome, welcome-advanced, home-screen), each on a fresh profile.
+run: "2026-12-09-j0-windows-b"
+journey: "j0-install-basecamp"
+backfilled: false
+scenario: "j0@2 (draft)"
+started: "2026-12-09T19:46+01:00"
+tester: {kind: "agent", id: "wave 2 lane J", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 (VM)"
+  arch: "x86_64"
+  display: "1280x800, the VM's screen, driven through the VM's input events"
+  isolation: "the basecamp-041 VM snapshot (0.4.1 installed for user tester); its existing profile folders moved aside before each run, so both runs started with a fresh profile; the VM was reverted to the snapshot after"
+  start_method: "Start search (run 1), the desktop shortcut (run 2)"
+build:
+  basecamp: {version: "0.4.1", file: "the 0.4.1 Windows installer, as installed in the basecamp-041 snapshot", sha256: "not recorded", commit: "not recorded", version_source: "the sidebar's 0.4.1 · Portable"}
+  versions: "not recorded (the VM was reverted before tools/versions.py could read the profile)"
+steps:
+  first-launch:
+    scenario: "j0.first-launch@3 (draft)"
+    checked: "2026-12-09T19:47+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V7]
+    extensions_hit: []
+    task: {result: completed, minutes: 0, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass, rules: [UX-STAT-01], actual: "The window showed in front within 8 s; Basecamp had started on this system before."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "Unchanged: the sidebar says Portable on an installed build."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "Unchanged; not rechecked."}
+      leads-on: {value: pass, rules: [UX-FLOW-01], actual: "The window opened on Welcome to Basecamp."}
+    evidence: ["evidence/2026-12-09/j0-onboarding/j0-win-start-menu-search.png", "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"]
+    deviations: "Not the first start after an install (V1), which is the slow one; the step's works verdict (friction, 1 to 4 min) stands from the earlier runs. No Firewall prompt: the snapshot had met it before."
+    asks: []
+  welcome:
+    scenario: "j0.welcome@1 (draft)"
+    checked: "2026-12-09T19:48+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2]
+    extensions_hit: []
+    task: {result: completed, minutes: 1, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "Let's go and Advanced setup are named only; Let's go starts a Logos Storage node on this computer without saying so."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-09/j0-onboarding/j0-win-welcome.png", "evidence/2026-12-09/j0-onboarding/j0-win-home.png"]
+    deviations: "none"
+    asks: []
+  welcome-advanced:
+    scenario: "j0.welcome-advanced@1 (draft)"
+    checked: "2026-12-09T19:53+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V5]
+    extensions_hit: [2d]
+    task: {result: completed, minutes: 2, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, rules: [UX-WORD-01, UX-ERR-02], actual: "Clearing GitHub is allowed with no warning that most apps then can't be installed; it names Settings > Repositories, which Settings calls Package Repositories."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-09/j0-onboarding/j0-win-advanced-downloads.png", "evidence/2026-12-09/j0-onboarding/j0-win-advanced-storage-running.png", "evidence/2026-12-09/j0-onboarding/j0-win-advanced-back-to-welcome.png", "evidence/2026-12-09/j0-onboarding/j0-win-advanced-home.png"]
+    deviations: "V3 (Logos Storage alone) not run here; understandable follows the screen, which offers it with no warning, as on Linux."
+    asks: []
+  home-screen:
+    scenario: "j0.home-screen@1 (draft)"
+    checked: "2026-12-09T19:50+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2]
+    extensions_hit: [3a]
+    task: {result: failed, minutes: 1, dead_ends: 1}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "Home shows a greeting, a search field and two tiles; nothing says what Basecamp is for or where to start."}
+      documented: {value: pass}
+      leads-on: {value: block, rules: [UX-FLOW-01], actual: "Discover Applications shows Couldn't reach the repositories; the catalog never loads, so no app can be installed."}
+    evidence: ["evidence/2026-12-09/j0-onboarding/j0-win-home.png", "evidence/2026-12-09/j0-onboarding/j0-win-home-discover-catalog-fails.png"]
+    deviations: "none"
+    asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [leads-on]}]
+session: "none"

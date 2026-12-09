@@ -112,6 +112,12 @@ journeys:
         why: >-
           Someone who already has Basecamp takes this path when a new release comes out: find out about it,
           replace the old version, keep what they had, and update their apps.
+      "Advanced setup":
+        from: welcome
+        question: "Let's go?"
+        answers: ["Let's go", "Advanced setup"]
+        rejoin: home-screen
+        why: "Choose where Basecamp downloads apps from (GitHub, Logos Storage or both) instead of taking the default, then go on to the home screen."
     steps:
       - id: find-download
         stage: install
@@ -288,7 +294,7 @@ journeys:
             asks:
       - id: first-launch
         stage: orientation
-        name: First launch, without a terminal that has to stay open
+        name: "Start it: open Basecamp the way you open other apps"
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -296,15 +302,15 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: 2026-12-09
+            checked: "2026-12-09T19:34+01:00"
             checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
             reasons:
               findable: "The only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal."
               installs: "It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all."
               understandable: "Basecamp lives only as long as its terminal, which fills with about 150 log lines in the first 25 seconds."
               documented: "The guide gives only a terminal command to start it; starting it from a file manager isn't described."
-            notes: "On 2026-12-09 the 0.4.1 AppImage, started with a fresh profile, opened on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes; Let's go led to the home screen with Discover Applications and Manage Packages. Still there on 0.4.1: the only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal (starting it from a file manager is not described, and wasn't tried here). Basecamp then lives only as long as that terminal: closing it quit Basecamp and all its module processes, and the terminal filled with about 150 log lines in the first 25 seconds. It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all; the guide covers both in its prerequisites and troubleshooting, but a user meets them only as an error (not run on such a system here). The first launch adds Basecamp to the app menu (next step)."
-            evidence: [evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png, https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png, evidence/2026-12-09/j0-linux/j0-lin-10-041-home-after-lets-go.png]
+            notes: "On 2026-12-09 the 0.4.1 AppImage, started with a fresh profile, opened its window on the Welcome screen (next step) 1.5 s after it was started (timed on a rerun at 19:34; earlier runs didn't time it). Still there on 0.4.1: the only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal (starting it from a file manager is not described, and wasn't tried here). Basecamp then lives only as long as that terminal: closing it quit Basecamp and all its module processes, and the terminal filled with about 150 log lines in the first 25 seconds. It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all; the guide covers both in its prerequisites and troubleshooting, but a user meets them only as an error (not run on such a system here). The first launch adds Basecamp to the app menu (next step)."
+            evidence: [evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png, https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png]
             asks: []
           macos:
             version: "0.4.1"
@@ -313,7 +319,7 @@ journeys:
             reasons:
               findable: "Until the Terminal commands are run, opening it from Finder only shows the damaged dialog."
               installs: "There is only an Apple silicon build: Intel Macs can't run it, and the guide asks for macOS 14 or later."
-            notes: "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (2026-12-09, macOS 26.5.1). The release has one Mac file, for Apple silicon. In this check it was started directly as a test copy with its own profile, not by a double-click or the guide's open LogosBasecamp.app, because this Mac's own Basecamp was running on the default profile; the damaged dialog was the only thing a double-click showed before the commands."
+            notes: "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on the Welcome screen (next step) (2026-12-09, macOS 26.5.1); a second fresh profile at 19:41 opened the same way, with no system prompt. The release has one Mac file, for Apple silicon. In this check it was started directly as a test copy with its own profile, not by a double-click or the guide's open LogosBasecamp.app, because this Mac's own Basecamp was running on the default profile; the damaged dialog was the only thing a double-click showed before the commands."
             evidence: [evidence/2026-12-09/j0-macos/j0-macos-first-launch-041-welcome-real.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)", checks: [findable]}
@@ -321,8 +327,8 @@ journeys:
             version: "0.4.1"
             checked: 2026-12-09
             checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
-            notes: "On 2026-12-09 the installer's finish page started 0.4.1 on a fresh profile, but nothing showed for about 4 minutes, with no splash or progress: Task Manager listed LogosBasecamp as a background process with no window while its module hosts started. A second fresh install opened in about 1 minute, behind the browser (0.4.0 the same); later starts take about 10 s. A third run (uninstalled, then installed again over the kept profile) took about 35 s from the finish page and again opened behind the window in front. It opens on Welcome to Basecamp with Let's go and Advanced setup, and Let's go reaches the home screen. At that moment Windows Firewall asks whether logos_host (Publisher: Unknown) may use public and private networks, and neither Basecamp nor the guide says why (Cancel was chosen here; Basecamp carried on). Nothing else has to be installed first: on a fresh Windows 11 the installer brings everything, and Settings, Module Inspector lists the six core modules that come with it (Capabilities, Intents, Module State, Package Downloader, Package Manager, Storage Module) as Loaded. The guide asks only for Windows 10 or 11 on x86_64 (Windows 10 wasn't tried). The slow first start counts under works. The sidebar says 0.4.1 · Portable, though it was installed with Install (recommended). The guide notes that some apps aren't built for Windows yet; on Windows the catalog doesn't load at all (see Update installed apps)."
-            evidence: [evidence/2026-12-09/j0-windows/j0-win-19-taskmgr-details-stuck.png, evidence/2026-12-09/j0-windows/j0-win-20-first-launch-welcome.png, evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png, evidence/2026-12-09/j0-windows/j0-win-46-041-module-inspector-core-modules-loaded.png, evidence/2026-12-09/j0-windows/j0-win-43-guide-prereqs-windows-no-tooling.png, evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png]
+            notes: "On 2026-12-09 the installer's finish page started 0.4.1 on a fresh profile, but nothing showed for about 4 minutes, with no splash or progress: Task Manager listed LogosBasecamp as a background process with no window while its module hosts started. A second fresh install opened in about 1 minute, behind the browser (0.4.0 the same); later starts take about 10 s. A third run (uninstalled, then installed again over the kept profile) took about 35 s from the finish page and again opened behind the window in front. It opens on the Welcome screen (next step). Once Let's go is clicked, Windows Firewall asks whether logos_host (Publisher: Unknown) may use public and private networks, and neither Basecamp nor the guide says why (Cancel was chosen here; Basecamp carried on). Nothing else has to be installed first: on a fresh Windows 11 the installer brings everything, and Settings, Module Inspector lists the six core modules that come with it (Capabilities, Intents, Module State, Package Downloader, Package Manager, Storage Module) as Loaded. The guide asks only for Windows 10 or 11 on x86_64 (Windows 10 wasn't tried). The slow first start counts under works. The sidebar says 0.4.1 · Portable, though it was installed with Install (recommended). A start from Start search at 19:47 (basecamp-041 snapshot, a fresh profile, Basecamp started on this system before) showed the window in front within 8 s, with no Firewall prompt: the first start after an install is the slow one. The guide notes that some apps aren't built for Windows yet; on Windows the catalog doesn't load at all (see Home)."
+            evidence: [evidence/2026-12-09/j0-windows/j0-win-19-taskmgr-details-stuck.png, evidence/2026-12-09/j0-windows/j0-win-20-first-launch-welcome.png, evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png, evidence/2026-12-09/j0-windows/j0-win-46-041-module-inspector-core-modules-loaded.png, evidence/2026-12-09/j0-windows/j0-win-43-guide-prereqs-windows-no-tooling.png, evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png, evidence/2026-12-09/j0-onboarding/j0-win-start-menu-search.png, evidence/2026-12-09/j0-onboarding/j0-win-welcome.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/634", label: "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows", checks: [works, understandable]}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch", checks: [understandable, documented]}
@@ -332,6 +338,117 @@ journeys:
               works: "The first start shows no window for 1 to 4 minutes, then opens behind other windows."
               understandable: "Nothing shows while it starts, Firewall asks about logos_host (Publisher: Unknown) unexplained, and the sidebar says Portable."
               documented: "The install guide doesn't mention the slow first start or the Firewall prompt for logos_host."
+      - id: welcome
+        stage: orientation
+        name: "Welcome: choose how to start"
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T19:34+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "Neither button says what it does: Let's go quietly picks GitHub and Logos Storage and starts a storage node on this computer."
+            notes: "A fresh profile opens on 'Welcome to Basecamp,' with 'Let's get you set up, it'll only take a moment.' and two buttons, Let's go and Advanced setup; nothing says what either does. Let's go went to the home screen in about a second; it saves the download source 'any' (GitHub and Logos Storage) and starts a Logos Storage node on this computer without saying so. The guide's 'Set up Basecamp on first launch' explains both buttons and what Let's go picks. A profile from an earlier release skips this screen (guide). Scenario j0.welcome@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-lin-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:41+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "Neither button says what it does: Let's go quietly picks GitHub and Logos Storage and starts a storage node on this computer."
+            notes: "Same screen and the same result as on Linux, on a second fresh profile beside this Mac's own Basecamp: Let's go saved the source 'any' and reached the home screen. Scenario j0.welcome@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-mac-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:48+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "Neither button says what it does: Let's go quietly picks GitHub and Logos Storage and starts a storage node on this computer."
+            notes: "Same screen and the same result as on Linux, on a fresh profile in the Windows 11 VM: Let's go reached the home screen in about a second. Scenario j0.welcome@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-win-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
+      - id: home-screen
+        stage: orientation
+        name: "Home: know what Basecamp is for and what to do first"
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T19:35+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "Home says only 'Welcome to Basecamp': nothing says what Basecamp is for or which of its two tiles to start with."
+            notes: "The home screen shows 'Welcome to Basecamp' with an ALPHA tag, a search field and two tiles, Discover Applications and Manage Packages; the sidebar holds icons only, with the version and 'Portable' at the bottom. Nothing says what Basecamp is for (apps that run on Logos) or suggests a first app. Discover Applications is the likely first click: it lists the 25 official apps. The guide's expected result names this screen and its two tiles. Scenario j0.home-screen@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-lin-home.png, evidence/2026-12-09/j0-onboarding/j0-lin-home-discover-applications.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:42+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "Home says only 'Welcome to Basecamp': nothing says what Basecamp is for or which of its two tiles to start with."
+            notes: "The same home screen as on Linux; Discover Applications lists the 25 official apps. Scenario j0.home-screen@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-mac-home.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:50+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: block}
+            reasons:
+              understandable: "Home says only 'Welcome to Basecamp': nothing says what Basecamp is for or which of its two tiles to start with."
+              leads-on: "The first thing to try, Discover Applications, says 'Couldn't reach the repositories': no app can be installed on Windows."
+            notes: "The same home screen as on Linux. Discover Applications, the obvious first click, shows 'Couldn't reach the repositories ... Check your connection' with the network up, and Try again doesn't help: the catalog never loads on Windows. Scenario j0.home-screen@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-win-home.png, evidence/2026-12-09/j0-onboarding/j0-win-home-discover-catalog-fails.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60), so no app can be installed", checks: [leads-on]}
+      - id: welcome-advanced
+        branch: "Advanced setup"
+        stage: orientation
+        name: "Advanced setup: choose where apps come from"
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T19:39+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "You can clear GitHub with no warning that most apps, Chat among them, then can't be installed."
+            notes: "Set up Basecamp has two steps. 1 Downloads: GitHub ('Fast, and works on any network') and Logos Storage ('Runs a storage node on this computer'), both ticked, with 'You can always change this later in Settings → Repositories' (Settings calls it Package Repositories, where the choice can be changed). 2 Logos Storage: 'Logos Storage is running' within 2 s, then Start Basecamp. Clearing Logos Storage drops step 2 (Start Basecamp right away) and saves GitHub only; the storage node started earlier is unloaded. Clearing both disables the button with 'Pick at least one to continue'. Back returns step by step to Welcome, and the choices are kept. With Logos Storage alone, setup finishes without a warning and Applications lists 11 of the 25 official apps (no Chat, Accounts or wallets); Metrics then installed over Logos Storage. The guide explains the choices and says to keep GitHub ticked. Scenario j0.welcome-advanced@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-lin-advanced-downloads.png, evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-running.png, evidence/2026-12-09/j0-onboarding/j0-lin-advanced-none-ticked.png, evidence/2026-12-09/j0-onboarding/j0-lin-advanced-back-to-welcome.png, evidence/2026-12-09/j0-onboarding/j0-lin-advanced-github-only-home.png, evidence/2026-12-09/j0-onboarding/j0-lin-settings-package-repositories.png, evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-only.png, evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-only-apps-11.png]
+            asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:43+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "You can clear GitHub with no warning that most apps, Chat among them, then can't be installed."
+            notes: "Same two steps as on Linux with both sources ticked: 'Logos Storage is running' within about a second, Back twice returned to Welcome, and Start Basecamp reached the home screen (source 'any'). No macOS prompt (the Mac's firewall is off). Logos Storage alone wasn't tried here; the screen offers it with no warning, as on Linux. Scenario j0.welcome-advanced@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-mac-advanced-downloads.png, evidence/2026-12-09/j0-onboarding/j0-mac-advanced-storage-running.png, evidence/2026-12-09/j0-onboarding/j0-mac-advanced-back-to-welcome.png, evidence/2026-12-09/j0-onboarding/j0-mac-advanced-home.png]
+            asks: []
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:53+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "You can clear GitHub with no warning that most apps, Chat among them, then can't be installed."
+            notes: "Same two steps as on Linux with both sources ticked: 'Logos Storage is running' within 2 s, Back twice returned to Welcome, and Start Basecamp reached the home screen. No Firewall prompt this time (the snapshot had met it before). Logos Storage alone wasn't tried here; the screen offers it with no warning, as on Linux. Scenario j0.welcome-advanced@1 (draft)."
+            evidence: [evidence/2026-12-09/j0-onboarding/j0-win-advanced-downloads.png, evidence/2026-12-09/j0-onboarding/j0-win-advanced-storage-running.png, evidence/2026-12-09/j0-onboarding/j0-win-advanced-back-to-welcome.png, evidence/2026-12-09/j0-onboarding/j0-win-advanced-home.png]
+            asks: []
       - id: app-menu
         stage: install
         name: Open it again from the app menu, with its icon
@@ -624,7 +741,7 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-09T15:59+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages. Discover Applications lists Chat on the first screen. On 0.4.0 (12-01) nothing said what to do next. Scenario j1.orientation@1 (draft)."
+        notes: "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages. Discover Applications lists Chat on the first screen. On 0.4.0 (12-01) nothing said what to do next. Scenario j1.orientation@1 (draft). Since 2026-12-09 the general 'what to do first' check lives in j0 Home (home-screen); this step is about finding Chat."
         evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png, evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png]
         asks:
         os:

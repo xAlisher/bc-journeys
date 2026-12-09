@@ -133,6 +133,27 @@
    "version": "0.4.1"
   }
  ],
+ "j0-install-basecamp/home-screen/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/home-screen/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/home-screen/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j0-install-basecamp/install-app/linux": [
   {
    "date": "2026-12-03",
@@ -323,6 +344,48 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/welcome-advanced/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/welcome-advanced/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/welcome-advanced/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/welcome/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/welcome/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j0-install-basecamp/welcome/windows": [
   {
    "date": "2026-12-09",
    "status": "yellow",
