@@ -63,11 +63,12 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-03
+            version: "0.4.1"
+            checked: 2026-12-09
             checks: {findable: friction, installs: unchecked, works: pass, understandable: unchecked, documented: unchecked, leads-on: pass}
-            notes: "logos.co/basecamp links the latest release, 0.4.0 (2026-12-02). Two clicks to a download (2026-12-03): every Install Basecamp button on the home page goes to /basecamp, which has its own Install button. Firefox's home page starts the download from its own button."
+            notes: "Updated for 0.4.1 (2026-12-09): logos.co/basecamp shows Basecamp v0.4.1, and on Linux x86_64 its Install Basecamp button downloads the 0.4.1 AppImage straight from the release (ARM gets the aarch64 one). Still there: two clicks to a download, since every Install Basecamp button on the home page goes to /basecamp, which has its own Install button; the page is otherwise the same as on 2026-12-03. Firefox's home page starts the download from its own button."
             evidence: [https://logos.co/basecamp]
+            asks: []
           macos:
             notes: "Not checked on a Mac yet. Per ecosystem#299 (website checked 2026-12-03), the site sends macOS to the GitHub release page, where the files sit under Assets below the release notes."
       - id: download-file
@@ -81,11 +82,12 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-03
+            version: "0.4.1"
+            checked: 2026-12-09
             checks: {findable: pass, installs: pass, works: pass, understandable: unchecked, documented: unchecked, leads-on: friction}
-            notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-02 the 0.4.0 x86_64 AppImage downloaded from the release. Nothing after the download says what to do next (2026-12-03); Firefox opens a thanks page with the next step for your system. 0.4.1 (release assets, 2026-12-08): the x86_64 AppImage is 116 MB, down from 299 MB in 0.4.0 (aarch64: 115 MB, from 291 MB), because Qt WebEngine was dropped. The install path didn't change otherwise; the other steps weren't walked again on 0.4.1."
-            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            notes: "The page offers the x86_64 and aarch64 AppImages. On 2026-12-09 the 0.4.1 x86_64 AppImage downloaded from the release: 116 MB, down from 299 MB in 0.4.0 (aarch64: 115 MB, from 291 MB), because Qt WebEngine was dropped. Still there on 0.4.1: nothing after the download says what to do next. The page stays where it was; the install guide is linked further down, under Download Basecamp. Firefox opens a thanks page with the next step for your system."
+            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            asks: []
           macos:
             notes: "From the release notes, not yet checked: the macOS build (Apple silicon) is logos-basecamp-aarch64-unsigned.app.tar.gz, an unsigned archive instead of a DMG."
             asks:
@@ -104,11 +106,12 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-03
-            checks: {findable: friction, installs: unchecked, works: pass, understandable: unchecked, documented: pass, leads-on: unchecked}
-            notes: "On 2026-12-02 the 0.4.0 x86_64 AppImage matched SHA256SUMS.txt. The checksum is only in the GitHub release, not on the site (2026-12-03); KeePassXC, Signal, Electrum and Sparrow put the SHA-256 or signature, with a how-to-verify link, next to each download. The install guide (v0.4.0) gives the sha256sum command."
-            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0, https://docs.logos.co/basecamp/install-logos-basecamp]
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {findable: friction, installs: unchecked, works: pass, understandable: friction, documented: pass, leads-on: unchecked}
+            notes: "On 2026-12-09 the 0.4.1 x86_64 AppImage matched SHA256SUMS.txt, with the guide's command (sha256sum -c SHA256SUMS.txt --ignore-missing). Still there on 0.4.1: the checksum is only in the GitHub release, not on the site. The site's Checksums and signatures link opens the release page, which has a checksum file but no signatures, and checking it takes a terminal. KeePassXC, Signal, Electrum and Sparrow put the SHA-256 or signature, with a how-to-verify link, next to each download. The install guide (still marked for v0.4.0) gives the command, and it works unchanged for 0.4.1."
+            evidence: [https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
           macos:
             notes: "From the install guide, not yet checked: run shasum -a 256 on the archive in Terminal and compare the result by eye with its line in SHA256SUMS.txt. The release notes ask for this before the command that opens the unsigned app."
           windows:
@@ -124,11 +127,13 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-03
+            version: "0.4.1"
+            checked: 2026-12-09
             checks: {findable: unchecked, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: unchecked}
-            notes: "The AppImage won't run until it is made executable (chmod +x). The install guide (v0.4.0) says so; the download page doesn't. Nothing moves the file out of the Downloads folder, so that is where Basecamp lives (Arch, 2026-12-03). In progress per ecosystem#299: a Linux install script that downloads, verifies, keeps the file in a stable folder, adds the icon and menu entry, and updates when rerun."
-            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp]
+            notes: "Still there on 0.4.1 (2026-12-09): the AppImage won't run until it is made executable (chmod +x). The install guide (still marked for v0.4.0) and the 0.4.1 release notes say so; the download page doesn't. Nothing moves the file out of the Downloads folder, so that is where Basecamp lives (first seen on Arch, 2026-12-03)."
+            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Ship the Linux AppImage in a .tar.gz with a README, so it runs without chmod"}
           macos:
             notes: "From the install guide, not yet checked: unpack the archive. To keep Basecamp in /Applications, move LogosBasecamp.app there before running the Terminal commands that open it."
             asks:
@@ -150,11 +155,12 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-03
+            version: "0.4.1"
+            checked: 2026-12-09
             checks: {findable: unchecked, installs: unchecked, works: pass, understandable: friction, documented: friction, leads-on: pass}
-            notes: "On 2026-12-02 the 0.4.0 AppImage started with the core modules up. The install guide starts it with ./logos-basecamp-x86_64.AppImage in a terminal, so Basecamp lives only as long as that terminal, which fills with logs (Arch, 2026-12-03). It needs glibc 2.39+ and FUSE 3: the guide covers both, but a user meets them only as an error. The first launch adds Basecamp to the app menu (next step)."
-            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp]
+            notes: "On 2026-12-09 the 0.4.1 AppImage, started with a fresh profile, opened on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (not clicked through in this check). Still there on 0.4.1: the install guide starts it with ./logos-basecamp-x86_64.AppImage in a terminal, so Basecamp lives only as long as that terminal, which fills with logs. It needs glibc 2.39+ and FUSE 3: the guide covers both, but a user meets them only as an error. The first launch adds Basecamp to the app menu (next step)."
+            evidence: [evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
           macos:
             notes: "From the release notes, not yet checked: the app isn't signed by Apple, so macOS says it 'is damaged and can't be opened' until a Terminal command (chmod and xattr) is run in its folder."
             asks:
@@ -173,11 +179,12 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-03
-            checks: {findable: friction, installs: unchecked, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-            notes: "Basecamp adds itself to the app menu on its first launch, pointing at wherever the file is (the Downloads folder), so moving the file later breaks the entry until the next launch. The entry names an icon, logos-basecamp, but nothing installs one, so the menu shows Basecamp without its icon (Arch, 2026-12-03). Minor: on distros that ship the 37signals Basecamp web app (Omarchy), the menu shows two Basecamp entries."
-            evidence: [https://github.com/logos-co/logos-basecamp/blob/0.4.0/app/links/SchemeRegistrar.cpp]
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {findable: friction, installs: unchecked, works: friction, understandable: unchecked, documented: friction, leads-on: unchecked}
+            notes: "Still there on 0.4.1 (2026-12-09, fresh profile): the first launch writes the menu entry, Logos Basecamp, into .local/share/applications in the home folder and registers basecamp:// links. It points at wherever the file is (the Downloads folder), so moving the file later breaks the entry until the next launch. The entry names an icon, logos-basecamp, but nothing installs one: the AppImage carries a 256 px logos-basecamp.png inside and doesn't copy it out, so the menu shows Basecamp without its icon. The code that writes the entry is the same as in 0.4.0. The install guide doesn't mention the app menu. Minor: on distros that ship the 37signals Basecamp web app (Omarchy), the menu shows two Basecamp entries."
+            evidence: [https://github.com/logos-co/logos-basecamp/blob/0.4.1/app/links/SchemeRegistrar.cpp, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks: []
           macos:
             notes: "Not checked yet: opening it again from Launchpad or the Dock."
           windows:
@@ -193,7 +200,13 @@ journeys:
           - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
-            notes: "In progress: 0.3.2 → 0.4.0 on an Arch machine, not checked yet. The install guide (v0.4.0) has no section on upgrading."
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: unchecked}
+            notes: "0.4.0 → 0.4.1, first check (2026-12-09). Nothing in Basecamp says a new release is out: 0.4.1 has no update notice, so people hear of it from the site or GitHub. To upgrade, download the new AppImage, make it executable again and start it; every release has the same file name, so a second download into the same folder gets a browser's (1) suffix (not walked in a browser) and the old file stays. 0.4.1 opened a profile made by 0.4.0 straight to the home screen, skipping the setup screen as the guide says, and rewrote the menu entry to point at the 0.4.1 file; that profile had no apps installed, so keeping installed apps wasn't checked. After the upgrade only 0.4.1 · Portable at the bottom of the sidebar shows the change; the release notes warn that some apps no longer open in 0.4.1. Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
+            evidence: [evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
 
   - id: j1-first-chat
     name: "From first launch to a first message"
