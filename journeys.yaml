@@ -2941,7 +2941,7 @@ journeys:
         checked: "2026-12-09T18:48+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "On testnet4: 'It's new: start from today'. On signet, with funds already sent: 'It has payments already…' asks for the first-use date (YYYY-MM-DD); headers then filters synced in about 3 min, with progress. Scenario j15.btc-history@1 (draft)."
-        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-11-sync.png]
+        evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png]
       - id: btc-receive
         stage: value
         name: Receive bitcoin to a fresh address or its QR code

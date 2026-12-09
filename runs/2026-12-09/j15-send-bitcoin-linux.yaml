@@ -128,7 +128,7 @@ steps:
       understandable: {value: pass}
       documented: {value: unchecked}
       leads-on: {value: pass}
-    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-11-sync.png]
+    evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png]
   btc-receive:
     scenario: "j15.btc-receive@1"
     checked: "2026-12-09T16:37+01:00"

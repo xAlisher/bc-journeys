@@ -8521,8 +8521,7 @@
   ],
   "media": [
    "evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-21-after-approve.png",
-   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png",
-   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-11-sync.png"
+   "evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-07-has-payments.png"
   ],
   "source": "yaml",
   "public_ok": true
