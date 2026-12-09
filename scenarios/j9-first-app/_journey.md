@@ -1,10 +1,10 @@
 ---
 id: j9
 journey: j9-first-app
-version: 1
+version: 2
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [linux, macos]
+platforms: [linux, macos, windows]
 persona: builder
 level: user goal
 ---
@@ -48,14 +48,18 @@ Failure endings seen inside steps (proposed as extensions):
 - 4c. An app whose dependencies (chat_module, delivery_module) aren't installed installs from the local file without them and
   then won't open ("Missing Dependencies", OK only). -> install Chat Module from the catalog, rejoin 5.
 
+1b. *On Windows:* only branch 1a has documented steps: build in WSL2 with `nix build '.#packages.x86_64-windows.lgx-portable'`,
+  copy the .lgx to the Windows user folder, run it with logosctl for Windows, or install it in the released Basecamp
+  (Install Local Package) and call it from Module Inspector. -> 5 (a core module, no app UI). Run 2026-12-09 Windows.
+
 ## Coverage (branches x platforms)
 
-|  | Linux | macOS |
-|---|---|---|
-| Main path, 1-5 | must | must |
-| 1a core module by hand | rotate | rotate |
-| 2a C++ UI module | rotate | rotate |
-| 4a test it headlessly | rotate | n/a: the headless kit's macOS mode opens a real window |
+|  | Linux | macOS | Windows |
+|---|---|---|---|
+| Main path, 1-5 | must | must | n/a: Scaffold, C++ UI and Chat guides have no Windows path (block) |
+| 1a core module by hand | rotate | rotate | must (WSL2 build, logosctl and Basecamp on Windows) |
+| 2a C++ UI module | rotate | rotate | n/a: no Windows steps |
+| 4a test it headlessly | rotate | n/a: the headless kit's macOS mode opens a real window | not run |
 
 Last run: 2026-12-09 Linux ([run](../../runs/2026-12-09/j9-first-app-linux.yaml)).
 
@@ -69,3 +73,4 @@ dev package into a released Basecamp) to discover which mistakes a builder can m
 ## Change log
 
 - v1 2026-12-09: first draft, from the 2026-12-09 Linux run (lane b, wave 1).
+- v2 2026-12-09: Windows added from the 2026-12-09 Windows run (lane i, wave 2): the core-module route via WSL2.

@@ -2107,6 +2107,16 @@ journeys:
               documented: "The guides pin four template releases (logos-module-builder 0.3.0, 0.3.1, 0.3.2, 0.4.0); 0.4.0 is the newest."
             notes: "Same pages as on Linux; picked Logos Scaffold and its ui-qml template (logos-module-builder 0.3.0). The guide's template commands work as written on macOS (its sed uses -i.bak, which BSD sed accepts). Scenario j9.fa-start@1 (draft)."
             evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "On Windows only the core module guide has build steps; Scaffold, the C++ UI module and the Chat API guides have none."
+              understandable: "Integrate Logos into your application lists Windows as 'In progress' without saying a core module can already be built via WSL2."
+              documented: "The Scaffold guide says Scaffold is Unix-only and doesn't say whether WSL2 on Windows counts."
+            notes: "Picked how to start as a Windows builder from docs.logos.co. The only way in with Windows steps is Build and run a Logos core module (WSL2, cross-compiled package, logosctl on Windows). A UI app has no documented Windows path. Scenario j9.fa-start@1 (draft)."
+            evidence: ["evidence/2026-12-09/j8-windows/j8-win-03-integrate-platforms-windows-in-progress.png", "evidence/2026-12-09/j8-windows/j8-win-04-core-module-guide-windows-wsl2.png", "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"]
       - id: fa-core
         branch: "Build a core module by hand"
         stage: build
@@ -2115,6 +2125,16 @@ journeys:
         docs: "https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:30+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "The guide's Basecamp part builds a Linux development Basecamp with Nix; for Windows it only links to the released-Basecamp guide."
+              documented: "The guide is marked Testnet v0.3 and says Call passes no arguments; Basecamp 0.4.1's Module Inspector has an argument field."
+            notes: "In WSL2 Ubuntu 24.04: nix flake init from logos-module-builder 0.3.2, renamed to hello_win (Step 2), git init, then nix build '.#packages.x86_64-windows.lgx-portable': 3 min 57 s on a fresh store with the Logos binary cache, a 2.2 MB .lgx with a windows-x86_64 variant (hello_win_plugin.dll). Copied to the Windows Downloads folder. The guide's install-logosctl.ps1 installed logosctl 0.4.0; daemon start, package install, module load and call hello_win greet printed 'Hello, Windows! Greetings from the hello_win module.' Steps 3-4 (Linux build, lm) skipped: the Windows section builds straight from the template. Scenario j9.fa-core@1 (draft, not yet a file)."
+            evidence: ["https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module", "evidence/2026-12-09/j9-windows/j9-win-01-windows-lgx-built-in-wsl2.png", "evidence/2026-12-09/j9-windows/j9-win-02-logosctl-windows-calls-module.png"]
       - id: fa-scaffold
         stage: build
         name: Create a module with Logos Scaffold
@@ -2141,6 +2161,15 @@ journeys:
               documented: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."
             notes: "Followed the guide on the Mac: nix flake init with the 0.3.0 ui-qml template (21 s), lgs init, lgs basecamp setup (5 min 36 s with the Logos binary cache; Basecamp 4 min 29 s, progress shown), modules (captured the module), install (3 s), doctor (Ready, 6 PASS), launch alice. The launched Basecamp says 0.3.0 Dev in its corner and '.LogosBasecamp' in the menu bar; the module opened from the sidebar. Scenario j9.fa-scaffold@1 (draft)."
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-01-launch-alice.png", "evidence/2026-12-09/j9-first-app/j9-mac-02-alice-app-open.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: block, leads-on: unchecked}
+            reasons:
+              findable: "The Scaffold guide says Linux or macOS only ('Unix-only'); there is no Windows path to create an app with Scaffold."
+              documented: "No guide says whether Scaffold works inside WSL2 on Windows."
+            notes: "Not run on Windows: the guide's prerequisites say Scaffold is Unix-only, and no page offers a Windows or WSL2 route. Running it under WSL2 would be a workaround the docs don't give. Scenario j9.fa-scaffold@1 (draft)."
+            evidence: ["evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"]
       - id: fa-cpp
         branch: "Build a C++ UI module"
         stage: build
@@ -2149,6 +2178,16 @@ journeys:
         docs: "https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: block, leads-on: unchecked}
+            reasons:
+              findable: "The C++ UI module guide has no Windows or WSL2 steps, so a Windows builder has no documented way to build an app's UI."
+              documented: "Only the core module guide documents a Windows build (x86_64-windows lgx-portable); the UI module guide doesn't."
+            notes: "Not run on Windows: Build a Logos C++ UI module has no Windows or WSL2 section (checked 2026-12-09). Whether its template cross-builds for Windows wasn't tried, as no guide says to."
+            evidence: ["https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module"]
       - id: fa-api
         stage: build
         name: "Use one module's API: Chat, Storage or Delivery"
@@ -2180,6 +2219,15 @@ journeys:
               documented: "Step 8 says nix build .#lgx is for Basecamp, but a released Basecamp refuses that dev package; nor does it say to install Chat Module."
             notes: "Built the Chat-API app from the Linux run's sources (guide Steps 1-4) on the Mac with nix build .#lgx-portable: 43 s, a darwin-arm64 package. Installed in the released 0.4.1 it showed a red badge; opening it said chat_module was not installed (delivery_module was already there from an earlier install on this profile). Chat Module 0.4.0 from Package Manager took about 1 min; then the app read Connected and delivery: online. Steps 5-7, 9 and 10 not run. Scenario j9.fa-api@1 (draft)."
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-09-chat-app-install-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-11-chat-app-missing-deps.png", "evidence/2026-12-09/j9-first-app/j9-mac-12-chat-module-installed.png", "evidence/2026-12-09/j9-first-app/j9-mac-13-chat-app-open.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: block, leads-on: unchecked}
+            reasons:
+              findable: "The install guide says Chat and Delivery have no Windows build, and the Chat API guide has no Windows path."
+              documented: "The Chat module API guide names no Windows route; the install guide sends Windows users to the Linux AppImage under WSL2."
+            notes: "Not run on Windows. Install Logos Basecamp, 'Apps available on Windows': only Storage runs on native Windows; Chat, delivery_module and others have no Windows build. Scenario j9.fa-api@1 (draft)."
+            evidence: ["https://docs.logos.co/basecamp/install-logos-basecamp"]
       - id: fa-load
         stage: build
         name: Install it in Basecamp from the local .lgx and load it
@@ -2204,6 +2252,14 @@ journeys:
               understandable: "The confirmation says dependencies could not be determined and other packages may be installed; for a local file none are."
             notes: "Package Manager, Install Local Package opens the macOS file dialog filtered to LGX Package (*.lgx); picked the darwin-arm64 package from lgs basecamp build-portable (5 s), Install anyway, and the app joined the sidebar within seconds. Scenario j9.fa-load@1 (draft)."
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-04-file-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-06-install-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-07-sidebar-after-install.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:32+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "The confirmation says dependencies could not be determined and other packages may be installed; for a local file none are."
+            notes: "Windows Basecamp 0.4.1: Package Manager, Install Local Package, Downloads, the hello_win .lgx, Install anyway: the module appeared in Settings, Module Inspector within seconds. A local file doesn't need the catalog. Seen in passing: in this session Package Manager also listed the catalog, after PowerShell had fetched a raw.githubusercontent.com file (the logosctl installer); on a fresh Windows the catalog doesn't load (logos-package-downloader#61). Scenario j9.fa-load@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-windows/j9-win-03-basecamp-install-local-package.png", "evidence/2026-12-09/j9-windows/j9-win-04-module-inspector-hello-win.png", "evidence/2026-12-09/j9-windows/j9-win-06-041-catalog-loaded-this-session.png"]
       - id: fa-test
         branch: "Test it before you share it"
         stage: build
@@ -2238,6 +2294,12 @@ journeys:
               leads-on: "Neither the Scaffold guide nor the module install guide says how to get the app to other people next."
             notes: "The app opened from the sidebar of the released 0.4.1 on the Mac. Cosmetic, as on Linux: plain white Qt controls, a placeholder icon, and the template's 'Hello from ui_qml_example!' text. Scenario j9.fa-works@1 (draft)."
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-08-app-open-in-041.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:33+01:00"
+            checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: unchecked}
+            notes: "A core module, not an app: Module Inspector, Load, Interface, greet with 'Basecamp on Windows', Call returned {\"result\":\"Hello, Basecamp on Windows! Greetings from the hello_win module.\"}. No UI app was possible on Windows (see fa-scaffold, fa-cpp). Scenario j9.fa-works@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-windows/j9-win-05-basecamp-041-calls-greet.png"]
   - id: j10-send-ethereum
     name: "Send on Ethereum"
     persona: non-technical
