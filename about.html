@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>About: Basecamp Journeys</title>
+<style>
+:root{--bg:#f5f4ef;--surface:#fff;--ink:#1c1c1f;--ink-2:#4a4c52;--ink-3:#85878d;--line:#d8d5cc;--link:#6a45f0;
+--st-red:#bf3328;--st-yellow:#c98a12;--st-partial:#2d6bb0;--st-unknown-bg:#e7e7ea;--st-green:#2b7a37;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141518;--surface:#1e2024;--ink:#ececef;--ink-2:#b9bbc1;--ink-3:#83868d;--line:#363940;--link:#a993ff;
+--st-red:#ff7d72;--st-yellow:#f0b649;--st-partial:#82b4ef;--st-unknown-bg:#2c2f35;--st-green:#72cf7e;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link)} h1{font-size:24px;margin:0 0 6px} h2{font-size:18px;margin:30px 0 6px} p,li{color:var(--ink-2)}
+.nav{font-size:13px;color:var(--ink-3);margin:0 0 18px} .lead{font-size:16px;color:var(--ink)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%} th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+th{color:var(--ink)} tr:last-child td{border-bottom:0}
+.sq{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.s-green{background:var(--st-green)} .s-yellow{background:var(--st-yellow)} .s-red{background:var(--st-red)} .s-partial{background:var(--st-partial)}
+.s-unknown{background:var(--st-unknown-bg);box-shadow:inset 0 0 0 1px var(--line)}
+.s-behind{background:repeating-linear-gradient(135deg,var(--st-red) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--st-red);opacity:.7}
+ol.flow{padding-left:20px} ol.flow li{margin:4px 0} code{font-size:13px}
+</style></head><body><main>
+<p class="nav"><a href="index.html">Board</a> · <a href="coverage.html">Coverage</a> · <a href="platforms.html">Apps by system</a> · <a href="index.html#log">Log</a> · About</p>
+<h1>How Basecamp Journeys works</h1>
+<p class="lead">Basecamp Journeys follows what a person can actually do with Logos Basecamp today, step by step, on Linux, macOS and Windows, and links every problem found to the GitHub issue that would fix it.</p>
+
+<h2>Journeys and steps</h2>
+<p>A <b>journey</b> is a goal a real person has: install Basecamp, send a first chat message, store and share a file, send on Ethereum, publish an app. Each journey is split into <b>steps</b> in the order a person meets them, with side paths for what can go wrong (a failed install, an upgrade, a missing membership).</p>
+<p>Journeys sit on two tracks: people <b>using</b> Basecamp start from Install Basecamp; people <b>building</b> for it start from Build for Basecamp. Below the line on the board, <b>Future</b> cards show ideas and prototypes that aren't built yet. They are directions, not promises; what's committed is on the <a href="https://roadmap.logos.co">public roadmap</a>.</p>
+
+<h2>Six checks per step</h2>
+<div class="box"><table>
+<tr><th>findable</th><td>a new user gets there from a fresh Basecamp, without pasting a URL</td></tr>
+<tr><th>installs</th><td>what the step needs installs from the default catalog, in reasonable time</td></tr>
+<tr><th>works</th><td>the outcome actually happens</td></tr>
+<tr><th>understandable</th><td>states and errors say what happened and what to do, in plain words</td></tr>
+<tr><th>documented</th><td>the docs match what shipped</td></tr>
+<tr><th>leads-on</th><td>the next step is reachable from here</td></tr>
+</table></div>
+<p>Each check is <b>pass</b>, <b>friction</b> (works, but costs the person time or confusion) or <b>block</b> (they can't go on). Every friction and block carries a written reason and, where one exists, a link to the issue or PR that fixes it. A step is as good as its worst check, and a journey as good as its worst step:</p>
+<p><span class="sq s-green"></span>Works &nbsp; <span class="sq s-yellow"></span>Friction &nbsp; <span class="sq s-red"></span>Blocked &nbsp; <span class="sq s-partial"></span>Partly checked &nbsp; <span class="sq s-unknown"></span>Not checked &nbsp; <span class="sq s-behind"></span>Not checked, after a Blocked step</p>
+<p>Red is not a verdict on any team. Many parts move at once, and most reds sit where two pieces of work meet.</p>
+
+<h2>How a check is run</h2>
+<ol class="flow">
+<li><b>A written test per step.</b> Each step has a scenario file: a task in the person's words (it never names a button), what pass, friction and block look like for each check, and the variants to cover. Scenarios are drafted, then reviewed by a person; a change makes a new version, and every result names the version it ran.</li>
+<li><b>A real build, a clean start.</b> The test runs on the released Basecamp (the board's target version, shown in the top bar) with a fresh profile, on real Linux and macOS machines and a Windows 11 virtual machine. Wallet steps use testnet funds only.</li>
+<li><b>Newcomer first.</b> Runs are done by AI agents driving Basecamp, then read and approved by Alisher Sherali. An agent knows too much, so it starts as a newcomer: no docs, no source code. Each step has a stop rule (a time and a number of dead ends). If it is hit, the run notes where the newcomer got stuck, then opens the guide: done with the guide means findable is friction; not done even then means block.</li>
+<li><b>Three clocks.</b> Only active effort counts toward the stop rule. Waiting on the system (a download, a node syncing) has its own expected time and ceiling. Waits of hours or days (finality, an approval) pause the run with a checkpoint to resume later; running out of time is never recorded as friction or block.</li>
+<li><b>Judging the same way every time.</b> For each action the run asks: will they try it, will they notice how, will they link it to their goal, will they see it worked. Recurring problems cite a numbered UX rule (for example, an error must say what to do next), so a rule shows every step that breaks it.</li>
+<li><b>Evidence.</b> Every result keeps screenshots, the exact versions of Basecamp and each module, and a run record saying what was tested, where and by whom.</li>
+</ol>
+
+<h2>Systems and versions</h2>
+<p>Results are kept per system. A step checked only on Linux shows as Not checked on macOS and Windows, never as passing there. Where an app has no build for a system, the journey shows <b>Not available</b> on it, never Blocked. Android and iOS have no Basecamp build yet.</p>
+<p>Every check records the version it ran on. When a new Basecamp release comes out, steps checked on an older version are marked for a recheck and shown faded until they are run again.</p>
+
+<h2>What updates by itself</h2>
+<p>Four times a day the site refreshes the state of every linked issue and PR (open, closed, merged), looks for new Basecamp and module releases, and posts status changes to the <a href="index.html#log">log</a>. Step results change only when a run is done and recorded.</p>
+
+<h2>The pages</h2>
+<div class="box"><table>
+<tr><th><a href="index.html">Board</a></th><td>every journey with its steps; click a step for its checks, reasons, evidence and the issues that would fix it. The platform switcher shows one system at a time.</td></tr>
+<tr><th><a href="index.html#brief">Brief</a></th><td> a short summary for a quick read: what works, what's blocked, what's next.</td></tr>
+<tr><th><a href="coverage.html">Coverage</a></th><td>one square per step per system, to see at a glance what has been checked and what sits behind a block.</td></tr>
+<tr><th><a href="coverage.html#issues">Issues by the steps they unlock</a></th><td>every cited issue or PR ranked by what fixing it would open up: 2 points per Blocked step, 1 per step waiting behind it or per Friction step, launch-critical journeys counted three times. The Critical filter keeps only launch-critical journeys and leaves docs out.</td></tr>
+<tr><th><a href="platforms.html">Apps by system</a></th><td>which official apps run on Linux, macOS and Windows, and which journeys need them.</td></tr>
+<tr><th><a href="index.html#log">Log</a></th><td>a dated feed of status changes and releases.</td></tr>
+</table></div>
+
+<h2>Linking to a step</h2>
+<p>Every step has its own address, <code>index.html#&lt;journey&gt;/&lt;step&gt;</code>, with <code>?os=windows</code> (or linux, macos) for one system. Use it in an issue or a post to point at exactly the step a fix unblocks.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Agents are not real newcomers. The stop rule and the written scenarios bring them close, but a test with real people would find more.</li>
+<li>Which journeys are launch-critical is a proposal, not an agreed list.</li>
+<li>A closed or merged issue can still block a step until the fix reaches a released app; the board shows both the state and the step.</li>
+</ul>
+
+<h2>Help</h2>
+<p>Found something wrong, or a journey that's missing? Open an issue on <a href="https://github.com/xAlisher/bc-journeys">github.com/xAlisher/bc-journeys</a>. The data is <code>journeys.yaml</code>; scenarios, UX rules and run records are in the same repository.</p>
+</main></body></html>

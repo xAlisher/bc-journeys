@@ -165,7 +165,7 @@ def main():
     lines = "".join(f"<li><b>{B.e(s['os'])} {B.e(s['arch'])}:</b> {s['available']} of {s['apps']} apps"
                     + (f", {s['needs_dependency']} more listed but missing a dependency" if s['needs_dependency'] else "")
                     + "</li>" for s in summ)
-    body = f"""<p class="small"><a href="index.html">&larr; All journeys</a></p>
+    body = f"""<p class="small"><a href="index.html">&larr; All journeys</a> · <a href="about.html">How this works</a></p>
 <h1>Official apps by system</h1>
 <p>Which apps in Basecamp's default catalog (Logos Official) ship a build for each system. <b>Yes</b> means the app
 and every module it needs have a build there. <b>Missing modules</b> means the app's own package has a build but a module it

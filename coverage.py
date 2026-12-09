@@ -226,7 +226,7 @@ h2{{font-size:18px;margin:28px 0 4px}} .flt{{display:flex;flex-wrap:wrap;gap:8px
 details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{margin:4px 0 6px 18px;padding:0}} details li{{font-size:12px}} .os{{color:var(--ink-3)}}
 .legend span{{display:inline-flex;align-items:center;gap:5px}} .legend .sq{{margin:0}}
 </style></head><body><main>
-<p><a href="index.html">← Basecamp Journeys</a></p>
+<p><a href="index.html">← Basecamp Journeys</a> · <a href="about.html">How this works</a></p>
 <h1>Coverage</h1>
 <p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked, and {allb} more not checked sit after a Blocked step on the same system ({allc + allb} of {alln} checked or behind a block). Most of those can't be reached until the block is fixed; some side paths still can. Each square links to its step. As of {today}.</p>
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
