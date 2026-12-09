@@ -1,5 +1,33 @@
 [
  {
+  "id": "issue-logos-web-421-filed",
+  "date": "2026-12-09",
+  "time": "13:41",
+  "kind": "issue",
+  "title": "logos-web#421 filed",
+  "body": "Filed: \"Basecamp page: 'Load app →' does nothing when Basecamp isn't installed\". Still open.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-web/issues/421",
+    "label": "logos-web#421"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-619-closed",
   "date": "2026-12-09",
   "time": "11:56",

@@ -1179,7 +1179,8 @@ journeys:
               documented: "docs.logos.co has no page about basecamp:// links: what Load app does and what it needs."
             notes: "logos.co/basecamp lists 15 apps under 'Apps you can run today', each card with a Load app → link of the form basecamp://app/<package> and a Guide link: LEZ Wallet, LEZ Explorer, Blockchain, Monero Node, Monero Wallet, Storage, Delivery Demo, Verified Proxy, Chat, Token Lists, Signer, Keystore, Ethereum Wallet, Ethereum RPC and Accounts. With Basecamp 0.4.1 installed and opened once, Firefox 159 asks 'Allow this site to open the basecamp link with Logos Basecamp?' (Open Link, Cancel, and a box to always allow logos.co), and Open Link hands the link to Basecamp. Nothing on the card or the page says that the link needs Basecamp; an Install Basecamp card closes the grid."
             evidence: [https://logos.co/basecamp, evidence/2026-12-09/link/j7-lin-01-page-apps-load-app-links.png, evidence/2026-12-09/link/j7-lin-04-firefox-open-with-basecamp-prompt.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [understandable]}
           windows:
             version: "0.4.1"
             checked: "2026-12-09T14:15+01:00"
@@ -1189,7 +1190,8 @@ journeys:
               documented: "docs.logos.co has no page about basecamp:// links: what Load app does and what it needs."
             notes: "Edge on Windows 11 with Basecamp 0.4.1 installed: Load app → on logos.co/basecamp shows 'This site is trying to open LogosBasecamp. https://logos.co wants to open this application.' with a box to always allow logos.co, Open and Cancel, Cancel being the highlighted button. Open hands the link to Basecamp and starts it if it is closed. The page is the same as on Linux: nothing says that the link needs Basecamp."
             evidence: [evidence/2026-12-09/link/j7-win-02-edge-open-logosbasecamp-prompt.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [understandable]}
       - id: ol-landing
         branch: "No Basecamp yet"
         stage: install
@@ -1210,7 +1212,8 @@ journeys:
               leads-on: "An Install Basecamp card closes the same grid, but nothing points to it after a click that did nothing."
             notes: "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09). Every Load app → link is a bare basecamp://app/<package> link, with no web page in front of it that could explain it. In Firefox 159 a click on Chat's Load app does nothing: no dialog, no message, and the page stays as it was. Chromium 153 asks 'Open xdg-open? https://logos.co wants to open this application.'; after Open xdg-open nothing happens. The page's Install Basecamp buttons (top right, and a card at the end of the apps grid) are the only way on, and nothing points to them."
             evidence: [evidence/2026-12-09/link/j7-lin-02-firefox-no-basecamp-nothing-happens.png, evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [findable, works, understandable, leads-on]}
           windows:
             version: "0.4.1"
             checked: "2026-12-09T14:15+01:00"
@@ -1222,7 +1225,8 @@ journeys:
               leads-on: "An Install Basecamp card closes the same grid, but nothing points to it after a click that did nothing."
             notes: "Edge on a Windows 11 without Basecamp (2026-12-09): a click on Storage's Load app → does nothing at all. There is no Edge prompt, no Windows dialog offering to look for an app, and no message; the page stays as it was."
             evidence: [evidence/2026-12-09/link/j7-win-01-edge-no-basecamp-nothing-happens.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [findable, works, understandable, leads-on]}
       - id: ol-install
         branch: "No Basecamp yet"
         stage: install

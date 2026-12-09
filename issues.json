@@ -501,6 +501,12 @@
   "state": "open",
   "title": "Basecamp page: \"Checksums and signatures\" links to a release with no signatures"
  },
+ "logos-co/logos-web#421": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Basecamp page: \"Load app \u2192\" does nothing when Basecamp isn't installed"
+ },
  "xAlisher/logos-blockchain-ui#1": {
   "kind": "pr",
   "labels": [],
