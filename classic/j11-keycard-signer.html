@@ -61,108 +61,256 @@ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.osj:has(.os-seg input[value="linux"]:checked) .osp:not(.os-linux){display:none}
+.osj:has(.os-seg input[value="macos"]:checked) .osp:not(.os-macos){display:none}
+.osj:has(.os-seg input[value="windows"]:checked) .osp:not(.os-windows){display:none}
+
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
 </style></head><body><main><div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#j11-keycard-signer">This journey on the board</a></div>
 <h1>Set up Keycard as your signer</h1>
-<div class="meta"><span>Persona: non-technical</span><span class="chip unknown">Not checked</span></div>
+<div class="meta"><span>Persona: non-technical</span><span class="oss"><span class="osc">Linux <span class="chip unknown">Not checked</span></span><span class="osc">macOS <span class="chip yellow">Friction</span></span><span class="osc">Windows <span class="chip unknown">Not checked</span></span></span></div>
 <p><b>Value:</b> Your keys on a card you hold: apps can ask, but nothing is signed until you approve and enter the card&#x27;s PIN.</p>
 <p>A Keycard keeps keys off the computer. The Keycard app adds accounts from it, through a smart-card reader or a Keycard Shell over USB, and the Signer asks for the card whenever an app wants a signature.</p>
-<div class="flow"><a class="node unknown" href="#kc-install">Install Keycard and the Signer<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#kc-connect">Connect the card, in a reader or as a Keycard Shell over USB<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#kc-ready">Get a new card ready: PIN, PUK and recovery phrase<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#kc-add">Add accounts from it, entering the PIN once<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#kc-unlock">Unlock the card&#x27;s wallet in the Signer<small>Not checked</small></a><div class="arrow">↓</div><div class="fork"><div class="diamond">PIN accepted?</div><div class="paths"><div class="path yes"><div class="lbl">Yes ↓</div><a class="node unknown" href="#kc-sign">Sign a first request, checked in the Signer, then approved with the PIN<small>Not checked</small></a></div><div class="path no"><div class="lbl">No ↓ Card locked: PIN blocked</div><a class="node unknown" href="#kc-tries">See that the PIN is blocked and how many PUK tries are left<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#kc-puk">Unblock it with the PUK and set a new PIN<small>Not checked</small></a><div class="arrow">↓</div><a class="node rejoin" href="#kc-sign">↩ Back to: Sign a first request, checked in the Signer, then approved with the PIN</a></div></div></div></div>
+<div class="osj"><fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg"><input type="radio" name="os-j11-keycard-signer" id="os-j11-keycard-signer-linux" value="linux" checked><label for="os-j11-keycard-signer-linux">Linux</label><input type="radio" name="os-j11-keycard-signer" id="os-j11-keycard-signer-macos" value="macos"><label for="os-j11-keycard-signer-macos">macOS</label><input type="radio" name="os-j11-keycard-signer" id="os-j11-keycard-signer-windows" value="windows"><label for="os-j11-keycard-signer-windows">Windows</label></div></fieldset><div class="osp os-linux"><span class="os-tag">Linux</span><div class="strip"><a class="unknown" href="#kc-install" title="Not checked">Install Keycard and the Signer</a><a class="unknown" href="#kc-connect" title="Not checked">Connect the card, in a reader or as a Keycard Shell over USB</a><a class="unknown" href="#kc-ready" title="Not checked">Get a new card ready: PIN, PUK and recovery phrase</a><a class="unknown" href="#kc-add" title="Not checked">Add accounts from it, entering the PIN once</a><a class="unknown" href="#kc-unlock" title="Not checked">Unlock the card&#x27;s wallet in the Signer</a><a class="unknown" href="#kc-sign" title="Not checked">Sign a first request, checked in the Signer, then approved with the PIN</a></div><div class="branch"><span class="branch-tag">↳ Card locked: PIN blocked</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#kc-tries" title="Not checked">See that the PIN is blocked and how many PUK tries are left</a><a class="unknown" href="#kc-puk" title="Not checked">Unblock it with the PUK and set a new PIN</a></div></div></div><div class="osp os-macos"><span class="os-tag">macOS</span><div class="strip"><a class="yellow" href="#kc-install" title="Friction">Install Keycard and the Signer</a><a class="yellow" href="#kc-connect" title="Friction">Connect the card, in a reader or as a Keycard Shell over USB</a><a class="yellow" href="#kc-ready" title="Friction">Get a new card ready: PIN, PUK and recovery phrase</a><a class="yellow" href="#kc-add" title="Friction">Add accounts from it, entering the PIN once</a><a class="yellow" href="#kc-unlock" title="Friction">Unlock the card&#x27;s wallet in the Signer</a><a class="unknown" href="#kc-sign" title="Not checked">Sign a first request, checked in the Signer, then approved with the PIN</a></div><div class="branch"><span class="branch-tag">↳ Card locked: PIN blocked</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#kc-tries" title="Not checked">See that the PIN is blocked and how many PUK tries are left</a><a class="unknown" href="#kc-puk" title="Not checked">Unblock it with the PUK and set a new PIN</a></div></div></div><div class="osp os-windows"><span class="os-tag">Windows</span><div class="strip"><a class="unknown" href="#kc-install" title="Not checked">Install Keycard and the Signer</a><a class="unknown" href="#kc-connect" title="Not checked">Connect the card, in a reader or as a Keycard Shell over USB</a><a class="unknown" href="#kc-ready" title="Not checked">Get a new card ready: PIN, PUK and recovery phrase</a><a class="unknown" href="#kc-add" title="Not checked">Add accounts from it, entering the PIN once</a><a class="unknown" href="#kc-unlock" title="Not checked">Unlock the card&#x27;s wallet in the Signer</a><a class="unknown" href="#kc-sign" title="Not checked">Sign a first request, checked in the Signer, then approved with the PIN</a></div><div class="branch"><span class="branch-tag">↳ Card locked: PIN blocked</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#kc-tries" title="Not checked">See that the PIN is blocked and how many PUK tries are left</a><a class="unknown" href="#kc-puk" title="Not checked">Unblock it with the PUK and set a new PIN</a></div></div></div>
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
 <h2>Steps</h2><section class="card step" id="kc-install">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-install" style="color:inherit;text-decoration:none">Install Keycard and the Signer</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-install" style="color:inherit;text-decoration:none">Install Keycard and the Signer</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip yellow">Friction</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>checked 2026-12-09T17:08+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
 
+
+<div class="checks"><div class="check c-friction" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>friction</div><div class="check c-friction" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>friction</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>macOS, ACS ACR39U reader. Keycard 0.2.0 was already installed from before the Signer existed: its tile said Reinstall, which pulled signer_manager_module and keystore_module in about 60 s. Signer 0.2.1 installed in about 35 s. Every package is unsigned (&quot;Not signed: nobody vouches for it&quot;). Scenario j11.kc-install@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-03-keycard-required-0-of-5.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-03-keycard-required-0-of-5.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-04-reinstall-unsigned-warning.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-04-reinstall-unsigned-warning.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-07-signer-detail.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-07-signer-detail.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-08-signer-installed.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-08-signer-installed.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="kc-connect">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-connect" style="color:inherit;text-decoration:none">Connect the card, in a reader or as a Keycard Shell over USB</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-connect" style="color:inherit;text-decoration:none">Connect the card, in a reader or as a Keycard Shell over USB</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip yellow">Friction</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>checked 2026-12-09T17:09+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
 
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-friction" title="The next step of the journey is reachable from here"><b>leads-on</b>friction</div></div>
+<p>macOS, ACS ACR39U, no driver to install. The card shows within seconds with a CARD VIA READER badge. A reused card (keys on it) shows as &quot;Unknown wallet&quot;; Administration offers Factory reset (no PIN, type RESET), which worked. Keycard Shell not tried. Scenario j11.kc-connect@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-09-reused-card-unknown-wallet.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-09-reused-card-unknown-wallet.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-12-factory-reset-type-reset.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-12-factory-reset-type-reset.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-15-wallets-says-connect-reader-with-card-in.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-15-wallets-says-connect-reader-with-card-in.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="kc-ready">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-ready" style="color:inherit;text-decoration:none">Get a new card ready: PIN, PUK and recovery phrase</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-ready" style="color:inherit;text-decoration:none">Get a new card ready: PIN, PUK and recovery phrase</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip yellow">Friction</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>checked 2026-12-09T17:17+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
 
+
+<div class="checks"><div class="check c-friction" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>friction</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-friction" title="The outcome actually happens"><b>works</b>friction</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>macOS. Three actions under Administration: Set up card (PIN, PUK, pairing password, 5 steps, about 9 s), Pair this app, Create recovery phrase (12 to 24 words, a warning before Reveal, then 3 numbered words to confirm, then Load onto card). Done says to add accounts. Scenario j11.kc-ready@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-14-admin-new-card-name-is-empty.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-14-admin-new-card-name-is-empty.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-19-setup-done-pair-if-needed.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-19-setup-done-pair-if-needed.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-20-pair-this-app-asks-again.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-20-pair-this-app-asks-again.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-23-phrase-reveal-warning.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-23-phrase-reveal-warning.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-24-phrase-shown-blanked.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-24-phrase-shown-blanked.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-26-keys-loaded.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-26-keys-loaded.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="kc-add">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-add" style="color:inherit;text-decoration:none">Add accounts from it, entering the PIN once</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-add" style="color:inherit;text-decoration:none">Add accounts from it, entering the PIN once</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip yellow">Friction</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>checked 2026-12-09T17:18+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
 
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>macOS. Four steps: type and first index, PIN, pick accounts (none preselected), name. A wrong PIN says &quot;wrong PIN: 2 tries left&quot; and keeps the dots. The wallet was enrolled with the Signer without opening it. Card pulled out mid-step and put back: not run, nobody at the Mac within 15 min. Forget wallet (trash icon) says nothing on the card is erased and also removes it from the Signer. Scenario j11.kc-add@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-27-unknown-wallet-after-keys.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-27-unknown-wallet-after-keys.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-28-add-accounts-type-index.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-28-add-accounts-type-index.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-29-add-accounts-wrong-pin-2-left.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-29-add-accounts-wrong-pin-2-left.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-31-add-accounts-done.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-31-add-accounts-done.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-32-keycard-wallet-b71855b2.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-32-keycard-wallet-b71855b2.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="kc-unlock">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-unlock" style="color:inherit;text-decoration:none">Unlock the card&#x27;s wallet in the Signer</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-unlock" style="color:inherit;text-decoration:none">Unlock the card&#x27;s wallet in the Signer</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip yellow">Friction</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>checked 2026-12-09T17:19+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
 
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>macOS. The wallet was already unlocked after Add accounts. Lock, then Unlock asks for the card PIN; a wrong PIN says &quot;Wrong PIN: 2 tries left&quot; and clears the field; the right PIN resets the count. Scenario j11.kc-unlock@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-33-signer-keycard-605d6e5a.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-33-signer-keycard-605d6e5a.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-35-signer-unlock-dialog.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-35-signer-unlock-dialog.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-36-signer-wrong-pin-2-left.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-36-signer-wrong-pin-2-left.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-37-signer-unlocked.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-37-signer-unlocked.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: Card locked: PIN blocked <span class="chip unknown">Not checked</span></h3><p class="small">Too many wrong PINs block the card. The PUK unblocks it and sets a new PIN.</p><section class="card step" id="kc-tries">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-tries" style="color:inherit;text-decoration:none">See that the PIN is blocked and how many PUK tries are left</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-tries" style="color:inherit;text-decoration:none">See that the PIN is blocked and how many PUK tries are left</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run on 12-09 (macOS): the run stopped one wrong PIN in, on purpose, so the card was never blocked.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="kc-puk">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-puk" style="color:inherit;text-decoration:none">Unblock it with the PUK and set a new PIN</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-puk" style="color:inherit;text-decoration:none">Unblock it with the PUK and set a new PIN</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run on 12-09 (macOS): needs a blocked PIN; the run stopped before blocking the card.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="kc-sign">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#kc-sign" style="color:inherit;text-decoration:none">Sign a first request, checked in the Signer, then approved with the PIN</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#kc-sign" style="color:inherit;text-decoration:none">Sign a first request, checked in the Signer, then approved with the PIN</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Paused on 12-09 (macOS): waiting for Sepolia test ETH at 0x5646563e20c800f36e21f763058a16fac4fd66b4, asked from Alisher at 17:21. With 0 ETH the Ethereum Wallet says insufficient funds and keeps Send off, so nothing reached the Signer yet.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
+<div class="ev"><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-38-eth-wallet-card-account.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-38-eth-wallet-card-account.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png"><img src="../evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png" alt="evidence screenshot" loading="lazy"></a></div>
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
-</section>
-<p class="small muted" style="margin-top:40px">Built 2026-12-09 16:13 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section></div>
+<p class="small muted" style="margin-top:40px">Built 2026-12-09 16:44 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>

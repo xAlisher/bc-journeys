@@ -1218,6 +1218,121 @@
   "public_ok": true
  },
  {
+  "id": "status-j11-keycard-signer-kc-add-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add accounts from it, entering the PIN once: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-add"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-add",
+    "label": "Add accounts from it, entering the PIN once"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-connect-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Connect the card, in a reader or as a Keycard Shell over USB: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-connect",
+    "label": "Connect the card, in a reader or as a Keycard Shell over USB"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Keycard and the Signer: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-install",
+    "label": "Install Keycard and the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-ready-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Get a new card ready: PIN, PUK and recovery phrase: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-ready"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-ready",
+    "label": "Get a new card ready: PIN, PUK and recovery phrase"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-unlock-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Unlock the card's wallet in the Signer: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-unlock",
+    "label": "Unlock the card's wallet in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j12-swap-ethereum-sw-install-1",
   "date": "2026-12-09",
   "time": null,
@@ -6539,6 +6654,176 @@
   "public_ok": true
  },
  {
+  "id": "check-j11-keycard-signer-kc-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Keycard and the Signer",
+  "body": "macOS, ACS ACR39U reader.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-install",
+    "label": "Install Keycard and the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-03-keycard-required-0-of-5.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-04-reinstall-unsigned-warning.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-07-signer-detail.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-08-signer-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-connect-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Connect the card, in a reader or as a Keycard Shell over USB",
+  "body": "macOS, ACS ACR39U, no driver to install.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-connect",
+    "label": "Connect the card, in a reader or as a Keycard Shell over USB"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-09-reused-card-unknown-wallet.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-12-factory-reset-type-reset.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-15-wallets-says-connect-reader-with-card-in.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-ready-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Get a new card ready: PIN, PUK and recovery phrase",
+  "body": "macOS.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-ready"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-ready",
+    "label": "Get a new card ready: PIN, PUK and recovery phrase"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-14-admin-new-card-name-is-empty.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-19-setup-done-pair-if-needed.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-20-pair-this-app-asks-again.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-23-phrase-reveal-warning.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-24-phrase-shown-blanked.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-26-keys-loaded.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-add-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add accounts from it, entering the PIN once",
+  "body": "macOS.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-add"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-add",
+    "label": "Add accounts from it, entering the PIN once"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-27-unknown-wallet-after-keys.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-28-add-accounts-type-index.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-29-add-accounts-wrong-pin-2-left.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-31-add-accounts-done.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-32-keycard-wallet-b71855b2.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-unlock-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Unlock the card's wallet in the Signer",
+  "body": "macOS.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-unlock",
+    "label": "Unlock the card's wallet in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-33-signer-keycard-605d6e5a.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-35-signer-unlock-dialog.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-36-signer-wrong-pin-2-left.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-37-signer-unlocked.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-sign-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Sign a first request, checked in the Signer, then approved with the PIN",
+  "body": "Paused on 12-09 (macOS): waiting for Sepolia test ETH at 0x5646563e20c800f36e21f763058a16fac4fd66b4, asked from Alisher at 17:21.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-sign",
+    "label": "Sign a first request, checked in the Signer, then approved with the PIN"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-38-eth-wallet-card-account.png",
+   "evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j12-swap-ethereum-sw-install-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -8346,7 +8631,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 98, in 19 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 12 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 103, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -8603,6 +8888,26 @@
    {
     "journey": "j10-send-ethereum",
     "step": "eth-rpc-endpoint"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-install"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-connect"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-ready"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-add"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-unlock"
    },
    {
     "journey": "j12-swap-ethereum",

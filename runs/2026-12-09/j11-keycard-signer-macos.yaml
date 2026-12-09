@@ -1,0 +1,263 @@
+# Run record: j11 Set up Keycard as your signer on macOS, 2026-12-09 (Basecamp 0.4.1).
+run: "2026-12-09-j11-keycard-signer-macos"
+journey: "j11-keycard-signer"
+backfilled: false
+scenario: "j11@1 (draft)"
+started: "2026-12-09T17:05+01:00"
+tester: {kind: "agent", id: "wave 1 lane k-mac", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1"
+  arch: "arm64"
+  machine: "m1 (Apple silicon Mac)"
+  display: "built-in screen, 1680x1050 points, driven by synthetic clicks and keys over ssh"
+  start_method: "open the installed app (LogosBasecamp.app)"
+  reader: "ACS ACR39U ICC Reader, USB"
+  card: "Keycard, applet 3.1 (ATR 3BD518FF8191FE1FC38073C821100A)"
+  isolation: "the Mac's own Basecamp profile, backed up first; the Keycard state copied aside before any change"
+build:
+  basecamp: {version: "0.4.1", file: "installed LogosBasecamp.app (portable build)", sha256: "not recorded (executable LogosBasecamp: 6b8c3521...e6d4ecfb)", commit: "eb28eda"}
+  note: "Test PIN, PUK, pairing password and recovery phrase were generated for this run and kept in 600 files outside the repository; never in evidence (the phrase screens are blanked). Testnet only; test funds asked from Alisher."
+  versions_note: "Modules and apps from other publishers or local files on this profile are left out; only the official catalog ones are listed."
+  versions: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 17:05:15"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261206_164248.log", version: "not recorded", started: "2026-12-09 15:08:50"}
+        - {log: "logs/basecamp_20261209_160225.log", version: "0.4.1", started: "2026-12-09 16:02:25"}
+        - {log: "logs/basecamp_20261209_160332.log", version: "0.4.1", started: "2026-12-09 16:03:32"}
+        - {log: "logs/basecamp_20261209_161053.log", version: "0.4.1", started: "2026-12-09 16:10:53"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 17:05:15"}
+    modules:
+      beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      eth_rpc_module: {version: "0.2.0", type: "core", root_hash: "c862b7a48b73ccf51302a79a28726da3ce52db0dc46c9fb9ed837fa01d1d5a3b", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx"}
+      eth_wallet_backend: {version: "0.2.0", type: "core", name: "Ethereum Wallet Backend", root_hash: "f86aaffa4221bc357c6a6a0eeadf27bc25200b304b85b040b248a6411a55b888", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx"}
+      evm_assets_module: {version: "0.2.0", type: "core", name: "EVM Assets", root_hash: "d072e3a3f799e4f6552fd3b9ed62d7e3956bade8d78abd9224c42d0933ba852f", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.0/evm_assets_module-0.2.0.lgx"}
+      fee_module: {version: "0.2.0", type: "core", name: "EVM Fee Estimator", root_hash: "c3e1be7c27878c7ad1b2c0ccbbf1e97c40131bb27ff4d6760448355030f23208", source: "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx"}
+      keycard_module: {version: "0.2.0", type: "core", root_hash: "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+      keycard_shell_module: {version: "0.2.0", type: "core", root_hash: "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+      keystore_module: {version: "0.2.1", type: "core", root_hash: "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", source: "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+      lez_core: {version: "0.8.0", type: "core", name: "LEZ Core Module", root_hash: "52c320d772dfa7543c753f94ceb0d40018116a491e2d7bb95e493bf81af2f6a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx"}
+      liblogos_lez_rln_module: {version: "5.1.0", type: "core", name: "LEZ RLN Module", root_hash: "01f25d7a3b9c0efb5405b887b57e8f58f4fbf54123573798dca9db61065e4da6", source: "https://github.com/logos-co/logos-modules-release/releases/download/liblogos_lez_rln_module-v5.1.0/liblogos_lez_rln_module-5.1.0.lgx"}
+      liblogos_rln_module: {version: "0.12.0", type: "core", name: "RLN Module", root_hash: "926a52653af7b096a538d9b58f1dfa710cd11a7a09c4252b8d0cf6791fe50cf1", source: "https://github.com/logos-co/logos-modules-release/releases/download/liblogos_rln_module-v0.12.0/liblogos_rln_module-0.12.0.lgx"}
+      libp2p_module: {version: "1.1.0", type: "core", name: "libp2p Networking", root_hash: "1cb26d9cfef290a2c7cfe59ef6fa7996afed90b614fe2a166b35fbb347ca7798", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.0/libp2p_module-1.1.0.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      signer_manager_module: {version: "0.2.1", type: "core", root_hash: "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", source: "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx"}
+      token_list_module: {version: "0.2.0", type: "core", root_hash: "391028398d7b35a040d2c7716223cc86aceb882d1949ac6fbd256fef1fb7e140", source: "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx"}
+      tx_sender_module: {version: "0.2.0", type: "core", name: "EVM Transaction Sender", root_hash: "c6b89f226685a73bd09da33ae556e60eb01875356ec255205c10ed70d32e20ff", source: "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx"}
+    apps:
+      chat_ui: {version: "0.4.0", type: "ui_qml", name: "Chat", root_hash: "e63d6cf0acd52b303483e86cfb681dcff826a958ff50898bac1dee597186edc2", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx"}
+      eth_rpc_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum RPC", root_hash: "eb2292ec0a807a18adbe3699fabfd89918c8195470ec5780f8ce8a4a6ec11987", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.0/eth_rpc_ui-0.2.0.lgx"}
+      eth_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum Wallet", root_hash: "f6001ab2eb7357bcafa1d0931191aa2464f13af27f160aeb81bb3320cd4fa8f9", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx"}
+      evm_signer_ui: {version: "0.2.1", type: "ui_qml", name: "Signer", root_hash: "f6c56c08fea831edbd9b962ed27b72436981d00dae9fd0c5664afaa37e194a00", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx"}
+      keycard_ui: {version: "0.2.0", type: "ui_qml", name: "Keycard", root_hash: "069a7c5932d5cc719f2b34c4358e14f1f85df9702e25a483605067fc941e7ac1", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx"}
+      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
+      storage_ui: {version: "3.1.0", type: "ui_qml", name: "Storage", root_hash: "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+      apps:
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://apps.alisher.xyz/logos-repo.json"
+      packages: 13
+      logged_after: "2026-12-09 17:06:42"  # time of the last timestamped log line before it
+card_before:
+  note: "Alisher confirmed the card was free to reset. State before, read without a PIN; no key material recorded."
+  applet: "3.1"
+  initialised: true
+  keys_loaded: true
+  pairing_slots_free: 89
+  name: "set (a test name)"
+  paired_with_this_basecamp: true
+  action: "Factory reset in Keycard, Administration, at 17:09, then the journey from an empty card."
+steps:
+  kc-install:
+    scenario: "j11.kc-install@1 (draft)"
+    checked: "2026-12-09T17:08+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V2]
+    extensions_hit: [1a, 1b]
+    task: {result: completed, minutes: 3, dead_ends: 0}
+    wait: "Keycard Reinstall with 2 new dependencies about 60 s; Signer about 35 s; progress shown on the tile."
+    checks:
+      findable: {value: friction, rules: [UX-FLOW-01], actual: "Keycard is on the first screen of Applications; nothing in its details names the Signer app, found separately."}
+      installs: {value: friction, rules: [UX-INST-01, UX-INST-02], actual: "Two separate installs; Keycard's Reinstall pulled signer_manager_module and keystore_module but not the Signer."}
+      works: {value: pass, rules: [UX-INST-01], actual: "Both open from the sidebar right after install."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "Keycard's details say Required Packages 0 / 5 with three shown installed; the listed size changed from 130.7 MB to 14.8 MB after install."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "No docs.logos.co page covers Keycard or the Signer."}
+      leads-on: {value: pass, rules: [UX-FLOW-01], actual: "Keycard opens on its Wallets tab showing the card in the reader."}
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-01-applications.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-02-keycard-detail-reinstall.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-03-keycard-required-0-of-5.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-04-reinstall-unsigned-warning.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-05-installing.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-06-keycard-installed-5-of-5.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-07-signer-detail.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-08-signer-installed.png
+    deviations: "V1 (fresh profile) not run: the Mac's own profile already had Keycard 0.2.0."
+  kc-connect:
+    scenario: "j11.kc-connect@1 (draft)"
+    checked: "2026-12-09T17:09+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2]
+    extensions_hit: [2a, 2b]
+    task: {result: completed, minutes: 2, dead_ends: 0}
+    checks:
+      findable: {value: pass, rules: [UX-FLOW-01], actual: "The card shows on open, with a green CARD VIA READER badge."}
+      installs: {value: pass, rules: [UX-INST-01], actual: "No driver to install on macOS."}
+      works: {value: pass, rules: [UX-STAT-01], actual: "Card and reader listed within seconds."}
+      understandable: {value: friction, rules: [UX-STAT-01, UX-WORD-01], actual: "A reused card is an 'Unknown wallet'; a new card in the reader gets 'No Keycard wallets added. Connect a Keycard reader'."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "No guide."}
+      leads-on: {value: friction, rules: [UX-FLOW-01], actual: "For a new card the next action is on the Administration tab, not on Wallets."}
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-09-reused-card-unknown-wallet.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-10-reused-card-admin-keys-present.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-11-factory-reset-1.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-12-factory-reset-type-reset.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-13-factory-reset-done.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-15-wallets-says-connect-reader-with-card-in.png
+    deviations: "V3 (Keycard Shell) and V4 (empty reader) not run: no Shell at the Mac."
+  kc-ready:
+    scenario: "j11.kc-ready@1 (draft)"
+    checked: "2026-12-09T17:17+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [3a]
+    task: {result: completed, minutes: 8, dead_ends: 1}
+    wait: "Setup about 9 s; pairing and loading the keys a few seconds each."
+    checks:
+      findable: {value: friction, rules: [UX-FLOW-01], actual: "Set up card is under Administration; Wallets says to connect a reader."}
+      installs: {value: pass, rules: [], actual: "Nothing to install."}
+      works: {value: friction, rules: [UX-FLOW-01], actual: "Setup sets a pairing password, then Pair this app asks for it again; then the phrase is created, confirmed and loaded."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "The heading reads 'Name is empty'; the pairing password and its default checkbox are not explained."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "No guide."}
+      leads-on: {value: pass, rules: [UX-FLOW-01], actual: "Recovery keys loaded, with the next action: add accounts."}
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-14-admin-new-card-name-is-empty.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-16-setup-choose-pin.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-17-setup-choose-puk.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-18-setup-pairing-password.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-19-setup-done-pair-if-needed.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-20-pair-this-app-asks-again.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-21-paired-admin-actions.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-22-phrase-word-count.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-23-phrase-reveal-warning.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-24-phrase-shown-blanked.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-25-confirm-words-blanked.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-26-keys-loaded.png
+    deviations: "Dead end: after setup, Create recovery phrase needed Pair this app first. V2 to V4 not run."
+  kc-add:
+    scenario: "j11.kc-add@1 (draft)"
+    checked: "2026-12-09T17:18+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2, V5]
+    extensions_hit: [2a]
+    task: {result: completed, minutes: 2, dead_ends: 0}
+    checks:
+      findable: {value: pass, rules: [UX-FLOW-01], actual: "Add accounts is the main button on the card's wallet."}
+      installs: {value: pass, rules: [], actual: "Nothing to install."}
+      works: {value: pass, rules: [UX-FLOW-01], actual: "Account 'KC m1 test' (0x5646...66b4) added and enrolled with the Signer, which was never opened before."}
+      understandable: {value: friction, rules: [UX-WORD-01, UX-ERR-01], actual: "'Unknown wallet' before accounts; 'First index' and the derivation path unexplained; wrong PIN gives the count but keeps the dots."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "No guide."}
+      leads-on: {value: pass, rules: [UX-FLOW-01], actual: "Done says apps can now use the accounts and spending still needs the card."}
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-27-unknown-wallet-after-keys.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-28-add-accounts-type-index.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-29-add-accounts-wrong-pin-2-left.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-30-add-accounts-select.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-31-add-accounts-done.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-32-keycard-wallet-b71855b2.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-43-after-forget-unknown-wallet.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png
+    deviations: "V3 (card pulled out at the PIN step, 2b) and putting it back (2c) not run: asked for at 17:26, the card stayed in through the 15 min wait."
+  kc-unlock:
+    scenario: "j11.kc-unlock@1 (draft)"
+    checked: "2026-12-09T17:19+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2]
+    extensions_hit: [1a, 2a]
+    task: {result: completed, minutes: 2, dead_ends: 0}
+    checks:
+      findable: {value: pass, rules: [UX-FLOW-01], actual: "The wallet is on the Signer's Wallets tab with Lock or Unlock."}
+      installs: {value: pass, rules: [], actual: "Nothing to install."}
+      works: {value: pass, rules: [UX-FLOW-01], actual: "Lock hides the accounts; Unlock with the card PIN shows them."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "The Signer calls it 'Keycard 605d6e5a', Keycard calls it 'Keycard wallet b71855b2' (same Wallet ID)."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "No guide."}
+      leads-on: {value: pass, rules: [UX-FLOW-01], actual: "Unlocked, with its accounts listed."}
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-33-signer-keycard-605d6e5a.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-34-signer-locked.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-35-signer-unlock-dialog.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-36-signer-wrong-pin-2-left.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-37-signer-unlocked.png
+    deviations: "One wrong PIN per prompt only, on purpose; the right PIN then reset the count to 3."
+  kc-tries:
+    status: not_run
+    reason: "Would block the card; the brief says stop before it blocks."
+  kc-puk:
+    status: not_run
+    reason: "Needs a blocked PIN; not done on purpose."
+  kc-sign:
+    scenario: "j11.kc-sign@1 (draft)"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "Sepolia balance above 0 at 0x5646563e20c800f36e21f763058a16fac4fd66b4; if the card was reset since, Import recovery phrase in Keycard Administration first (same address)."
+    readiness: {preconditions_met: false, why: "The card's account holds 0 Sepolia ETH; funds asked from Alisher at 17:21."}
+    seen_before_pausing: "Ethereum Wallet 0.2.0 installed in about 48 s (Verified Proxy option left off to keep this Mac's Basecamp lean). 'Change network settings' opens an install prompt naming eth_rpc_ui. In Ethereum RPC, scope set to Testnets and the Sepolia endpoint changed because this network's DNS blocks the default one; Test answered for chain 11155111. A 0 ETH send to self warns about sending to yourself, then 'insufficient funds' and Send stays off. The wallet has no sign-message action."
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-38-eth-wallet-card-account.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-39-eth-change-network-install-prompt.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-40-rpc-sepolia-endpoint-ok.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png
+side_paths:
+  card_removed_mid_operation: {status: not_run, reason: "Needed a person to pull the card at the Add accounts PIN step; nobody at the Mac within 15 min (17:26 to 17:42)."}
+  reinsert_and_reconnect: {status: not_run, reason: "Follows the removal, which did not happen."}
+  forget_card:
+    checked: "2026-12-09T17:42+01:00"
+    actual: "Trash icon on the wallet: 'Forget wallet?' says the saved accounts and name leave this computer and nothing on the card is erased. After it the card shows as 'Unknown wallet' with Add accounts, and the Signer says 'No wallets yet'."
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-43-after-forget-unknown-wallet.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png
+  wrong_pin: "One wrong PIN at Add accounts and one at Signer Unlock; both said 2 tries left; stopped there each time."
+  final_factory_reset:
+    checked: "2026-12-09T17:43+01:00"
+    actual: "Administration, Factory reset, two steps (warning that names what is erased and that it needs no PIN, then type RESET). Card read after: not initialised, no keys. Left empty in the reader."
+    evidence:
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-45-admin-key-id-605d6e5a.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-46-final-factory-reset.png
+      - evidence/2026-12-09/j11-keycard-signer/j11-mac-47-final-reset-done-not-set-up.png
+left_on_the_mac: "Basecamp restarted (graceful quit, then open). Installed during the run: Signer, Ethereum Wallet, Ethereum RPC and their modules; Keycard reinstalled. Ethereum RPC scope back on Mainnets; the Sepolia endpoint stays changed (needed to resume kc-sign)."
+session: "none"

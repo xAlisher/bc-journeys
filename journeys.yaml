@@ -2190,6 +2190,7 @@ journeys:
     name: "Set up Keycard as your signer"
     persona: non-technical
     launch_critical: false
+    checked_on: [macos]
     apps: [keycard_ui, evm_signer_ui]
     value: "Your keys on a card you hold: apps can ask, but nothing is signed until you approve and enter the card's PIN."
     why: >-
@@ -2206,32 +2207,91 @@ journeys:
         stage: first-app
         name: Install Keycard and the Signer
         components: [keycard, signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: 0.4.1
+        checked: "2026-12-09T17:08+01:00"
+        checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          findable: "Nothing in Keycard's details names the Signer app; the person has to find it in Applications alone."
+          installs: "Keycard and the Signer are two separate installs; installing Keycard does not bring the Signer."
+          understandable: "Keycard's details count 'Required Packages 0 / 5' while three of them show as installed."
+          documented: "No guide on docs.logos.co covers Keycard or the Signer."
+        notes: 'macOS, ACS ACR39U reader. Keycard 0.2.0 was already installed from before the Signer existed: its tile said Reinstall, which pulled signer_manager_module and keystore_module in about 60 s. Signer 0.2.1 installed in about 35 s. Every package is unsigned ("Not signed: nobody vouches for it"). Scenario j11.kc-install@1 (draft).'
+        evidence:
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-03-keycard-required-0-of-5.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-04-reinstall-unsigned-warning.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-07-signer-detail.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-08-signer-installed.png
       - id: kc-connect
         stage: keys
         name: Connect the card, in a reader or as a Keycard Shell over USB
         components: [keycard]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: 0.4.1
+        checked: "2026-12-09T17:09+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+        reasons:
+          understandable: "A new card in the reader is described as missing: 'No Keycard wallets added. Connect a Keycard reader'."
+          documented: "No guide on docs.logos.co covers readers, the Keycard Shell or card states."
+          leads-on: "For a new card, setup is only on the Administration tab; the Wallets tab it opens on doesn't point there."
+        notes: 'macOS, ACS ACR39U, no driver to install. The card shows within seconds with a CARD VIA READER badge. A reused card (keys on it) shows as "Unknown wallet"; Administration offers Factory reset (no PIN, type RESET), which worked. Keycard Shell not tried. Scenario j11.kc-connect@1 (draft).'
+        evidence:
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-09-reused-card-unknown-wallet.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-12-factory-reset-type-reset.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-15-wallets-says-connect-reader-with-card-in.png
       - id: kc-ready
         stage: keys
         name: "Get a new card ready: PIN, PUK and recovery phrase"
         components: [keycard]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: 0.4.1
+        checked: "2026-12-09T17:17+01:00"
+        checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          findable: "Set up card is only under Administration; Wallets, where Keycard opens, says to connect a reader."
+          works: "Setup sets a pairing password, then Pair this app asks for the same password again before anything else works."
+          understandable: "A new card's heading reads 'Name is empty', and the pairing password isn't explained."
+          documented: "No guide on docs.logos.co explains PIN, PUK, pairing password and recovery phrase for Keycard."
+        notes: 'macOS. Three actions under Administration: Set up card (PIN, PUK, pairing password, 5 steps, about 9 s), Pair this app, Create recovery phrase (12 to 24 words, a warning before Reveal, then 3 numbered words to confirm, then Load onto card). Done says to add accounts. Scenario j11.kc-ready@1 (draft).'
+        evidence:
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-14-admin-new-card-name-is-empty.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-19-setup-done-pair-if-needed.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-20-pair-this-app-asks-again.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-23-phrase-reveal-warning.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-24-phrase-shown-blanked.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-26-keys-loaded.png
       - id: kc-add
         stage: keys
         name: Add accounts from it, entering the PIN once
         components: [keycard]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: 0.4.1
+        checked: "2026-12-09T17:18+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          understandable: "Before accounts it is an 'Unknown wallet'; then 'First index' and m/44'/60'/0'/0 are shown with no explanation."
+          documented: "No guide on docs.logos.co covers adding accounts from a Keycard."
+        notes: 'macOS. Four steps: type and first index, PIN, pick accounts (none preselected), name. A wrong PIN says "wrong PIN: 2 tries left" and keeps the dots. The wallet was enrolled with the Signer without opening it. Card pulled out mid-step and put back: not run, nobody at the Mac within 15 min. Forget wallet (trash icon) says nothing on the card is erased and also removes it from the Signer. Scenario j11.kc-add@1 (draft).'
+        evidence:
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-27-unknown-wallet-after-keys.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-28-add-accounts-type-index.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-29-add-accounts-wrong-pin-2-left.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-31-add-accounts-done.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-32-keycard-wallet-b71855b2.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png
       - id: kc-unlock
         stage: keys
         name: Unlock the card's wallet in the Signer
         components: [keycard, signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: 0.4.1
+        checked: "2026-12-09T17:19+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          understandable: "One wallet, two names: 'Keycard wallet b71855b2' in Keycard, 'Keycard 605d6e5a' (its key id) in the Signer."
+          documented: "No guide on docs.logos.co covers the Signer."
+        notes: 'macOS. The wallet was already unlocked after Add accounts. Lock, then Unlock asks for the card PIN; a wrong PIN says "Wrong PIN: 2 tries left" and clears the field; the right PIN resets the count. Scenario j11.kc-unlock@1 (draft).'
+        evidence:
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-33-signer-keycard-605d6e5a.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-35-signer-unlock-dialog.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-36-signer-wrong-pin-2-left.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-37-signer-unlocked.png
       - id: kc-tries
         branch: "Card locked: PIN blocked"
         stage: keys
@@ -2239,6 +2299,7 @@ journeys:
         components: [keycard]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: 'Not run on 12-09 (macOS): the run stopped one wrong PIN in, on purpose, so the card was never blocked.'
       - id: kc-puk
         branch: "Card locked: PIN blocked"
         stage: keys
@@ -2246,12 +2307,17 @@ journeys:
         components: [keycard]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: 'Not run on 12-09 (macOS): needs a blocked PIN; the run stopped before blocking the card.'
       - id: kc-sign
         stage: keys
         name: Sign a first request, checked in the Signer, then approved with the PIN
         components: [keycard, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: 'Paused on 12-09 (macOS): waiting for Sepolia test ETH at 0x5646563e20c800f36e21f763058a16fac4fd66b4, asked from Alisher at 17:21. With 0 ETH the Ethereum Wallet says insufficient funds and keeps Send off, so nothing reached the Signer yet.'
+        evidence:
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-38-eth-wallet-card-account.png
+          - evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png
 
   - id: j12-swap-ethereum
     name: "Swap on Ethereum"
