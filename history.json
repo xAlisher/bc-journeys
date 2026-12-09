@@ -1447,6 +1447,13 @@
    "version": "0.4.1"
   }
  ],
+ "j2-store-share/install-over-storage/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j2-store-share/install-over-storage/windows": [
   {
    "date": "2026-12-09",
@@ -1465,6 +1472,13 @@
   {
    "date": "2026-12-08",
    "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j2-store-share/storage-start/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -1495,6 +1509,13 @@
  "j2-store-share/upload-share/linux": [
   {
    "date": "2026-12-08",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j2-store-share/upload-share/macos": [
+  {
+   "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
   }

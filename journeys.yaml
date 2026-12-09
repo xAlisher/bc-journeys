@@ -1058,6 +1058,17 @@ journeys:
             evidence: [evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png, evidence/2026-12-09/j2-windows/j2-win-02-package-manager-nothing-for-windows.png, evidence/2026-12-09/j2-windows/j2-win-03-local-package-install-gate.png, evidence/2026-12-09/j2-windows/j2-win-05-storage-downloads-folder-path.png, evidence/2026-12-09/j2-windows/j2-win-06-storage-running-50-peers.png]
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs, understandable]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:17+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled storage_module for an unsigned copy."
+              understandable: "The Downloads folder in Guided setup is the whole home folder, not Downloads, and nothing says what goes there."
+            notes: "Storage 3.1.0 on both Mac profiles: Guided setup has two steps (network, then a Downloads folder that defaults to the home folder). The node started within about 20 s with 47 to 49 peers, 'Not reachable', and 'Detected peers are in good standing'."
+            evidence: [evidence/2026-12-09/j2-macos/j2-mac-01-storage-install-gate.png, evidence/2026-12-09/j2-macos/j2-mac-02-downloads-folder-default.png, evidence/2026-12-09/j2-macos/j2-mac-03-storage-started.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes", checks: [installs]}
       - id: install-over-storage
         stage: explore
         name: Install apps over Logos Storage
@@ -1088,6 +1099,15 @@ journeys:
             evidence: [evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png, evidence/2026-12-09/j2-windows/j2-win-11-windows-fetched-catalog-manifest.png, evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png]
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:15+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              understandable: "The tile says 'Finding peers...' while it downloads, but nothing says the app comes over Logos Storage or from where."
+            notes: "The Blockchain 0.4.2 update came over Logos Storage on the Mac: its tile and the Details panel read 'Finding peers...', and it finished in about 80 s. The package now lists a logos:logos.test storage address as its source."
+            evidence: [evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png]
+            asks: []
       - id: upload-share
         stage: data
         name: Upload a file and share it
@@ -1121,6 +1141,18 @@ journeys:
             notes: "Windows 11 VM, Basecamp 0.4.1, Storage 3.1.0 installed from a file (see Storage starts), 2026-12-09. Upload sits right under the node's status: a 152 KB file was stored at once and showed its address (CID) with a copy button, Complete 100%. A second Basecamp on Linux (0.4.1, Storage 3.1.0 from the catalog, on the same home network, also Not reachable) fetched that address: 'Fetching...' for about 6 minutes, then 'Failed to fetch manifest ... after 10 attempts: Key doesn't exist'. The same Linux node fetched a catalog address in about 25 s, and the Windows node got that catalog file's details within 4 minutes and the file (14 MB) in under a minute, so both nodes download; what failed is reaching the Windows sharer, which sits behind the VM's NAT and the home router. A directly reachable Windows sharer was not tried. The status's help says others reach a Not reachable node through a relay and that it 'can still share everything, it is just slower'."
             evidence: [evidence/2026-12-09/j2-windows/j2-win-07-upload-complete-cid.png, evidence/2026-12-09/j2-windows/j2-win-08-not-reachable-help-can-still-share.png, evidence/2026-12-09/j2-windows/j2-win-09-linux-peer-fetching-windows-cid.png, evidence/2026-12-09/j2-windows/j2-win-10-linux-peer-key-doesnt-exist-after-6-min.png, evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png]
             asks: []
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:37+01:00"
+            checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              installs: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled storage_module for an unsigned copy."
+              works: "The second node got the file's manifest at once, but its download sat at 0 bytes, 'Looking for peers...', for over 15 min."
+              understandable: "A stuck download keeps saying 'Looking for peers...' at 0 bytes, with no error."
+            notes: "A 1 MB file uploaded at once on the main profile (CID zDvZRwzm5bAzWcqTePatq9mkbioFTj5RyC7B195G7U9M7RTPA2UC, Complete 100%). A second Basecamp on the same Mac pasted the CID into Fetch Manifest: the file showed up in its list (name, 1.0 MB) within seconds; Download then stayed at 0 bytes from 16:32 to at least 16:48. Both nodes said 'Not reachable', as behind a home router on Linux."
+            evidence: [evidence/2026-12-09/j2-macos/j2-mac-04-upload-complete-cid.png, evidence/2026-12-09/j2-macos/j2-mac-05-second-node-got-manifest.png, evidence/2026-12-09/j2-macos/j2-mac-06-second-node-looking-for-peers.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing Storage warns that its signer changes", checks: [installs]}
 
 # Issues that cut across journeys.
 

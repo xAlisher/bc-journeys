@@ -2451,6 +2451,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j2-store-share-install-over-storage-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install apps over Logos Storage (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j2-store-share-install-over-storage-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -2474,6 +2497,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j2-store-share-storage-start-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Storage starts (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j2-store-share-storage-start-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -2490,6 +2536,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
     "label": "Storage starts"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-upload-share-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Upload a file and share it (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, works, understandable.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
    }
   ],
   "media": [],
@@ -4661,6 +4730,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j2-store-share-storage-start-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Storage starts (macOS)",
+  "body": "Storage 3.1.0 on both Mac profiles: Guided setup has two steps (network, then a Downloads folder that defaults to the home folder).",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j2-macos/j2-mac-01-storage-install-gate.png",
+   "evidence/2026-12-09/j2-macos/j2-mac-02-downloads-folder-default.png",
+   "evidence/2026-12-09/j2-macos/j2-mac-03-storage-started.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j2-store-share-install-over-storage-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4683,6 +4779,31 @@
    "evidence/2026-12-09/j2-windows/j2-win-01-catalog-couldnt-reach-repositories.png",
    "evidence/2026-12-09/j2-windows/j2-win-11-windows-fetched-catalog-manifest.png",
    "evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-install-over-storage-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install apps over Logos Storage (macOS)",
+  "body": "The Blockchain 0.4.2 update came over Logos Storage on the Mac: its tile and the Details panel read 'Finding peers...', and it finished in about 80 s.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "install-over-storage"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#install-over-storage",
+    "label": "Install apps over Logos Storage"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -4712,6 +4833,33 @@
    "evidence/2026-12-09/j2-windows/j2-win-09-linux-peer-fetching-windows-cid.png",
    "evidence/2026-12-09/j2-windows/j2-win-10-linux-peer-key-doesnt-exist-after-6-min.png",
    "evidence/2026-12-09/j2-windows/j2-win-12-windows-download-complete-14mb.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-upload-share-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Upload a file and share it (macOS)",
+  "body": "A 1 MB file uploaded at once on the main profile (CID zDvZRwzm5bAzWcqTePatq9mkbioFTj5RyC7B195G7U9M7RTPA2UC, Complete 100%).",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "upload-share"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#upload-share",
+    "label": "Upload a file and share it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j2-macos/j2-mac-04-upload-complete-cid.png",
+   "evidence/2026-12-09/j2-macos/j2-mac-05-second-node-got-manifest.png",
+   "evidence/2026-12-09/j2-macos/j2-mac-06-second-node-looking-for-peers.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8172,6 +8320,10 @@
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade-apps"
+   },
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
    },
    {
     "journey": "j2-store-share",
