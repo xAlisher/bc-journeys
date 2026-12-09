@@ -1,0 +1,114 @@
+# Windows 11 VM (clean-install snapshot), Basecamp 0.4.1, 2026-12-09. Root store checks by PowerShell (Cert:\LocalMachine\Root, certutil).
+# The VM clock is set to the host wall clock but labelled +00:00; read the AT times as +01:00.
+
+== root-a.txt
+COUNT=16 AT 2026-12-09T20:24:42.7518785+00:00
+root "Trusted Root Certification Authorities"
+CertUtil: -store command completed successfully.
+
+
+== root-b-after-install.txt
+AT 2026-12-09T20:33:52.1063900+00:00
+LM Root count=16
+LM Root ISRG:
+CU Root ISRG:
+certutil -store root ISRG lines:
+certutil -store -enterprise root:
+root "Trusted Root Certification Authorities"
+CertUtil: -store command completed successfully.
+
+== root-c-after-edge.txt
+AT 2026-12-09T20:37:56.4797608+00:00
+LM Root count=16
+LM Root ISRG:
+CU Root ISRG:
+certutil -store root ISRG lines:
+certutil -store -enterprise root:
+root "Trusted Root Certification Authorities"
+CertUtil: -store command completed successfully.
+
+== psfetch.txt
+AT 2026-12-09T20:40:42.2174309+00:00
+status=200 bytes=465
+
+== root-d-after-powershell.txt
+AT 2026-12-09T20:40:42.5655710+00:00
+LM Root count=17
+LM Root ISRG:
+
+
+Subject    : CN=ISRG Root X1, O=Internet Security Research Group, C=US
+Thumbprint : CABD2A79A1076A31F21D253635CB039D4329A5E8
+NotBefore  : 04/06/2015 12:04:38
+
+
+
+CU Root ISRG:
+
+
+Subject    : CN=ISRG Root X1, O=Internet Security Research Group, C=US
+Thumbprint : CABD2A79A1076A31F21D253635CB039D4329A5E8
+
+
+
+certutil -store root ISRG lines:
+certutil -store -enterprise root:
+root "Trusted Root Certification Authorities"
+CertUtil: -store command completed successfully.
+
+== roots-e-before-github.txt
+AT 2026-12-09T20:42:33.8869393+00:00
+LM Root count=17
+
+Subject                                                                                    Thumbprint                              
+-------                                                                                    ----------                              
+CN=Microsoft Authenticode(tm) Root Authority, O=MSFT, C=US                                 7F88CD7223F3C813818C994614A89C99FA3B5247
+OU=Class 3 Public Primary Certification Authority, O="VeriSign, Inc.", C=US                742C3192E607E424EB4549542BE1BBC53E6174E2
+CN=Thawte Timestamping CA, OU=Thawte Certification, O=Thawte, L=Durbanville, S=Western Cap BE36A4562FB2EE05DBB3D32323ADF445084ED656
+CN=Microsoft Root Authority, OU=Microsoft Corporation, OU=Copyright (c) 1997 Microsoft Cor A43489159A520F0D93D032CCAF37E7FE20A8B419
+OU="NO LIABILITY ACCEPTED, (c)97 VeriSign, Inc.", OU=VeriSign Time Stamping Service Root,  18F7C1FCC3090203FD5BAA2F861A754976C8DD25
+OU=Copyright (c) 1997 Microsoft Corp., OU=Microsoft Time Stamping Service Root, OU=Microso 245C97DF7514E7CF2DF8BE72AE957B9E04741E85
+CN=Microsoft Root Certificate Authority, DC=microsoft, DC=com                              CDD4EEAE6000AC7F40C3802C171E30148030C072
+CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US                  0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43
+CN=Microsoft Root Certificate Authority 2010, O=Microsoft Corporation, L=Redmond, S=Washin 3B1EFD3A66EA28B16697394703A72CA340A05BD5
+CN=Microsoft Root Certificate Authority 2011, O=Microsoft Corporation, L=Redmond, S=Washin 8F43288AD272F3103B6FB1428485EA3014C0BCFE
+CN=Symantec Enterprise Mobile Root for Microsoft, O=Symantec Corporation, C=US             92B46C76E13054E104F230517E6E504D43AB10B5
+CN=DigiCert Global Root G2, OU=www.digicert.com, O=DigiCert Inc, C=US                      DF3C24F9BFD666761B268073FE06D1CC8D4F82A4
+CN=DigiCert Global Root G3, OU=www.digicert.com, O=DigiCert Inc, C=US                      7E04DE896A3E666D00E687D33FFAD93BE83D349E
+CN=Microsoft Time Stamp Root Certificate Authority 2014, O=Microsoft Corporation, L=Redmon 0119E81BE9A14CD8E22F40AC118C687ECBA3F4D8
+CN=ISRG Root X1, O=Internet Security Research Group, C=US                                  CABD2A79A1076A31F21D253635CB039D4329A5E8
+CN=Microsoft ECC Product Root Certificate Authority 2018, O=Microsoft Corporation, L=Redmo 06F1AA330B927B753A40E68CDF22E34BCBEF3352
+CN=Microsoft ECC TS Root Certificate Authority 2018, O=Microsoft Corporation, L=Redmond, S 31F9FC8BA3805986B721EA7295C65B3A44534274
+
+
+
+== roots-f-after-github.txt
+AT 2026-12-09T20:43:09.7527289+00:00
+fetch https://github.com/logos-co/logos-modules-release/releases/download/index/index.json status=200 bytes=509024
+LM Root count=18
+
+Subject                                                                                    Thumbprint                              
+-------                                                                                    ----------                              
+CN=Microsoft Authenticode(tm) Root Authority, O=MSFT, C=US                                 7F88CD7223F3C813818C994614A89C99FA3B5247
+OU=Class 3 Public Primary Certification Authority, O="VeriSign, Inc.", C=US                742C3192E607E424EB4549542BE1BBC53E6174E2
+CN=Thawte Timestamping CA, OU=Thawte Certification, O=Thawte, L=Durbanville, S=Western Cap BE36A4562FB2EE05DBB3D32323ADF445084ED656
+CN=Microsoft Root Authority, OU=Microsoft Corporation, OU=Copyright (c) 1997 Microsoft Cor A43489159A520F0D93D032CCAF37E7FE20A8B419
+OU="NO LIABILITY ACCEPTED, (c)97 VeriSign, Inc.", OU=VeriSign Time Stamping Service Root,  18F7C1FCC3090203FD5BAA2F861A754976C8DD25
+OU=Copyright (c) 1997 Microsoft Corp., OU=Microsoft Time Stamping Service Root, OU=Microso 245C97DF7514E7CF2DF8BE72AE957B9E04741E85
+CN=Microsoft Root Certificate Authority, DC=microsoft, DC=com                              CDD4EEAE6000AC7F40C3802C171E30148030C072
+CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US                  0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43
+CN=USERTrust ECC Certification Authority, O=The USERTRUST Network, L=Jersey City, S=New Je D1CBCA5DB2D52A7F693B674DE5F05A1D0C957DF0
+CN=Microsoft Root Certificate Authority 2010, O=Microsoft Corporation, L=Redmond, S=Washin 3B1EFD3A66EA28B16697394703A72CA340A05BD5
+CN=Microsoft Root Certificate Authority 2011, O=Microsoft Corporation, L=Redmond, S=Washin 8F43288AD272F3103B6FB1428485EA3014C0BCFE
+CN=Symantec Enterprise Mobile Root for Microsoft, O=Symantec Corporation, C=US             92B46C76E13054E104F230517E6E504D43AB10B5
+CN=DigiCert Global Root G3, OU=www.digicert.com, O=DigiCert Inc, C=US                      7E04DE896A3E666D00E687D33FFAD93BE83D349E
+CN=DigiCert Global Root G2, OU=www.digicert.com, O=DigiCert Inc, C=US                      DF3C24F9BFD666761B268073FE06D1CC8D4F82A4
+CN=Microsoft Time Stamp Root Certificate Authority 2014, O=Microsoft Corporation, L=Redmon 0119E81BE9A14CD8E22F40AC118C687ECBA3F4D8
+CN=ISRG Root X1, O=Internet Security Research Group, C=US                                  CABD2A79A1076A31F21D253635CB039D4329A5E8
+CN=Microsoft ECC Product Root Certificate Authority 2018, O=Microsoft Corporation, L=Redmo 06F1AA330B927B753A40E68CDF22E34BCBEF3352
+CN=Microsoft ECC TS Root Certificate Authority 2018, O=Microsoft Corporation, L=Redmond, S 31F9FC8BA3805986B721EA7295C65B3A44534274
+
+
+
+== Basecamp log lines
+[2026-12-09 20:40:58.291] [warning] [logos] [app_manager_ui_backend] Warning: package_downloader.refreshCatalog: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json: index fetch failed: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json - SSL peer certificate or SSH remote key was not OK (curl error 60)\n"

@@ -1916,6 +1916,13 @@
    "version": ""
   }
  ],
+ "j18-app-requests/ir-answer/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j18-app-requests/ir-auto": [
   {
    "date": "2026-12-09",
@@ -1928,6 +1935,13 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j18-app-requests/ir-choose/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j18-app-requests/ir-link": [
@@ -1949,11 +1963,32 @@
    "version": ""
   }
  ],
+ "j18-app-requests/ir-link-pick/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j18-app-requests/ir-link/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j18-app-requests/ir-remember": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j18-app-requests/ir-remember/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j18-app-requests/ir-settings": [
@@ -1969,6 +2004,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j18-app-requests/ir-start/windows": [
   {
    "date": "2026-12-09",
    "status": "red",

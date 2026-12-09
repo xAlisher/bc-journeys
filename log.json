@@ -264,6 +264,10 @@
     "step": "zec-install"
    },
    {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   },
+   {
     "journey": "j19-node-health",
     "step": "mx-install"
    }
@@ -4781,6 +4785,144 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
     "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-answer-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "The app answers, and you're back where you were (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-answer"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-answer",
+    "label": "The app answers, and you're back where you were"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-choose-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick which app answers (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-choose",
+    "label": "Pick which app answers"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-link-pick-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick the app that answers it, this time only (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link-pick",
+    "label": "Pick the app that answers it, this time only"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-link-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link that asks an app for something (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link",
+    "label": "Click a link that asks an app for something"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-remember-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose: only this time, or always (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-remember",
+    "label": "Choose: only this time, or always"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-start-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Do something that needs another app (bridging to LEZ, say) (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
    }
   ],
   "media": [],
@@ -13005,6 +13147,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j18-app-requests-ir-start-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Do something that needs another app (bridging to LEZ, say) (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-01-eth-wallet-no-accounts.png",
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-02-chooser-two-apps.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j18-app-requests-ir-link-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -13025,6 +13193,132 @@
   ],
   "media": [
    "evidence/2026-12-09/j18-app-requests/j18-lin-c24-intent-link-opens-settings.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-link-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link that asks an app for something (Windows)",
+  "body": "basecamp://intent/basecamp.settings.open on a test page in Edge: Edge asks 'This site is trying to open LogosBasecamp' (Open, Cancel), then the running Basecamp opened Settings.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link",
+    "label": "Click a link that asks an app for something"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-05-settings-link-opens-settings.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-link-pick-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick the app that answers it, this time only (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link-pick",
+    "label": "Pick the app that answers it, this time only"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-06-app-intent-link-edge-prompt.png",
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-07-app-intent-link-nothing-shown.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-choose-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick which app answers (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-choose",
+    "label": "Pick which app answers"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-02-chooser-two-apps.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-remember-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose: only this time, or always (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-remember",
+    "label": "Choose: only this time, or always"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-04-chooser-asks-again.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-answer-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The app answers, and you're back where you were (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-answer"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-answer",
+    "label": "The app answers, and you're back where you were"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-win-w-03-keystore-answers.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -14325,7 +14619,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 136, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 140, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -14834,6 +15128,22 @@
    {
     "journey": "j18-app-requests",
     "step": "ir-link"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-answer"
    },
    {
     "journey": "j19-node-health",

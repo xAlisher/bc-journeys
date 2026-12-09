@@ -3943,6 +3943,20 @@ journeys:
         evidence: [evidence/2026-12-09/j18-app-requests/j18-lin-c22-blockchain-wallet-tab.png, evidence/2026-12-09/j18-app-requests/j18-lin-c23-channel-deposit-manual-metadata.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Blockchain: Bridge to LEZ, recipient picked in the LEZ Wallet (merged, not released)", checks: [findable, works, leads-on]}
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: friction, installs: block, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "The only way to the request is an unlabeled grid icon at the top right of Ethereum Wallet."
+              installs: "On a fresh Windows no catalog app installs (curl error 60); it worked only with the roots fetched first."
+              understandable: "The empty wallet says to add accounts 'in the Keys, Keycard or QR Wallets app'; the apps are called Keystore and Keycard."
+              documented: "No docs page covers app requests (intents)."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). Today's catalog has apps that ask each other: Ethereum Wallet 0.2.0 asks for evm.accounts.manage, which Keystore 0.2.0 and Keycard 0.2.0 both provide (all three have Windows builds; Blockchain and LEZ Wallet, the Linux run's pair, have none). With the three installed, the grid icon in Ethereum Wallet opened Basecamp's chooser. Scenario j18.ir-start@1 (draft); Windows used the Ethereum Wallet variant, not the bridge."
+            evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-01-eth-wallet-no-accounts.png, evidence/2026-12-09/j18-app-requests/j18-win-w-02-chooser-two-apps.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
       - id: ir-link
         branch: "A request from a web link"
         stage: first-app
@@ -3956,6 +3970,17 @@ journeys:
           leads-on: "Only Basecamp's own intents answer a link; no catalog app offers one to choose from."
         notes: "A basecamp://intent/basecamp.settings.open link, opened while Basecamp ran, was handed to the running Basecamp ('The URL was handed over'), and Settings opened directly, with no chooser since only Basecamp answers it. The link's whole path, from no Basecamp to a filled-in request, is Open a link to Basecamp. Scenario j18.ir-link@1 (draft)."
         evidence: [evidence/2026-12-09/j18-app-requests/j18-lin-c24-intent-link-opens-settings.png]
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: unchecked, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "Settings opens, but Basecamp's window stays behind Edge; only its taskbar button flashes."
+              documented: "No docs page lists the basecamp://intent/ links a web page can use."
+            notes: "basecamp://intent/basecamp.settings.open on a test page in Edge: Edge asks 'This site is trying to open LogosBasecamp' (Open, Cancel), then the running Basecamp opened Settings. Basecamp's own intent needs no catalog. Scenario j18.ir-link@1 (draft)."
+            evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-05-settings-link-opens-settings.png]
+            asks: []
       - id: ir-link-pick
         branch: "A request from a web link"
         stage: first-app
@@ -3966,6 +3991,18 @@ journeys:
         notes: "Not reachable on 12-09 (Linux, 0.4.1): no catalog app offers an intent, so the chooser never opens. 0.4.1 has the chooser ('Use this app?' or 'Choose an app') without a remember option."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "A request from a link never offers to remember the choice", checks: [understandable]}
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: block}
+            reasons:
+              works: "A link for an app-provided intent (evm.accounts.manage, two apps installed) is refused: no chooser opens."
+              understandable: "Nothing is shown at all; the log says only 'link-2 failed — not_declared'."
+              leads-on: "The person is left on the page they clicked from, with no way on."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). basecamp://intent/evm.accounts.manage from the same test page, with Keystore and Keycard installed: Edge's prompt, Open, then nothing in Basecamp. No catalog app declares that a web link may ask it. Scenario j18.ir-link-pick@1 (draft)."
+            evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-06-app-intent-link-edge-prompt.png, evidence/2026-12-09/j18-app-requests/j18-win-w-07-app-intent-link-nothing-shown.png]
+            asks: []
       - id: ir-choose
         stage: first-app
         name: Pick which app answers
@@ -3975,6 +4012,17 @@ journeys:
         notes: "Not reachable on 12-09 (Linux, 0.4.1): no catalog app offers an intent, so the chooser never opens."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "The chooser selects, then 'Open in <app>' answers", checks: [understandable]}
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: pass, installs: unchecked, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "'Ethereum Wallet wants to evm.accounts.manage': the raw intent name, and Keycard listed as 'keycard_ui'."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). 'Choose an app' listed Keystore (evm_keystore_ui) and keycard_ui, each with Details, and Cancel; the requester line says 'Not signed: nobody vouches for it'. A click on Keystore answers at once. Scenario j18.ir-choose@1 (draft)."
+            evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-02-chooser-two-apps.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
       - id: ir-remember
         stage: first-app
         name: "Choose: only this time, or always"
@@ -3985,6 +4033,18 @@ journeys:
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/612", label: "Remembered provider choices", checks: [works, understandable]}
           - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "Remember the provider choice", checks: [works]}
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: block, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              findable: "The chooser has no 'only this time' or 'always' choice."
+              works: "Nothing is remembered: the same request opened the chooser again a minute later."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). Picking Keystore answered at once with no remember option; the next request from Ethereum Wallet showed the same chooser. Scenario j18.ir-remember@1 (draft)."
+            evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-04-chooser-asks-again.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/612", label: "Remembered provider choices", checks: [findable, works]}
       - id: ir-answer
         stage: first-app
         name: The app answers, and you're back where you were
@@ -3992,6 +4052,16 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not reachable on 12-09 (Linux, 0.4.1) beyond Basecamp's own Settings intent (see Click a link)."
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: friction}
+            reasons:
+              leads-on: "After Keystore answers, the person stays in Keystore; nothing leads back to Ethereum Wallet."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). Keystore opened in its own tab about 35 s after the pick (a spinner on its sidebar icon meanwhile), on 'No wallets yet' with Create wallet and Import, which is the answer to 'manage accounts'. Scenario j18.ir-answer@1 (draft)."
+            evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-03-keystore-answers.png]
+            asks: []
       - id: ir-auto
         stage: first-app
         name: Next time a remembered choice answers by itself, with a notice
