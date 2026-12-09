@@ -3577,6 +3577,25 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: Public sources used."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T21:04+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+            notes: "Bitcoin Node is in Applications (Logos Official); installed in under a minute with its optional package left ticked. It opens stopped on signet with prune 550 MiB. Start at 21:07: block 2,231 of 334,491 and 4 peers within 30 s, 61.5% at 14.5 min, 'Synchronized' at block 334,496 after 43 min (499 MB on disk). The status line shows block x of y, a percentage, peers and uptime throughout. Scenario j15.btc-node@2 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-n01-bitcoin-node-details.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n02-install-unsigned.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n03-node-first-blocks.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n04-node-77pct-19min.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n07-node-synchronized-43min.png"]
+            asks:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:15+01:00"
+            checks: {findable: pass, installs: friction, works: unchecked, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+            notes: "Paused on 12-09 (Windows): still syncing. Run with the roots fetched first. Same app, dialog and defaults as on the Mac; first block within 38 s of Start (21:18), then slow on this 4-core VM with the Monero node syncing alongside: 0.7% at 24 min, 3.6% (block 76,896 of 334,497) at 42 min. Works is checked when it reaches the tip. Scenario j15.btc-node@2 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-win-n01-install-unsigned.png", "evidence/2026-12-09/j15-send-bitcoin/j15-win-n02-node-first-blocks.png", "evidence/2026-12-09/j15-send-bitcoin/j15-win-n03-node-0p7pct-24min.png", "evidence/2026-12-09/j15-send-bitcoin/j15-win-n05-node-3p6pct-42min.png"]
+            asks:
       - id: btc-node-pick
         branch: "Your own node"
         stage: network
@@ -3585,6 +3604,27 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: Public sources used."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T21:04+01:00"
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "Your own node is only under Customise in a dialog titled 'Connect to mainnet'."
+              works: "Balance and history stayed empty after the node synced, until the wallet was closed and opened again."
+              understandable: "After the node synced it said 'Payments found through your node' while showing 0 BTC and no transactions."
+            notes: "Customise > signet > Your own node (MOST PRIVATE) > In Logos shows the node's percentage. While the node synced, Balance said 'Your node is syncing. Block 265,871 of 334,492 (84%). The balance catches up once it is synced.' While reading headers it also showed 'Last sync error: no Electrum server is usable for the chain', though no Electrum server was chosen. When the node reached the tip the wallet showed 'Syncing 100% ... from your node' with 0 BTC and 'No transactions yet' for over 5 minutes, Refresh included. Settings > Close wallet, then picking the account again (one Signer approval): 0.00089718 BTC and all 3 earlier transactions within 90 s, matching a public explorer. Scenario j15.btc-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-n05-wallet-own-node-in-logos.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n06-wallet-says-node-syncing.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n08-wallet-headers-electrum-error.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n10-balance-zero-from-your-node.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n11-scans-from-289712.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n09-activity-empty-after-sync.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n12-balance-after-reopen.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n13-activity-after-reopen.png"]
+            asks:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:15+01:00"
+            checks: {findable: friction, installs: pass, works: unchecked, understandable: pass, documented: unchecked, leads-on: unchecked}
+            reasons:
+              findable: "Your own node is only under Customise in a dialog titled 'Connect to mainnet'."
+            notes: "Paused on 12-09 (Windows): the node is still syncing and no account is open yet. Run with the roots fetched first. Same dialog as on the Mac; In Logos showed the node at 0%; saved at 21:42, the wallet then said 'No Bitcoin accounts on signet'. Scenario j15.btc-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-win-n04-wallet-own-node-in-logos.png"]
+            asks:
       - id: btc-account
         stage: keys
         name: Open an account from the Keystore or a Keycard, approved in the Signer
@@ -3758,6 +3798,27 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: a remote node used."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T21:04+01:00"
+            checks: {findable: pass, installs: friction, works: unchecked, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              understandable: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."
+            notes: "Paused on 12-09 (macOS): still syncing. Monero Node installed in under 40 s; opens stopped on stagenet, not pruned. Start at 21:10: height 1,461 within 45 s, 5.4% at 15 min, about 8.7% (height 196,887 of 2,268,346) at 50 min, so the tip is many hours away. Works is checked when it reaches the tip. Scenario j16.xmr-node@2 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-n01-monero-node-details.png", "evidence/2026-12-09/j16-send-monero/j16-mac-n02-monero-node-defaults.png", "evidence/2026-12-09/j16-send-monero/j16-mac-n03-node-5pct-15min.png"]
+            asks:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:15+01:00"
+            checks: {findable: pass, installs: friction, works: unchecked, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              understandable: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."
+            notes: "Paused on 12-09 (Windows): still syncing. Run with the roots fetched first. Same as on the Mac; Start at 21:21, height 181 within 38 s, 3.3% at 21 min, 5.5% (height 126,109) at 39 min. Works is checked when it reaches the tip. Scenario j16.xmr-node@2 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n01-install-unsigned.png", "evidence/2026-12-09/j16-send-monero/j16-win-n02-node-first-blocks.png", "evidence/2026-12-09/j16-send-monero/j16-win-n03-node-3pct-21min.png", "evidence/2026-12-09/j16-send-monero/j16-win-n06-node-5p5pct-39min.png"]
+            asks:
       - id: xmr-node-pick
         branch: "Your own node"
         stage: network
@@ -3766,6 +3827,23 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: a remote node used."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T21:04+01:00"
+            checks: {findable: pass, installs: pass, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              understandable: "The wallet shows 'Syncing 1 / 196887 (0%)' against the node's partial height, with no word that the node itself is still syncing."
+            notes: "Paused on 12-09 (macOS): waiting for the node. 'Set up Node for stagenet' > Your own node (MOST PRIVATE) > In Logos shows 'Node on this device: running, Address http://127.0.0.1:38081'; saved, the header shows 'local node 0ms'. The restored test wallet (restore height 2267500) stayed at 'Syncing 1 / n (0%)', n growing with the node's height, for 30 minutes. Scenario j16.xmr-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-n04-wallet-own-node-in-logos.png", "evidence/2026-12-09/j16-send-monero/j16-mac-n05-wallet-local-node.png", "evidence/2026-12-09/j16-send-monero/j16-mac-n06-wallet-syncing-1-of-node-height.png", "evidence/2026-12-09/j16-send-monero/j16-mac-n07-wallet-syncing-1-of-196887.png"]
+            asks:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:15+01:00"
+            checks: {findable: pass, installs: pass, works: unchecked, understandable: pass, documented: unchecked, leads-on: unchecked}
+            notes: "Paused on 12-09 (Windows): the node is still syncing and no wallet is restored yet. Run with the roots fetched first. Same dialog as on the Mac, showing the node running at http://127.0.0.1:38081; saved, the header shows 'local node 351ms'. Scenario j16.xmr-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n04-wallet-own-node-in-logos.png", "evidence/2026-12-09/j16-send-monero/j16-win-n05-wallet-local-node.png"]
+            asks:
       - id: xmr-wallet
         stage: keys
         name: Create or restore a wallet, with a password, and write down its seed

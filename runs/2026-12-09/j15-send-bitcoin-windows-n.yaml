@@ -1,0 +1,60 @@
+# Run record: j15-send-bitcoin on windows own-node branch, 2026-12-09 (Basecamp 0.4.1), wave 3 lane N.
+run: "2026-12-09-j15-send-bitcoin-windows-n"
+journey: "j15-send-bitcoin"
+backfilled: false
+scenario: "j15@1 (draft)"
+started: "2026-12-09T21:15+01:00"
+tester: {kind: "agent", id: "wave 3 lane N", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 in a VM (4 vCPU) on machine miner"
+  arch: "x86_64"
+  display: "1280x800, driven by the VM's input and screen dumps"
+  isolation: "VM snapshot with Basecamp 0.4.1 installed and no Logos profile; the catalog's two roots fetched first in PowerShell (logos-repo.json, then index.json)"
+  start_method: "desktop shortcut"
+  driver: "QEMU monitor input and screendump"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe (0.4.1 release), installed in the VM snapshot", sha256: "not recorded", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: "not recorded (no Python in the VM); app versions as shown in the apps: Bitcoin Node v31.3.0, Monero Node 0.18.5.4"
+steps:
+  btc-node:
+    scenario: "j15.btc-node@2"
+    checked: "2026-12-09T21:15+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway'."}
+      works: {value: unchecked}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Paused on 12-09 (Windows): still syncing. Run with the roots fetched first. Same app, dialog and defaults as on the Mac; first block within 38 s of Start (21:18), then slow on this 4-core VM with the Monero node syncing alongside: 0.7% at 24 min, 3.6% (block 76,896 of 334,497) at 42 min. Works is checked when it reaches the tip. Scenario j15.btc-node@2 (draft)."
+    evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-win-n01-install-unsigned.png", "evidence/2026-12-09/j15-send-bitcoin/j15-win-n02-node-first-blocks.png", "evidence/2026-12-09/j15-send-bitcoin/j15-win-n03-node-0p7pct-24min.png", "evidence/2026-12-09/j15-send-bitcoin/j15-win-n05-node-3p6pct-42min.png"]
+    asks: []
+  btc-node-pick:
+    scenario: "j15.btc-node-pick@2"
+    checked: "2026-12-09T21:15+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: friction, actual: "Your own node is only under Customise in a dialog titled 'Connect to mainnet'."}
+      installs: {value: pass}
+      works: {value: unchecked}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    notes: "Paused on 12-09 (Windows): the node is still syncing and no account is open yet. Run with the roots fetched first. Same dialog as on the Mac; In Logos showed the node at 0%; saved at 21:42, the wallet then said 'No Bitcoin accounts on signet'. Scenario j15.btc-node-pick@2 (draft)."
+    evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-win-n04-wallet-own-node-in-logos.png"]
+    asks: []
+waiting:
+  btc-node:
+    status: waiting
+    since: "2026-12-09T22:05+01:00"
+    resume_after: "2026-12-10T10:00+01:00"
+    resume_check: "Bitcoin Node on the Windows VM shows 'Synchronized'; record the time it took"
+    notes: "Left running: the Windows VM on miner, Basecamp open with both nodes."
+  btc-node-pick:
+    status: waiting
+    since: "2026-12-09T22:05+01:00"
+    resume_after: "2026-12-10T10:00+01:00"
+    resume_check: "After the node syncs: restore the lane F test account in Keystore, open it in Bitcoin Wallet; balance 0.00089718 BTC and 3 transactions, read from the node"
+    notes: "Left running: the Windows VM on miner, Basecamp open with both nodes."

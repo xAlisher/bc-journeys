@@ -1,0 +1,114 @@
+# Run record: j15-send-bitcoin on macos own-node branch, 2026-12-09 (Basecamp 0.4.1), wave 3 lane N.
+run: "2026-12-09-j15-send-bitcoin-macos-n"
+journey: "j15-send-bitcoin"
+backfilled: false
+scenario: "j15@1 (draft)"
+started: "2026-12-09T21:04+01:00"
+tester: {kind: "agent", id: "wave 3 lane N", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1680x1050 points, the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 from the release download with its own fresh profile and HOME, beside the Mac's own Basecamp (left untouched); wallets restored from lane F's test recovery phrases"
+  start_method: "terminal"
+  driver: "in-process clicks and keys (AppKit events), window capture"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-09T21:43+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 21:04:43"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules:
+      bitcoin_node_module: {version: "0.2.0", type: "core", name: "Bitcoin Sources", root_hash: "bbdff889d0f669d17ea07861cceee7f6742b3b787f8ac55c70c4193dee7056a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx"}
+      bitcoin_wallet_backend: {version: "0.2.0", type: "core", name: "Bitcoin Wallet Backend", root_hash: "aa5c001e33fef229b6a96dff090c68746e3b08fc2df55fe259ab279692b700c2", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_backend-v0.2.0/bitcoin_wallet_backend-0.2.0.lgx"}
+      bitcoin_wallet_core_module: {version: "0.2.0", type: "core", name: "Bitcoin Wallet Core", root_hash: "7be7be2054833ef3a8e793cf507ad006b10c255bceff5cc5471332a8bb434442", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_core_module-v0.2.0/bitcoin_wallet_core_module-0.2.0.lgx"}
+      bitcoind_module: {version: "0.2.1", type: "core", name: "Bitcoin Node (local)", root_hash: "7c35fa3dd05e22c4bf0cc3d6090e46742a9f1e38dd7ad6267d1419abd9e31cd0", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_module-v0.2.1/bitcoind_module-0.2.1.lgx"}
+      keycard_module: {version: "0.2.0", type: "core", root_hash: "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+      keycard_shell_module: {version: "0.2.0", type: "core", root_hash: "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+      keystore_module: {version: "0.2.1", type: "core", root_hash: "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", source: "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+      monero_node_module: {version: "0.2.0", type: "core", name: "Monero Node RPC", root_hash: "d7cacf68e9842c580e98caade5d1febf8d2f25ae0dfb47344e3db9a003956183", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_node_module-v0.2.0/monero_node_module-0.2.0.lgx"}
+      monero_wallet_backend: {version: "0.2.0", type: "core", name: "Monero Wallet Backend", root_hash: "19764b141032aee6d19ad91dad98002ec4a4f8b0552786c0ace716ae1d013dae", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_backend-v0.2.0/monero_wallet_backend-0.2.0.lgx"}
+      monero_wallet_core_module: {version: "0.2.0", type: "core", name: "Monero Wallet Core", root_hash: "c3d90ded2675bdc0f5d5a292ba17daa582ac649c9fffc422a3c104c6e36fed38", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_core_module-v0.2.0/monero_wallet_core_module-0.2.0.lgx"}
+      monerod_module: {version: "0.2.0", type: "core", name: "Monero Node (local)", root_hash: "0ce5893affe220f47986e85aa8e5c744fb2f402256fe1f1ad7653b8672e337fb", source: "https://github.com/logos-co/logos-modules-release/releases/download/monerod_module-v0.2.0/monerod_module-0.2.0.lgx"}
+      signer_manager_module: {version: "0.2.1", type: "core", root_hash: "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", source: "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+      token_list_module: {version: "0.2.0", type: "core", root_hash: "391028398d7b35a040d2c7716223cc86aceb882d1949ac6fbd256fef1fb7e140", source: "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx"}
+      tor_module: {version: "0.2.0", type: "core", name: "Tor", root_hash: "e0d7f444004a8ed63bff89f7139fd22be67c5f755313278e1cb8fbb90ef0ddac", source: "https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.0/tor_module-0.2.0.lgx"}
+    apps:
+      bitcoin_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Bitcoin Wallet", root_hash: "33c7e78d8a63ee8f856cc992fd5ce1ff2b7dbacf8515cfbcbdd60266e5246d7a", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_ui-v0.2.0/bitcoin_wallet_ui-0.2.0.lgx"}
+      bitcoind_ui: {version: "0.2.0", type: "ui_qml", name: "Bitcoin Node", root_hash: "8c23d321bcb9d8fb5df14b994bbb2d1e5ac937190db62c83cc03c6c82b2409e1", source: "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_ui-v0.2.0/bitcoind_ui-0.2.0.lgx"}
+      evm_keystore_ui: {version: "0.2.0", type: "ui_qml", name: "Keystore", root_hash: "7880e12a2c172fdb482e799ddef96fee684541f26d3df22f1355d921dfd4a00d", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.0/evm_keystore_ui-0.2.0.lgx"}
+      evm_signer_ui: {version: "0.2.1", type: "ui_qml", name: "Signer", root_hash: "f6c56c08fea831edbd9b962ed27b72436981d00dae9fd0c5664afaa37e194a00", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx"}
+      monero_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Monero Wallet", root_hash: "42783d9a87f577bb7c36c6fec250ec8ddd032c2f1e8c73cc5bd7d59996635e57", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.2.0/monero_wallet_ui-0.2.0.lgx"}
+      monerod_ui: {version: "0.2.0", type: "ui_qml", name: "Monero Node", root_hash: "d5e75cdbaf9acf79fb6b83f5bad6a46d476f8f2b4e23128389615d22013b812f", source: "https://github.com/logos-co/logos-modules-release/releases/download/monerod_ui-v0.2.0/monerod_ui-0.2.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "e45e3d62615e35eb26de52072bf72ea66874cc48ff10f050aad5a666fd817c52"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8bc9bc31513aabde71f87c04f484b77c0db151a3e87daca6edfcf613169f8096"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 21:06:33"  # time of the last timestamped log line before it
+steps:
+  btc-node:
+    scenario: "j15.btc-node@2"
+    checked: "2026-12-09T21:04+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway'."}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Bitcoin Node is in Applications (Logos Official); installed in under a minute with its optional package left ticked. It opens stopped on signet with prune 550 MiB. Start at 21:07: block 2,231 of 334,491 and 4 peers within 30 s, 61.5% at 14.5 min, 'Synchronized' at block 334,496 after 43 min (499 MB on disk). The status line shows block x of y, a percentage, peers and uptime throughout. Scenario j15.btc-node@2 (draft)."
+    evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-n01-bitcoin-node-details.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n02-install-unsigned.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n03-node-first-blocks.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n04-node-77pct-19min.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n07-node-synchronized-43min.png"]
+    asks: []
+  btc-node-pick:
+    scenario: "j15.btc-node-pick@2"
+    checked: "2026-12-09T21:04+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: friction, actual: "Your own node is only under Customise in a dialog titled 'Connect to mainnet'."}
+      installs: {value: pass}
+      works: {value: friction, actual: "Balance and history stayed empty after the node synced, until the wallet was closed and opened again."}
+      understandable: {value: friction, actual: "After the node synced it said 'Payments found through your node' while showing 0 BTC and no transactions."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Customise > signet > Your own node (MOST PRIVATE) > In Logos shows the node's percentage. While the node synced, Balance said 'Your node is syncing. Block 265,871 of 334,492 (84%). The balance catches up once it is synced.' While reading headers it also showed 'Last sync error: no Electrum server is usable for the chain', though no Electrum server was chosen. When the node reached the tip the wallet showed 'Syncing 100% ... from your node' with 0 BTC and 'No transactions yet' for over 5 minutes, Refresh included. Settings > Close wallet, then picking the account again (one Signer approval): 0.00089718 BTC and all 3 earlier transactions within 90 s, matching a public explorer. Scenario j15.btc-node-pick@2 (draft)."
+    evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-n05-wallet-own-node-in-logos.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n06-wallet-says-node-syncing.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n08-wallet-headers-electrum-error.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n10-balance-zero-from-your-node.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n11-scans-from-289712.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n09-activity-empty-after-sync.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n12-balance-after-reopen.png", "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n13-activity-after-reopen.png"]
+    asks: []

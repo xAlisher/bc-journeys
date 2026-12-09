@@ -1,0 +1,60 @@
+# Run record: j16-send-monero on windows own-node branch, 2026-12-09 (Basecamp 0.4.1), wave 3 lane N.
+run: "2026-12-09-j16-send-monero-windows-n"
+journey: "j16-send-monero"
+backfilled: false
+scenario: "j16@1 (draft)"
+started: "2026-12-09T21:15+01:00"
+tester: {kind: "agent", id: "wave 3 lane N", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 in a VM (4 vCPU) on machine miner"
+  arch: "x86_64"
+  display: "1280x800, driven by the VM's input and screen dumps"
+  isolation: "VM snapshot with Basecamp 0.4.1 installed and no Logos profile; the catalog's two roots fetched first in PowerShell (logos-repo.json, then index.json)"
+  start_method: "desktop shortcut"
+  driver: "QEMU monitor input and screendump"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe (0.4.1 release), installed in the VM snapshot", sha256: "not recorded", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: "not recorded (no Python in the VM); app versions as shown in the apps: Bitcoin Node v31.3.0, Monero Node 0.18.5.4"
+steps:
+  xmr-node:
+    scenario: "j16.xmr-node@2"
+    checked: "2026-12-09T21:15+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway'."}
+      works: {value: unchecked}
+      understandable: {value: friction, actual: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Paused on 12-09 (Windows): still syncing. Run with the roots fetched first. Same as on the Mac; Start at 21:21, height 181 within 38 s, 3.3% at 21 min, 5.5% (height 126,109) at 39 min. Works is checked when it reaches the tip. Scenario j16.xmr-node@2 (draft)."
+    evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n01-install-unsigned.png", "evidence/2026-12-09/j16-send-monero/j16-win-n02-node-first-blocks.png", "evidence/2026-12-09/j16-send-monero/j16-win-n03-node-3pct-21min.png", "evidence/2026-12-09/j16-send-monero/j16-win-n06-node-5p5pct-39min.png"]
+    asks: []
+  xmr-node-pick:
+    scenario: "j16.xmr-node-pick@2"
+    checked: "2026-12-09T21:15+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: unchecked}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    notes: "Paused on 12-09 (Windows): the node is still syncing and no wallet is restored yet. Run with the roots fetched first. Same dialog as on the Mac, showing the node running at http://127.0.0.1:38081; saved, the header shows 'local node 351ms'. Scenario j16.xmr-node-pick@2 (draft)."
+    evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n04-wallet-own-node-in-logos.png", "evidence/2026-12-09/j16-send-monero/j16-win-n05-wallet-local-node.png"]
+    asks: []
+waiting:
+  xmr-node:
+    status: waiting
+    since: "2026-12-09T22:05+01:00"
+    resume_after: "2026-12-11T10:00+01:00"
+    resume_check: "Monero Node on the Windows VM shows synced at the stagenet tip"
+    notes: "Left running: the Windows VM on miner, Basecamp open with both nodes."
+  xmr-node-pick:
+    status: waiting
+    since: "2026-12-09T22:05+01:00"
+    resume_after: "2026-12-11T10:00+01:00"
+    resume_check: "After the node syncs: restore lane F's stagenet wallet (height 2267500); it syncs through the own node and shows the known balance"
+    notes: "Left running: the Windows VM on miner, Basecamp open with both nodes."

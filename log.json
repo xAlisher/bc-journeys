@@ -2094,6 +2094,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-node-pick-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-node-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Bitcoin Node and let it sync (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node",
+    "label": "Install the Bitcoin Node and let it sync"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-receive-1",
   "date": "2026-12-09",
   "time": null,
@@ -2225,6 +2271,52 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-install",
     "label": "Install the Monero Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-node-pick-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-node-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Monero Node and let it sync (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node",
+    "label": "Install the Monero Node and let it sync"
    }
   ],
   "media": [],
@@ -4601,6 +4693,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-node-pick-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-node-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Bitcoin Node and let it sync (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node",
+    "label": "Install the Bitcoin Node and let it sync"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-receive-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4755,6 +4893,52 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-install",
     "label": "Install the Monero Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-node-pick-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (Windows): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-node-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Monero Node and let it sync (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node",
+    "label": "Install the Monero Node and let it sync"
    }
   ],
   "media": [],
@@ -12680,6 +12864,120 @@
   "public_ok": true
  },
  {
+  "id": "check-j15-send-bitcoin-btc-node-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Bitcoin Node and let it sync (macOS)",
+  "body": "Bitcoin Node is in Applications (Logos Official); installed in under a minute with its optional package left ticked.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node",
+    "label": "Install the Bitcoin Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n01-bitcoin-node-details.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n02-install-unsigned.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n03-node-first-blocks.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n04-node-77pct-19min.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n07-node-synchronized-43min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-node-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Bitcoin Node and let it sync (Windows)",
+  "body": "Paused on 12-09 (Windows): still syncing.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node",
+    "label": "Install the Bitcoin Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-win-n01-install-unsigned.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-win-n02-node-first-blocks.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-win-n03-node-0p7pct-24min.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-win-n05-node-3p6pct-42min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-node-pick-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (macOS)",
+  "body": "Customise > signet > Your own node (MOST PRIVATE) > In Logos shows the node's percentage.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n05-wallet-own-node-in-logos.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n06-wallet-says-node-syncing.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n08-wallet-headers-electrum-error.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n10-balance-zero-from-your-node.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n11-scans-from-289712.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n09-activity-empty-after-sync.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n12-balance-after-reopen.png",
+   "evidence/2026-12-09/j15-send-bitcoin/j15-mac-n13-activity-after-reopen.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-node-pick-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (Windows)",
+  "body": "Paused on 12-09 (Windows): the node is still syncing and no account is open yet.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j15-send-bitcoin/j15-win-n04-wallet-own-node-in-logos.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j15-send-bitcoin-btc-account-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -13069,6 +13367,115 @@
   ],
   "media": [
    "evidence/2026-12-09/j16-send-monero/j16-mac-03-after-save.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-node-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Monero Node and let it sync (macOS)",
+  "body": "Paused on 12-09 (macOS): still syncing.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node",
+    "label": "Install the Monero Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n01-monero-node-details.png",
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n02-monero-node-defaults.png",
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n03-node-5pct-15min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-node-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Monero Node and let it sync (Windows)",
+  "body": "Paused on 12-09 (Windows): still syncing.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node",
+    "label": "Install the Monero Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-win-n01-install-unsigned.png",
+   "evidence/2026-12-09/j16-send-monero/j16-win-n02-node-first-blocks.png",
+   "evidence/2026-12-09/j16-send-monero/j16-win-n03-node-3pct-21min.png",
+   "evidence/2026-12-09/j16-send-monero/j16-win-n06-node-5p5pct-39min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-node-pick-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (macOS)",
+  "body": "Paused on 12-09 (macOS): waiting for the node.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n04-wallet-own-node-in-logos.png",
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n05-wallet-local-node.png",
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n06-wallet-syncing-1-of-node-height.png",
+   "evidence/2026-12-09/j16-send-monero/j16-mac-n07-wallet-syncing-1-of-196887.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-node-pick-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (Windows)",
+  "body": "Paused on 12-09 (Windows): the node is still syncing and no wallet is restored yet.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-win-n04-wallet-own-node-in-logos.png",
+   "evidence/2026-12-09/j16-send-monero/j16-win-n05-wallet-local-node.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -14910,7 +15317,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 140, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 144, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -15373,6 +15780,14 @@
     "step": "btc-done"
    },
    {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   },
+   {
     "journey": "j16-send-monero",
     "step": "xmr-install"
    },
@@ -15395,6 +15810,14 @@
    {
     "journey": "j16-send-monero",
     "step": "xmr-done"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
    },
    {
     "journey": "j17-send-zcash",
