@@ -408,8 +408,14 @@ def release_posts(cache):
             n = JOURNEYS[sc["journey"]]["name"]
             if n not in names:
                 names.append(n)
-        body = (f"Basecamp {tag} released. Steps checked on it since: {len(scope)}, in "
-                + "; ".join(names) + ".") if scope else f"Basecamp {tag} released. No step rechecked on it yet."
+        body = f"Basecamp {tag} released. No step rechecked on it yet."
+        if scope:  # name as many journeys as fit in 280 characters, then "and N more"
+            head = f"Basecamp {tag} released. Steps checked on it since: {len(scope)}, in {len(names)} journeys: "
+            for k in range(len(names), 0, -1):
+                more = len(names) - k
+                body = head + "; ".join(names[:k]) + (f"; and {more} more." if more else ".")
+                if len(body) <= 280:
+                    break
         date, t = hhmm(r["published_at"])
         posts.append({"id": f"release-logos-basecamp-{tag}", "date": date, "time": t, "kind": "release",
                       "title": f"Basecamp {tag} released", "body": body, "scope": scope,

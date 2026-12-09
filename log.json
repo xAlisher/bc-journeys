@@ -1063,6 +1063,420 @@
   "public_ok": true
  },
  {
+  "id": "status-j13-lez-tokens-lt-connect-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Connect both apps to your LEZ wallet: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-connect",
+    "label": "Connect both apps to your LEZ wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-create-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a token, with its supply and who can mint more: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-create",
+    "label": "Create a token, with its supply and who can mint more"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Logos DEX App and Token: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, leads-on. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-install",
+    "label": "Install the Logos DEX App and Token"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-start-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Start with tokens in your LEZ account: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
+    "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-pv-receive-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "The recipient scans for it and receives it: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-receive",
+    "label": "The recipient scans for it and receives it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-pv-send-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Send to their private account, checking the fee first: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-send",
+    "label": "Send to their private account, checking the fee first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-link-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link that asks an app for something: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link",
+    "label": "Click a link that asks an app for something"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-start-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Do something that needs another app (bridging to LEZ, say): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, leads-on. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-dashboards-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the dashboards in your browser: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-dashboards"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-dashboards",
+    "label": "Open the dashboards in your browser"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-download-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Let it fetch Prometheus and Grafana on first open: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Metrics app: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-keep-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Keep the dashboards you changed after a restart: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-keep",
+    "label": "Keep the dashboards you changed after a restart"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-node-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Have your node running: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-summary-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Read the summary: the Delivery node and the services running: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-summary",
+    "label": "Read the summary: the Delivery node and the services running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-add-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add a repository and install from one link: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
+    "label": "Add a repository and install from one link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-find-directory-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come across a community directory or starter pack: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#find-directory",
+    "label": "Come across a community directory or starter pack"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-remove-repo-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Remove the repository and its apps cleanly: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "remove-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#remove-repo",
+    "label": "Remove the repository and its apps cleanly"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-trust-repo-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See who runs it and what is signed, before adding it: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#trust-repo",
+    "label": "See who runs it and what is signed, before adding it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-upgrade-data-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -2888,6 +3302,58 @@
   "public_ok": true
  },
  {
+  "id": "check-j6-find-community-apps-add-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add a repository and install from one link",
+  "body": "Reached from a link to an app, this is the 'No repository yet' side path of Open a link to Basecamp.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
+    "label": "Add a repository and install from one link"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-c25-package-repositories.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-c31-kym-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j6-find-community-apps-remove-repo-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Remove the repository and its apps cleanly",
+  "body": "No confirmation: one click removed it.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "remove-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#remove-repo",
+    "label": "Remove the repository and its apps cleanly"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-c32-repo-removed-no-confirmation.png",
+   "evidence/2026-12-09/j6-find-community-apps/j6-lin-c33-installed-question-tiles.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-click-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -3460,6 +3926,351 @@
   "public_ok": true
  },
  {
+  "id": "check-j13-lez-tokens-lt-start-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start with tokens in your LEZ account",
+  "body": "Where Mine tokens and bridge them to LEZ ends.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
+    "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-pv-send-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send to their private account, checking the fee first",
+  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1: Send, Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group (npk 9696c8…, vpk 490861…) pasted as JSON.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-send",
+    "label": "Send to their private account, checking the fee first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-pv-receive-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The recipient scans for it and receives it",
+  "body": "Checked 2026-12-09: after the pv-send success, Refresh and a full sync (wallet and sequencer both at block 11112), the account 3EHAum…kxqs under npk 9696c8… still shows 0 TestToken, and lez_core 0.8.0 exposes no pending or receive method.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-receive",
+    "label": "The recipient scans for it and receives it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Logos DEX App and Token",
+  "body": "Logos DEX App 0.3.1 (Amm category) and Token 0.1.1 (Token category) both install from the catalog, unsigned.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-install",
+    "label": "Install the Logos DEX App and Token"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c37-dex-install-downgrades-lez-core.png",
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c39-lez-wallet-incompatible.png",
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c41-token-install-dialog.png",
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c42-token-create-definition.png",
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c43-dex-trade.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-connect-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Connect both apps to your LEZ wallet",
+  "body": "Connect in the DEX App created a new wallet (password, then a recovery phrase to back up) with one public account.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-connect",
+    "label": "Connect both apps to your LEZ wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c47-dex-wallet-account.png",
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c49-token-wallet-could-not-be-created.png",
+   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c51-token-connected-after-restart.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-create-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a token, with its supply and who can mint more",
+  "body": "Paused on 12-09 (Linux): Token's Create definition form (fungible or not, name, supply, mint authority, metadata) is reachable; creating it needs native tokens for the fee (requested).",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-create",
+    "label": "Create a token, with its supply and who can mint more"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/c-031-token-confirm.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-055-lez-after-downgrade.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-056-token-app.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-start-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Do something that needs another app (bridging to LEZ, say)",
+  "body": "Blockchain 0.4.2 (signed by Logos) has Accounts, Transfer and Channel Deposit; the deposit asks for 'Metadata (base58)' typed by hand.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-lin-c22-blockchain-wallet-tab.png",
+   "evidence/2026-12-09/j18-app-requests/j18-lin-c23-channel-deposit-manual-metadata.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-link-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link that asks an app for something",
+  "body": "A basecamp://intent/basecamp.settings.open link, opened while Basecamp ran, was handed to the running Basecamp ('The URL was handed over'), and Settings opened directly, with no chooser since only Basecamp answers it.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link",
+    "label": "Click a link that asks an app for something"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j18-app-requests/j18-lin-c24-intent-link-opens-settings.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-node-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Have your node running",
+  "body": "Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png",
+   "evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png",
+   "evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Metrics app",
+  "body": "Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2).",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png",
+   "evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png",
+   "evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-download-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Let it fetch Prometheus and Grafana on first open",
+  "body": "First open shows Exporter › Prometheus › Grafana with 'Downloading Grafana 13.3.2 (… MB, first run only)'; all three were running about 1 min later (Prometheus 3.16.0).",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-summary-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Read the summary: the Delivery node and the services running",
+  "body": "With Chat installed the summary shows Logos Delivery v0.41.0, uptime, 56 peers, 62.9 msgs/min and Mix pool 11, and the modules reporting (delivery, libp2p, storage).",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-summary",
+    "label": "Read the summary: the Delivery node and the services running"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-dashboards-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the dashboards in your browser",
+  "body": "Grafana on 127.0.0.1:9467 opens read-only without a login (admin/admin to edit) and has two dashboards, Logos Delivery and Logos Modules.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-dashboards"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-dashboards",
+    "label": "Open the dashboards in your browser"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png",
+   "evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "decision-intents-pr2-waits",
   "date": "2026-12-09",
   "time": null,
@@ -3953,6 +4764,10 @@
    {
     "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
    }
   ],
   "links": [
@@ -4180,6 +4995,10 @@
    {
     "journey": "j7-open-link",
     "step": "ol-confirm"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
    }
   ],
   "links": [
@@ -4247,7 +5066,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 53, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Open a link to Basecamp; Build for Basecamp; Build your first app.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 71, in 13 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 6 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4394,6 +5213,22 @@
     "step": "sign"
    },
    {
+    "journey": "j6-find-community-apps",
+    "step": "find-directory"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "remove-repo"
+   },
+   {
     "journey": "j7-open-link",
     "step": "ol-click"
    },
@@ -4460,6 +5295,62 @@
    {
     "journey": "j9-first-app",
     "step": "fa-works"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-send"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "pv-receive"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-connect"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-dashboards"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-keep"
    }
   ],
   "links": [
@@ -4877,6 +5768,10 @@
    {
     "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
    }
   ],
   "links": [
@@ -5687,7 +6582,7 @@
   "time": "00:16",
   "kind": "release",
   "title": "Basecamp 0.4.0 released",
-  "body": "Basecamp 0.4.0 released. Steps checked on it since: 18, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
+  "body": "Basecamp 0.4.0 released. Steps checked on it since: 18, in 5 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
