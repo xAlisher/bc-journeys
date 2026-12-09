@@ -1938,6 +1938,13 @@
    "version": "0.4.1"
   }
  ],
+ "j5-publish-app/package/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j5-publish-app/publish-repo": [
   {
    "date": "2026-12-07",
@@ -1946,6 +1953,13 @@
   }
  ],
  "j5-publish-app/publish-repo/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j5-publish-app/publish-repo/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1966,6 +1980,13 @@
    "version": ""
   }
  ],
+ "j5-publish-app/share-link/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j5-publish-app/sign": [
   {
    "date": "2026-12-07",
@@ -1974,6 +1995,13 @@
   }
  ],
  "j5-publish-app/sign/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j5-publish-app/sign/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",

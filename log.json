@@ -3656,6 +3656,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j5-publish-app-package-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Package the app as a .lgx (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "package"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#package",
+    "label": "Package the app as a .lgx"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j5-publish-app-publish-repo-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -3679,11 +3702,57 @@
   "public_ok": true
  },
  {
+  "id": "status-j5-publish-app-publish-repo-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Publish it in your own repository (logos-repo.json) (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
+    "label": "Publish it in your own repository (logos-repo.json)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j5-publish-app-sign-linux-0",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Sign it, so people aren't asked to install anyway (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
+    "label": "Sign it, so people aren't asked to install anyway"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j5-publish-app-sign-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Sign it, so people aren't asked to install anyway (macOS): Not checked → Friction",
   "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
   "scope": [
    {
@@ -6219,6 +6288,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j5-publish-app-package-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Package the app as a .lgx (macOS)",
+  "body": "On the Mac, nix build .#lgx-portable (or lgs basecamp build-portable, 5 s) made a darwin-arm64 package that the released 0.4.1 installs; nix build .#lgx made darwin-arm64-dev, refused with Install Failed.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "package"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#package",
+    "label": "Package the app as a .lgx"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-publish-app/j5-mac-01-dev-install.png",
+   "evidence/2026-12-09/j5-publish-app/j5-mac-02-dev-refused.png",
+   "evidence/2026-12-09/j5-publish-app/j5-mac-03-after-failed-reinstall.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j5-publish-app-publish-repo-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6247,6 +6343,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j5-publish-app-publish-repo-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Publish it in your own repository (logos-repo.json) (macOS)",
+  "body": "Added the throwaway repository on the Mac: its Linux-only Hello Lane B 1.0.0 was listed and offered for install like any app, and failed with 'Package does not contain variant for platform: darwin-arm64 (package provides: linux-amd64)', then a Retry button.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
+    "label": "Publish it in your own repository (logos-repo.json)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-publish-app/j5-mac-07-linux-only-app-on-mac.png",
+   "evidence/2026-12-09/j5-publish-app/j5-mac-09-linux-only-result.png",
+   "evidence/2026-12-09/j5-publish-app/j5-mac-11-after-restart.png",
+   "evidence/2026-12-09/j5-publish-app/j5-mac-12a-did-not-approve-after-restart.png",
+   "evidence/2026-12-09/j5-publish-app/j5-mac-13-installed-from-repo-opens.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j5-publish-app-sign-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6267,6 +6392,31 @@
   ],
   "media": [
    "evidence/2026-12-09/j5-publish-app/j5-lin-04-signed-trust-and-install.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j5-publish-app-sign-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Sign it, so people aren't asked to install anyway (macOS)",
+  "body": "nix build github:logos-co/logos-package#lgx gave lgx 0.1.0 on the Mac at once (binary cache); lgx add, lgx sign with the repository's throwaway key, then lgx verify printed Signature is valid.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
+    "label": "Sign it, so people aren't asked to install anyway"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j5-publish-app/j5-mac-12-signed-dialog.png"
   ],
   "source": "yaml",
   "public_ok": true
