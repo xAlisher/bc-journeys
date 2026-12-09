@@ -1968,6 +1968,16 @@ journeys:
               understandable: "The integration page's Start building list leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app."
             notes: "Read on a Mac (Apple silicon), 2026-12-09. The pages are the same on every system; the Scaffold guide names macOS (arm64 or x86_64) among its supported systems, so a Mac builder can take any of the ways in. Scenario j8.bfb-choose@1 (draft)."
             evidence: ["https://docs.logos.co/get-started/choose-your-path", "https://docs.logos.co/build-an-app", "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T18:42+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "The Windows way in is only in the core module guide's prerequisites; the tech tree's search finds nothing for 'windows'."
+              understandable: "Integrate Logos into your application lists Windows as 'In progress', while the core module guide documents a Windows build via WSL2."
+              documented: "The Scaffold guide says Scaffold is Unix-only and doesn't say whether WSL2 on Windows counts."
+            notes: "Run as a builder on Windows 11 (Edge), 2026-12-09. Choose your path, Developer, lists the builder procedures; the tree has no system filter and its search finds no 'windows' procedure. Integrate Logos into your application has a Platforms table with Windows 'In progress'. Its first Start building link, Build and run a Logos core module, is the one guide with Windows steps: Windows 10 or 11, building inside WSL2, packages cross-compiled from Linux. The Scaffold guide says 'Linux or macOS. Scaffold is Unix-only.' Scenario j8.bfb-choose@1 (draft)."
+            evidence: ["https://docs.logos.co/build-an-app", "evidence/2026-12-09/j8-windows/j8-win-01-choose-your-path-developer.png", "evidence/2026-12-09/j8-windows/j8-win-02-tech-tree-no-windows-match.png", "evidence/2026-12-09/j8-windows/j8-win-03-integrate-platforms-windows-in-progress.png", "evidence/2026-12-09/j8-windows/j8-win-04-core-module-guide-windows-wsl2.png", "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"]
       - id: bfb-basecamp
         stage: install
         name: Install Basecamp to run your app in
@@ -1996,6 +2006,14 @@ journeys:
             evidence: ["https://docs.logos.co/basecamp/install-logos-basecamp", "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-01-welcome.png", "evidence/2026-12-09/j8-build-for-basecamp/j8-mac-02-home.png"]
             asks:
               - {url: "https://github.com/logos-co/logos-docs/issues/695", checks: ["documented"]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:31+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: unchecked, documented: friction, leads-on: pass}
+            notes: "Windows 11 VM with Basecamp 0.4.1 already installed by the j0 Windows run (snapshot), not reinstalled here. It started from the Start menu path and ran the module built later in j9. Install itself: see j0 on Windows. Scenario j8.bfb-basecamp@1 (draft)."
+            evidence: ["evidence/2026-12-09/j9-windows/j9-win-04-module-inspector-hello-win.png"]
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", checks: [documented]}
       - id: bfb-tools
         stage: build
         name: Install the build tools
@@ -2022,6 +2040,17 @@ journeys:
               documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
             notes: "On the Mac (Rust 1.97, Determinate Nix 2.34 with flakes, Logos binary cache configured) the guide's pinned cargo install built in 34 s and lgs --version printed logos-scaffold 0.4.0. Same versions and notes as on Linux. Scenario j8.bfb-tools@1 (draft)."
             evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T19:19+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Only the core module guide says how to get build tools on Windows (WSL2, Nix); Scaffold's guide says it is Unix-only."
+              installs: "wsl --install asks for admin rights and a restart, and the Ubuntu install needs the command run a second time."
+              understandable: "After the restart the Start menu has no 'Ubuntu 24.04' to open, as the guide says; running the command again installs it."
+              documented: "The guide doesn't say wsl --install needs admin rights, nor that the distribution installs only after a second run."
+            notes: "Followed Build and run a Logos core module, Build a Windows package, on a Windows 11 VM (nested virtualisation on). wsl --install -d Ubuntu-24.04 in PowerShell: an admin prompt, WSL 3.0.5 in about 3 min, then 'not effective until the system is rebooted'. After the restart there was no Ubuntu in the Start menu; the same command again downloaded Ubuntu 24.04 in about 1.5 min and asked for a Linux user. The guide's Nix installer (--daemon) took about 3.5 min with five prompts; the guide's nix.conf lines (flakes, the Logos binary cache) and nix-daemon restart worked: Nix 2.36.0. Waits about 9 min in all. Logos Scaffold not installed: its guide says Unix-only. Scenario j8.bfb-tools@1 (draft)."
+            evidence: ["https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module", "evidence/2026-12-09/j8-windows/j8-win-06-wsl-install-asks-admin.png", "evidence/2026-12-09/j8-windows/j8-win-07-wsl-installed-reboot-needed.png", "evidence/2026-12-09/j8-windows/j8-win-08-after-reboot-no-ubuntu-in-start.png", "evidence/2026-12-09/j8-windows/j8-win-09-ubuntu-ready-after-second-install.png", "evidence/2026-12-09/j8-windows/j8-win-10-nix-flakes-logos-cache.png"]
 
   - id: j9-first-app
     name: "Build your first app"

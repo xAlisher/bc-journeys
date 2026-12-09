@@ -1,10 +1,10 @@
 ---
 id: j8
 journey: j8-build-for-basecamp
-version: 1
+version: 2
 status: draft
 applies_to: {basecamp: ">=0.4.1"}
-platforms: [linux]
+platforms: [linux, windows]
 persona: builder
 level: user goal
 ---
@@ -38,11 +38,16 @@ leaves the released Basecamp working.
   in the "Build an app" section of the navigation, rejoin 2.
 3a. Nix isn't installed or flakes aren't on: the guides link nixos.org and give the two config lines. -> rejoin 3.
 
+3w. *On Windows:* the Scaffold guide says Unix-only; the core module guide's "Build a Windows package" is the only Windows route:
+  `wsl --install -d Ubuntu-24.04` (admin prompt, restart; after the restart the distribution isn't there yet and the command
+  must run again), the Nix installer, flakes and the Logos binary cache. -> j9 1a. Run 2026-12-09 Windows.
+
 ## Coverage (branches x platforms)
 
 |  | Linux | macOS | Windows |
 |---|---|---|---|
-| Main path, 1-3 | must | must | n/a: Scaffold is Unix-only |
+| Main path, 1-3 (Scaffold) | must | must | n/a: Scaffold is Unix-only |
+| 3w tools via WSL2 (core module guide) | n/a | n/a | must |
 
 Last run: 2026-12-09 Linux ([run](../../runs/2026-12-09/j8-build-for-basecamp-linux.yaml)). macOS not run.
 
@@ -56,3 +61,4 @@ Not run on 2026-12-09.
 ## Change log
 
 - v1 2026-12-09: first draft, from the 2026-12-09 Linux run (lane b, wave 1).
+- v2 2026-12-09: Windows added from the 2026-12-09 Windows run (lane i, wave 2): the core-module route via WSL2.
