@@ -1,0 +1,161 @@
+# Run record: j9-first-app on Linux, 2026-12-09, Basecamp 0.4.1, as a builder following docs.logos.co.
+run: "2026-12-09-j9-first-app-linux"
+journey: "j9-first-app"
+backfilled: false
+scenario: "j9@1 (draft)"
+started: "2026-12-09T16:00+01:00"
+tester: {kind: "agent", id: "wave 1 lane b", reviewed_by: "not yet", reviewed_on: "not yet"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04 (glibc 2.39), kernel 7.0"
+  arch: "x86_64"
+  display: "Xvfb 1280x800, private display; Basecamp driven with xdotool"
+  isolation: "a fresh home folder and XDG folders per Basecamp run"
+  start_method: "terminal, as the install guide says"
+  browser: "Chromium headless shell, for the docs pages"
+  tools: "nix 2.34.1 (flakes, the Logos binary cache cache.nix.logos.co/public configured), cargo 1.97.1, git"
+  deviations: "The Logos binary cache was already configured, which the builder guides don't ask for, so build waits are shorter than a newcomer's. The nix daemon was down after a reboot for a few minutes before the run; not part of the journey."
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256_source: "the 0.4.1 release SHA256SUMS.txt, which the file matched", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  scaffold: {version: "0.4.0", commit: "d4b15ff", source: "cargo install --git, as the Scaffold guide says"}
+  module_builder: {templates: ["0.3.0 ui-qml", "0.3.1 ui-qml-backend"], newest_release: "0.4.0"}
+  basecamp:
+    version: "0.4.1"
+    build: "portable build"
+    started: "2026-12-09 15:59:58"
+    log: "logs/basecamp.log"
+    commits:
+      logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+      logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+      logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+      logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+      logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+      logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+      logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+      logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+      logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+      logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+      logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+      logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+      logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+      logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+      logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+      basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+      logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+      logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+      nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+      nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+      nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+      nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+  modules:
+    chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+    delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+    libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+    membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+    rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+    rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+  apps:
+    hello_ui: {version: "1.0.0", type: "ui_qml", name: "Hello Lane B", root_hash: "f09f25c2068f3cb1342162c29747dc0989532531480fcda194bf49db0c0b97e2", source: "local file (Install Local Package)"}
+    ui_example: {version: "1.0.0", type: "ui_qml", name: "UI Example", root_hash: "f5ab36cb1e73769978241dee383971d87c659fb34ca6d0e29459f95d389ccf27", source: "local file (Install Local Package)"}
+  bundled: "not recorded (pass --app <install-dir> to read them)"
+  catalog:  # the first catalog read logged in the newest log
+    url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+    packages: 75
+    logged_after: "2026-12-09 16:05:57"  # time of the last timestamped log line before it
+steps:
+  fa-start:
+    scenario: "j9.fa-start@1"
+    checked: "2026-12-09T16:00+01:00"
+    basecamp: "0.4.1"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [2a]
+    task: {result: completed, minutes: 3, dead_ends: 0}
+    deviations: "V2, V3 not run."
+    checks:
+      findable: {value: friction, actual: "Integrate Logos into your application lists three ways to start building but not Logos Scaffold, found only in the navigation."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: friction, actual: "The guides pin four template releases (logos-module-builder 0.3.0, 0.3.1, 0.3.2, 0.4.0); 0.4.0 is the newest."}
+      leads-on: {value: pass}
+    notes: "Picked Logos Scaffold for a QML-only first app. The template a builder gets depends on the guide: Scaffold pins logos-module-builder 0.3.0, Chat and Delivery 0.3.1, the core and C++ UI module guides 0.3.2, Storage 0.4.0; 0.4.0 (2026-12-01) is the newest. Scenario j9.fa-start@1 (draft)."
+    evidence: ["https://docs.logos.co/build-an-app", "https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold", "evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png"]
+    asks: []
+  fa-scaffold:
+    scenario: "j9.fa-scaffold@1"
+    checked: "2026-12-09T16:10+01:00"
+    basecamp: "0.4.1"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [2a]
+    task: {result: completed, minutes: 8, dead_ends: 0, wait_seconds: 300}
+    deviations: "V2 (logos-module-builder 0.4.0 template) and V3 (two profiles) not run. Launched on the private display, not a desktop."
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Scaffold builds and launches Basecamp 0.3.0 Dev, not the 0.4.1 release; only the window's corner and the guide say so."}
+      documented: {value: friction, actual: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."}
+      leads-on: {value: pass}
+    notes: "Followed Develop a Logos module with Logos Scaffold as written: the ui-qml template from logos-module-builder 0.3.0, lgs init, lgs basecamp setup (4 min 22 s with the Logos binary cache, 5.9 GB peak memory, progress shown), modules, install (1 s), doctor (Ready, 6 PASS) and launch alice. The module opened from the sidebar of the launched Basecamp, which says 0.3.0 Dev in its corner. Scaffold's master still pins Basecamp 0.3.0. Scenario j9.fa-scaffold@1 (draft)."
+    evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold", "evidence/2026-12-09/j9-first-app/j9-lin-03-scaffold-launch-alice-basecamp-030-dev.png", "evidence/2026-12-09/j9-first-app/j9-lin-04-scaffold-alice-app-open.png"]
+    asks: []
+  fa-api:
+    scenario: "j9.fa-api@1"
+    checked: "2026-12-09T16:08+01:00"
+    basecamp: "0.4.1"
+    readiness: {preconditions_met: "partly: no RLN membership; Steps 5-7, 9, 10 need it and two instances, not run"}
+    variants: [V1]
+    extensions_hit: [3a, 3b, 4a]
+    task: {result: completed-with-workaround, minutes: 12, dead_ends: 1, wait_seconds: 110}
+    deviations: "Built .#lgx-portable instead of the guide's .#lgx (3a, known from the LGX reference); the dev package's refusal was checked with the Scaffold-built hello_ui dev package."
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Installed from the file, the app came without chat_module and delivery_module; Chat Module had to be found in the catalog."}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Missing Dependencies names chat_module and delivery_module but offers only OK, no way to install them."}
+      documented: {value: friction, actual: "Step 8 says nix build .#lgx is for Basecamp, but a released Basecamp refuses that dev package; nor does it say to install Chat Module."}
+      leads-on: {value: pass}
+    notes: "Followed Build a Logos module that uses the Chat module API, Steps 1-4 (ui-qml-backend template from logos-module-builder 0.3.1, chat_module v0.4.0, subscribe, init on logos.test) and Step 8 with .#lgx-portable instead of .#lgx (48 s first build, binary cache on). Installed in a released 0.4.1, the app wouldn't open until Chat Module 0.4.0 was installed from the catalog (54 s; it brought delivery_module and the RLN modules). Then the app's status read delivery: online. Steps 5-7, 9 and 10 (messages between two instances) not run. Basecamp logs the 0.3.1 template's ui-host backend as deprecated. Scenario j9.fa-api@1 (draft)."
+    evidence: ["https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api", "evidence/2026-12-09/j9-first-app/j9-lin-10-chat-app-install-dialog-no-deps-listed.png", "evidence/2026-12-09/j9-first-app/j9-lin-11-chat-app-missing-dependencies.png", "evidence/2026-12-09/j9-first-app/j9-lin-12-chat-module-from-catalog-lists-deps.png", "evidence/2026-12-09/j9-first-app/j9-lin-13-chat-app-delivery-online.png"]
+    asks: []
+  fa-load:
+    scenario: "j9.fa-load@1"
+    checked: "2026-12-09T16:02+01:00"
+    basecamp: "0.4.1"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2, V3]
+    extensions_hit: [1a, 2a]
+    task: {result: completed, minutes: 2, dead_ends: 0, wait_seconds: 5}
+    deviations: "none"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The confirmation says dependencies could not be determined and other packages may be installed; for a local file none are."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    notes: "Package Manager, Install Local Package, pick the .lgx, Install anyway: the app joined the sidebar within a few seconds, as the guide says. The same wording showed for an app with no dependencies and for one with two, and neither install added any package. Scenario j9.fa-load@1 (draft)."
+    evidence: ["https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file", "evidence/2026-12-09/j9-first-app/j9-lin-05-package-manager-install-local.png", "evidence/2026-12-09/j9-first-app/j9-lin-06-file-dialog-lgx.png", "evidence/2026-12-09/j9-first-app/j9-lin-07-install-dialog-deps-could-not-be-determined.png", "evidence/2026-12-09/j9-first-app/j9-lin-08-sidebar-entry-after-install.png"]
+    asks: []
+  fa-works:
+    scenario: "j9.fa-works@1"
+    checked: "2026-12-09T16:03+01:00"
+    basecamp: "0.4.1"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: []
+    task: {result: completed, minutes: 1, dead_ends: 0}
+    deviations: "none"
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: friction, actual: "Neither the Scaffold guide nor the module install guide says how to get the app to other people next."}
+    notes: "The app opened from the sidebar of the released 0.4.1 with its own text. Cosmetic: the 0.3.0 ui-qml template draws plain white Qt controls and a placeholder icon, unlike Basecamp's own apps. Scenario j9.fa-works@1 (draft)."
+    evidence: ["evidence/2026-12-09/j9-first-app/j9-lin-09-app-open-in-041.png"]
+    asks: []
+session: "none (branches fa-core, fa-cpp and fa-test not run)"
