@@ -1534,11 +1534,25 @@
    "version": "0.4.0"
   }
  ],
+ "j3-sequence-lez/seq-bridge-stake/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j3-sequence-lez/seq-earn": [
   {
    "date": "2026-12-02",
    "status": "yellow",
    "version": "0.4.0"
+  }
+ ],
+ "j3-sequence-lez/seq-earn/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j3-sequence-lez/seq-hold-stake": [
@@ -1548,6 +1562,13 @@
    "version": "0.4.0"
   }
  ],
+ "j3-sequence-lez/seq-hold-stake/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j3-sequence-lez/seq-join": [
   {
    "date": "2026-12-02",
@@ -1555,11 +1576,25 @@
    "version": "0.4.0"
   }
  ],
+ "j3-sequence-lez/seq-join/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j3-sequence-lez/seq-run": [
   {
    "date": "2026-12-02",
    "status": "yellow",
    "version": "0.4.0"
+  }
+ ],
+ "j3-sequence-lez/seq-run/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j4-mine-bridge/bridge": [

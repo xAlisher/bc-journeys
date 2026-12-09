@@ -1188,6 +1188,20 @@ journeys:
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule", checks: [works]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:36+01:00"
+            checks: {findable: unchecked, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              works: "Auto-claim stops at 2 TestToken per target by default, so reaching 25 means switching on No cap or raising it."
+              understandable: "Nothing in the Blockchain app says a sequencer seat needs 25 TestToken, and the only way to earn is the Fund (mining) button."
+              leads-on: "Mined tokens are tiny notes and one transfer spends at most 32, so moving 25 to LEZ takes many Combine rounds."
+            notes: "Main profile on the Mac holds 9.19 TestToken, all in PoWClaim (1009 claims), auto-claim off at its 2 TestToken threshold; Stake holds 0. The app offers no faucet: Fund starts mining."
+            evidence: [evidence/2026-12-09/j3-macos/j3-mac-01-wallet-balances.png, evidence/2026-12-09/j3-macos/j3-mac-02-auto-claim-threshold.png]
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule", checks: [works]}
+              - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
       - id: seq-bridge-stake
         stage: value
         name: Move the stake to a LEZ public account

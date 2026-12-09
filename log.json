@@ -2589,6 +2589,121 @@
   "public_ok": true
  },
  {
+  "id": "status-j3-sequence-lez-seq-bridge-stake-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Move the stake to a LEZ public account (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on findable, installs, leads-on.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-bridge-stake",
+    "label": "Move the stake to a LEZ public account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-earn-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Earn producer rewards (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-earn"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-earn",
+    "label": "Earn producer rewards"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-hold-stake-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Earn the minimum stake (25 TestToken) (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-hold-stake",
+    "label": "Earn the minimum stake (25 TestToken)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-join-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Stake and join the committee (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-join"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-join",
+    "label": "Stake and join the committee"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j3-sequence-lez-seq-run-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Run a LEZ sequencer (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, documented.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-run",
+    "label": "Run a LEZ sequencer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j4-mine-bridge-bridge-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4886,6 +5001,32 @@
   "media": [
    "evidence/2026-12-09/j4-mine-bridge/c-014-mining.png",
    "evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j3-sequence-lez-seq-hold-stake-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn the minimum stake (25 TestToken) (macOS)",
+  "body": "Main profile on the Mac holds 9.19 TestToken, all in PoWClaim (1009 claims), auto-claim off at its 2 TestToken threshold; Stake holds 0.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-hold-stake",
+    "label": "Earn the minimum stake (25 TestToken)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j3-macos/j3-mac-01-wallet-balances.png",
+   "evidence/2026-12-09/j3-macos/j3-mac-02-auto-claim-threshold.png"
   ],
   "source": "yaml",
   "public_ok": true
