@@ -196,21 +196,29 @@ def status_at(rows, day):
 
 
 def trend(cfg, hist, today):
-    """Per week (seven days ending today, then a week earlier, ...): of the launch-critical step checks
-    with a status by then, how many pass. history.json records each step's status per system, dated by
-    the day it was checked, so a week's point is the status at its last day."""
-    keys = [key for *_, key in lc_views(cfg, runs=True)]
-    days = [r["date"] for k in keys for r in hist.get(k) or [] if r["status"] != "unknown"]
+    """Per week (seven days ending today, then a week earlier, ...): the state of every launch-critical step on
+    every system where it's available, at the week's last day. Every week is counted against today's set, so
+    the total never shifts between points; a step keeps its last result until it is checked again, and a step
+    never checked counts as Not checked. `on_target` counts the checked ones whose last check was on the target."""
+    cells = [(v, key) for _, _, _, v, key in lc_views(cfg) if not v.get("na")]
+    keys = [k for v, k in cells if not v.get("not_run")]
+    days = [r["date"][:10] for k in keys for r in hist.get(k) or [] if r["status"] != "unknown"]
     if not days:
-        return {"points": [], "since": None}
+        return {"points": [], "since": None, "total": len(cells)}
+    target, name = str(cfg.get("target") or ""), {"green": "works", "yellow": "friction", "red": "blocked", "partial": "partial"}
     start, pts, end = min(days), [], today
     while end.isoformat() >= start and len(pts) < 12:
         d = end.isoformat()
-        sts = [status_at(hist.get(k), d) for k in keys]
-        checked = [s for s in sts if s != "unknown"]
-        pts.append({"end": d, "pass": sts.count("green"), "checked": len(checked), "blocked": sts.count("red")})
+        c = {"works": 0, "friction": 0, "blocked": 0, "partial": 0, "unchecked": 0, "on_target": 0}
+        for v, k in cells:
+            rows = [] if v.get("not_run") else [r for r in hist.get(k) or [] if r["date"][:10] <= d]
+            st = rows[-1]["status"] if rows else "unknown"
+            c[name.get(st, "unchecked")] += 1
+            if st in name and target and str(rows[-1].get("version") or "") == target:
+                c["on_target"] += 1
+        pts.append(dict(end=d, total=len(cells), **c))
         end -= timedelta(days=WEEK)
-    return {"points": pts[::-1], "since": start}
+    return {"points": pts[::-1], "since": start, "total": len(cells)}
 
 
 def checks_run(cfg, today):

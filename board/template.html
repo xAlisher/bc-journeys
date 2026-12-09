@@ -523,13 +523,17 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
 .btile{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
 .btile b{font-size:28px;line-height:1;letter-spacing:-.02em}
 .btile span{color:var(--ink-2);font-size:12.5px}
-.bchart{display:block;width:100%;height:auto;max-height:88px;margin:2px 0 0}
+.bchart{display:block;width:100%;height:auto;max-height:130px;margin:6px 0 0}
 .bchart .gl{stroke:var(--line);stroke-width:1}
 .bchart .ax{fill:var(--ink-3);font-size:10px}
 .bchart .ln{fill:none;stroke:var(--link);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .bchart .pt{fill:var(--link);stroke:var(--surface);stroke-width:2}
 .bchart .vl{fill:var(--ink);font-size:11px;font-weight:700}
 .bchart .hit{fill:transparent}
+.bchart .sg-green,.tleg .sg-green{fill:var(--st-green);background:var(--st-green)} .bchart .sg-yellow,.tleg .sg-yellow{fill:var(--st-yellow);background:var(--st-yellow)} .bchart .sg-red,.tleg .sg-red{fill:var(--st-red);background:var(--st-red)} .bchart .sg-partial,.tleg .sg-partial{fill:var(--st-partial);background:var(--st-partial)} .bchart .sg-unknown,.tleg .sg-unknown{fill:var(--st-unknown-bg);background:var(--st-unknown-bg);outline:1px solid var(--line)}
+.bchart .sg{stroke:var(--surface);stroke-width:1}
+.tleg{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;font-size:11px;color:var(--ink-3)} .tleg span{display:inline-flex;align-items:center;gap:4px} .tleg .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
+.btiles{display:flex;gap:16px;flex-wrap:wrap} .btile .dl{font-style:normal;color:var(--ink-3)}
 .bvals{margin:2px 0 0;padding:0;list-style:none;font-size:12px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:0 12px}
 .bvals b{color:var(--ink)}
 .bl{list-style:none;margin:0;padding:0}
@@ -594,7 +598,7 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
   .bgt .bwhy,.bfm,.bwt .bwm,.bch .bj,.bnote,.bvals,.bds p,.bfoot{font-size:9.5px}
   .bv{font-size:9.5px;padding:1px 5px}
   .btile b{font-size:22px}
-  .bchart{max-height:92px}
+  .bchart{max-height:130px}
   .bl>li{padding:3px 0}
 }
 </style>
@@ -1773,16 +1777,19 @@ function briefCell(r, o) {
   const st = (r.cells || {})[o] || "unknown", tip = st === "na" ? (r.na || {})[o] || "" : st === "unknown" ? `Not checked on ${platName(o)} yet` : "";
   return `<td class="bc s-${st}" data-p="${esc(platName(o))}"${tip ? ` title="${esc(tip)}"` : ""}><span class="bv">${icon(st)}${esc(WORD[st])}</span></td>`;
 }
-/* one series, a share from 0 to 100%: a thin line, a dot per week with its value, the weeks under it */
+/* one stacked column per week over the same total: Works, Friction, Blocked, Partly checked, Not checked */
+const TSEG = [["works", "green", "Works"], ["friction", "yellow", "Friction"], ["blocked", "red", "Blocked"], ["partial", "partial", "Partly checked"], ["unchecked", "unknown", "Not checked"]];
 function briefChart(pts) {
-  const W = 300, H = 92, l = 30, r = 16, t = 14, b = 18, iw = W - l - r - 20, ih = H - t - b, sh = pts.map(p => pct(p.pass, p.checked));
-  const x = i => l + 10 + (pts.length > 1 ? i * iw / (pts.length - 1) : iw / 2), y = v => t + ih - v * ih / 100;
-  const end = i => pts.length < 2 ? "middle" : i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle";
-  const grid = [0, 50, 100].map(v => `<line class="gl" x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${l - 5}" y="${y(v) + 3.5}" text-anchor="end">${v}%</text>`).join("");
-  const line = pts.length > 1 ? `<polyline class="ln" points="${sh.map((v, i) => `${x(i)},${y(v)}`).join(" ")}"/>` : "";
-  const dots = pts.map((p, i) => `<g><title>Week to ${sd(p.end)}: ${p.pass} of ${p.checked} step checks pass (${sh[i]}%)</title><circle class="hit" cx="${x(i)}" cy="${y(sh[i])}" r="14"/><circle class="pt" cx="${x(i)}" cy="${y(sh[i])}" r="4.5"/><text class="vl" x="${x(i) + (end(i) === "start" ? -4 : end(i) === "end" ? 4 : 0)}" y="${y(sh[i]) - 9}" text-anchor="${end(i)}">${sh[i]}%</text></g>`).join("");
-  const xs = pts.map((p, i) => `<text class="ax" x="${x(i) + (end(i) === "start" ? -4 : end(i) === "end" ? 4 : 0)}" y="${H - 4}" text-anchor="${end(i)}">week to ${sd(p.end)}</text>`).join("");
-  return `<svg class="bchart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="btrend-t"><title id="btrend-t">Share of launch-critical step checks that pass, per week: ${pts.map((p, i) => `week to ${sd(p.end)}, ${sh[i]}%`).join("; ")}.</title>${grid}${line}${dots}${xs}</svg>`;
+  const W = 300, H = 116, l = 26, r = 8, t = 8, b = 18, ih = H - t - b, tot = Math.max(1, ...pts.map(p => p.total));
+  const slot = (W - l - r) / Math.max(pts.length, 1), bw = Math.min(46, slot * 0.6), y = v => t + ih - v * ih / tot;
+  const grid = [0, tot].map(v => `<line class="gl" x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${l - 5}" y="${y(v) + 3.5}" text-anchor="end">${v}</text>`).join("");
+  const cols = pts.map((p, i) => { let acc = 0; const x = l + i * slot + (slot - bw) / 2;
+    const segs = TSEG.map(([k, cls, word]) => { const n = p[k] || 0; if (!n) return ""; const y0 = y(acc + n), h = y(acc) - y0; acc += n;
+      return `<rect class="sg sg-${cls}" x="${x}" y="${y0}" width="${bw}" height="${Math.max(h, 0.5)}"><title>Week to ${sd(p.end)}: ${word} ${n} of ${p.total}</title></rect>`; }).join("");
+    return `<g>${segs}<text class="ax" x="${x + bw / 2}" y="${H - 4}" text-anchor="middle">${sd(p.end)}</text></g>`; }).join("");
+  const desc = pts.map(p => `week to ${sd(p.end)}: ${TSEG.map(([k, , w]) => `${w} ${p[k] || 0}`).join(", ")} of ${p.total}`).join("; ");
+  return `<svg class="bchart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="btrend-t"><title id="btrend-t">Launch-critical steps on each system, per week: ${esc(desc)}.</title>${grid}${cols}</svg>
+    <p class="tleg">${TSEG.filter(([k]) => pts.some(p => p[k])).map(([, cls, w]) => `<span><i class="sw sg-${cls}"></i>${w}</span>`).join("")}</p>`;
 }
 const STATE_WORD = f => f.state === "merged" ? ["merged", "Merged, not released"] : f.state === "closed" ? ["closed", "Closed, still failing"] : ["open", f.kind === "pr" ? "Open PR" : "Open"];
 const KIND_ICON = {release: "k-release", issue: "k-issue", decision: "k-decision"};
@@ -1792,7 +1799,8 @@ function renderBrief() {
   const n = BR.grid.length, works = o => BR.grid.filter(r => r.cells[o] === "green").length;
   const lead = DESK.every(o => !works(o)) ? `None of the ${n} launch-critical journeys works end to end yet, on any system.`
     : `Launch-critical journeys that work end to end: ${DESK.map(o => `${esc(platName(o))} ${works(o)} of ${n}`).join(" · ")}.`;
-  const tr = BR.trend || {points: []}, pts = tr.points || [], last = pts[pts.length - 1], run = BR.run || {};
+  const tr = BR.trend || {points: []}, pts = tr.points || [], last = pts[pts.length - 1], prev = pts[pts.length - 2], run = BR.run || {};
+  const val = (p, k) => k === "checked" ? p.total - p.unchecked : p[k], delta = (a, b, k) => { if (!a) return ""; const d = val(b, k) - val(a, k); return d ? ` <em class="dl">(${d > 0 ? "+" : ""}${d} since ${esc(sd(a.end))})</em>` : ""; };
   const mob = MOBILE.length ? `<td class="bc s-na bmob" colspan="${MOBILE.length}" data-p="${esc(MOBILE.map(platName).join(", "))}" title="${esc(MOBILE.map(o => (SYSM[o] || {}).note || "").join(" "))}"><span class="bv">${icon("na")}${esc(WORD.na)}</span></td>` : "";
   const rows = BR.grid.map(r => `<tr><th scope="row"><a class="bjn" href="#${esc(r.id)}">${esc(r.name)}</a><a class="bwhy" href="#${esc(r.id)}${r.line.step ? "/" + esc(r.line.step) : ""}">${esc(r.line.text)}</a></th>${DESK.map(o => briefCell(r, o)).join("")}${mob}</tr>`).join("");
   const fixes = (BR.fixes || []).map(f => { const [cls, word] = STATE_WORD(f);
@@ -1810,11 +1818,11 @@ function renderBrief() {
     <section class="bs b-ready" aria-labelledby="b1"><h2 id="b1">Launch readiness <span class="hx">Main path, per system</span></h2>
       <table class="bgt"><caption class="sr">Launch-critical journeys on each platform, and where each breaks</caption><colgroup><col class="jc">${SYS.map(() => "<col>").join("")}</colgroup>
       <thead><tr><th scope="col">Journey, and where it breaks</th>${SYS.map(p => `<th scope="col">${icon(PGLYPH[p.id] || "p-all")}${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></section>
-    <section class="bs b-trend" aria-labelledby="b2"><h2 id="b2">Trend: steps that pass</h2>
-      ${last ? `<div class="btile"><b>${pct(last.pass, last.checked)}%</b><span>of launch-critical step checks pass</span></div>
+    <section class="bs b-trend" aria-labelledby="b2"><h2 id="b2">Trend <span class="hx">launch-critical steps, week by week</span></h2>
+      ${last ? `<div class="btiles"><div class="btile"><b>${last.works}</b><span>of ${last.total} work${delta(prev, last, "works")}</span></div><div class="btile"><b>${last.total - last.unchecked}</b><span>of ${last.total} checked${delta(prev, last, "checked")}</span></div></div>
       ${briefChart(pts)}
-      <ul class="bvals">${pts.map(p => `<li>Week to ${esc(sd(p.end))}: <b>${pct(p.pass, p.checked)}%</b>, ${p.pass} of ${p.checked}</li>`).join("")}</ul>
-      <p class="bnote">A step check is one step on one system; it passes when all six checks pass. History starts ${esc(sd(tr.since))}, so the line is short: ${pts.length} weekly point${pts.length === 1 ? "" : "s"} so far.</p>` : `<p class="bnote">No checks recorded yet.</p>`}
+      <ul class="bvals">${pts.map(p => `<li>Week to ${esc(sd(p.end))}: <b>${p.works}</b> work, ${[["friction", "friction"], ["blocked", "blocked"], ["partial", "partly checked"], ["unchecked", "not checked"]].filter(([k]) => p[k]).map(([k, w]) => `${p[k]} ${w}`).join(", ")}</li>`).join("")}</ul>
+      <p class="bnote">${last.total} = every step of the launch-critical journeys on each system where it can run. Every week is counted against the same ${last.total}: a step keeps its last result until it's checked again. ${TARGET ? `${last.on_target} of the checked ones were last checked on ${esc(TARGET)}.` : ""} History starts ${esc(sd(tr.since))}.</p>` : `<p class="bnote">No checks recorded yet.</p>`}
       <p class="bnote"><b>Checks run this week:</b> ${run.all || 0} (${run.launch_critical || 0} launch-critical), ${esc(sd(run.from))} to ${esc(sd(BR.today))}.</p></section>
     <section class="bs b-fix" aria-labelledby="b3"><h2 id="b3">Top ${(BR.fixes || []).length} fixes <span class="hx">by failing launch-critical checks mapped to each</span></h2>
       <ol class="bl bfx">${fixes}</ol></section>
