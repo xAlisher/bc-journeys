@@ -1405,6 +1405,13 @@
    "version": "0.4.1"
   }
  ],
+ "j14-atomic-swap/as-add-repo/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j14-atomic-swap/as-fund": [
   {
    "date": "2026-12-09",

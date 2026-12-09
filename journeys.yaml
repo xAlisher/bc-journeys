@@ -3369,6 +3369,19 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
         notes: "Package Manager › Manage Repositories opens Settings › Package Repositories. The URL from the docs, then Add, lists 'ETH ↔ LEZ Atomic Swaps' with no restart. The URL stays in the field after adding. Scenario j14.as-add-repo@1 (draft)."
         evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-01-package-manager.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-02-repositories.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-03-repo-added.png]
+        os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T21:12+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: pass, documented: friction, leads-on: block}
+            reasons:
+              works: "On a fresh Windows Basecamp can't fetch any repository on GitHub (curl error 60); it added only with the roots fetched first."
+              documented: "The guide names the systems with a build only under Troubleshooting, and doesn't name Windows."
+              leads-on: "The added catalogue's swap app has no Windows build, so Applications shows nothing from it and says nothing why."
+            notes: "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them). As the guide says: Package Manager, Manage Repositories, the URL, Add: 'ETH ↔ LEZ Atomic Swaps' joined the list at once. Searching Applications for swap then found only Uniswap: swap_ui and swap 0.5.0 have darwin-arm64 and Linux builds only. Scenario j14.as-add-repo@1 (draft)."
+            evidence: [evidence/2026-12-09/j14-atomic-swap/j14-win-w-01-docs-step-1.png, evidence/2026-12-09/j14-atomic-swap/j14-win-w-02-repo-added.png, evidence/2026-12-09/j14-atomic-swap/j14-win-w-03-swap-app-not-listed.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [works]}
       - id: as-install
         os:
           windows:

@@ -249,6 +249,10 @@
    },
    {
     "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   },
+   {
+    "journey": "j14-atomic-swap",
     "step": "as-install"
    },
    {
@@ -4375,6 +4379,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-send",
     "label": "Send to their private account, checking the fee first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-add-repo-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add the swap app's catalogue (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-add-repo",
+    "label": "Add the swap app's catalogue"
    }
   ],
   "media": [],
@@ -12281,6 +12308,33 @@
    "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-01-package-manager.png",
    "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-02-repositories.png",
    "evidence/2026-12-09/j14-atomic-swap/j14-lin-as-03-repo-added.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-add-repo-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add the swap app's catalogue (Windows)",
+  "body": "Run with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them).",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-add-repo",
+    "label": "Add the swap app's catalogue"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j14-atomic-swap/j14-win-w-01-docs-step-1.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-win-w-02-repo-added.png",
+   "evidence/2026-12-09/j14-atomic-swap/j14-win-w-03-swap-app-not-listed.png"
   ],
   "source": "yaml",
   "public_ok": true
