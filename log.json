@@ -2520,6 +2520,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j4-mine-bridge-bridge-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Bridge to LEZ and back (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on findable, installs.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-empowering-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Earn test tokens (Empowering claim) (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, leads-on.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-run-node-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Run a Logos Blockchain node (Quick start) (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j4-mine-bridge-stake-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Stake (automatic, no user action) (macOS): Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j5-publish-app-package-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -4376,6 +4468,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j4-mine-bridge-run-node-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Run a Logos Blockchain node (Quick start) (macOS)",
+  "body": "Main profile with a synced node.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-macos/j4-mac-01-not-started-after-restart.png",
+   "evidence/2026-12-09/j4-macos/j4-mac-02-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j4-mine-bridge-empowering-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4397,6 +4515,34 @@
   "media": [
    "evidence/2026-12-09/j4-mine-bridge/c-014-mining.png",
    "evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-empowering-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn test tokens (Empowering claim) (macOS)",
+  "body": "The Mining tab is as on Linux: PoWClaim holds 9.19 TestToken from 1009 claims of about 0.002, auto-claim off at its 2 TestToken threshold.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-macos/j4-mac-03-mining-tab.png",
+   "evidence/2026-12-09/j4-macos/j4-mac-04-upgrade-dialog.png",
+   "evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png",
+   "evidence/2026-12-09/j4-macos/j4-mac-06-node-stopped-after-upgrade.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -4454,6 +4600,33 @@
    "evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png",
    "evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png",
    "evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-bridge-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Bridge to LEZ and back (macOS)",
+  "body": "Blockchain 0.4.2 on the Mac: Wallet has Accounts, Transfer and Channel Deposit, no Bridge section.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png",
+   "evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png",
+   "evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8994,6 +9167,10 @@
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade-apps"
+   },
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
    }
   ],
   "links": [

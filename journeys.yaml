@@ -914,6 +914,17 @@ journeys:
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-005-install-bui.png, evidence/2026-12-09/j4-mine-bridge/c-012-node-online.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:13+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "The mining button says Fund (Blockchain app 0.4.2), not Start mining; pressing it starts mining at once."
+            notes: "Main profile with a synced node. After each Basecamp restart the node reads Not started until Start Node is pressed; it was Online in under 45 s."
+            evidence: [evidence/2026-12-09/j4-macos/j4-mac-01-not-started-after-restart.png, evidence/2026-12-09/j4-macos/j4-mac-02-online.png]
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
       - id: empowering
         stage: network
         name: Earn test tokens (Empowering claim)
@@ -935,6 +946,19 @@ journeys:
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", label: "Ready to Claim means vouchers on one tab, tickets on another", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:16+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: friction}
+            reasons:
+              installs: "Updating Blockchain 0.4.1 to 0.4.2 while it runs stops the node without saying so; Start Node is needed again."
+              leads-on: "Each claim is its own tiny note and one transfer spends at most 32 notes, so a mined balance can't move in one go."
+            notes: "The Mining tab is as on Linux: PoWClaim holds 9.19 TestToken from 1009 claims of about 0.002, auto-claim off at its 2 TestToken threshold. The 0.4.2 update came over Logos Storage ('Finding peers...', about 80 s). Its dialog says signed by Logos, but during the download the Details panel reads 'Not signed: nobody vouches for it'."
+            evidence: [evidence/2026-12-09/j4-macos/j4-mac-03-mining-tab.png, evidence/2026-12-09/j4-macos/j4-mac-04-upgrade-dialog.png, evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png, evidence/2026-12-09/j4-macos/j4-mac-06-node-stopped-after-upgrade.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)", checks: [installs]}
+              - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
 
       - id: stake
         stage: network
@@ -976,6 +1000,20 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71", label: "PR: the LEZ app, which starts L1 to LEZ and builds on #70", checks: [findable, understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/126", label: "PR: Combine shows the exact rounds left and Combine until it fits (on #121)", checks: [works]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included (the form deposits whole notes)", checks: [works]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:17+01:00"
+            checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: unchecked, leads-on: unchecked}
+            reasons:
+              findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form; the LEZ Wallet's Bridge tab only withdraws."
+              installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
+              understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
+            notes: "Blockchain 0.4.2 on the Mac: Wallet has Accounts, Transfer and Channel Deposit, no Bridge section. LEZ Wallet 1.4.0's Bridge tab is a withdrawal to a 'Bedrock (L1) public key'. No deposit was sent from the Mac."
+            evidence: [evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png, evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png, evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png]
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Closed by #121: Bridge to LEZ from Transfer (not in a released app yet)", checks: [findable, understandable]}
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Bridge section (not released yet)", checks: [findable, understandable]}
 
   - id: j2-store-share
     name: "Store and share a file"

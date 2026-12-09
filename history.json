@@ -1553,6 +1553,13 @@
    "version": "0.4.0"
   }
  ],
+ "j4-mine-bridge/bridge/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j4-mine-bridge/empowering": [
   {
    "date": "2026-12-01",
@@ -1561,6 +1568,13 @@
   },
   {
    "date": "2026-12-03",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j4-mine-bridge/empowering/macos": [
+  {
+   "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
   }
@@ -1594,6 +1608,13 @@
    "version": "0.4.0"
   }
  ],
+ "j4-mine-bridge/run-node/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j4-mine-bridge/stake": [
   {
    "date": "2026-12-01",
@@ -1609,6 +1630,13 @@
    "date": "2026-12-02",
    "status": "green",
    "version": "0.4.0"
+  }
+ ],
+ "j4-mine-bridge/stake/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j5-publish-app/package": [
