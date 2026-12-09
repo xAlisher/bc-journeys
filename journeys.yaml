@@ -50,6 +50,14 @@ journeys:
       Every other journey starts here: from logos.co to a Basecamp that opens like any other app.
       The friction differs per system, so each step is checked on Linux, macOS and Windows
       separately.
+    branches:
+      "Upgrading Basecamp":
+        from: verify-file
+        question: "First install?"
+        rejoin: app-menu
+        why: >-
+          Someone who already has Basecamp takes this path when a new release comes out: find out about it,
+          replace the old version, keep what they had, and update their apps.
     steps:
       - id: find-download
         stage: install
@@ -180,16 +188,36 @@ journeys:
             notes: "Not checked yet: opening it again from Launchpad or the Dock."
           windows:
             notes: "From the install guide, not yet checked: Install (recommended) adds a Start menu entry and an optional desktop shortcut."
+      - id: upgrade-notice
+        stage: install
+        name: Learn there's a new version
+        branch: "Upgrading Basecamp"
+        components: [basecamp]
+        teams: [basecamp]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: block}
+            notes: "Basecamp never says a new release is out: 0.4.0 showed nothing when 0.4.1 shipped (2026-12-04), and 0.4.1 has no update check. People find out from the site, GitHub or chat. The version shows only at the bottom of the sidebar (0.4.1 · Portable)."
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
       - id: upgrade
         stage: install
-        name: Upgrade from the previous release
+        name: Replace the old version
+        branch: "Upgrading Basecamp"
         components: [basecamp, docs]
         teams: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked yet. The install guide (v0.4.0) has no section on upgrading."
         asks:
           - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
         os:
           linux:
             version: "0.4.1"
@@ -199,6 +227,44 @@ journeys:
             evidence: [evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+      - id: upgrade-data
+        stage: install
+        name: Keep your profile, apps and settings
+        branch: "Upgrading Basecamp"
+        components: [basecamp]
+        teams: [basecamp]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+        os:
+          linux:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: unchecked, documented: friction, leads-on: unchecked}
+            notes: "0.4.1 opened a profile made by 0.4.0 straight to the home screen, without the setup screen. That profile had no apps installed, so keeping installed apps and their data across an upgrade isn't checked yet. The 0.4.1 release notes warn that some apps no longer open in 0.4.1, and nothing in Basecamp says which. Not documented in the install guide."
+            evidence: [evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png]
+      - id: upgrade-apps
+        stage: install
+        name: Update installed apps and modules
+        branch: "Upgrading Basecamp"
+        components: [basecamp, catalog-infra]
+        teams: [basecamp]
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/619", label: "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: 2026-12-08
+            checks: {findable: unchecked, installs: friction, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            notes: "Updating an app (Muster 0.3.5 → 0.9.x) opens the install confirmation, which on 0.4.1 is taller than a 900 px window and doesn't scroll, so Install anyway is off-screen (#619; fixed by #624, tested 2026-12-09). The same dialog lists the bundled Storage module as replaced and warns that its signer changes (#618), and updating an app that is open stops it without warning (#605). Coming: when Logos re-publishes its packages with a new signing key, every module upgrade may say its signer changes, the warning that should stop people when a publisher really changes (raised with the package maintainers 2026-12-09)."
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/pull/624", label: "Fix (open): let install/uninstall dialogs scroll in a short window"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"}
 
   - id: j1-first-chat
     name: "From first launch to a first message"

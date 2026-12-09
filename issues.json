@@ -236,11 +236,23 @@
   "state": "open",
   "title": "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes"
  },
+ "logos-co/logos-basecamp#619": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window"
+ },
  "logos-co/logos-basecamp#623": {
   "kind": "issue",
   "labels": [],
   "state": "open",
   "title": "Learn publisher key revocations without a Basecamp release, and let people decide about apps signed with a revoked key"
+ },
+ "logos-co/logos-basecamp#624": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "fix: let install/uninstall dialogs scroll in a short window"
  },
  "logos-co/logos-basecamp#626": {
   "kind": "issue",
