@@ -1761,6 +1761,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-back-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come back to the request after setup (Windows): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-keep-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch picks up the link's request (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
+    "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-setup-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set the app up (an account or a wallet) (Windows): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-start-app-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the app (Windows): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-upgrade-data-linux-0",
   "date": "2026-12-09",
   "time": null,
@@ -3920,6 +4012,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-keep-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: First launch picks up the link's request (Windows)",
+  "body": "On a clean Windows 11 (2026-12-09): the 0.4.1 installer finished with 'Run Logos Basecamp' unticked.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
+    "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-12-installer-finish-run-unticked.png",
+   "evidence/2026-12-09/link/j7-win-13-installed-not-launched-link-does-nothing.png",
+   "evidence/2026-12-09/link/j7-win-14-no-basecamp-handler-before-first-launch.png",
+   "evidence/2026-12-09/link/j7-win-15-first-launch-welcome-no-link.png",
+   "evidence/2026-12-09/link/j7-win-16-handler-registered-after-first-launch.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-open-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4105,6 +4226,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-start-app-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the app (Windows)",
+  "body": "Checked with Storage, installed from a downloaded file (2026-12-09).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png",
+   "evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png",
+   "evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-setup-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4130,6 +4278,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-setup-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set the app up (an account or a wallet) (Windows)",
+  "body": "Checked with Storage on a profile where it was installed but never set up (2026-12-09): its link lands on Storage's own Network Configuration setup (Guided or Advanced), two screens ending in Continue.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-back-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -4150,6 +4323,31 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-lin-12-lez-wallet-after-setup.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-back-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Come back to the request after setup (Windows)",
+  "body": "For an app link the request is the app itself: after Storage's setup the person is on Storage's main screen (node running, Upload), where the link pointed.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-11-storage-after-setup.png"
   ],
   "source": "yaml",
   "public_ok": true

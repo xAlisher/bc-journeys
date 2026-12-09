@@ -1592,6 +1592,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-click": [
@@ -1718,6 +1723,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-landing": [
@@ -1802,6 +1812,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-start-app": [
@@ -1823,6 +1838,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-trust": [

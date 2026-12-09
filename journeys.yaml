@@ -1405,8 +1405,19 @@ journeys:
             reasons:
               works: "On Linux the link only works after Basecamp's first launch, and a click from before is lost: the person must click again."
               understandable: "Nothing says to click the link again; a first launch that does carry it shows a 'shared library' error first."
-            notes: "On Linux the AppImage registers basecamp:// only when it first runs: it writes logos-basecamp.desktop into .local/share/applications, with the AppImage's path. Until then, even with Basecamp downloaded, a link goes nowhere, as with no Basecamp, and the first launch opens the Welcome screen with nothing about the link, so the person has to go back to the page and click again. When a first launch does carry the link (started with --uri=basecamp://app/chat_ui on a fresh profile), the request survives onboarding: 'Couldn't Load App' ('chat_ui' failed to load. Details: The shared library was not found.) shows over the Welcome screen first, and after Let's go the 'Install an app for this?' offer appears. On macOS and Windows an installer could register the link before the first launch; not checked there."
+            notes: "On Linux the AppImage registers basecamp:// only when it first runs: it writes logos-basecamp.desktop into .local/share/applications, with the AppImage's path. Until then, even with Basecamp downloaded, a link goes nowhere, as with no Basecamp, and the first launch opens the Welcome screen with nothing about the link, so the person has to go back to the page and click again. When a first launch does carry the link (started with --uri=basecamp://app/chat_ui on a fresh profile), the request survives onboarding: 'Couldn't Load App' ('chat_ui' failed to load. Details: The shared library was not found.) shows over the Welcome screen first, and after Let's go the 'Install an app for this?' offer appears. On Windows the installer doesn't register it either (checked 2026-12-09); macOS not checked."
             evidence: [evidence/2026-12-09/link/j7-lin-14-first-launch-with-link-error.png, evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T16:47+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "The installer doesn't register basecamp:// links; the first launch does, so a click before it is lost and must be repeated."
+              understandable: "The first launch opens the Welcome screen with nothing about the link, and nothing says to click it again."
+            notes: "On a clean Windows 11 (2026-12-09): the 0.4.1 installer finished with 'Run Logos Basecamp' unticked. Storage's Load app on logos.co/basecamp then did nothing: no prompt in Edge, no Basecamp, and no basecamp entry in the user's registry classes. The first launch, from the desktop shortcut, opened the Welcome screen with nothing about the link (its window also stayed behind until clicked in the taskbar), and only after it was basecamp:// registered. As on Linux, the person has to go back to the page and click again."
+            evidence: [evidence/2026-12-09/link/j7-win-12-installer-finish-run-unticked.png, evidence/2026-12-09/link/j7-win-13-installed-not-launched-link-does-nothing.png, evidence/2026-12-09/link/j7-win-14-no-basecamp-handler-before-first-launch.png, evidence/2026-12-09/link/j7-win-15-first-launch-welcome-no-link.png, evidence/2026-12-09/link/j7-win-16-handler-registered-after-first-launch.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
       - id: ol-open
@@ -1538,10 +1549,13 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png, evidence/2026-12-09/link/j7-lin-10-cold-start-link-opens-chat.png, evidence/2026-12-09/link/j7-lin-13-cold-start-lez-wallet-unlock.png]
             asks: []
           windows:
-            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            version: "0.4.1"
+            checked: "2026-12-09T16:26+01:00"
+            checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
             reasons:
-              works: "Can't be checked: no app installs on Windows 0.4.1, the catalog doesn't load (logos-package-downloader#61)."
-            notes: "Not checked on Windows 0.4.1 (2026-12-09): no app can be installed there, so there was no installed app for a link to open (logos-package-downloader#61)."
+              installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
+            notes: "Checked with Storage, installed from a downloaded file (2026-12-09). With Basecamp closed, Storage's Load app started Basecamp in front, on the Storage tab, about 12 s after the click. With Basecamp running, the link switched Basecamp to the Storage tab, but its window stayed behind the browser until clicked in the taskbar."
+            evidence: [evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png, evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png]
             asks: []
       - id: ol-setup
         branch: "App not set up"
@@ -1560,10 +1574,13 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
             asks: []
           windows:
-            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            version: "0.4.1"
+            checked: "2026-12-09T16:34+01:00"
+            checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
             reasons:
-              works: "Can't be checked: no app installs on Windows 0.4.1, the catalog doesn't load (logos-package-downloader#61)."
-            notes: "Not checked on Windows 0.4.1 (2026-12-09): LEZ Wallet has no Windows build, and no app can be installed there (logos-package-downloader#61)."
+              installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
+            notes: "Checked with Storage on a profile where it was installed but never set up (2026-12-09): its link lands on Storage's own Network Configuration setup (Guided or Advanced), two screens ending in Continue. LEZ Wallet has no Windows build."
+            evidence: [evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png]
             asks: []
       - id: ol-back
         branch: "App not set up"
@@ -1582,10 +1599,13 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-lin-12-lez-wallet-after-setup.png]
             asks: []
           windows:
-            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            version: "0.4.1"
+            checked: "2026-12-09T16:35+01:00"
+            checks: {findable: pass, installs: unchecked, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
             reasons:
-              works: "Can't be checked: no app installs on Windows 0.4.1, the catalog doesn't load (logos-package-downloader#61)."
-            notes: "Not checked on Windows 0.4.1 (2026-12-09): no app can be installed there, so no app could be set up (logos-package-downloader#61)."
+              installs: "Storage was installed from a downloaded file: no app installs from the catalog on Windows 0.4.1 (logos-package-downloader#61)."
+            notes: "For an app link the request is the app itself: after Storage's setup the person is on Storage's main screen (node running, Upload), where the link pointed. A link that carries a request wasn't checked: none of the links on logos.co/basecamp carries one."
+            evidence: [evidence/2026-12-09/link/j7-win-11-storage-after-setup.png]
             asks: []
       - id: ol-prefilled
         stage: first-app

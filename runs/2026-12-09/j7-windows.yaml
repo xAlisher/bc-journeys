@@ -1,0 +1,88 @@
+# Run record: j7 Open a Basecamp link on Windows, 2026-12-09 (Basecamp 0.4.1). Wave 1, lane E.
+# Scenarios drafted from this run (status: draft, not reviewed), so the verdicts are provisional until review.
+run: "2026-12-09-j7-windows"
+journey: "j7-open-link"
+backfilled: false
+scenario: "j7@1 (draft)"
+started: "2026-12-09T16:10+01:00"
+tester: {kind: "agent", id: "wave1 lane e", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro"
+  arch: "x86_64"
+  machine: "a virtual machine on miner (QEMU/KVM), local user, en-GB; snapshot basecamp-041 for ol-start-app/ol-setup/ol-back, snapshot clean-install for ol-keep"
+  display: "1280x800"
+  start_method: "Load app links on logos.co/basecamp in Edge; the desktop shortcut"
+  browser: "Edge"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe", sha256: "not recorded", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  # from: python3 tools/versions.py <profile copied out of the VM> --app <install folder copied out of the VM> (basecamp-041 snapshot)
+  modules: {}  # none installed
+  apps:
+    storage_ui: {version: "3.1.0", type: "ui_qml", name: "Storage", root_hash: "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", source: "a local .lgx file (Install Local Package)"}
+  bundled:  # came with Basecamp, read from its install folder
+    modules:
+      capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+      intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+      modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+      package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "720a454ef2e9bf083a407da50e3654f43fafd04f9e22c75a5c7a88a01d01f47e"}
+      package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "81348f4dd65d69c853132f203fac2b4fd7561bad30891354c90e2d0fd8c338ca"}
+    apps:
+      app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "914fe174bfbcab64d9bb6b68e8f5c42ecb14a3d66ba66f3c805ebb5f4c7adc42"}
+      package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "901fa593b30bd34d014503624e1f2f2d49acc65cad4d250dbce706ae6003b6c3"}
+  catalog: "not recorded"
+  catalog: {fetched: "failed: curl error 60 (logos-package-downloader#61)"}
+steps:
+  ol-keep:
+    scenario: "j7.ol-keep@1"
+    checked: "2026-12-09T16:47+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [2a, 3a]
+    task: {result: completed-with-workaround, minutes: 6, dead_ends: 1}
+    waits:
+      - {what: "first launch to the Welcome screen", expected: "30 s", ceiling: "2 min (proposed)", actual: "running in the taskbar within 15 s; window behind until clicked", progress_shown: "none"}
+    checks:
+      works: {value: friction, rules: [UX-FLOW-01], actual: "Link clicked after install, before first launch: nothing happened; no basecamp key in HKCU classes until the first launch."}
+      understandable: {value: friction, rules: [UX-STAT-01], actual: "The first launch shows Welcome with nothing about the link."}
+    evidence: [evidence/2026-12-09/link/j7-win-12-installer-finish-run-unticked.png, evidence/2026-12-09/link/j7-win-13-installed-not-launched-link-does-nothing.png, evidence/2026-12-09/link/j7-win-14-no-basecamp-handler-before-first-launch.png, evidence/2026-12-09/link/j7-win-15-first-launch-welcome-no-link.png, evidence/2026-12-09/link/j7-win-16-handler-registered-after-first-launch.png]
+    deviations: "Registry checked with PowerShell (Test-Path) before and after the first launch. Edge's SmartScreen warning was passed with Keep anyway; the first launch raised a Windows Firewall prompt for logos_host (Allow)."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: [works]}]
+  ol-start-app:
+    scenario: "j7.ol-start-app@1"
+    checked: "2026-12-09T16:26+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1, V2]
+    extensions_hit: [2a]
+    task: {result: completed, minutes: 1, dead_ends: 0}
+    waits:
+      - {what: "cold start to Storage on screen", expected: "15 s", ceiling: "30 s (proposed)", actual: "about 12 s", progress_shown: "Basecamp's window"}
+    checks:
+      findable: {value: pass}
+      installs: {value: unchecked, actual: "Storage installed from a downloaded file (#61)."}
+      works: {value: pass, actual: "Cold start: in front on Storage. Running: Storage tab, window stays behind Edge (filing draft)."}
+      understandable: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/link/j7-win-07-running-storage-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-08-running-storage-link-opens-storage-tab.png, evidence/2026-12-09/link/j7-win-09-cold-start-storage-link-opens-storage.png]
+    asks: []
+  ol-setup:
+    scenario: "j7.ol-setup@1"
+    checked: "2026-12-09T16:34+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed, minutes: 1, dead_ends: 0}
+    checks:
+      works: {value: pass, actual: "The link landed on Storage's Network Configuration; Guided, Continue."}
+    evidence: [evidence/2026-12-09/link/j7-win-10-link-lands-in-storage-setup.png]
+    asks: []
+  ol-back:
+    scenario: "j7.ol-back@1"
+    checked: "2026-12-09T16:35+01:00"
+    readiness: {preconditions_met: true}
+    task: {result: completed, minutes: 0, dead_ends: 0}
+    checks:
+      works: {value: pass, actual: "After setup: Storage's main screen, node running."}
+    evidence: [evidence/2026-12-09/link/j7-win-11-storage-after-setup.png]
+    asks: []
+session: "none"
