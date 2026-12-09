@@ -27,17 +27,14 @@ steps:
   seq-bridge-stake:
     scenario: "j3.seq-bridge-stake@1"
     checked: "2026-12-09T16:08+01:00"
-    status: waiting
-    resume_after: "2026-12-10T02:30+01:00"
-    resume_check: "Same deposit as the j4 bridge step (tx 8152dfdd…): fill works and leads-on from that result."
     variants: [V1]
     checks:
       findable: {value: friction}
       installs: {value: friction}
-      works: {value: unchecked}
+      works: {value: pass, actual: "Same deposit as j4 (tx 8152dfdd), credited in under 25 minutes."}
       understandable: {value: block}
       documented: {value: pass}
-      leads-on: {value: unchecked}
+      leads-on: {value: friction, actual: "The sequencer guide pays the stake from an LEZ CLI wallet account; moving it there from the app isn't described."}
     evidence: [evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
   seq-run:
     scenario: "j3.seq-run@1"

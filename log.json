@@ -2473,6 +2473,7 @@
    "evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png",
    "evidence/2026-12-09/j4-mine-bridge/c-024-step3.png",
    "evidence/2026-12-09/j4-mine-bridge/c-025-step4.png",
+   "evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png",
    "evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png",
    "evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png",
    "evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png"
@@ -2512,7 +2513,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Move the stake to a LEZ public account",
-  "body": "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0.",
+  "body": "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0: a deposit of 5 notes was credited to a LEZ public account in under 25 minutes.",
   "scope": [
    {
     "journey": "j3-sequence-lez",
@@ -4918,7 +4919,7 @@
   "time": null,
   "kind": "status",
   "title": "Move the stake to a LEZ public account: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable. Friction on findable, installs.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.0. Blocked on understandable. Friction on findable, installs, leads-on.",
   "scope": [
    {
     "journey": "j3-sequence-lez",

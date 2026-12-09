@@ -23,7 +23,7 @@ Stop rule (effort clock, waits excluded): 15 minutes or 3 dead ends without the 
 1. Person looks for a way to send tokens to LEZ, in either app.
 2. Person picks how much and which LEZ account.
 3. Person confirms and sees the deposit submitted.
-4. Calendar wait: the deposit is credited at L1 finality. Checkpoint the run (`status: waiting`).
+4. Wait for the credit: under 25 minutes on 2026-12-09, 7.5 to 11 hours in earlier runs (at L1 finality). Past the session: checkpoint the run (`status: waiting`).
 5. Person sees the new balance in the LEZ Wallet.
 Postcondition: the LEZ account's balance grew by the deposit.
 
@@ -48,8 +48,8 @@ Postcondition: the LEZ account's balance grew by the deposit.
 | V3 | rotate | rotate |
 
 ## Expectations per check
-Waits: inclusion on L1 (expected 1 min, ceiling 10 min); credit on LEZ at L1 finality (calendar wait:
-7.5 to 11 hours seen; pass if within 12 hours and the app says it will take that long) (proposed).
+Waits: inclusion on L1 (expected 1 min, ceiling 10 min); credit on LEZ (2026-12-09: under 25 minutes,
+before L1 finality; earlier runs 7.5 to 11 hours, a calendar wait; pass if within 12 hours) (proposed).
 
 | Check | Pass when | Friction when | Block when | Rules |
 |---|---|---|---|---|

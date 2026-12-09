@@ -53,7 +53,7 @@ them up). Not yet checked: what happens to notes locked by a deposit whose metad
 
 Last run: 2026-12-09, Linux ([run record](../../runs/2026-12-09/j4-mine-bridge-linux.yaml)), on a
 testbed profile carried over from 0.4.0 with a synced, funded node (Quick start on a fresh profile not
-re-run). The bridge step is paused for L1 finality.
+re-run). The deposit was credited in the same session, in under 25 minutes.
 
 ## Charter (30 min; session sheet in the run record)
 

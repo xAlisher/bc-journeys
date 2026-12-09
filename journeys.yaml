@@ -870,23 +870,21 @@ journeys:
         components: [lez, blockchain]
         version: "0.4.1"
         checked: "2026-12-09T16:08+01:00"
-        checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: pass, leads-on: unchecked}
+        checks: {findable: friction, installs: friction, works: pass, understandable: block, documented: pass, leads-on: pass}
         reasons:
           findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form; the LEZ Wallet's Bridge tab only withdraws."
           installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
-          works: "Waiting: the 0.4.1 deposit (tx 8152dfdd, 2026-12-09 16:08) is credited only at L1 finality, about 10 hours."
           understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
-          leads-on: "Waiting for the same deposit to show in the LEZ Wallet."
         notes:
           - "**Rechecked 2026-12-09 on Basecamp 0.4.1** with the catalog's Blockchain app 0.4.2 and LEZ Wallet 1.4.0, both installed from Package Manager. Neither has the merged Bridge flow: Blockchain app 0.4.2 was cut on 2026-12-03, before logos-blockchain-ui#121 merged (2026-12-07), and the newest LEZ Wallet in the catalog is 1.4.0 (2026-11-30), before logos-execution-zone-wallet-ui#70."
           - "**Deposit (released app):** Wallet, Channel Deposit is a four-step wizard. Step 1 lists the account's notes (unsorted, about 0.002 TestToken each here) to tick; step 2 has a LEZ testnet tick that fills channel 0404…04 (the live one), change and fee accounts, Max tx fee and \"Metadata (base58, optional)\"; step 3 shows the exact payload; step 4 says Deposit submitted with the tx hash. Nothing says when it arrives. 5 notes (0.00999554 TestToken) to account FjTMPs…bj9e: tx 8152dfdd225521fac6715016c65f7a3eaddf411f7a1cda88b53a5e6271602d7e, included within 3 minutes (PoWClaim went from 6.696695941 to 6.686692654)."
           - "**Metadata:** for a LEZ account it is 01 00 + the account's initial key (66 hex characters, starting 00) in base58. Neither app shows that key; the guide reads it with the wallet CLI from a copy of the app's wallet folder and encodes it with a python one-liner."
           - "**LEZ to L1:** the LEZ Wallet's Bridge tab offers Withdraw to a \"Bedrock (L1) public key\". The fee review says \"This transaction would revert: … Withdraws are disabled in the current version of LEZ\" and offers Send anyway (the fee is still charged)."
-          - "**Documented, pass:** the bridge guide was updated for Testnet v0.4.0 (2026-12-04): the four-step wizard, the LEZ testnet tick, the metadata built from the initial key with the wallet CLI, and that a deposit is credited once its block is final (no time given)."
-          - "**Resume (after 2026-12-10T02:30+01:00):** Refresh the LEZ Wallet's Accounts; FjTMPs…bj9e held 0.647004768 TestToken before the deposit and should gain 0.00999554."
+          - "**Documented, pass:** the bridge guide was updated for Testnet v0.4.0 (2026-12-04): the four-step wizard, the LEZ testnet tick, the metadata built from the initial key with the wallet CLI, and that a deposit is credited once its block is final (no time given; on 2026-12-09 it came in under 25 minutes)."
+          - "**Credited in under 25 minutes:** at 16:33 the LEZ Wallet showed FjTMPs…bj9e at 0.657000308 TestToken, up from 0.647004768 by exactly the deposit (0.00999554). The node's last irreversible block was then still about 36,000 slots (10 hours) behind the tip, so LEZ credited it well before L1 finality; earlier runs (2026-12-02 to 12-06) waited 7.5 to 11 hours."
           - "**Proven earlier with the merged PRs (unreleased):** 2026-12-02 to 12-06 the new flow (LEZ app starts L1 to LEZ, the Blockchain app opens Bridge with the account filled in) was credited about 7.5 hours after the deposit."
           - "**Combine:** one transfer spends at most 32 notes, so a mined balance needs Combine first; logos-blockchain-ui#126 shows the exact rounds left."
-        evidence: [evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png, evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png, evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png, evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png, evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png]
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png, evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png, evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png, evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png, evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png, evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png]
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Closed by #121: Bridge to LEZ from Transfer (not in a released app yet)", checks: [findable, understandable]}
@@ -992,15 +990,14 @@ journeys:
         components: [blockchain, lez]
         version: "0.4.1"
         checked: "2026-12-09T16:08+01:00"
-        checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: pass, leads-on: unchecked}
+        checks: {findable: friction, installs: friction, works: pass, understandable: block, documented: pass, leads-on: friction}
         reasons:
           findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form (same bridge as j4)."
           installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
-          works: "Waiting, as in j4: a 0.4.1 deposit (tx 8152dfdd) is credited only at L1 finality, about 10 hours."
           understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
-          leads-on: "Waiting for the j4 deposit; the sequencer then needs the stake in its own CLI wallet's public account."
+          leads-on: "The sequencer guide pays the stake from an LEZ CLI wallet account; getting it there from the LEZ Wallet app isn't described."
         notes:
-          - "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0. The bridge guide (v0.4.0) now describes the Channel Deposit wizard and the metadata."
+          - "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0: a deposit of 5 notes was credited to a LEZ public account in under 25 minutes. The bridge guide (v0.4.0) now describes the Channel Deposit wizard and the metadata."
           - "The stake must land in a public LEZ account the sequencer's CLI wallet controls (the guide's stake-funding-account), not the Basecamp LEZ Wallet's."
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp

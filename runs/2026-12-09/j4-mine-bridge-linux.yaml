@@ -1,4 +1,4 @@
-# Run record: j4 Mine tokens and bridge them to LEZ on Linux, 2026-12-09 (Basecamp 0.4.1). Bridge step paused for L1 finality.
+# Run record: j4 Mine tokens and bridge them to LEZ on Linux, 2026-12-09 (Basecamp 0.4.1). Bridge deposit credited in the same session.
 run: "2026-12-09-j4-mine-bridge-linux"
 journey: "j4-mine-bridge"
 backfilled: false
@@ -104,23 +104,21 @@ steps:
   bridge:
     scenario: "j4.bridge@1"
     checked: "2026-12-09T16:08+01:00"
-    status: waiting
-    resume_after: "2026-12-10T02:30+01:00"
-    resume_check: "LEZ Wallet, Accounts, Refresh: public account FjTMPsBPsV5J82mDf3XJQizFAcvb7mJz6qdfRGXZbj9e held 0.647004768 TestToken at 16:08 and should gain 0.00999554 from deposit tx 8152dfdd225521fac6715016c65f7a3eaddf411f7a1cda88b53a5e6271602d7e. Then fill works and leads-on and clear status."
+    resumed: "2026-12-09T16:33+01:00: credited; status cleared in the same session"
     readiness: {preconditions_met: true}
     variants: [V1, V3]
     extensions_hit: [1a, 1b, 5a]
     task: {result: completed-with-docs, minutes: 12, dead_ends: 1, note: "the dead end: the LEZ Wallet's Bridge tab, which only withdraws"}
-    waits: {inclusion: "under 3 minutes (PoWClaim 6.696695941 to 6.686692654 by 16:10)", credit: "calendar wait, pending"}
+    waits: {inclusion: "under 3 minutes (PoWClaim 6.696695941 to 6.686692654 by 16:10)", credit: "under 25 minutes: credited by 16:33, while the node's last irreversible block was about 36,000 slots (10 h) behind the tip"}
     checks:
       findable: {value: friction, rules: [UX-WORD-01], actual: "No bridge action in the released apps; the Channel Deposit wizard is the way."}
       installs: {value: friction, rules: [UX-INST-01], actual: "LEZ Wallet 1.4.0 installs only after an untrusted-publisher warning (Install anyway)."}
-      works: {value: unchecked, actual: "Waiting for L1 finality."}
+      works: {value: pass, actual: "FjTMPs…bj9e went from 0.647004768 to 0.657000308 TestToken (exactly the deposit) by 16:33."}
       understandable: {value: block, rules: [UX-WORD-01, UX-ERR-01], actual: "Metadata says optional but must be 01 00 + the initial key, shown by neither app; nothing says when it arrives."}
       documented: {value: pass, actual: "The bridge guide (Testnet v0.4.0, 2026-12-04) matches the wizard and builds the metadata with the wallet CLI."}
-      leads-on: {value: unchecked, actual: "Waiting."}
+      leads-on: {value: pass, actual: "The new balance shows in the LEZ Wallet's account list and its Send form."}
     notes: "Deposit: 5 notes, 0.00999554 TestToken, LEZ testnet tick filled 0404…04, max fee 0.01, metadata 6nfWqVZUo1ur9fime3E12qnG6bkkhYGrodCKfwSmJYcNUv7 (01 00 00 + FjTMPs…bj9e's initial key; read for this run from the wallet module, as the guide's CLI would). Withdraw: 0.01 from 8n5C5b…xE18 to PoWClaim's key, refused at fee review: would revert, Withdraws are disabled in the current version of LEZ (estimated fee 0.080005152); cancelled."
-    evidence: [evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png, evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png, evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png, evidence/2026-12-09/j4-mine-bridge/c-029-after-deposit.png, evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png, evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png]
+    evidence: [evidence/2026-12-09/j4-mine-bridge/c-018-lez-bridge.png, evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png, evidence/2026-12-09/j4-mine-bridge/c-023-step2-filled.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png, evidence/2026-12-09/j4-mine-bridge/c-029-after-deposit.png, evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png, evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png, evidence/2026-12-09/j4-mine-bridge/c-008-install-lez.png]
     deviations: "The metadata was computed by the tester from the wallet module's initial key, not with the guide's CLI wallet (no CLI wallet on the testbed)."
     asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", checks: [findable, understandable]}, {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70", checks: [understandable]}]
 session: "none"
