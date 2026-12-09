@@ -63,12 +63,14 @@ def tag(url):
     return "core"
 
 
-def issue_rows(cfg, target):
+def issue_rows(cfg, target, critical=False):
     """Per issue or PR cited on a step: the steps it is cited for as Blocked or Friction, and the unchecked
     steps that sit after a step it blocks (per system, as coverage.html counts squares)."""
     rows = {}
     for j in B.today(cfg):
         lc = bool(j.get("launch_critical"))
+        if critical and not lc:
+            continue
         for o, _ in DESK:
             cs = cells(j, o, target)
             first_red = next((c["id"] for c in cs if c["st"] == "red" and not c["branch"]), None)
@@ -102,10 +104,12 @@ def issue_rows(cfg, target):
         st = (B.ISSUE_CACHE.get(B.issue_key(r["url"])) or {}).get("state", "")
         r["state"] = st
         r["tag"] = tag(r["url"])
+    if critical:
+        out = [r for r in out if r["tag"] != "docs"]
     return out
 
 
-def issues_table(rows):
+def issue_tbody(rows):
     sysn = dict(DESK)
     body = []
     for i, r in enumerate(rows, 1):
@@ -124,14 +128,29 @@ def issues_table(rows):
             f'<td><span class="tag t-{r["tag"]}">{r["tag"]}</span></td>'
             f'<td class="n">{len(r["blocked"])}</td><td class="n">{r["behind"]}</td><td class="n">{len(r["friction"])}</td>'
             f'<td class="n">{r["lc"]}</td><td>{", ".join(sysn[o] for o, _ in DESK if o in r["systems"])}</td></tr>')
+    return "".join(body)
+
+
+def issues_table(rows, crit):
+    head = ('<thead><tr><th>#</th><th>Issue</th><th>Tag</th><th>Blocked</th><th>After</th>'
+            '<th>Friction</th><th>Launch-critical</th><th>Systems</th></tr></thead>')
     return ('<h2 id="issues">Issues by the steps they unlock</h2>'
             '<p class="sub">Every GitHub issue or PR a step cites for a check it fails. <b>Blocked</b>: steps it is cited for as Blocked. '
             '<b>After</b>: unchecked steps that sit after the first Blocked step it is cited on (they open up only when every blocker '
             'on that step is fixed). <b>Friction</b>: steps it would smooth. Counted per system, as the squares above. Ranked by '
             f'2 per Blocked step, 1 per step after it or Friction step, launch-critical journeys ×{LC_WEIGHT}. '
             'Tag from the repository: core (modules, catalog, packaging), ui (app screens), docs; an issue can need both.</p>'
-            '<div class="wrap"><table class="iss"><thead><tr><th>#</th><th>Issue</th><th>Tag</th><th>Blocked</th><th>After</th>'
-            '<th>Friction</th><th>Launch-critical</th><th>Systems</th></tr></thead><tbody>' + "".join(body) + '</tbody></table></div>')
+            '<div class="flt" role="group" aria-label="Filter issues">'
+            f'<button type="button" data-f="all" aria-pressed="true">All ({len(rows)})</button>'
+            f'<button type="button" data-f="critical" aria-pressed="false">Critical ({len(crit)})</button>'
+            '<span class="fh">Critical: only steps of launch-critical journeys, docs issues left out, re-ranked.</span></div>'
+            f'<div class="wrap" data-v="all"><table class="iss">{head}<tbody>{issue_tbody(rows)}</tbody></table></div>'
+            f'<div class="wrap" data-v="critical" hidden><table class="iss">{head}<tbody>{issue_tbody(crit)}</tbody></table></div>'
+            """<script>(function(){var b=document.querySelectorAll('.flt button');function set(f){
+b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===f)});
+document.querySelectorAll('[data-v]').forEach(function(v){v.hidden=v.dataset.v!==f});}
+b.forEach(function(x){x.onclick=function(){set(x.dataset.f);history.replaceState(null,'',x.dataset.f==='critical'?'#issues-critical':'#issues')}});
+if(location.hash==='#issues-critical'){set('critical');document.getElementById('issues').scrollIntoView()}})();</script>""")
 
 
 def main():
@@ -201,7 +220,7 @@ tr.grp th{{background:var(--bg);font-size:12px;text-transform:uppercase;letter-s
 .s-partial{{background:var(--st-partial)}} .s-behind{{background:repeating-linear-gradient(135deg,var(--st-red) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--st-red);opacity:.7}} .s-unknown{{background:var(--st-unknown-bg);box-shadow:inset 0 0 0 1px var(--line)}}
 .sq.stale{{opacity:.45}} .gap{{display:inline-block;width:8px}} td.na{{color:var(--ink-3);font-size:12px}}
 .legend{{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;color:var(--ink-3);font-size:12px}}
-h2{{font-size:18px;margin:28px 0 4px}} table.iss td{{vertical-align:top}} td.n{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
+h2{{font-size:18px;margin:28px 0 4px}} .flt{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}} .flt button{{font:inherit;font-size:13px;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line,#8884);background:transparent;color:inherit;cursor:pointer}} .flt button[aria-pressed=true]{{background:var(--ink,#ddd);color:var(--bg,#111);border-color:transparent}} .fh{{font-size:12px;color:var(--ink-3)}} table.iss td{{vertical-align:top}} td.n{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
 .lbl{{color:var(--ink-3);font-size:12px}} .tag{{font-size:11px;padding:1px 6px;border-radius:8px;border:1px solid var(--line)}}
 .t-core{{color:var(--st-red)}} .t-ui{{color:var(--link)}} .t-docs{{color:var(--st-yellow)}} .ist{{font-size:11px;color:var(--ink-3);margin-left:4px}}
 details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{margin:4px 0 6px 18px;padding:0}} details li{{font-size:12px}} .os{{color:var(--ink-3)}}
@@ -213,7 +232,7 @@ details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
 <div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>
 <p class="sub"><a href="#issues">Issues by the steps they unlock ↓</a></p>
-{issues_table(issue_rows(cfg, target))}
+{issues_table(issue_rows(cfg, target), issue_rows(cfg, target, critical=True))}
 </main></body></html>'''
     (HERE / "coverage.html").write_text(page)
     print(f"coverage.html: {allc} of {alln} step checks done, {allb} behind a block; " + ", ".join(f"{n} {tot[o]['checked']}/{tot[o]['all']}" for o, n in DESK))
