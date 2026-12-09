@@ -49,8 +49,7 @@ journeys:
     why: >-
       Every other journey starts here: from logos.co to a Basecamp that opens like any other app.
       The friction differs per system, so each step is checked on Linux, macOS and Windows
-      separately. The checklist is logos-co/ecosystem#299, part of the website-to-Basecamp
-      journey (logos-co/ecosystem#249).
+      separately.
     steps:
       - id: find-download
         stage: install
@@ -60,7 +59,6 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
             version: "0.4.1"
@@ -70,7 +68,7 @@ journeys:
             evidence: [https://logos.co/basecamp]
             asks: []
           macos:
-            notes: "Not checked on a Mac yet. Per ecosystem#299 (website checked 2026-12-03), the site sends macOS to the GitHub release page, where the files sit under Assets below the release notes."
+            notes: "Not checked on a Mac yet. On 2026-12-03 the site sends macOS to the GitHub release page, where the files sit under Assets below the release notes."
       - id: download-file
         stage: install
         name: Download the right file
@@ -79,7 +77,6 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
             version: "0.4.1"
@@ -91,7 +88,6 @@ journeys:
           macos:
             notes: "From the release notes, not yet checked: the macOS build (Apple silicon) is logos-basecamp-aarch64-unsigned.app.tar.gz, an unsigned archive instead of a DMG."
             asks:
-              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 shipped unsigned)"}
           windows:
             notes: "From the release notes, not yet checked: Windows (Intel/AMD) gets logos-basecamp-0.4.0-x86_64-setup.exe."
@@ -103,7 +99,6 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
             version: "0.4.1"
@@ -124,7 +119,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"}
         os:
           linux:
             version: "0.4.1"
@@ -137,12 +132,10 @@ journeys:
           macos:
             notes: "From the install guide, not yet checked: unpack the archive. To keep Basecamp in /Applications, move LogosBasecamp.app there before running the Terminal commands that open it."
             asks:
-              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 shipped unsigned)"}
           windows:
             notes: "From the install guide, not yet checked: the installer isn't code-signed yet, so SmartScreen may show 'Windows protected your PC' until you click More info, then Run anyway. Install (recommended) needs no administrator rights and installs for the user, with a Start menu entry and an uninstaller."
             asks:
-              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/28", label: "Windows code-signing certificate"}
       - id: first-launch
         stage: orientation
@@ -152,7 +145,6 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
             version: "0.4.1"
@@ -164,7 +156,6 @@ journeys:
           macos:
             notes: "From the release notes, not yet checked: the app isn't signed by Apple, so macOS says it 'is damaged and can't be opened' until a Terminal command (chmod and xattr) is run in its folder."
             asks:
-              - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 shipped unsigned)"}
           windows:
             notes: "From the release notes and install guide, not yet checked: some apps aren't built for Windows yet. Of the apps in the docs only Storage runs natively; Chat, the blockchain node and the LEZ wallet need the Linux AppImage under WSL2."
@@ -176,7 +167,6 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
         os:
           linux:
             version: "0.4.1"
@@ -197,7 +187,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked yet. The install guide (v0.4.0) has no section on upgrading."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/299", label: "Install dogfood per OS: checklist, friction found, fixes in progress"}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
         os:
           linux:
             version: "0.4.1"
@@ -237,7 +227,6 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
         notes: "After first launch there is no path or guide to what to do next."
         asks:
-          - {url: "https://github.com/logos-co/ecosystem/issues/269", label: "Onboarding experiments for different cohorts and phases"}
       - id: rln-membership
         stage: network
         name: Get a messaging membership (RLN, automatic)

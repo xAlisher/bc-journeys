@@ -188,6 +188,12 @@
   "state": "open",
   "title": "Windows code-signing certificate"
  },
+ "logos-co/logos-basecamp#319": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "In-app update notification / auto-update for Basecamp itself"
+ },
  "logos-co/logos-basecamp#500": {
   "kind": "issue",
   "labels": [],
