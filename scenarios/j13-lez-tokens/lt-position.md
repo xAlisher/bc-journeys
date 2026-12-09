@@ -24,7 +24,7 @@ Stop rule (effort clock, waits excluded): 10 minutes of effort; confirmation wai
 3. The result shows.
 
 ## Extensions
-None seen yet.
+1a. Pool › View positions says 'Connect a wallet to see your liquidity positions.', and Connect fails. -> fail
 
 ## Variants
 | ID | Variant | Grounding |
@@ -45,10 +45,11 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 | understandable | Fees and states are shown |  |  | UX-STAT-01 |
 
 ## Walkthrough
-- None yet.
+- 2026-12-09 Linux (resume): Pool › View positions reachable; empty until a wallet connects, which fails.
 
 ## Evidence to capture
 lt-position-01 form · -02 result.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane A).
+- v1 2026-12-09: grounded by the wave 2 lane H resume on Linux (same profile as lane A), 18:40 to 18:55.

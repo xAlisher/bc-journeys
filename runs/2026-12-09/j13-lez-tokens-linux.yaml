@@ -99,34 +99,67 @@ steps:
     evidence: [evidence/2026-12-09/j13-lez-tokens/j13-lin-c47-dex-wallet-account.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c49-token-wallet-could-not-be-created.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c51-token-connected-after-restart.png]
   lt-start:
     scenario: "j13.lt-start@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "FUND-REQUESTS line for account defd5b0c… says 'sent <tx>'; the DEX App's account menu shows a balance above 0."
-    note: "Calendar wait: LEZ funds requested from the funded lane at 16:32; a deposit takes about 10 h to finalise."
+    checked: "2026-12-09T18:50+01:00"
+    resumed_by: "wave 2 lane H"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    extensions_hit: [1b, 1c]
+    task: {result: failed, minutes: 15, dead_ends: 2, note: "No app shows the account's initial key; the account id is in the pre-rotation format, so a deposit by its key credits another account. Not funded, by decision."}
+    checks:
+      findable: {value: friction, actual: "No installed app shows the key a deposit needs; LEZ Wallet, which could, won't load beside DEX/Token."}
+      works: {value: block, actual: "defd5b0c… = sha256(prefix + pk 58aa06…), the old format. Testnet 0.4.x derives ids from the key commitment: a deposit by this key lands in 4awfqVQZJrqj1y659Y8jKszNJtFRxGNm4E9x8D2mwRjL."}
+      leads-on: {value: block, actual: "Tokens can't reach the account the DEX App and Token use."}
+    note: "lez_core 0.4.3 get_public_account_initial_key: 'Invalid response' (method absent); get_public_account_key gives the pk. Id derivation checked against LEZ v0.4.1's own test vector. Miner's funds kept."
+    evidence: [evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png]
   lt-create:
     scenario: "j13.lt-create@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "Funds landed (lt-start); create 'W1A' fixed supply in Token and read the result."
-    note: "Calendar wait: LEZ funds requested from the funded lane at 16:32; a deposit takes about 10 h to finalise."
+    checked: "2026-12-09T18:45+01:00"
+    resumed_by: "wave 2 lane H"
+    readiness: {preconditions_met: false, note: "account not funded (lt-start)"}
+    variants: [V1]
+    extensions_hit: [2a]
+    task: {result: blocked}
+    checks:
+      findable: {value: pass}
+      works: {value: block, actual: "After a restart, Token's Connect says 'Wallet could not be opened.'; the log shows lez_core 0.4.3's sync failing on every try: 'Parse error: Not all bytes read'."}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/h-008-token-wallet-could-not-be-opened.png]
   lt-pool:
     scenario: "j13.lt-pool@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After lt-create: DEX App › Pool with W1A and the native token."
-    note: "Calendar wait: LEZ funds requested from the funded lane at 16:32; a deposit takes about 10 h to finalise."
+    checked: "2026-12-09T18:47+01:00"
+    resumed_by: "wave 2 lane H"
+    readiness: {preconditions_met: false, note: "no wallet, no token"}
+    variants: [V1]
+    extensions_hit: [1a]
+    task: {result: blocked}
+    checks:
+      findable: {value: pass}
+      works: {value: block, actual: "The DEX App's wallet can't be opened, so no pool can be confirmed."}
+      understandable: {value: friction, actual: "New position says 'Wallet ready' right after Connect failed."}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/h-009-dex-pool-menu.png, evidence/2026-12-09/j13-lez-tokens/h-010-dex-create-pool-wallet-ready.png, evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png]
   lt-swap:
     scenario: "j13.lt-swap@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After lt-pool: swap a small amount in DEX App › Trade."
-    note: "Calendar wait: LEZ funds requested from the funded lane at 16:32; a deposit takes about 10 h to finalise."
+    checked: "2026-12-09T18:42+01:00"
+    resumed_by: "wave 2 lane H"
+    readiness: {preconditions_met: false, note: "no wallet, no pool"}
+    variants: [V1]
+    extensions_hit: [1a]
+    task: {result: blocked}
+    checks:
+      findable: {value: pass}
+      works: {value: block, actual: "Trade opens but Connect says 'Wallet could not be opened.'."}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png]
   lt-position:
     scenario: "j13.lt-position@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After lt-pool: the position and its withdrawal."
-    note: "Calendar wait: LEZ funds requested from the funded lane at 16:32; a deposit takes about 10 h to finalise."
+    checked: "2026-12-09T18:48+01:00"
+    resumed_by: "wave 2 lane H"
+    readiness: {preconditions_met: false, note: "no wallet, no position"}
+    variants: [V1]
+    extensions_hit: [1a]
+    task: {result: blocked}
+    checks:
+      findable: {value: pass}
+      works: {value: block, actual: "View positions asks to connect a wallet, and Connect fails."}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/h-011-dex-positions-connect.png]
   pv-keys:
     status: not_run
     note: "Command-line private send; needs about 6,000,000 native tokens."
@@ -136,3 +169,4 @@ steps:
   pv-receive:
     status: not_run
     note: "Follows pv-send."
+outcome: "Install and connect done (lane A, 16:20 to 16:31). Resumed 18:40 (lane H): the DEX App and Token, on LEZ Core 0.4.3, can no longer open their wallet on testnet 0.4.x, and their account is in the pre-rotation format, so it was not funded. lt-start to lt-position blocked."

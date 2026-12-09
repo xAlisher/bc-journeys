@@ -505,6 +505,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j13-lez-tokens-lt-start-2",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Start with tokens in your LEZ account: Friction → Blocked",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on leads-on. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
+    "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-app-menu-macos-1",
   "date": "2026-12-09",
   "time": null,
@@ -1494,12 +1517,58 @@
   "public_ok": true
  },
  {
+  "id": "status-j13-lez-tokens-lt-pool-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a pool for it on the Logos DEX: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-pool"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-pool",
+    "label": "Create a pool for it on the Logos DEX"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-position-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See your position, and take your liquidity out: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-position"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-position",
+    "label": "See your position, and take your liquidity out"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j13-lez-tokens-lt-start-1",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Start with tokens in your LEZ account: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j13-lez-tokens",
@@ -1510,6 +1579,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
     "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j13-lez-tokens-lt-swap-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Swap on the Logos DEX: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-swap"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-swap",
+    "label": "Swap on the Logos DEX"
    }
   ],
   "media": [],
@@ -2718,7 +2810,7 @@
   "time": null,
   "kind": "status",
   "title": "Start with tokens in your LEZ account (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Blocked on leads-on. Friction on installs.",
   "scope": [
    {
     "journey": "j13-lez-tokens",
@@ -7112,7 +7204,85 @@
    "evidence/2026-12-09/j13-lez-tokens/c-031-token-confirm.png",
    "evidence/2026-12-09/j13-lez-tokens/c-055-lez-after-downgrade.png",
    "evidence/2026-12-09/j13-lez-tokens/c-056-token-app.png",
-   "evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png"
+   "evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png",
+   "evidence/2026-12-09/j13-lez-tokens/h-008-token-wallet-could-not-be-opened.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-pool-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a pool for it on the Logos DEX",
+  "body": "Checked 2026-12-09 (Linux, resumed): Pool › Create pool opens New position (pair, then amounts, balances 0).",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-pool"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-pool",
+    "label": "Create a pool for it on the Logos DEX"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/h-009-dex-pool-menu.png",
+   "evidence/2026-12-09/j13-lez-tokens/h-010-dex-create-pool-wallet-ready.png",
+   "evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-swap-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Swap on the Logos DEX",
+  "body": "Checked 2026-12-09 (Linux, resumed): Trade opens (Sell, Buy, Select token), but there is no wallet and no pool.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-swap"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-swap",
+    "label": "Swap on the Logos DEX"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-position-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See your position, and take your liquidity out",
+  "body": "Checked 2026-12-09 (Linux, resumed): Pool › View positions says 'Connect a wallet to see your liquidity positions.', and Connect fails.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-position"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-position",
+    "label": "See your position, and take your liquidity out"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/h-011-dex-positions-connect.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8631,7 +8801,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 103, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 106, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -8948,6 +9118,18 @@
    {
     "journey": "j13-lez-tokens",
     "step": "lt-create"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-pool"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-swap"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-position"
    },
    {
     "journey": "j14-atomic-swap",

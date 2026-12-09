@@ -2443,14 +2443,17 @@ journeys:
         components: [lez]
         version: "0.4.1"
         checked: "2026-12-09T16:36+01:00"
-        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: unchecked}
+        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: block}
         reasons:
           installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
-          leads-on: "Judged at the next steps: installing Token or the Logos DEX App is where the path breaks."
+          leads-on: "The account the DEX App and Token make is in the old format: tokens sent by its key land in an account they can't see."
         notes:
           - "Where Mine tokens and bridge them to LEZ ends. Paused on 12-09 (Linux): the DEX App's new account was empty; tokens requested, to resume after LEZ finality. The LEZ Faucet app (its own repository, not in the catalog) installed but couldn't load: 'Timeout waiting for ui-host'."
           - "**Checked 2026-12-09** on miner (Basecamp 0.4.1, LEZ Wallet 1.4.0, lez_core 0.8.0): the Accounts panel lists public and private accounts with balances; FjTMPs…bj9e held 0.657000308 TestToken after the j4 deposit."
+          - "**Checked 2026-12-09 18:50** (Linux, DEX App's account, resumed): not funded. No installed app shows the key a deposit needs, and LEZ Core 0.4.3 made the account id from the bare public key (defd5b0c…), the format before testnet 0.4. A deposit by that key would credit a different account, 4awfqVQZJrqj1y659Y8jKszNJtFRxGNm4E9x8D2mwRjL, which the apps can't see."
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png, evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [leads-on]}
       - id: pv-keys
         branch: "Send privately"
         stage: value
@@ -2539,9 +2542,8 @@ journeys:
         components: [lez-dex]
         version: "0.4.1"
         checked: "2026-12-09T16:45+01:00"
-        checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        checks: {findable: pass, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         reasons:
-          findable: "Not judged in this run."
           installs: "Judged at lt-install: installing Token or the DEX App downgrades LEZ Core and breaks the LEZ Wallet."
           understandable: "Not judged in this run."
           documented: "Not judged in this run."
@@ -2549,31 +2551,60 @@ journeys:
         notes:
           - "Paused on 12-09 (Linux): Token's Create definition form (fungible or not, name, supply, mint authority, metadata) is reachable; creating it needs native tokens for the fee (requested)."
           - "**Checked 2026-12-09** on miner (funded): Token 0.1.1 installed and opens on Create definition, but the install replaced lez_core 0.8.0 with 0.4.3 and the LEZ Wallet then shows Incompatible Dependencies (requires >=0.8.0, found 0.4.3)."
+          - "**Checked 2026-12-09 18:45** (Linux, resumed after a restart): Token's Connect now says 'Wallet could not be opened.' and LEZ Core 0.4.3 fails to sync every testnet block ('Parse error: Not all bytes read'), so even a funded account couldn't sign."
           - "Funding the fee account is blocked too: the DEX App's account is new, and the LEZ Wallet's fee review says a public send to a never-used account would revert, \"declared public but not admitted\" (tried with another new account)."
-        evidence: [evidence/2026-12-09/j13-lez-tokens/c-031-token-confirm.png, evidence/2026-12-09/j13-lez-tokens/c-055-lez-after-downgrade.png, evidence/2026-12-09/j13-lez-tokens/c-056-token-app.png, evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png]
+        evidence: [evidence/2026-12-09/j13-lez-tokens/c-031-token-confirm.png, evidence/2026-12-09/j13-lez-tokens/c-055-lez-after-downgrade.png, evidence/2026-12-09/j13-lez-tokens/c-056-token-app.png, evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png, evidence/2026-12-09/j13-lez-tokens/h-008-token-wallet-could-not-be-opened.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account needs its initial key", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [works]}
       - id: lt-pool
         stage: value
         name: Create a pool for it on the Logos DEX
         components: [lez-dex]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09: needs native tokens in the account (requested), then a token from the step before."
+        version: "0.4.1"
+        checked: "2026-12-09T18:47+01:00"
+        checks: {findable: pass, installs: unchecked, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+        reasons:
+          installs: "Judged at lt-install: installing Token or the DEX App downgrades LEZ Core and breaks the LEZ Wallet."
+          understandable: "New position says 'Wallet ready' right after Connect answered 'Wallet could not be opened.'."
+          documented: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+          leads-on: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+        notes: "**Checked 2026-12-09** (Linux, resumed): Pool › Create pool opens New position (pair, then amounts, balances 0). Connect answers 'Wallet could not be opened.': LEZ Core 0.4.3 can't sync testnet 0.4.x blocks. Scenario j13.lt-pool@1 (draft)."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/h-009-dex-pool-menu.png, evidence/2026-12-09/j13-lez-tokens/h-010-dex-create-pool-wallet-ready.png, evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [works]}
       - id: lt-swap
         stage: value
         name: Swap on the Logos DEX
         components: [lez-dex]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09: needs a funded account and a pool."
+        version: "0.4.1"
+        checked: "2026-12-09T18:42+01:00"
+        checks: {findable: pass, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        reasons:
+          installs: "Judged at lt-install: installing Token or the DEX App downgrades LEZ Core and breaks the LEZ Wallet."
+          understandable: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+          documented: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+          leads-on: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+        notes: "**Checked 2026-12-09** (Linux, resumed): Trade opens (Sell, Buy, Select token), but there is no wallet and no pool. Scenario j13.lt-swap@1 (draft)."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/h-004-dex-wallet-could-not-be-opened.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [works]}
       - id: lt-position
         stage: value
         name: See your position, and take your liquidity out
         components: [lez-dex]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09: needs a pool position first."
+        version: "0.4.1"
+        checked: "2026-12-09T18:48+01:00"
+        checks: {findable: pass, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        reasons:
+          installs: "Judged at lt-install: installing Token or the DEX App downgrades LEZ Core and breaks the LEZ Wallet."
+          understandable: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+          documented: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+          leads-on: "Not reached: the wallet can't be opened, so nothing past the form was tried."
+        notes: "**Checked 2026-12-09** (Linux, resumed): Pool › View positions says 'Connect a wallet to see your liquidity positions.', and Connect fails. Scenario j13.lt-position@1 (draft)."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/h-011-dex-positions-connect.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [works]}
 
   - id: j14-atomic-swap
     name: "Swap ETH and LEZ tokens"
