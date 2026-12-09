@@ -2621,6 +2621,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-keep-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch picks up the link's request (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
+    "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-keep-windows-1",
   "date": "2026-12-09",
   "time": null,
@@ -2637,6 +2660,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
     "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-landing-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
    }
   ],
   "media": [],
@@ -6845,6 +6891,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-landing-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (macOS)",
+  "body": "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-mac-01-load-app-no-basecamp.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-keep-linux-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6895,6 +6966,34 @@
    "evidence/2026-12-09/link/j7-win-14-no-basecamp-handler-before-first-launch.png",
    "evidence/2026-12-09/link/j7-win-15-first-launch-welcome-no-link.png",
    "evidence/2026-12-09/link/j7-win-16-handler-registered-after-first-launch.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-keep-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: First launch picks up the link's request (macOS)",
+  "body": "Unlike Linux and Windows, macOS registers basecamp:// links as soon as the release download is unpacked (double-click in Finder), before Basecamp's first launch.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
+    "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j7-open-link/j7-mac-03-cold-start-with-link.png",
+   "evidence/2026-12-09/j7-open-link/j7-mac-04-after-lets-go.png",
+   "evidence/2026-12-09/j7-open-link/j7-mac-05-click-while-running.png",
+   "evidence/2026-12-09/j7-open-link/j7-mac-06-after-allow.png"
   ],
   "source": "yaml",
   "public_ok": true

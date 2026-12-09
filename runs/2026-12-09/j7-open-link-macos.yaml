@@ -1,27 +1,27 @@
-# Run record: j7-open-link on macOS, 2026-12-09 (Basecamp 0.4.1), wave 1 lane D.
+# Run record: j7-open-link on macOS, 2026-12-09 (Basecamp 0.4.1), wave 2 lane G.
 run: "2026-12-09-j7-open-link-macos"
 journey: "j7-open-link"
 backfilled: false
 scenario: "j7@1 (draft)"
-started: "2026-12-09T15:55+01:00"
-tester: {kind: "agent", id: "wave 1 lane D", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+started: "2026-12-09T19:24+01:00"
+tester: {kind: "agent", id: "wave 2 lane G", reviewed_by: "not recorded", reviewed_on: "not recorded"}
 environment:
   os: "macos"
-  version: "macOS on a Mac (Apple silicon), machine m1"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
   arch: "arm64"
-  display: "1680x1050 points, the real screen, driven over SSH with system mouse and keyboard events"
-  isolation: "the main Basecamp profile (backed up first, keys and wallet copied outside the profile)"
-  start_method: "Finder app (main profile, also relaunched by browser links); terminal for the second profile"
-  driver: "system clicks and keys (CGEvent), screencapture"
+  display: "1680x1050 points, the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 release download unpacked into a fresh folder, started through the system with its own fresh profile and HOME"
+  start_method: "link"
+  driver: "in-process clicks and keys (AppKit events), window capture; system keys for paste"
 build:
-  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "not recorded", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
   versions: |
-    # Read by tools/versions.py at 2026-12-09T16:37+01:00 from the profile's installed manifests and its newest log.
+    # Read by tools/versions.py at 2026-12-09T19:23+01:00 from the profile's installed manifests and its newest log.
     # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
     basecamp:
       version: "0.4.1"
       build: "portable build"
-      started: "2026-12-09 16:10:53"
+      started: "2026-12-09 19:21:51"
       log: "logs/basecamp.log"
       commits:
         logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
@@ -47,28 +47,26 @@ build:
         nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
         nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
       opened_by:  # every log in the profile, oldest first: the versions that opened it
-        - {log: "logs/basecamp_20261206_164248.1.log", version: "not recorded", started: "2026-12-09 10:37:56"}
-        - {log: "logs/basecamp_20261206_164248.log", version: "not recorded", started: "2026-12-09 15:08:50"}
-        - {log: "logs/basecamp_20261209_160225.log", version: "0.4.1", started: "2026-12-09 16:02:25"}
-        - {log: "logs/basecamp_20261209_160332.log", version: "0.4.1", started: "2026-12-09 16:03:32"}
-        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 16:10:53"}
+        - {log: "logs/basecamp_20261209_184159.log", version: "0.4.1", started: "2026-12-09 18:41:59"}
+        - {log: "logs/basecamp_20261209_191157.log", version: "0.4.1", started: "2026-12-09 19:11:57"}
+        - {log: "logs/basecamp_20261209_191329.log", version: "0.4.1", started: "2026-12-09 19:13:29"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-09 19:21:51"}
     modules:
-      blockchain_module: {version: "0.4.2", type: "core", name: "Blockchain Module", root_hash: "47725aa0782f093cce4b6736aa630f1178e228d39af776efca4ed5b19ac91539", source: "logos:logos.test:zDvZRwzm54Z2AR8AUMCqYSrZTpbE54B2F9HdqmBAVsvQe1onmdzh"}
       chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
       delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
-      lez_core: {version: "0.8.0", type: "core", name: "LEZ Core Module", root_hash: "52c320d772dfa7543c753f94ceb0d40018116a491e2d7bb95e493bf81af2f6a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx"}
-      liblogos_lez_rln_module: {version: "5.1.0", type: "core", name: "LEZ RLN Module", root_hash: "01f25d7a3b9c0efb5405b887b57e8f58f4fbf54123573798dca9db61065e4da6", source: "https://github.com/logos-co/logos-modules-release/releases/download/liblogos_lez_rln_module-v5.1.0/liblogos_lez_rln_module-5.1.0.lgx"}
-      liblogos_rln_module: {version: "0.12.0", type: "core", name: "RLN Module", root_hash: "926a52653af7b096a538d9b58f1dfa710cd11a7a09c4252b8d0cf6791fe50cf1", source: "https://github.com/logos-co/logos-modules-release/releases/download/liblogos_rln_module-v0.12.0/liblogos_rln_module-0.12.0.lgx"}
-      libp2p_module: {version: "1.1.0", type: "core", name: "libp2p Networking", root_hash: "1cb26d9cfef290a2c7cfe59ef6fa7996afed90b614fe2a166b35fbb347ca7798", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.0/libp2p_module-1.1.0.lgx"}
+      keycard: {version: "1.1.0", type: "core", root_hash: "2d52f293e44145c634ac80deab4619f638dce38049178712f0109c4e29ebd45f", source: "the community repository"}
+      kym_core: {version: "0.8.1", type: "core", root_hash: "682ae8f4216a276323fda81daf4cc6b8e57a4f150820bf37f21cb6c5b314c93c", source: "the community repository"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      loam_core: {version: "0.9.0", type: "core", root_hash: "ed7f594f34315cf67d47cb002cfeba3ce5ff5445f737ee7c82029826ce5bc7f6", source: "the community repository"}
       membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      openmetrics: {version: "0.1.2", type: "core", root_hash: "15b22b2020bf83f775b6d55f2e62ceb85582d1720c5d56099b8edd33928a13bb", source: "logos:logos.test:zDvZRwzkzmwyvg9hMwccA8vHtd9h9FPLex6EJcqAhRBfZ1bmb431"}
       rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
       rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
-      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx"}
     apps:
-      blockchain_ui: {version: "0.4.2", type: "ui_qml", name: "Blockchain", root_hash: "e19806b5ce120cc1e6e2a70a00ccf75cc5b751728e6534129bac945d08799721", source: "logos:logos.test:zDvZRwzmBm42LnZLKUZrXSTneen1tfXgW9FCB5GtDFHNcYF2x9JF"}
-      chat_ui: {version: "0.4.0", type: "ui_qml", name: "Chat", root_hash: "e63d6cf0acd52b303483e86cfb681dcff826a958ff50898bac1dee597186edc2", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx"}
-      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
-      storage_ui: {version: "3.1.0", type: "ui_qml", name: "Storage", root_hash: "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx"}
+      hello_ui: {version: "1.1.0", type: "ui_qml", name: "Hello Lane B", root_hash: "8672be4472b086481bb402c07b98183d3894953a59afec8b17ea9a5a9893dd0d", source: "https://github.com/xAlisher/journeys-test-catalog/releases/download/v1.1.0/hello_ui-1.1.0.lgx"}
+      kym: {version: "0.7.0", type: "ui_qml", name: "KYM - Know Your Money", root_hash: "d5c1b82f031b5854e5e7ffd833b3504592520c5696f1d7a258a93561d66d66cf", source: "the community repository"}
+      openmetrics_ui: {version: "0.1.0", type: "ui_qml", name: "Metrics", root_hash: "b10f34321678de73a38dbd421f7b5cc04acc0aa7aa26bd31603ee4814ab28cdf", source: "logos:logos.test:zDvZRwzmCdtAFSFyVZYycubANWm4FiLg8xoMoZQciGMFrxNhmJg3"}
+      ui_example: {version: "1.0.0", type: "ui_qml", name: "UI Example", root_hash: "63ad0d693a0856a1b52227ee4fe6fae8ab818a9e9e480be28cf3e0276281d09e", source: "file:///var/folders/wz/6mvd90ks54l446dq_h2kkys40000gn/T/installer-aLiaKz/25882106-fc93-4ba1-a45f-5c99abf2e004.lgx"}
     bundled:  # came with Basecamp, read from its install folder
       modules:
         capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
@@ -80,109 +78,47 @@ build:
       apps:
         app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
         package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
-    catalog:  # the first catalog read logged in the newest log
-      url: "https://apps.alisher.xyz/logos-repo.json"
-      packages: 13
-      logged_after: "2026-12-09 16:14:48"  # time of the last timestamped log line before it
+    catalog: "not recorded"
 steps:
-  ol-click:
-    scenario: "j7.ol-click@1"
-    checked: "2026-12-09T16:05+01:00"
+  ol-landing:
+    scenario: "j7.ol-landing@1"
+    checked: "2026-12-09T19:26+01:00"
     readiness: {preconditions_met: true}
     checks:
-      findable: {value: pass}
-      installs: {value: pass}
+      findable: {value: block, actual: "There is no landing page: Load app is a bare basecamp:// link, so without Basecamp the click goes nowhere."}
+      installs: {value: unchecked}
+      works: {value: block, actual: "Safari says it 'cannot open the page because the address is invalid', and stops there."}
+      understandable: {value: block, actual: "Safari blames the address; nothing says that Basecamp is needed to open it."}
+      documented: {value: unchecked}
+      leads-on: {value: friction, actual: "An Install Basecamp card closes the same grid, but nothing points to it after the error."}
+    notes: "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back). A click on Storage's Load app → showed 'Safari cannot open the page because the address is invalid.' with only OK; the page stayed as it was. Scenario j7.ol-landing@1 (draft)."
+    evidence: ["evidence/2026-12-09/j7-open-link/j7-mac-01-load-app-no-basecamp.png"]
+    asks: [{url: "https://github.com/logos-co/logos-web/issues/421", checks: [findable, works, understandable, leads-on]}]
+  ol-keep:
+    scenario: "j7.ol-keep@1"
+    checked: "2026-12-09T19:29+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: unchecked}
+      installs: {value: unchecked}
       works: {value: pass}
-      understandable: {value: friction, actual: "Safari asks 'Do you want to allow this website to open LogosBasecamp?', and Load app doesn't say Basecamp is needed."}
+      understandable: {value: friction, actual: "A link to an app not installed yet shows 'Couldn't Load App ... The shared library was not found.' before the install offer."}
       documented: {value: unchecked}
       leads-on: {value: pass}
-    notes: "Mac (Apple silicon), Basecamp 0.4.1 installed and opened before, 2026-12-09. Safari asks 'Do you want to allow this website to open LogosBasecamp?' with Always Allow, Cancel and Allow. Chrome asks 'Open LogosBasecamp? https://logos.co wants to open this application.' with a box to always allow logos.co. Either way Basecamp comes to the front, and starts first if it was closed. The page is the same as on Linux: nothing on the card says that the link needs Basecamp."
-    evidence: [evidence/2026-12-09/link/j7-mac-01-safari-allow-prompt.png, evidence/2026-12-09/link/j7-mac-02-chrome-open-prompt.png, https://logos.co/basecamp]
-    asks: [{url: "https://github.com/logos-co/logos-web/issues/421", checks: [understandable]}]
-  ol-open:
-    scenario: "j7.ol-open@1"
-    checked: "2026-12-09T16:06+01:00"
-    readiness: {preconditions_met: true}
-    checks:
-      findable: {value: pass}
-      installs: {value: pass}
-      works: {value: pass}
-      understandable: {value: friction, actual: "The offer names the package ('storage_ui can handle this'), not the link, and a 'Couldn't Load App' error sits on top or behind."}
-      documented: {value: unchecked}
-      leads-on: {value: pass}
-    notes: "As on Linux: a link to an app that isn't installed opens 'Install an app for this?' naming the package, with Not now and Install. A 'Couldn't Load App ... shared library was not found' error comes with it; which of the two is on top varied between clicks, in Safari and in Chrome."
-    evidence: [evidence/2026-12-09/link/j7-mac-03-install-offer.png, evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png]
-    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: [understandable]}]
-  ol-find:
-    scenario: "j7.ol-find@1"
-    checked: "2026-12-09T16:06+01:00"
-    readiness: {preconditions_met: true}
-    checks:
-      findable: {value: pass}
-      installs: {value: pass}
-      works: {value: pass}
-      understandable: {value: pass}
-      documented: {value: unchecked}
-      leads-on: {value: pass}
-    notes: "Basecamp found the app for both links tried (Storage, LEZ Wallet) in the official catalog and offered to install it."
-    evidence: [evidence/2026-12-09/link/j7-mac-03-install-offer.png]
-    asks: []
-  ol-install-app:
-    scenario: "j7.ol-install-app@1"
-    checked: "2026-12-09T16:08+01:00"
-    readiness: {preconditions_met: true}
-    checks:
-      findable: {value: pass}
-      installs: {value: pass}
-      works: {value: friction, actual: "After the install the app doesn't open; the link's 'Couldn't Load App' error comes back on top of Applications."}
-      understandable: {value: friction, actual: "Installing Storage warns 'Something here changes who signed it': it swaps the bundled, Logos-signed storage_module."}
-      documented: {value: unchecked}
-      leads-on: {value: friction, actual: "To reach the app the person clicks the link again or presses Open in Applications."}
-    notes: "Install from the offer takes the person to Applications with the gate open. Storage 3.1.0: the gate says storage_module will be unloaded and reinstalled and that this changes who signed it; Install anyway took about 45 s. LEZ Wallet 1.4.0 (with lez_core 0.8.0): 'Not everything here is from a publisher you trust', about 31 s. Neither app opened afterwards."
-    evidence: [evidence/2026-12-09/link/j7-mac-04-install-storage-signer-swap.png, evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png, evidence/2026-12-09/link/j7-mac-05-couldnt-load-app-after-install.png]
-    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: [works, leads-on]}, {url: "https://github.com/logos-co/logos-basecamp/issues/618", checks: [understandable]}]
-  ol-start-app:
-    scenario: "j7.ol-start-app@1"
-    checked: "2026-12-09T16:10+01:00"
-    readiness: {preconditions_met: true}
-    checks:
-      findable: {value: pass}
-      installs: {value: pass}
-      works: {value: pass}
-      understandable: {value: pass}
-      documented: {value: unchecked}
-      leads-on: {value: pass}
-    notes: "With the app installed, the link opens it directly in a new tab: from a running Basecamp at once, and from a closed one in about 13 s (Chrome started Basecamp, which opened LEZ Wallet)."
-    evidence: [evidence/2026-12-09/link/j7-mac-08-lez-wallet-opened-by-link.png]
-    asks: []
-  ol-setup:
-    scenario: "j7.ol-setup@1"
-    checked: "2026-12-09T16:11+01:00"
-    readiness: {preconditions_met: true}
-    checks:
-      findable: {value: pass}
-      installs: {value: pass}
-      works: {value: pass}
-      understandable: {value: pass}
-      documented: {value: unchecked}
-      leads-on: {value: pass}
-    notes: "LEZ Wallet opened by the link shows 'Set up your wallet' (create or import, network, password, recovery phrase) and ends in Accounts with one public and one private account. The Storage link lands on Storage's own Guided or Advanced setup."
-    evidence: [evidence/2026-12-09/link/j7-mac-09-lez-wallet-setup.png, evidence/2026-12-09/link/j7-mac-06-storage-setup-from-link.png]
-    asks: []
-  ol-back:
-    scenario: "j7.ol-back@1"
-    checked: "2026-12-09T16:12+01:00"
-    readiness: {preconditions_met: true}
-    checks:
-      findable: {value: pass}
-      installs: {value: pass}
-      works: {value: pass}
-      understandable: {value: pass}
-      documented: {value: unchecked}
-      leads-on: {value: pass}
-    notes: "After setup the wallet is on Accounts, where a request would start; the links tried carry no request (no amount or address), so there was nothing more to come back to."
-    evidence: [evidence/2026-12-09/link/j7-mac-10-lez-wallet-accounts.png]
+    notes: "Unlike Linux and Windows, macOS registers basecamp:// links as soon as the release download is unpacked (double-click in Finder), before Basecamp's first launch. A first launch started by a link (sent through the system, as a click does, on a fresh profile) carried it: 'Couldn't Load App' (chat_ui, shared library not found) showed over the Welcome screen, and after Let's go the 'Install an app for this?' offer appeared. With Basecamp running, Safari asked 'Do you want to allow this website to open LogosBasecamp?' and after Allow the link reached it. Scenario j7.ol-keep@1 (draft)."
+    evidence: ["evidence/2026-12-09/j7-open-link/j7-mac-03-cold-start-with-link.png", "evidence/2026-12-09/j7-open-link/j7-mac-04-after-lets-go.png", "evidence/2026-12-09/j7-open-link/j7-mac-05-click-while-running.png", "evidence/2026-12-09/j7-open-link/j7-mac-06-after-allow.png"]
     asks: []
 not_run:
-  ol-landing: "Basecamp is installed on the test Mac; the no-Basecamp path needs a Mac without it."
-  ol-keep: "Same reason as ol-landing."
+  ol-click: "Checked on macOS in an earlier run; not repeated."
+  ol-install: "Its own journey, Install Basecamp."
+  ol-open: "Checked on macOS in an earlier run; not repeated."
+  ol-trust: "Not run on macOS this round."
+  ol-add-repo: "Not run on macOS this round."
+  ol-find: "Checked on macOS in an earlier run; not repeated."
+  ol-install-app: "Checked on macOS in an earlier run; not repeated."
+  ol-start-app: "Checked on macOS in an earlier run; not repeated."
+  ol-setup: "Checked on macOS in an earlier run; not repeated."
+  ol-back: "Checked on macOS in an earlier run; not repeated."
+  ol-prefilled: "Not run on macOS this round."
+  ol-confirm: "Not run on macOS this round."
+session: "none"

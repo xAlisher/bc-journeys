@@ -1615,6 +1615,19 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-win-01-edge-no-basecamp-nothing-happens.png]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [findable, works, understandable, leads-on]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:26+01:00"
+            checks: {findable: block, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: friction}
+            reasons:
+              findable: "There is no landing page: Load app is a bare basecamp:// link, so without Basecamp the click goes nowhere."
+              works: "Safari says it 'cannot open the page because the address is invalid', and stops there."
+              understandable: "Safari blames the address; nothing says that Basecamp is needed to open it."
+              leads-on: "An Install Basecamp card closes the same grid, but nothing points to it after the error."
+            notes: "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back). A click on Storage's Load app → showed 'Safari cannot open the page because the address is invalid.' with only OK; the page stayed as it was. Scenario j7.ol-landing@1 (draft)."
+            evidence: ["evidence/2026-12-09/j7-open-link/j7-mac-01-load-app-no-basecamp.png"]
+            asks:
+              - {url: "https://github.com/logos-co/logos-web/issues/421", checks: ["findable", "works", "understandable", "leads-on"]}
       - id: ol-install
         branch: "No Basecamp yet"
         stage: install
@@ -1655,6 +1668,14 @@ journeys:
             evidence: [evidence/2026-12-09/link/j7-win-12-installer-finish-run-unticked.png, evidence/2026-12-09/link/j7-win-13-installed-not-launched-link-does-nothing.png, evidence/2026-12-09/link/j7-win-14-no-basecamp-handler-before-first-launch.png, evidence/2026-12-09/link/j7-win-15-first-launch-welcome-no-link.png, evidence/2026-12-09/link/j7-win-16-handler-registered-after-first-launch.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:29+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "A link to an app not installed yet shows 'Couldn't Load App ... The shared library was not found.' before the install offer."
+            notes: "Unlike Linux and Windows, macOS registers basecamp:// links as soon as the release download is unpacked (double-click in Finder), before Basecamp's first launch. A first launch started by a link (sent through the system, as a click does, on a fresh profile) carried it: 'Couldn't Load App' (chat_ui, shared library not found) showed over the Welcome screen, and after Let's go the 'Install an app for this?' offer appeared. With Basecamp running, Safari asked 'Do you want to allow this website to open LogosBasecamp?' and after Allow the link reached it. Scenario j7.ol-keep@1 (draft)."
+            evidence: ["evidence/2026-12-09/j7-open-link/j7-mac-03-cold-start-with-link.png", "evidence/2026-12-09/j7-open-link/j7-mac-04-after-lets-go.png", "evidence/2026-12-09/j7-open-link/j7-mac-05-click-while-running.png", "evidence/2026-12-09/j7-open-link/j7-mac-06-after-allow.png"]
       - id: ol-open
         stage: explore
         name: Basecamp opens and says what the link asks for
