@@ -2198,6 +2198,259 @@
   "public_ok": true
  },
  {
+  "id": "status-j1-first-chat-find-someone-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Find someone to talk to (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "find-someone"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#find-someone",
+    "label": "Find someone to talk to"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-first-message-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Send a first chat message (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-create-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create a group and give it a name (macOS): Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-create",
+    "label": "Create a group and give it a name"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-invite-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Invite members by their address (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-invite",
+    "label": "Invite members by their address"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-send-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Send a message the whole group gets (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on works, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-send",
+    "label": "Send a message the whole group gets"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-keep-talking-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Keep a conversation going after a restart (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#keep-talking",
+    "label": "Keep a conversation going after a restart"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-mix-start-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Start the Chat app built for the mix network (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, leads-on. Friction on findable, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#mix-start",
+    "label": "Start the Chat app built for the mix network"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-orientation-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch, know what to do next (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "First launch, know what to do next"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-notice-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See that the free membership failed (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-notice",
+    "label": "See that the free membership failed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-retry-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Try the free membership again (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-retry",
+    "label": "Try the free membership again"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-membership-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Get a messaging membership (RLN, automatic) (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-membership",
+    "label": "Get a messaging membership (RLN, automatic)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j2-store-share-install-over-storage-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -3833,6 +4086,57 @@
   "public_ok": true
  },
  {
+  "id": "check-j1-first-chat-orientation-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: First launch, know what to do next (macOS)",
+  "body": "A second, fresh profile on the Mac: 'Welcome to Basecamp, Let's get you set up' with Let's go and Advanced setup, then a home screen with Discover Applications and Manage Packages, as on Linux.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "First launch, know what to do next"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-macos/j1-mac-01-welcome-fresh-profile.png",
+   "evidence/2026-12-09/j1-macos/j1-mac-02-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-rln-membership-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Get a messaging membership (RLN, automatic) (macOS)",
+  "body": "Fresh profile: Chat opened at 16:22:17 and showed 'Online · logos.test' at 16:23:52.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-membership",
+    "label": "Get a messaging membership (RLN, automatic)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-macos/j1-mac-04-chat-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j1-first-chat-rln-fail-notice-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -3879,6 +4183,31 @@
   "media": [
    "evidence/2026-12-09/j1-first-chat/j1-lin-b11-online-after-membership-failed.png",
    "evidence/2026-12-09/j1-first-chat/j1-lin-b18-group-read-only-after-restart.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-find-someone-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Find someone to talk to (macOS)",
+  "body": "Same as on Linux.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "find-someone"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#find-someone",
+    "label": "Find someone to talk to"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-macos/j1-mac-07-new-dm-paste-address.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -3963,6 +4292,59 @@
    "evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png",
    "evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png",
    "evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-first-message-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send a first chat message (macOS)",
+  "body": "Two Basecamps on one Mac (the main profile and a fresh one).",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-macos/j1-mac-03-chat-install-gate.png",
+   "evidence/2026-12-09/j1-macos/j1-mac-08-first-message-sent.png",
+   "evidence/2026-12-09/j1-macos/j1-mac-09-received-and-reply.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-keep-talking-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep a conversation going after a restart (macOS)",
+  "body": "Main profile, which already had a membership, after a restart: Chat showed Error with a red badge, New chat disabled and 'Chat not connected'.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#keep-talking",
+    "label": "Keep a conversation going after a restart"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-macos/j1-mac-05-chat-error-after-restart.png",
+   "evidence/2026-12-09/j1-macos/j1-mac-06-chat-online-after-reopen.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -6866,6 +7248,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j1-first-chat-rln-fail-fund-macos-0",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "Fund the node's own payer account (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-fund",
+    "label": "Fund the node's own payer account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j1-first-chat-rln-fail-notice-0",
   "date": "2026-12-07",
   "time": null,
@@ -6882,6 +7287,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-notice",
     "label": "See that the free membership failed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-register-macos-0",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "Membership registers after funding (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-register"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-register",
+    "label": "Membership registers after funding"
    }
   ],
   "media": [],
@@ -7076,7 +7504,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 96, in 19 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 12 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 98, in 19 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 12 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -7161,6 +7589,14 @@
    {
     "journey": "j1-first-chat",
     "step": "mix-start"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "find-someone"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
    },
    {
     "journey": "j4-mine-bridge",

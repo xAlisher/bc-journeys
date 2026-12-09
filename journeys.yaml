@@ -627,6 +627,17 @@ journeys:
         notes: "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages. Discover Applications lists Chat on the first screen. On 0.4.0 (12-01) nothing said what to do next. Scenario j1.orientation@1 (draft)."
         evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png, evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png]
         asks:
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:20+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              understandable: "After first launch nothing says what to do next."
+              leads-on: "After first launch there is no path or guide to a next step."
+            notes: "A second, fresh profile on the Mac: 'Welcome to Basecamp, Let's get you set up' with Let's go and Advanced setup, then a home screen with Discover Applications and Manage Packages, as on Linux. Nothing points at Chat."
+            evidence: [evidence/2026-12-09/j1-macos/j1-mac-01-welcome-fresh-profile.png, evidence/2026-12-09/j1-macos/j1-mac-02-home.png]
+            asks: []
       - id: rln-membership
         stage: network
         name: Get a messaging membership (RLN, automatic)
@@ -641,6 +652,17 @@ journeys:
         notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. This board checks it against one rule: invisible when it works; when it doesn't, say what failed and what to do (logos-rln-module#7 asks for the reason code that needs)."
         asks:
           - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)", checks: [works, understandable]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:28+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "Chat says Online about 95 s after it opens; nothing shows whether the membership is still on its way."
+            notes: "Fresh profile: Chat opened at 16:22:17 and showed 'Online · logos.test' at 16:23:52. The node submitted its membership registration at 16:26 (the log says not yet on chain after 150 s); messages both ways worked from 16:27."
+            evidence: [evidence/2026-12-09/j1-macos/j1-mac-04-chat-online.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "Provision Relay and Mix memberships at start and report readiness", checks: [understandable]}
       - id: rln-fail-notice
         branch: "If the free membership fails"
         stage: network
@@ -723,6 +745,17 @@ journeys:
           documented: "The docs assume you run both sides yourself."
         notes: "A new user has nobody to message. A direct message needs the other person's 64-character address, obtained outside Basecamp. There's no directory, invite link, QR code or address book: the chat registry is keyed by address, and display names go from address to name only. The docs assume you run both sides yourself. Ideas: a share-my-address link (Basecamp already handles basecamp:// links), a default help contact, a QR code, a shared contacts module."
         asks: []
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:26+01:00"
+            checks: {findable: block, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "A direct message needs the other person's 64-character address, obtained outside Basecamp."
+              understandable: "There's no directory, invite link, QR code or address book, and names show only for an address you already have."
+            notes: "Same as on Linux. New chat offers Direct message (one person, by address) and Group; the DM dialog asks to paste a peer address (hex). The address card has a copy button."
+            evidence: [evidence/2026-12-09/j1-macos/j1-mac-07-new-dm-paste-address.png]
+            asks: []
       - id: grp-create
         branch: "Chat in a group"
         stage: first-app
@@ -783,6 +816,16 @@ journeys:
           - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership", checks: [works, understandable, leads-on]}
           - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does", checks: [documented]}
           - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite", checks: [documented]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:28+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "The official Chat app asks 'Install anyway': 'Not everything here is from a publisher you trust' (packages aren't signed yet)."
+            notes: "Two Basecamps on one Mac (the main profile and a fresh one). Installing Chat 0.4.0 in the fresh one took about 90 s. A DM from the main profile at 16:27:56 showed up in the other within seconds, with an unread badge; the reply at 16:28:23 arrived too."
+            evidence: [evidence/2026-12-09/j1-macos/j1-mac-03-chat-install-gate.png, evidence/2026-12-09/j1-macos/j1-mac-08-first-message-sent.png, evidence/2026-12-09/j1-macos/j1-mac-09-received-and-reply.png]
+            asks: []
       - id: mix-start
         branch: "Hide who's sending"
         stage: first-app
@@ -831,6 +874,17 @@ journeys:
           leads-on: "There's no 'Message again' action: the workaround is a new conversation with the same address."
         notes: "The address and name survive a restart. Old conversations become read-only under Previous sessions ('restoring is being worked on'). The documented workaround is a new conversation with the same address, which the old conversation's Details panel still shows with Copy, but there's no 'Message again' action."
         evidence: [evidence/2026-12-01/c9-prev.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T16:26+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "After a Basecamp restart Chat stayed on 'Waiting for connection...' with status Error until its tab was closed and reopened."
+              understandable: "The only explanation is a developer log line: 'Delivery error: delivery_module.start failed ... get_registry_bounds failed (empty reply)'."
+            notes: "Main profile, which already had a membership, after a restart: Chat showed Error with a red badge, New chat disabled and 'Chat not connected'. Closing and reopening the Chat tab brought it Online within a minute. Whether old conversations come back was not checked."
+            evidence: [evidence/2026-12-09/j1-macos/j1-mac-05-chat-error-after-restart.png, evidence/2026-12-09/j1-macos/j1-mac-06-chat-online-after-reopen.png]
+            asks: []
 
   - id: j4-mine-bridge
     name: "Mine tokens and bridge them to LEZ"

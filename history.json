@@ -336,6 +336,13 @@
    "version": ""
   }
  ],
+ "j1-first-chat/find-someone/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/first-message": [
   {
    "date": "2026-12-01",
@@ -350,6 +357,13 @@
   {
    "date": "2026-12-08",
    "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/first-message/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -382,12 +396,26 @@
    "version": "0.4.1"
   }
  ],
+ "j1-first-chat/grp-create/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/grp-invite": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/grp-invite/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -406,11 +434,25 @@
    "version": "0.4.1"
   }
  ],
+ "j1-first-chat/grp-send/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/keep-talking": [
   {
    "date": "2026-12-01",
    "status": "yellow",
    "version": ""
+  }
+ ],
+ "j1-first-chat/keep-talking/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/mix-pool": [
@@ -420,7 +462,21 @@
    "version": ""
   }
  ],
+ "j1-first-chat/mix-pool/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j1-first-chat/mix-send": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j1-first-chat/mix-send/macos": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -439,6 +495,13 @@
    "version": "0.4.1"
   }
  ],
+ "j1-first-chat/mix-start/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/orientation": [
   {
    "date": "2026-12-01",
@@ -451,7 +514,21 @@
    "version": "0.4.1"
   }
  ],
+ "j1-first-chat/orientation/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/rln-fail-fund": [
+  {
+   "date": "2026-12-07",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/rln-fail-fund/macos": [
   {
    "date": "2026-12-07",
    "status": "red",
@@ -461,6 +538,13 @@
  "j1-first-chat/rln-fail-notice": [
   {
    "date": "2026-12-07",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/rln-fail-notice/macos": [
+  {
+   "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
   }
@@ -477,9 +561,23 @@
    "version": "0.4.1"
   }
  ],
+ "j1-first-chat/rln-fail-register/macos": [
+  {
+   "date": "2026-12-07",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j1-first-chat/rln-fail-retry": [
   {
    "date": "2026-12-07",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j1-first-chat/rln-fail-retry/macos": [
+  {
+   "date": "2026-12-09",
    "status": "red",
    "version": "0.4.1"
   }
@@ -489,6 +587,13 @@
    "date": "2026-12-01",
    "status": "yellow",
    "version": ""
+  }
+ ],
+ "j1-first-chat/rln-membership/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j10-send-ethereum/eth-approve": [
