@@ -878,9 +878,9 @@ const stepOf = (jid, sid) => JM[jid].steps.find(s => s.id === sid);
 /* history */
 const CHANGES = []; let LAST = "";
 for (const j of J) for (const s of j.steps) {
-  for (const d of [s.checked, ...Object.values(s.os || {}).map(o => o.checked)]) if (d && d > LAST) LAST = d;
+  for (const c of [s.checked, ...Object.values(s.os || {}).map(o => o.checked)]) { const d = (c || "").slice(0, 10); if (d && d > LAST) LAST = d; }
   const h = s.history || [];
-  h.forEach((r, i) => { if (r.date > LAST) LAST = r.date; const from = i ? h[i-1].status : null; if (i && from === r.status) return;
+  h.forEach((r, i) => { if ((r.date || "").slice(0, 10) > LAST) LAST = r.date.slice(0, 10); const from = i ? h[i-1].status : null; if (i && from === r.status) return;
     CHANGES.push({date: r.date, j: j.id, s: s.id, from, to: r.status, version: r.version}); });
 }
 CHANGES.sort((a, b) => b.date.localeCompare(a.date));
