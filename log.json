@@ -1063,6 +1063,121 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-balances-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See your balances: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-balances"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-balances",
+    "label": "See your balances"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Ethereum Wallet, the Signer and the Keystore: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-install",
+    "label": "Install the Ethereum Wallet, the Signer and the Keystore"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-keystore-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create or import an account in the Keystore: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-keystore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-keystore",
+    "label": "Create or import an account in the Keystore"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-rpc-endpoint-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set your own endpoint in Ethereum RPC: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-endpoint"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-rpc-endpoint",
+    "label": "Set your own endpoint in Ethereum RPC"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-unlock-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Unlock it in the Signer, once per session: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-unlock",
+    "label": "Unlock it in the Signer, once per session"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j13-lez-tokens-lt-connect-1",
   "date": "2026-12-09",
   "time": null,
@@ -3926,6 +4041,145 @@
   "public_ok": true
  },
  {
+  "id": "check-j10-send-ethereum-eth-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Ethereum Wallet, the Signer and the Keystore",
+  "body": "Ethereum Wallet 0.2.0 is on the first screen of Applications (Logos Official), unsigned ('Not signed: nobody vouches for it'); installed in about 60 s with progress on the tile.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-install",
+    "label": "Install the Ethereum Wallet, the Signer and the Keystore"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-04-eth-wallet-detail.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-05-install-click.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-08-installed.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-09-wallet-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-keystore-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create or import an account in the Keystore",
+  "body": "Keystore 0.2.0, four steps: the phrase stays hidden until 'Show recovery phrase', then words 4, 7 and 10 are confirmed; pick accounts (Ethereum or Bitcoin, index 0 to 4); name; password, with 'Keep an encrypted recovery source' offered.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-keystore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-keystore",
+    "label": "Create or import an account in the Keystore"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-21-create-wallet.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-22-confirm-backup.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-23-step2.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-27-wallet-created.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-unlock-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Unlock it in the Signer, once per session",
+  "body": "Signer 0.2.1, installed separately.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-unlock",
+    "label": "Unlock it in the Signer, once per session"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-50-signer-open.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-balances-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See your balances",
+  "body": "Badge MAINNETS by default.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-balances"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-balances",
+    "label": "See your balances"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-rpc-endpoint-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set your own endpoint in Ethereum RPC",
+  "body": "The Sepolia endpoint was changed to another public Sepolia endpoint; Test answered 'Answered for chain 11155111 (route: direct)' and the wallet then showed Sepolia 0 ETH.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-endpoint"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-rpc-endpoint",
+    "label": "Set your own endpoint in Ethereum RPC"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-31-chainpicker.png",
+   "evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-33-sepolia-alt-endpoint.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j13-lez-tokens-lt-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -5066,7 +5320,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 71, in 13 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 6 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 76, in 14 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 7 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5295,6 +5549,26 @@
    {
     "journey": "j9-first-app",
     "step": "fa-works"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-install"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-keystore"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-unlock"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-balances"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-rpc-endpoint"
    },
    {
     "journey": "j13-lez-tokens",

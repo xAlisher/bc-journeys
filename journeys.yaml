@@ -1764,6 +1764,7 @@ journeys:
     name: "Send on Ethereum"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [eth_wallet_ui, evm_signer_ui, evm_keystore_ui]
     value: "ETH or a token sent from an account whose keys you hold, approved by you, with no browser extension in the middle."
     why: >-
@@ -1788,8 +1789,15 @@ journeys:
         stage: first-app
         name: Install the Ethereum Wallet, the Signer and the Keystore
         components: [eth-wallet, signer, keystore]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:15+01:00"
+        checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          installs: "The Ethereum Wallet installs without the Keystore and Signer it needs; each is a separate install the person has to find."
+          understandable: "The install dialog lists raw module ids and repository URLs (eth_rpc_module, logos-repo.json), not app names."
+          leads-on: "The empty wallet says to add accounts in the 'Keys' or 'QR Wallets' app; the catalog has Keystore and no QR Wallets app."
+        notes: "Ethereum Wallet 0.2.0 is on the first screen of Applications (Logos Official), unsigned ('Not signed: nobody vouches for it'); installed in about 60 s with progress on the tile. Keystore, Signer and Ethereum RPC were installed separately. Scenario j10.eth-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-04-eth-wallet-detail.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-05-install-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-08-installed.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-09-wallet-open.png]
       - id: eth-kc-add
         branch: "Sign with Keycard"
         stage: keys
@@ -1797,6 +1805,7 @@ journeys:
         components: [keycard]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Keycard branch not run: no card on this lane."
       - id: eth-kc-unlock
         branch: "Sign with Keycard"
         stage: keys
@@ -1804,31 +1813,52 @@ journeys:
         components: [keycard, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Keycard branch not run: no card on this lane."
       - id: eth-keystore
         stage: keys
         name: "Create or import an account in the Keystore"
         components: [keystore]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:20+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The 'CUSTODIAN' badge and the derivation paths in the account picker are jargon to a newcomer."
+        notes: "Keystore 0.2.0, four steps: the phrase stays hidden until 'Show recovery phrase', then words 4, 7 and 10 are confirmed; pick accounts (Ethereum or Bitcoin, index 0 to 4); name; password, with 'Keep an encrypted recovery source' offered. Account Ethereum 0 is 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. The phrase is kept outside the repository. Scenario j10.eth-keystore@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-21-create-wallet.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-22-confirm-backup.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-23-step2.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-27-wallet-created.png]
       - id: eth-unlock
         stage: keys
         name: Unlock it in the Signer, once per session
         components: [signer, keystore]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:25+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The Signer says 'Rename or remove it in the Keys app'; the app is called Keystore."
+        notes: "Signer 0.2.1, installed separately. Its Wallets tab already showed the Keystore wallet unlocked right after it was created, with Lock all. Scenario j10.eth-unlock@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-50-signer-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-51-signer-wallets.png]
       - id: eth-balances
         stage: value
         name: See your balances
         components: [eth-wallet, eth-rpc]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:21+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+        reasons:
+          works: "The wallet opens on Ethereum mainnet; test networks show only after switching Scope in a second app, Ethereum RPC."
+          understandable: "A failed network shows a raw error: 'tcp connect error: Connection refused (os error 111)'."
+          leads-on: "'Change network settings' asks to install eth_rpc_ui (a raw id), then lands in Applications, not back where it started."
+        notes: "Badge MAINNETS by default. Ethereum RPC lists Hoodi (560048) and Sepolia (11155111) as test networks; Scope set to Testnets. Deviation: this network's DNS blocked the default Sepolia endpoint, which caused the error; the wording is judged, not the blocked connection. Receive shows QR, full address and copy, but not which network it is on. Scenario j10.eth-balances@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-10-mainnets-click.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-11-change-network.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-14-rpc-open.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-16-scope-testnets.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-30-sepolia-error.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-34-tokens-sepolia-ok.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-35-receive.png]
       - id: eth-rpc-endpoint
         branch: "Choose your connection"
         stage: value
         name: Set your own endpoint in Ethereum RPC
         components: [eth-rpc]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:21+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "The Sepolia endpoint was changed to another public Sepolia endpoint; Test answered 'Answered for chain 11155111 (route: direct)' and the wallet then showed Sepolia 0 ETH. Scenario j10.eth-rpc-endpoint@1 (draft)."
+        evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-31-chainpicker.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-33-sepolia-alt-endpoint.png]
       - id: eth-rpc-verified
         branch: "Choose your connection"
         stage: value
@@ -1836,30 +1866,35 @@ journeys:
         components: [eth-rpc]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Verified Proxy branch not run in this wave."
       - id: eth-send
         stage: value
         name: "Fill in Send: network, recipient and amount"
         components: [eth-wallet]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: eth-review
         stage: value
         name: Review what leaves, to whom and the most it can cost, then confirm
         components: [eth-wallet]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After eth-send: the review shows what leaves, to whom and the most it can cost.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: eth-approve
         stage: keys
         name: Approve it in the Signer
         components: [signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After eth-review: approve the send in the Signer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: eth-done
         stage: value
         name: See it confirmed in Activity
         components: [eth-wallet]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After eth-approve: the send shows as confirmed in Activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
 
   - id: j11-keycard-signer
     name: "Set up Keycard as your signer"
