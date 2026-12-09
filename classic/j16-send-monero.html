@@ -61,108 +61,256 @@ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.osj:has(.os-seg input[value="linux"]:checked) .osp:not(.os-linux){display:none}
+.osj:has(.os-seg input[value="macos"]:checked) .osp:not(.os-macos){display:none}
+.osj:has(.os-seg input[value="windows"]:checked) .osp:not(.os-windows){display:none}
+
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
 </style></head><body><main><div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#j16-send-monero">This journey on the board</a></div>
 <h1>Send Monero</h1>
-<div class="meta"><span>Persona: non-technical</span><span class="chip unknown">Not checked</span></div>
+<div class="meta"><span>Persona: non-technical</span><span class="oss"><span class="osc">Linux <span class="chip yellow">Friction</span></span><span class="osc">macOS <span class="chip unknown">Not checked</span></span><span class="osc">Windows <span class="chip unknown">Not checked</span></span></span></div>
 <p><b>Value:</b> Monero sent from a wallet on your own computer, read from a node you chose.</p>
 <p>The Monero Wallet is one app: create or restore a wallet, receive, review and send. It reads the chain from a recommended node, one you pick, or your own node running in Basecamp.</p>
-<div class="flow"><a class="node unknown" href="#xmr-install">Install the Monero Wallet<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#xmr-connect">Connect to a node, the recommended one or one you choose<small>Not checked</small></a><div class="arrow">↓</div><div class="fork"><div class="diamond">Which node?</div><div class="paths"><div class="path yes"><div class="lbl">A remote node ↓</div><a class="node unknown" href="#xmr-wallet">Create or restore a wallet, with a password, and write down its seed<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#xmr-receive">Receive Monero to an address or its QR code<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#xmr-send">Fill in Send and review it<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#xmr-done">See it in activity<small>Not checked</small></a></div><div class="path no"><div class="lbl">Your own node ↓ Your own node</div><a class="node unknown" href="#xmr-node">Install the Monero Node and let it sync<small>Not checked</small></a><div class="arrow">↓</div><a class="node unknown" href="#xmr-node-pick">Pick your own node in the wallet<small>Not checked</small></a><div class="arrow">↓</div><a class="node rejoin" href="#xmr-wallet">↩ Back to: Create or restore a wallet, with a password, and write down its seed</a></div></div></div></div>
+<div class="osj"><fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg"><input type="radio" name="os-j16-send-monero" id="os-j16-send-monero-linux" value="linux" checked><label for="os-j16-send-monero-linux">Linux</label><input type="radio" name="os-j16-send-monero" id="os-j16-send-monero-macos" value="macos"><label for="os-j16-send-monero-macos">macOS</label><input type="radio" name="os-j16-send-monero" id="os-j16-send-monero-windows" value="windows"><label for="os-j16-send-monero-windows">Windows</label></div></fieldset><div class="osp os-linux"><span class="os-tag">Linux</span><div class="strip"><a class="yellow" href="#xmr-install" title="Friction">Install the Monero Wallet</a><a class="partial" href="#xmr-connect" title="Partly checked">Connect to a node, the recommended one or one you choose</a><a class="yellow" href="#xmr-wallet" title="Friction">Create or restore a wallet, with a password, and write down its seed</a><a class="partial" href="#xmr-receive" title="Partly checked">Receive Monero to an address or its QR code</a><a class="unknown" href="#xmr-send" title="Not checked">Fill in Send and review it</a><a class="unknown" href="#xmr-done" title="Not checked">See it in activity</a></div><div class="branch"><span class="branch-tag">↳ Your own node</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#xmr-node" title="Not checked">Install the Monero Node and let it sync</a><a class="unknown" href="#xmr-node-pick" title="Not checked">Pick your own node in the wallet</a></div></div></div><div class="osp os-macos"><span class="os-tag">macOS</span><div class="strip"><a class="unknown" href="#xmr-install" title="Not checked">Install the Monero Wallet</a><a class="unknown" href="#xmr-connect" title="Not checked">Connect to a node, the recommended one or one you choose</a><a class="unknown" href="#xmr-wallet" title="Not checked">Create or restore a wallet, with a password, and write down its seed</a><a class="unknown" href="#xmr-receive" title="Not checked">Receive Monero to an address or its QR code</a><a class="unknown" href="#xmr-send" title="Not checked">Fill in Send and review it</a><a class="unknown" href="#xmr-done" title="Not checked">See it in activity</a></div><div class="branch"><span class="branch-tag">↳ Your own node</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#xmr-node" title="Not checked">Install the Monero Node and let it sync</a><a class="unknown" href="#xmr-node-pick" title="Not checked">Pick your own node in the wallet</a></div></div></div><div class="osp os-windows"><span class="os-tag">Windows</span><div class="strip"><a class="unknown" href="#xmr-install" title="Not checked">Install the Monero Wallet</a><a class="unknown" href="#xmr-connect" title="Not checked">Connect to a node, the recommended one or one you choose</a><a class="unknown" href="#xmr-wallet" title="Not checked">Create or restore a wallet, with a password, and write down its seed</a><a class="unknown" href="#xmr-receive" title="Not checked">Receive Monero to an address or its QR code</a><a class="unknown" href="#xmr-send" title="Not checked">Fill in Send and review it</a><a class="unknown" href="#xmr-done" title="Not checked">See it in activity</a></div><div class="branch"><span class="branch-tag">↳ Your own node</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#xmr-node" title="Not checked">Install the Monero Node and let it sync</a><a class="unknown" href="#xmr-node-pick" title="Not checked">Pick your own node in the wallet</a></div></div></div>
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
 <h2>Steps</h2><section class="card step" id="xmr-install">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-install" style="color:inherit;text-decoration:none">Install the Monero Wallet</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-install" style="color:inherit;text-decoration:none">Install the Monero Wallet</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-09T16:30+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Monero Wallet 0.2.0 in the Wallet category; Monero Node is ticked by default in the dialog; about 60 s. Scenario j16.xmr-install@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-01-wallet-category.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-01-wallet-category.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-02-detail.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-02-detail.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-04-installed.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-04-installed.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="xmr-connect">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-connect" style="color:inherit;text-decoration:none">Connect to a node, the recommended one or one you choose</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-connect" style="color:inherit;text-decoration:none">Connect to a node, the recommended one or one you choose</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip partial">Partly checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-09T16:31+01:00 on 0.4.1</span><span>Partly checked since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest). Create waits for &#x27;Set up Node for stagenet&#x27;; Node defaults to Public sources, a node picked for you and the recommended privacy routing; reachable in about 20 s. Scenario j16.xmr-connect@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Partly checked</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: Your own node <span class="chip unknown">Not checked</span></h3><p class="small">Run a Monero node in Basecamp with the Monero Node app, and have the wallet read from it.</p><section class="card step" id="xmr-node">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-node" style="color:inherit;text-decoration:none">Install the Monero Node and let it sync</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-node" style="color:inherit;text-decoration:none">Install the Monero Node and let it sync</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not run on 12-09 (Linux): Own-node branch not run: a remote node used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="xmr-node-pick">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-node-pick" style="color:inherit;text-decoration:none">Pick your own node in the wallet</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-node-pick" style="color:inherit;text-decoration:none">Pick your own node in the wallet</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Not run on 12-09 (Linux): Own-node branch not run: a remote node used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="xmr-wallet">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-wallet" style="color:inherit;text-decoration:none">Create or restore a wallet, with a password, and write down its seed</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Keys and signing</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-wallet" style="color:inherit;text-decoration:none">Create or restore a wallet, with a password, and write down its seed</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Keys and signing</span><span>checked 2026-12-09T16:32+01:00 on 0.4.1</span><span>Friction since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Friction</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Keys and signing</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="xmr-receive">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-receive" style="color:inherit;text-decoration:none">Receive Monero to an address or its QR code</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-receive" style="color:inherit;text-decoration:none">Receive Monero to an address or its QR code</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip partial">Partly checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>checked 2026-12-09T16:32+01:00 on 0.4.1</span><span>Partly checked since 2026-12-09</span></div>
+
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p>Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses. Scenario j16.xmr-receive@1 (draft).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+<div class="ev"><a href="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png"><img src="../evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png" alt="evidence screenshot" loading="lazy"></a></div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-09 Not checked → 2026-12-09 Partly checked</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
-<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="xmr-send">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-send" style="color:inherit;text-decoration:none">Fill in Send and review it</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-send" style="color:inherit;text-decoration:none">Fill in Send and review it</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Paused on 12-09 (Linux): funds from Alisher arrive at 55Go32KXj2dM… (stagenet; full address in the run record). Calendar wait: test funds asked from Alisher at 16:45; no faucet used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="xmr-done">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#xmr-done" style="color:inherit;text-decoration:none">See it in activity</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
+<h3><a href="#xmr-done" style="color:inherit;text-decoration:none">See it in activity</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip unknown">Not checked</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-09</span></div>
 
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
-<p></p>
+<p>Paused on 12-09 (Linux): After xmr-send: the payment shows in activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used.</p>
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
 
-</section>
-<p class="small muted" style="margin-top:40px">Built 2026-12-09 15:50 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Windows yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section></div>
+<p class="small muted" style="margin-top:40px">Built 2026-12-09 15:51 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>

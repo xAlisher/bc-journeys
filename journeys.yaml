@@ -2478,6 +2478,7 @@ journeys:
     name: "Send Monero"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [monero_wallet_ui]
     value: "Monero sent from a wallet on your own computer, read from a node you chose."
     why: >-
@@ -2495,14 +2496,22 @@ journeys:
         stage: first-app
         name: Install the Monero Wallet
         components: [monero]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The app description is developer text ('password crosses as a SLOT argument only, never as a property')."
+        notes: "Monero Wallet 0.2.0 in the Wallet category; Monero Node is ticked by default in the dialog; about 60 s. Scenario j16.xmr-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-01-wallet-category.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-02-detail.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-04-installed.png]
       - id: xmr-connect
         stage: network
         name: Connect to a node, the recommended one or one you choose
         components: [monero]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:31+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest). Create waits for 'Set up Node for stagenet'; Node defaults to Public sources, a node picked for you and the recommended privacy routing; reachable in about 20 s. Scenario j16.xmr-connect@1 (draft)."
+        evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png]
       - id: xmr-node
         branch: "Your own node"
         stage: network
@@ -2510,6 +2519,7 @@ journeys:
         components: [monero]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Own-node branch not run: a remote node used."
       - id: xmr-node-pick
         branch: "Your own node"
         stage: network
@@ -2517,30 +2527,41 @@ journeys:
         components: [monero]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Own-node branch not run: a remote node used."
       - id: xmr-wallet
         stage: keys
         name: Create or restore a wallet, with a password, and write down its seed
         components: [monero]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:32+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The seed isn't shown at creation; the person is told to find it later under Settings › Show seed & keys."
+        notes: "Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft)."
+        evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png]
       - id: xmr-receive
         stage: value
         name: Receive Monero to an address or its QR code
         components: [monero]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:32+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses. Scenario j16.xmr-receive@1 (draft)."
+        evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png]
       - id: xmr-send
         stage: value
         name: Fill in Send and review it
         components: [monero]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 55Go32KXj2dM… (stagenet; full address in the run record). Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: xmr-done
         stage: value
         name: See it in activity
         components: [monero]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After xmr-send: the payment shows in activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
 
   - id: j17-send-zcash
     name: "Send shielded Zcash"

@@ -1600,6 +1600,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-connect-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Connect to a node, the recommended one or one you choose: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-connect",
+    "label": "Connect to a node, the recommended one or one you choose"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Monero Wallet: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-install",
+    "label": "Install the Monero Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-receive-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Receive Monero to an address or its QR code: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-receive",
+    "label": "Receive Monero to an address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-wallet-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create or restore a wallet, with a password, and write down its seed: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-wallet",
+    "label": "Create or restore a wallet, with a password, and write down its seed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j18-app-requests-ir-link-1",
   "date": "2026-12-09",
   "time": null,
@@ -5297,6 +5389,109 @@
   "public_ok": true
  },
  {
+  "id": "check-j16-send-monero-xmr-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Monero Wallet",
+  "body": "Monero Wallet 0.2.0 in the Wallet category; Monero Node is ticked by default in the dialog; about 60 s.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-install",
+    "label": "Install the Monero Wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-01-wallet-category.png",
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-02-detail.png",
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-04-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-connect-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Connect to a node, the recommended one or one you choose",
+  "body": "Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest).",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-connect",
+    "label": "Connect to a node, the recommended one or one you choose"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-wallet-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create or restore a wallet, with a password, and write down its seed",
+  "body": "Name, label and password twice.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-wallet",
+    "label": "Create or restore a wallet, with a password, and write down its seed"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png",
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-receive-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Receive Monero to an address or its QR code",
+  "body": "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-receive",
+    "label": "Receive Monero to an address or its QR code"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j18-app-requests-ir-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6342,7 +6537,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 88, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 10 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 92, in 18 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 11 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -6663,6 +6858,22 @@
    {
     "journey": "j15-send-bitcoin",
     "step": "btc-receive"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-install"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-wallet"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-receive"
    },
    {
     "journey": "j18-app-requests",

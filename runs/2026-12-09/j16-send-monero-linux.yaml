@@ -1,0 +1,113 @@
+# Run record: j16 Send on Monero on Linux, 2026-12-09 (Basecamp 0.4.1).
+run: "2026-12-09-j16-linux"
+journey: "j16-send-monero"
+backfilled: false
+scenario: "j16@1 (draft)"
+started: "2026-12-09T16:30+01:00"
+tester: {kind: "agent", id: "wave 1 lane F", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profile with its own HOME and user folder; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. None."
+  note: "New wallets made for this run; recovery phrases and passwords kept in 600 files outside the repository. Testnet only; test funds asked from Alisher, no faucet."
+  versions: |
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-09 16:27:39"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      monero_node_module: {version: "0.2.0", type: "core", name: "Monero Node RPC", root_hash: "d7cacf68e9842c580e98caade5d1febf8d2f25ae0dfb47344e3db9a003956183", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_node_module-v0.2.0/monero_node_module-0.2.0.lgx"}
+      monero_wallet_backend: {version: "0.2.0", type: "core", name: "Monero Wallet Backend", root_hash: "19764b141032aee6d19ad91dad98002ec4a4f8b0552786c0ace716ae1d013dae", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_backend-v0.2.0/monero_wallet_backend-0.2.0.lgx"}
+      monero_wallet_core_module: {version: "0.2.0", type: "core", name: "Monero Wallet Core", root_hash: "c3d90ded2675bdc0f5d5a292ba17daa582ac649c9fffc422a3c104c6e36fed38", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_core_module-v0.2.0/monero_wallet_core_module-0.2.0.lgx"}
+      monerod_module: {version: "0.2.0", type: "core", name: "Monero Node (local)", root_hash: "0ce5893affe220f47986e85aa8e5c744fb2f402256fe1f1ad7653b8672e337fb", source: "https://github.com/logos-co/logos-modules-release/releases/download/monerod_module-v0.2.0/monerod_module-0.2.0.lgx"}
+    apps:
+      monero_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Monero Wallet", root_hash: "42783d9a87f577bb7c36c6fec250ec8ddd032c2f1e8c73cc5bd7d59996635e57", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.2.0/monero_wallet_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-09 16:29:50"  # time of the last timestamped log line before it
+steps:
+  xmr-install:
+    scenario: "j16.xmr-install@1"
+    checked: "2026-12-09T16:30+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The app description is developer text ('password crosses as a SLOT argument only, never as a property')."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-01-wallet-category.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-02-detail.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-04-installed.png]
+  xmr-connect:
+    scenario: "j16.xmr-connect@1"
+    checked: "2026-12-09T16:31+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png]
+  xmr-node:
+    status: not_run
+    note: "Own-node branch not run: a remote node used."
+  xmr-node-pick:
+    status: not_run
+    note: "Own-node branch not run: a remote node used."
+  xmr-wallet:
+    scenario: "j16.xmr-wallet@1"
+    checked: "2026-12-09T16:32+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The seed isn't shown at creation; the person is told to find it later under Settings › Show seed & keys."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png]
+  xmr-receive:
+    scenario: "j16.xmr-receive@1"
+    checked: "2026-12-09T16:32+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png]
+  xmr-send:
+    scenario: "j16.xmr-send@1"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "funds from Alisher arrive at 55Go32KXj2dM… (stagenet; full address in the run record)"
+    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+  xmr-done:
+    scenario: "j16.xmr-done@1"
+    status: waiting
+    resume_after: "2026-12-10T09:00+01:00"
+    resume_check: "After xmr-send: the payment shows in activity."
+    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
