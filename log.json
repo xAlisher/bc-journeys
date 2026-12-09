@@ -244,6 +244,10 @@
     "step": "install-over-storage"
    },
    {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   },
+   {
     "journey": "j7-open-link",
     "step": "ol-open"
    },
@@ -254,6 +258,34 @@
    {
     "journey": "j7-open-link",
     "step": "ol-install-app"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-install"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-install"
+   },
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   },
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-install"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-install"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-install"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
    }
   ],
   "links": [
@@ -2451,6 +2483,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j10-send-ethereum-eth-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Ethereum Wallet, the Signer and the Keystore (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-install",
+    "label": "Install the Ethereum Wallet, the Signer and the Keystore"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Uniswap and Token Lists (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-install",
+    "label": "Install Uniswap and Token Lists"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j13-lez-tokens-lt-connect-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -2582,6 +2660,121 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#pv-send",
     "label": "Send to their private account, checking the fee first"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the atomic swap app (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-install",
+    "label": "Install the atomic swap app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Bitcoin Wallet (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-install",
+    "label": "Install the Bitcoin Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Monero Wallet (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-install",
+    "label": "Install the Monero Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Zcash Wallet (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
+    "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Metrics app (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
    }
   ],
   "media": [],
@@ -2996,6 +3189,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
     "label": "Sign it, so people aren't asked to install anyway"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j6-find-community-apps-add-install-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Add a repository and install from one link (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j6-find-community-apps.html#add-install",
+    "label": "Add a repository and install from one link"
    }
   ],
   "media": [],

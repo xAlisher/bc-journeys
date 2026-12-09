@@ -634,6 +634,13 @@
    "version": "0.4.1"
   }
  ],
+ "j10-send-ethereum/eth-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j10-send-ethereum/eth-kc-add": [
   {
    "date": "2026-12-09",
@@ -784,6 +791,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -1038,6 +1052,13 @@
    "version": "0.4.1"
   }
  ],
+ "j14-atomic-swap/as-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j14-atomic-swap/as-offer": [
   {
    "date": "2026-12-09",
@@ -1128,6 +1149,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-node": [
   {
    "date": "2026-12-09",
@@ -1204,6 +1232,13 @@
    "version": "0.4.1"
   }
  ],
+ "j16-send-monero/xmr-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j16-send-monero/xmr-node": [
   {
    "date": "2026-12-09",
@@ -1272,6 +1307,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -1459,6 +1501,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -1830,6 +1879,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j6-find-community-apps/add-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
    "version": "0.4.1"
   }
  ],

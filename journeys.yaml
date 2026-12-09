@@ -1384,6 +1384,16 @@ journeys:
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
       - id: add-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: explore
         name: Add a repository and install from one link
         components: [basecamp, catalog-infra]
@@ -2056,6 +2066,16 @@ journeys:
         why: "Pick your own RPC endpoint, or turn on verified routing so what the wallet reads is checked, not trusted."
     steps:
       - id: eth-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install the Ethereum Wallet, the Signer and the Keystore
         components: [eth-wallet, signer, keystore]
@@ -2252,6 +2272,16 @@ journeys:
         why: "The keys stay on a card you hold. Set up Keycard as your signer covers the card itself."
     steps:
       - id: sw-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install Uniswap and Token Lists
         components: [uniswap, token-lists]
@@ -2507,6 +2537,16 @@ journeys:
         notes: "Package Manager › Manage Repositories opens Settings › Package Repositories. The URL from the docs, then Add, lists 'ETH ↔ LEZ Atomic Swaps' with no restart. The URL stays in the field after adding. Scenario j14.as-add-repo@1 (draft)."
         evidence: [evidence/2026-12-09/j14-atomic-swap/j14-lin-as-01-package-manager.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-02-repositories.png, evidence/2026-12-09/j14-atomic-swap/j14-lin-as-03-repo-added.png]
       - id: as-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install the atomic swap app
         components: [basecamp, docs]
@@ -2595,6 +2635,16 @@ journeys:
         why: "Run Bitcoin Core in Basecamp with the Bitcoin Node app, and have the wallet read from it."
     steps:
       - id: btc-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install the Bitcoin Wallet
         components: [bitcoin, signer]
@@ -2703,6 +2753,16 @@ journeys:
         why: "Run a Monero node in Basecamp with the Monero Node app, and have the wallet read from it."
     steps:
       - id: xmr-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install the Monero Wallet
         components: [monero]
@@ -2792,6 +2852,16 @@ journeys:
         why: "Run a Zcash node (Zebra) in Basecamp with the Zcash Zebra Node app, and have the wallet read from it."
     steps:
       - id: zec-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install the Zcash Wallet
         components: [zcash]
@@ -3044,6 +3114,16 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
       - id: mx-install
+        os:
+          windows:
+            version: "0.4.1"
+            checked: 2026-12-09
+            checks: {installs: block}
+            notes: "Not tried with this app. On Windows 0.4.1 no catalog app installs at all (seen 2026-12-09 in Store and share a file and Open a link): Applications and Package Manager can't load the catalog (#61). The other checks wait until it can be installed."
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
+            reasons:
+              installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
         stage: first-app
         name: Install the Metrics app
         components: [metrics]

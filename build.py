@@ -195,9 +195,17 @@ def views(j):
 def records(j):
     """(os, step, its record, history key): the check runs that happened, one per step, or one per OS for a
     step's journey with os blocks. history.json, the lint and the log read these."""
-    for o in os_named(j) or [None]:
+    named = os_named(j)
+    for o in named or [None]:
         for s in j["steps"]:
+            if o and o not in (s.get("os") or {}) and o not in checked_on(j, s):
+                continue  # this step has no result of its own for o
             yield o, s, on_os(s, o), f'{j["id"]}/{s["id"]}' + (f"/{o}" if o else "")
+    if named:  # a step's own checks, run on systems it names explicitly that have no os blocks, keep the plain key
+        for s in j["steps"]:
+            if (s.get("checked_on") or j.get("checked_on")) and any(x not in named for x in checked_on(j, s)) \
+                    and any(v != "unchecked" for v in (s.get("checks") or {}).values()):
+                yield None, s, s, f'{j["id"]}/{s["id"]}'
 
 
 def view_status(v):
