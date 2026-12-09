@@ -2001,7 +2001,6 @@ journeys:
     persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui, amm_ui, token_ui]
     value: "Your own token on LEZ, traded or pooled on the Logos DEX, or sent privately, from the account your node's tokens went to."
     why: >-
@@ -2020,9 +2019,16 @@ journeys:
         stage: value
         name: Start with tokens in your LEZ account
         components: [lez]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Where Mine tokens and bridge them to LEZ ends. Paused on 12-09 (Linux): the DEX App's new account was empty; tokens requested, to resume after LEZ finality. The LEZ Faucet app (its own repository, not in the catalog) installed but couldn't load: 'Timeout waiting for ui-host'."
+        version: "0.4.1"
+        checked: "2026-12-09T16:36+01:00"
+        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: unchecked}
+        reasons:
+          installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
+          leads-on: "Judged at the next steps: installing Token or the Logos DEX App is where the path breaks."
+        notes:
+          - "Where Mine tokens and bridge them to LEZ ends. Paused on 12-09 (Linux): the DEX App's new account was empty; tokens requested, to resume after LEZ finality. The LEZ Faucet app (its own repository, not in the catalog) installed but couldn't load: 'Timeout waiting for ui-host'."
+          - "**Checked 2026-12-09** on miner (Basecamp 0.4.1, LEZ Wallet 1.4.0, lez_core 0.8.0): the Accounts panel lists public and private accounts with balances; FjTMPs…bj9e held 0.657000308 TestToken after the j4 deposit."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png, evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png]
       - id: pv-keys
         branch: "Send privately"
         stage: value
@@ -2038,16 +2044,36 @@ journeys:
         name: Send to their private account, checking the fee first
         components: [lez, docs]
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-2-send-funds-to-the-recipients-private-account"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+        reasons:
+          understandable: "Proof generation took about 17 minutes behind one spinner line, with no estimate of how long it would take."
+          documented: "The private-transfer guide is CLI only; the app guide covers the Shielded tab in one line, without the keys JSON format."
+          leads-on: "The sender's public balance still showed 0.5 after a refresh, while the sequencer already had 0.45."
+        notes:
+          - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1: Send, Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group (npk 9696c8…, vpk 490861…) pasted as JSON. Deviation: the keys belong to the same wallet, not to someone else."
+          - "Review fee: estimated 0.00559978, reserved 0.00884354. Proof started 16:13, Success at about 16:30, tx 61fcce0ef1736b8b24b3456beb7d7c6308a378486215cb7c1edafd85faad13c3; the sequencer's receipt says success."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png, evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png, evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png, evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png, evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
       - id: pv-receive
         branch: "Send privately"
         stage: value
         name: The recipient scans for it and receives it
         components: [lez, docs]
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-3-receive-and-spend-the-incoming-funds-as-the-recipient"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:38+01:00"
+        checks: {findable: block, installs: pass, works: block, understandable: friction, documented: friction, leads-on: unchecked}
+        reasons:
+          findable: "The app has no pending list or Receive action; the guide's receive step is wallet pending receive on the CLI."
+          works: "After a full sync to the chain tip, nothing arrived under the recipient keys: the account there stays at 0."
+          understandable: "Nothing tells the recipient a transfer is waiting or that it must be received before it shows."
+          documented: "The app guide never mentions receiving; only the CLI guide explains pending messages."
+          leads-on: "Not reached: the funds never became spendable in the app."
+        notes:
+          - "**Checked 2026-12-09:** after the pv-send success, Refresh and a full sync (wallet and sequencer both at block 11112), the account 3EHAum…kxqs under npk 9696c8… still shows 0 TestToken, and lez_core 0.8.0 exposes no pending or receive method. The guide (v0.4.0) says a transfer by keys publishes a pending message that the recipient must receive."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png]
       - id: lt-install
         stage: first-app
         name: Install the Logos DEX App and Token
@@ -2078,9 +2104,22 @@ journeys:
         stage: value
         name: Create a token, with its supply and who can mint more
         components: [lez-dex]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): Token's Create definition form (fungible or not, name, supply, mint authority, metadata) is reachable; creating it needs native tokens for the fee (requested)."
+        version: "0.4.1"
+        checked: "2026-12-09T16:45+01:00"
+        checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        reasons:
+          findable: "Not judged in this run."
+          installs: "Judged at lt-install: installing Token or the DEX App downgrades LEZ Core and breaks the LEZ Wallet."
+          understandable: "Not judged in this run."
+          documented: "Not judged in this run."
+          leads-on: "Not judged in this run."
+        notes:
+          - "Paused on 12-09 (Linux): Token's Create definition form (fungible or not, name, supply, mint authority, metadata) is reachable; creating it needs native tokens for the fee (requested)."
+          - "**Checked 2026-12-09** on miner (funded): Token 0.1.1 installed and opens on Create definition, but the install replaced lez_core 0.8.0 with 0.4.3 and the LEZ Wallet then shows Incompatible Dependencies (requires >=0.8.0, found 0.4.3)."
+          - "Funding the fee account is blocked too: the DEX App's account is new, and the LEZ Wallet's fee review says a public send to a never-used account would revert, \"declared public but not admitted\" (tried with another new account)."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/c-031-token-confirm.png, evidence/2026-12-09/j13-lez-tokens/c-055-lez-after-downgrade.png, evidence/2026-12-09/j13-lez-tokens/c-056-token-app.png, evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account needs its initial key", checks: [works]}
       - id: lt-pool
         stage: value
         name: Create a pool for it on the Logos DEX

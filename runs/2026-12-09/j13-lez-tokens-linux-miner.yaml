@@ -1,0 +1,66 @@
+# Run record: j13 Create and swap tokens on LEZ on Linux (miner, funded), 2026-12-09 (Basecamp 0.4.1). Lane C steps: lt-start, pv-send, pv-receive, lt-create. Install and connect are in the other Linux run.
+run: "2026-12-09-j13-lez-tokens-linux-miner"
+journey: "j13-lez-tokens"
+backfilled: false
+scenario: "j13@1 (draft)"
+started: "2026-12-09T16:10+01:00"
+tester: {kind: "agent", id: "wave 1 lane C", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment: "same as runs/2026-12-09/j4-mine-bridge-linux.yaml (miner, Basecamp 0.4.1 on a copy of the testbed profile)"
+build: "LEZ Wallet 1.4.0, lez_core 0.8.0 (0.4.3 after the Token 0.1.1 install), Token 0.1.1, token_module 0.1.1"
+docs:
+  app_guide: {url: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers", read: "2026-12-09T16:35+01:00", says: "accurate for Testnet v0.4.0; Shielded tab in one line; no receive step"}
+  private_guide: {url: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states", read: "2026-12-09T16:35+01:00", says: "accurate for Testnet v0.4.0; recipient runs wallet pending list and wallet pending receive"}
+steps:
+  lt-start:
+    scenario: "j13.lt-start@1"
+    checked: "2026-12-09T16:36+01:00"
+    variants: [V1]
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "LEZ Wallet 1.4.0 unsigned: Install anyway."}
+      works: {value: pass, actual: "FjTMPs…bj9e 0.657000308, 8n5C5b…xE18 shown 0.5 (sequencer: 0.45)."}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png]
+  pv-send:
+    scenario: "j13.pv-send@1"
+    checked: "2026-12-09T16:30+01:00"
+    variants: [V1]
+    deviation: "recipient keys from the same wallet"
+    task: {result: succeeded, minutes: 6, dead_ends: 0, waits: {proof: "about 17 minutes"}}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass, actual: "Success, tx 61fcce0e…13c3; sequencer receipt success."}
+      understandable: {value: friction, actual: "17 minutes behind 'Generating proof, please wait...'."}
+      documented: {value: friction}
+      leads-on: {value: friction, actual: "Sender balance stale in the app (0.5 vs 0.45)."}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png, evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png, evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png]
+  pv-receive:
+    scenario: "j13.pv-receive@1"
+    checked: "2026-12-09T16:38+01:00"
+    variants: [V1]
+    task: {result: failed, minutes: 8, dead_ends: 2, note: "Refresh, wait for sync; no receive action exists"}
+    checks:
+      findable: {value: block}
+      installs: {value: pass}
+      works: {value: block, actual: "Account under npk 9696c8… at 0 after sync to block 11112."}
+      understandable: {value: friction}
+      documented: {value: friction}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png]
+  lt-create:
+    scenario: "j13.lt-create@1"
+    checked: "2026-12-09T16:45+01:00"
+    variants: [V1]
+    task: {result: failed, minutes: 10, dead_ends: 2, note: "Token install downgrades lez_core; a new account can't be funded by a public send"}
+    checks:
+      findable: {value: unchecked}
+      installs: {value: unchecked}
+      works: {value: block, actual: "Fee review: would revert, account declared public but not admitted (#1197)."}
+      understandable: {value: unchecked}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    evidence: [evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png, evidence/2026-12-09/j13-lez-tokens/c-055-lez-after-downgrade.png, evidence/2026-12-09/j13-lez-tokens/c-056-token-app.png]
+outcome: "Shielded send works from the app; the recipient can't receive in the app; token creation blocked by the lez_core downgrade and by funding a new account."
