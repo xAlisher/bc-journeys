@@ -1,4 +1,89 @@
 {
+ "https://docs.logos.co/basecamp/atomic-swaps-poc": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Swap ETH and LEZ tokens in Basecamp"
+ },
+ "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Install and load a module in Basecamp"
+ },
+ "https://docs.logos.co/basecamp/install-logos-basecamp": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Install Logos Basecamp"
+ },
+ "https://docs.logos.co/build-an-app": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Integrate Logos into your application"
+ },
+ "https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold": {
+  "kind": "docs",
+  "listed": true,
+  "title": "About Logos Scaffold"
+ },
+ "https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Develop a Logos module with Logos Scaffold"
+ },
+ "https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Build a Logos C++ UI module"
+ },
+ "https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Build and run a Logos core module"
+ },
+ "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference": {
+  "kind": "docs",
+  "listed": true,
+  "title": "LGX package format and bundling reference"
+ },
+ "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Transfer LEZ tokens between public and private states"
+ },
+ "https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Build a Logos module that uses the Chat module API"
+ },
+ "https://docs.logos.co/messaging/delivery/use-delivery-module-api-in-app": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Use the Delivery module API in an app"
+ },
+ "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Send group messages with the Logos Chat app"
+ },
+ "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Send anonymised messages over the mix network"
+ },
+ "https://docs.logos.co/run-a-node": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Run a Logos node with Blockchain, Storage, and Delivery"
+ },
+ "https://docs.logos.co/run-a-node/expose-node-metrics": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Expose Logos node metrics to Prometheus"
+ },
+ "https://docs.logos.co/storage/build-app/build-cli-app-that-uses-storage-api": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Build a CLI app that uses the Storage API"
+ },
  "logos-blockchain/logos-blockchain#4337": {
   "kind": "issue",
   "labels": [],
@@ -10,6 +95,12 @@
   "labels": [],
   "state": "open",
   "title": "Mined balances outgrow what one transfer can spend (at most 32 notes) (follow-up to #3782)"
+ },
+ "logos-blockchain/logos-blockchain#4387": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "/blend/join accepts a join that can't land while the node's withdrawal is pending"
  },
  "logos-blockchain/logos-blockchain-ui#101": {
   "kind": "issue",
@@ -64,6 +155,18 @@
   "labels": [],
   "state": "open",
   "title": "First public transfer to a new account: apps can't pass the recipient's initial key (and its format differs between CLI and lez_core)"
+ },
+ "logos-blockchain/logos-execution-zone#1199": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "feat(core_ffi): support public transfers to recipients identified by initial keys"
+ },
+ "logos-blockchain/logos-execution-zone-wallet-ui#62": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Accept a payment request from a link: a transfer intent that opens Send prefilled"
  },
  "logos-blockchain/logos-execution-zone-wallet-ui#69": {
   "kind": "issue",
@@ -242,6 +345,12 @@
   "state": "open",
   "title": "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"
  },
+ "logos-co/logos-basecamp#612": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Manage intents: remembered provider choices, Settings > Intents, and a toast on every automatic switch"
+ },
  "logos-co/logos-basecamp#613": {
   "kind": "issue",
   "labels": [],
@@ -278,6 +387,12 @@
   "state": "open",
   "title": "A link that adds a repository and installs one or more apps, with one confirmation"
  },
+ "logos-co/logos-basecamp#630": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Intents: remember the provider choice; toast on every automatic switch"
+ },
  "logos-co/logos-basecamp#632": {
   "kind": "issue",
   "labels": [],
@@ -313,6 +428,12 @@
   "labels": [],
   "state": "open",
   "title": "Labels: installed builds say \"Portable\"; on macOS the app shows as \"LogosBasecamp\""
+ },
+ "logos-co/logos-basecamp#638": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows: uninstalling keeps the profile and keys without saying so"
  },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
@@ -403,5 +524,23 @@
   "labels": [],
   "state": "open",
   "title": "Basecamp page: \"Checksums and signatures\" links to a release with no signatures"
+ },
+ "xAlisher/logos-blockchain-ui#1": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Mining plan: share-of-stake or no-limit target, schedule, claims check (#116)"
+ },
+ "xAlisher/logos-design-system#1": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Responsive layout: window classes, app scaffold, list row, responsive lab and agent skill"
+ },
+ "xAlisher/logos-design-system#2": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Touch targets: every control reaches 44 px at touch density, desktop unchanged"
  }
 }

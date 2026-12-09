@@ -13,6 +13,17 @@
 # Every friction or block check has an ask mapped to it, a reason, or both (README: Why a check isn't green):
 #   asks:    - {url: "...", label: "...", checks: [works, understandable]}   # checks the issue would turn green
 #   reasons: {understandable: "One plain sentence, at most 140 characters: what a person hits."}
+#
+# A step may link its docs page: docs: "https://docs.logos.co/..." (or a list). A step whose journey hands off
+# to another names it: continues_in: <journey id>.
+# A branch is {from, question, why} plus where it goes: rejoin: <step id> (back to the main path), end: "..."
+# (the person is stuck) or done: "..." (a different, good ending). answers: [main, side] names the two answers
+# to the question (default [Yes, No]): the first continues the main path, the second takes the branch.
+#
+# Journeys have a group and a track. group: today (default) is checked step by step; group: future is a card
+# above the line on the board: not built yet, with stage (idea | prototype | proposed | shipped), why, links
+# ({url, label, kind: prototype | film | issue | pr | decision}) and help ({url, label}), never checks.
+# track: user (default) hangs off Install Basecamp; track: builder hangs off Build for Basecamp (tracks: below).
 
 stages:
   - {id: install,     name: Install}
@@ -23,6 +34,8 @@ stages:
   - {id: value,       name: Move value}
   - {id: data,        name: Store data}
   - {id: publish,     name: Publish an app}
+  - {id: keys,        name: Keys and signing}
+  - {id: build,       name: Build an app}
 
 components:
   # catalog: package names in the official index.json · repos: where releases are watched
@@ -43,6 +56,34 @@ components:
   catalog-infra:  {name: Catalog publishing, repos: [logos-co/logos-modules-release, logos-co/logos-modules-release-action]}
   docs:           {name: docs.logos.co, repos: [logos-co/logos-docs]}
   builder-tools:  {name: App packaging tools, repos: [logos-co/logos-module-builder, logos-co/nix-bundle-lgx, logos-co/logos-package]}
+  eth-wallet:     {name: Ethereum Wallet, catalog: [eth_wallet_ui, eth_wallet_backend], repos: [logos-co/logos-eth-wallet-ui]}
+  signer:         {name: Signer, catalog: [evm_signer_ui, signer_manager_module], repos: [logos-co/logos-evm-signer-ui]}
+  keystore:       {name: Keystore, catalog: [evm_keystore_ui, keystore_module], repos: [logos-co/logos-evm-keystore-ui]}
+  keycard:        {name: Keycard, catalog: [keycard_ui, keycard_module, keycard_shell_module], repos: [logos-co/logos-keycard-ui]}
+  eth-rpc:        {name: Ethereum RPC + Verified Proxy, catalog: [eth_rpc_ui, eth_rpc_module, verified_proxy_ui, verified_proxy_module],
+                   repos: [logos-co/logos-eth-rpc-ui, logos-co/logos-verified-proxy-ui]}
+  token-lists:    {name: Token Lists, catalog: [token_list_ui, token_list_module], repos: [logos-co/logos-token-list-ui]}
+  uniswap:        {name: Uniswap, catalog: [uniswap_ui, uniswap_backend, uniswap_module], repos: [logos-co/logos-uniswap-ui]}
+  lez-dex:        {name: Logos DEX App + Token, catalog: [amm_ui, amm_module, token_ui, token_module],
+                   repos: [logos-blockchain/logos-amm-ui-module, logos-blockchain/logos-token-ui-module]}
+  bitcoin:        {name: Bitcoin Wallet + Bitcoin Node, catalog: [bitcoin_wallet_ui, bitcoin_wallet_backend, bitcoind_ui, bitcoind_module],
+                   repos: [logos-co/logos-bitcoin-wallet-ui, logos-co/logos-bitcoind-ui]}
+  monero:         {name: Monero Wallet + Monero Node, catalog: [monero_wallet_ui, monero_wallet_backend, monerod_ui, monerod_module],
+                   repos: [logos-co/logos-monero-wallet-ui, logos-co/logos-monerod-ui]}
+  zcash:          {name: Zcash Wallet + Zcash Zebra Node, catalog: [zcash_wallet_ui, zcash_wallet_backend, zebrad_ui, zebrad_module],
+                   repos: [logos-co/logos-zcash-wallet-ui, logos-co/logos-zebrad-ui]}
+  metrics:        {name: Metrics, catalog: [openmetrics_ui, openmetrics], repos: [logos-co/openmetrics-ui]}
+
+# Two tracks of Today journeys, each hanging off its root: people using Basecamp, and people building for it.
+tracks:
+  user:    {name: "Using Basecamp", root: j0-install-basecamp}
+  builder: {name: "Building for Basecamp", root: j8-build-for-basecamp}
+
+# Platforms on the board's switcher besides Linux, macOS and Windows. basecamp: false = no Basecamp build yet,
+# so every journey shows "Not available" there (not "Blocked").
+platforms:
+  - {id: android, name: Android, basecamp: false, note: "There is no Basecamp build for Android yet."}
+  - {id: ios,     name: iOS,     basecamp: false, note: "There is no Basecamp build for iOS yet."}
 
 journeys:
   - id: j0-install-basecamp
@@ -543,7 +584,7 @@ journeys:
             asks: []
 
   - id: j1-first-chat
-    name: "From first launch to a first message"
+    name: "Chat with someone"
     persona: non-technical
     launch_critical: true      # proposed
     value: "Talk privately with someone, with no account, no tokens and no company in the middle."
@@ -560,6 +601,18 @@ journeys:
         why: >-
           The allocator hands out one free membership per node. If that fails, the node falls back to paying for
           its own membership and waits for its account to be funded. A person on this branch can't send yet.
+      "Chat in a group":
+        from: find-someone
+        question: "Talking to one person?"
+        answers: ["Yes", "A group"]
+        rejoin: keep-talking
+        why: "An end-to-end encrypted group in the Chat app: name it, invite members by address, and write to all of them at once."
+      "Hide who's sending":
+        from: first-message
+        question: "Hide who's sending?"
+        answers: ["Not needed", "Mix network"]
+        rejoin: keep-talking
+        why: "Messages travel over the mix network, so others can't tell who sent them. Today that is a separate Chat build, run from source."
     steps:
       - id: orientation
         stage: orientation
@@ -672,6 +725,30 @@ journeys:
           documented: "The docs assume you run both sides yourself."
         notes: "A new user has nobody to message. A direct message needs the other person's 64-character address, obtained outside Basecamp. There's no directory, invite link, QR code or address book: the chat registry is keyed by address, and display names go from address to name only. The docs assume you run both sides yourself. Ideas: a share-my-address link (Basecamp already handles basecamp:// links), a default help contact, a QR code, a shared contacts module."
         asks: []
+      - id: grp-create
+        branch: "Chat in a group"
+        stage: first-app
+        name: Create a group and give it a name
+        components: [chat]
+        docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-3-create-the-group"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: grp-invite
+        branch: "Chat in a group"
+        stage: first-app
+        name: Invite members by their address
+        components: [chat]
+        docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: grp-send
+        branch: "Chat in a group"
+        stage: first-app
+        name: Send a message the whole group gets
+        components: [chat, delivery, rln]
+        docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
       - id: first-message
         stage: first-app
         name: Send a first chat message
@@ -692,6 +769,30 @@ journeys:
           - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership", checks: [works, understandable, leads-on]}
           - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does", checks: [documented]}
           - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite", checks: [documented]}
+      - id: mix-start
+        branch: "Hide who's sending"
+        stage: first-app
+        name: Start the Chat app built for the mix network
+        components: [chat, delivery]
+        docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mix-pool
+        branch: "Hide who's sending"
+        stage: first-app
+        name: Wait until it has found enough mix nodes
+        components: [delivery]
+        docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mix-send
+        branch: "Hide who's sending"
+        stage: first-app
+        name: Send a message without showing who sent it
+        components: [chat, delivery]
+        docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-a-second-instance-and-exchange-messages"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
       - id: keep-talking
         stage: first-app
         name: Keep a conversation going after a restart
@@ -943,18 +1044,20 @@ journeys:
 
   - id: j5-publish-app
     name: "Get your app to people"
+    track: builder
     persona: builder
     launch_critical: false
     value: "Your app installed by someone else from a link you shared, without waiting for the official catalog."
     why: >-
       The default catalog only holds what Logos ships. A third-party app reaches people through its
-      own repository, so this journey ends where j6 begins: the link a builder shares is the link a
-      person clicks. That shared step is checked once, in j6.
+      own repository. This journey starts where Build your first app ends and hands off to Open a link
+      to Basecamp: the link a builder shares is the link a person clicks, checked once there.
     steps:
       - id: package
         stage: publish
         name: Package the app as a .lgx
         components: [builder-tools, docs]
+        docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
         teams: [core, docs]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -963,6 +1066,7 @@ journeys:
         name: Publish it in your own repository (logos-repo.json)
         components: [catalog-infra, docs]
         teams: [core, docs]
+        notes: "docs.logos.co has no procedure for publishing to your own repository yet: its index (https://docs.logos.co/llms.txt) has only the LGX package format reference."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
@@ -972,6 +1076,8 @@ journeys:
         name: Sign it, so people aren't asked to install anyway
         components: [builder-tools, basecamp]
         teams: [core]
+        docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
+        notes: "docs.logos.co has no step-by-step procedure for signing yet; the LGX reference describes the lgx tool that signs packages."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
       - id: share-link
@@ -982,13 +1088,14 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         reasons:
-          findable: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
-          installs: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
-          works: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
-          understandable: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
-          documented: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
-          leads-on: "Checked once, in j6 'Add a repository and install from one link', from the side of the person who clicks."
-        notes: "Same moment as j6 'Add a repository and install from one link'; checked there, from the side of the person who clicks."
+          findable: "Checked once, in Open a link to Basecamp, from the side of the person who clicks."
+          installs: "Checked once, in Open a link to Basecamp, from the side of the person who clicks."
+          works: "Checked once, in Open a link to Basecamp, from the side of the person who clicks."
+          understandable: "Checked once, in Open a link to Basecamp, from the side of the person who clicks."
+          documented: "Checked once, in Open a link to Basecamp, from the side of the person who clicks."
+          leads-on: "Checked once, in Open a link to Basecamp, from the side of the person who clicks."
+        notes: "Same moment as Open a link to Basecamp, checked there from the side of the person who clicks. docs.logos.co has no procedure for sharing an install link yet."
+        continues_in: j7-open-link
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs]}
 
@@ -1022,6 +1129,7 @@ journeys:
         name: Add a repository and install from one link
         components: [basecamp, catalog-infra]
         teams: [basecamp]
+        notes: "Reached from a link to an app, this is the 'No repository yet' side path of Open a link to Basecamp."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
@@ -1042,6 +1150,1215 @@ journeys:
         teams: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  # ---- Open a link: the user side of every shared link (j5 hands off here) ----------------------
+  - id: j7-open-link
+    name: "Open a link to Basecamp"
+    persona: non-technical
+    launch_critical: false
+    value: "Click a link on the web and land in the right app with the request filled in, whatever you had installed before."
+    why: >-
+      Links are how apps reach people: a donation button, a payment request, a starter pack of apps.
+      One link should work from every starting point: no Basecamp yet, no repository, the app not
+      installed or not set up, or ready to go. Each side path below is one of those starting points.
+    branches:
+      "No Basecamp yet":
+        from: ol-click
+        question: "Basecamp installed?"
+        rejoin: ol-open
+        why: "The person has never installed Basecamp. The link's request has to survive the download, the install and the first launch."
+      "No repository yet":
+        from: ol-open
+        question: "Repository added?"
+        rejoin: ol-find
+        why: "The app comes from a repository Basecamp doesn't know yet, so the person decides whether to trust it first."
+      "App not installed":
+        from: ol-find
+        question: "App installed?"
+        rejoin: ol-start-app
+        why: "Basecamp knows the repository but the app isn't installed yet."
+      "App not set up":
+        from: ol-start-app
+        question: "App set up?"
+        rejoin: ol-prefilled
+        why: "The app is installed but has no account or wallet yet. After setup, the request should still be waiting."
+    steps:
+      - id: ol-click
+        stage: explore
+        name: Click a link to an app on a web page
+        components: [basecamp, website]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ol-landing
+        branch: "No Basecamp yet"
+        stage: install
+        name: Land on a page that says what the link does and how to get Basecamp
+        components: [website]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ol-install
+        branch: "No Basecamp yet"
+        stage: install
+        name: Download and install Basecamp
+        components: [website, basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "The install itself is its own journey, Install Basecamp."
+      - id: ol-keep
+        branch: "No Basecamp yet"
+        stage: orientation
+        name: First launch picks up the link's request
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
+      - id: ol-open
+        stage: explore
+        name: Basecamp opens and says what the link asks for
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "One dialog that says what the link asks for, and that Basecamp can't tell who made it", checks: [understandable, works]}
+      - id: ol-trust
+        branch: "No repository yet"
+        stage: explore
+        name: See who runs the repository and what is signed
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ol-add-repo
+        branch: "No repository yet"
+        stage: explore
+        name: Add the repository, with one confirmation
+        components: [basecamp, catalog-infra]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "The same moment as 'Add a repository and install from one link' in Find apps beyond the default catalog, reached from a link to an app."
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs, understandable]}
+      - id: ol-find
+        stage: explore
+        name: Basecamp finds the app that answers the link
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ol-install-app
+        branch: "App not installed"
+        stage: explore
+        name: Install the app
+        components: [basecamp, catalog-infra]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Install the app from the same confirmation, then show the request again", checks: [installs, works]}
+      - id: ol-start-app
+        stage: first-app
+        name: Open the app
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ol-setup
+        branch: "App not set up"
+        stage: first-app
+        name: Set the app up (an account or a wallet)
+        components: [basecamp, lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ol-back
+        branch: "App not set up"
+        stage: first-app
+        name: Come back to the request after setup
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Keep the request pending through setup and show it again", checks: [works, leads-on]}
+      - id: ol-prefilled
+        stage: first-app
+        name: The app opens with the request filled in (a donation, say)
+        components: [lez, basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [works]}
+      - id: ol-confirm
+        stage: value
+        name: Check it and confirm
+        components: [lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "A first payment to a never-used LEZ account fails", checks: [works]}
+
+  # ---- Builder track: Build for Basecamp → Build your first app → Get your app to people -----------
+  - id: j8-build-for-basecamp
+    name: "Build for Basecamp"
+    track: builder
+    persona: developer
+    launch_critical: false
+    value: "A computer set up to build Basecamp apps, with Basecamp installed to run them in."
+    why: >-
+      Every builder journey starts here, the way every user journey starts with installing Basecamp:
+      choose what to build, get Basecamp to run it in, and install the tools.
+    steps:
+      - id: bfb-choose
+        stage: build
+        name: Choose what to build
+        components: [docs]
+        docs: "https://docs.logos.co/build-an-app"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: bfb-basecamp
+        stage: install
+        name: Install Basecamp to run your app in
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: bfb-tools
+        stage: build
+        name: Install the build tools
+        components: [builder-tools, docs]
+        docs: "https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  - id: j9-first-app
+    name: "Build your first app"
+    track: builder
+    persona: developer
+    launch_critical: false
+    value: "Your own app running in your Basecamp, using one Logos module, ready to share."
+    why: >-
+      Builders bring the apps people come for. The docs offer three ways in (Logos Scaffold, a core
+      module, a C++ UI module) and one module API to start with. It leads into Get your app to people.
+    branches:
+      "Build a core module by hand":
+        from: fa-start
+        question: "Use Logos Scaffold?"
+        answers: ["Yes", "A core module"]
+        rejoin: fa-api
+        why: "Without the scaffold: build, package and test a core module the way the Logos Core docs describe."
+      "Build a C++ UI module":
+        from: fa-scaffold
+        question: "Does its UI need a C++ backend?"
+        answers: ["No", "Yes"]
+        rejoin: fa-api
+        why: "A ui_qml module with a C++ backend that runs in its own process."
+      "Test it before you share it":
+        from: fa-load
+        question: "Test it before sharing?"
+        answers: ["Later", "Test it"]
+        rejoin: fa-works
+        why: "Click through it, take screenshots at phone and desktop width, and film it, without using your own screen."
+    steps:
+      - id: fa-start
+        stage: build
+        name: Pick how to start
+        components: [docs]
+        docs: "https://docs.logos.co/build-an-app"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: fa-core
+        branch: "Build a core module by hand"
+        stage: build
+        name: Build and run a core module
+        components: [builder-tools, docs]
+        docs: "https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: fa-scaffold
+        stage: build
+        name: Create a module with Logos Scaffold
+        components: [builder-tools, docs]
+        docs: "https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: fa-cpp
+        branch: "Build a C++ UI module"
+        stage: build
+        name: Build a C++ UI module
+        components: [builder-tools, docs]
+        docs: "https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: fa-api
+        stage: build
+        name: "Use one module's API: Chat, Storage or Delivery"
+        components: [chat, storage, delivery, docs]
+        docs:
+          - "https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api"
+          - "https://docs.logos.co/storage/build-app/build-cli-app-that-uses-storage-api"
+          - "https://docs.logos.co/messaging/delivery/use-delivery-module-api-in-app"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: fa-load
+        stage: build
+        name: Install it in Basecamp from the local .lgx and load it
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: fa-test
+        branch: "Test it before you share it"
+        stage: build
+        name: Click through it at phone and desktop width, headlessly
+        components: [builder-tools]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "With the headless kit: https://github.com/xAlisher/basecamp-headless-kit"
+      - id: fa-works
+        stage: build
+        name: See it work in your Basecamp
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        continues_in: j5-publish-app
+
+  # ---- Ethereum and signing -------------------------------------------------------------------
+  - id: j10-send-ethereum
+    name: "Send on Ethereum"
+    persona: non-technical
+    launch_critical: false
+    value: "ETH or a token sent from an account whose keys you hold, approved by you, with no browser extension in the middle."
+    why: >-
+      The Ethereum Wallet sends on a network you pick and holds no keys: accounts live in the Keystore or
+      on a Keycard, and the Signer app approves every send. Ethereum RPC sets where every wallet on this
+      computer reads the chain; Verified Proxy can check what it reads.
+    branches:
+      "Sign with Keycard":
+        from: eth-install
+        question: "How will you sign?"
+        answers: ["Keystore key", "Keycard"]
+        rejoin: eth-balances
+        why: "The keys stay on a card you hold. Set up Keycard as your signer covers the card itself."
+      "Choose your connection":
+        from: eth-balances
+        question: "Keep the default connection?"
+        answers: ["Yes", "Choose"]
+        rejoin: eth-send
+        why: "Pick your own RPC endpoint, or turn on verified routing so what the wallet reads is checked, not trusted."
+    steps:
+      - id: eth-install
+        stage: first-app
+        name: Install the Ethereum Wallet, the Signer and the Keystore
+        components: [eth-wallet, signer, keystore]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-kc-add
+        branch: "Sign with Keycard"
+        stage: keys
+        name: Add accounts from your Keycard
+        components: [keycard]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-kc-unlock
+        branch: "Sign with Keycard"
+        stage: keys
+        name: Unlock the card's wallet in the Signer
+        components: [keycard, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-keystore
+        stage: keys
+        name: "Create or import an account in the Keystore"
+        components: [keystore]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-unlock
+        stage: keys
+        name: Unlock it in the Signer, once per session
+        components: [signer, keystore]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-balances
+        stage: value
+        name: See your balances
+        components: [eth-wallet, eth-rpc]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-rpc-endpoint
+        branch: "Choose your connection"
+        stage: value
+        name: Set your own endpoint in Ethereum RPC
+        components: [eth-rpc]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-rpc-verified
+        branch: "Choose your connection"
+        stage: value
+        name: Or have it checked by Verified Proxy
+        components: [eth-rpc]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-send
+        stage: value
+        name: "Fill in Send: network, recipient and amount"
+        components: [eth-wallet]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-review
+        stage: value
+        name: Review what leaves, to whom and the most it can cost, then confirm
+        components: [eth-wallet]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-approve
+        stage: keys
+        name: Approve it in the Signer
+        components: [signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: eth-done
+        stage: value
+        name: See it confirmed in Activity
+        components: [eth-wallet]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  - id: j11-keycard-signer
+    name: "Set up Keycard as your signer"
+    persona: non-technical
+    launch_critical: false
+    value: "Your keys on a card you hold: apps can ask, but nothing is signed until you approve and enter the card's PIN."
+    why: >-
+      A Keycard keeps keys off the computer. The Keycard app adds accounts from it, through a smart-card
+      reader or a Keycard Shell over USB, and the Signer asks for the card whenever an app wants a signature.
+    branches:
+      "Card locked: PIN blocked":
+        from: kc-unlock
+        question: "PIN accepted?"
+        rejoin: kc-sign
+        why: "Too many wrong PINs block the card. The PUK unblocks it and sets a new PIN."
+    steps:
+      - id: kc-install
+        stage: first-app
+        name: Install Keycard and the Signer
+        components: [keycard, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-connect
+        stage: keys
+        name: Connect the card, in a reader or as a Keycard Shell over USB
+        components: [keycard]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-ready
+        stage: keys
+        name: "Get a new card ready: PIN, PUK and recovery phrase"
+        components: [keycard]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-add
+        stage: keys
+        name: Add accounts from it, entering the PIN once
+        components: [keycard]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-unlock
+        stage: keys
+        name: Unlock the card's wallet in the Signer
+        components: [keycard, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-tries
+        branch: "Card locked: PIN blocked"
+        stage: keys
+        name: See that the PIN is blocked and how many PUK tries are left
+        components: [keycard]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-puk
+        branch: "Card locked: PIN blocked"
+        stage: keys
+        name: Unblock it with the PUK and set a new PIN
+        components: [keycard]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: kc-sign
+        stage: keys
+        name: Sign a first request, checked in the Signer, then approved with the PIN
+        components: [keycard, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  - id: j12-swap-ethereum
+    name: "Swap on Ethereum"
+    persona: non-technical
+    launch_critical: false
+    value: "One token swapped for another on Uniswap, from your own account, with the rate and costs shown before you approve."
+    why: >-
+      Uniswap in Basecamp builds the swap and the Signer approves it. Tokens come from Token Lists, and
+      accounts from the Keystore or a Keycard, the same as for the Ethereum Wallet.
+    branches:
+      "Sign with Keycard":
+        from: sw-install
+        question: "How will you sign?"
+        answers: ["Keystore key", "Keycard"]
+        rejoin: sw-tokens
+        why: "The keys stay on a card you hold. Set up Keycard as your signer covers the card itself."
+    steps:
+      - id: sw-install
+        stage: first-app
+        name: Install Uniswap and Token Lists
+        components: [uniswap, token-lists]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-keycard
+        branch: "Sign with Keycard"
+        stage: keys
+        name: Use a Keycard account, unlocked in the Signer
+        components: [keycard, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-keystore
+        stage: keys
+        name: Use a Keystore account, unlocked in the Signer
+        components: [keystore, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-tokens
+        stage: value
+        name: Pick the two tokens, from the built-in list or one you add
+        components: [token-lists, uniswap]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-quote
+        stage: value
+        name: "Enter an amount and read the quote: rate, minimum received, price impact"
+        components: [uniswap]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-review
+        stage: value
+        name: Review the swap
+        components: [uniswap]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-approve
+        stage: keys
+        name: Approve it in the Signer, as one decision
+        components: [signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: sw-done
+        stage: value
+        name: See the new balance
+        components: [uniswap, eth-wallet]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  # ---- LEZ tokens --------------------------------------------------------------------------------
+  - id: j13-lez-tokens
+    name: "Create and swap tokens on LEZ"
+    persona: non-technical
+    launch_critical: false
+    value: "Your own token on LEZ, traded or pooled on the Logos DEX, or sent privately, from the account your node's tokens went to."
+    why: >-
+      Starts where Mine tokens and bridge them to LEZ ends: tokens in a LEZ account. The Token app
+      creates a token, and the Logos DEX App trades it and provides liquidity; both use the same LEZ
+      wallet. Sending privately is a side path.
+    branches:
+      "Send privately":
+        from: lt-start
+        question: "Trade on the DEX?"
+        answers: ["Yes", "Send privately"]
+        done: "The recipient can spend it from their private account."
+        why: "Send to a private account you don't control, using a keypair the recipient published. Command line today."
+    steps:
+      - id: lt-start
+        stage: value
+        name: Start with tokens in your LEZ account
+        components: [lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Where Mine tokens and bridge them to LEZ ends."
+      - id: pv-keys
+        branch: "Send privately"
+        stage: value
+        name: Get the recipient's published private-account keys
+        components: [lez, docs]
+        docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-1-publish-a-keypair-as-the-recipient"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: pv-send
+        branch: "Send privately"
+        stage: value
+        name: Send to their private account, checking the fee first
+        components: [lez, docs]
+        docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-2-send-funds-to-the-recipients-private-account"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: pv-receive
+        branch: "Send privately"
+        stage: value
+        name: The recipient scans for it and receives it
+        components: [lez, docs]
+        docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-3-receive-and-spend-the-incoming-funds-as-the-recipient"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: lt-install
+        stage: first-app
+        name: Install the Logos DEX App and Token
+        components: [lez-dex]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: lt-connect
+        stage: first-app
+        name: Connect both apps to your LEZ wallet
+        components: [lez-dex, lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: lt-create
+        stage: value
+        name: Create a token, with its supply and who can mint more
+        components: [lez-dex]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: lt-pool
+        stage: value
+        name: Create a pool for it on the Logos DEX
+        components: [lez-dex]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: lt-swap
+        stage: value
+        name: Swap on the Logos DEX
+        components: [lez-dex]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: lt-position
+        stage: value
+        name: See your position, and take your liquidity out
+        components: [lez-dex]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  - id: j14-atomic-swap
+    name: "Swap ETH and LEZ tokens"
+    persona: non-technical
+    launch_critical: false
+    value: "Sepolia ETH traded for LEZ testnet tokens with someone you never have to trust, and a receipt you can check on both chains."
+    why: >-
+      An atomic swap app, a proof of concept installed from its own catalogue: both sides lock their
+      funds so that either the whole trade happens or each side gets its funds back. Testnets only.
+    branches:
+      "A swap stops halfway":
+        from: as-watch
+        question: "Swap finished?"
+        answers: ["Yes", "Stopped halfway"]
+        done: "Your ETH is back after the deadline; nothing was lost."
+        why: "If the other side never completes, the time locks let you take your funds back."
+    steps:
+      - id: as-add-repo
+        stage: explore
+        name: Add the swap app's catalogue
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-1-add-the-catalogue-and-install-the-app"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-install
+        stage: first-app
+        name: Install the atomic swap app
+        components: [basecamp, docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-1-add-the-catalogue-and-install-the-app"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-setup
+        stage: keys
+        name: "Set up its accounts: an Ethereum key and a LEZ account, activated"
+        components: [lez, docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-2-set-up-your-accounts"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-fund
+        stage: value
+        name: Send test ETH to the address it shows
+        components: [docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-2-set-up-your-accounts"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-offer
+        stage: value
+        name: Take an offer in the Market
+        components: [docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-4-take-a-live-offer"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-watch
+        stage: value
+        name: Watch the swap run and the new balance arrive
+        components: [lez, docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-4-take-a-live-offer"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-refund
+        branch: "A swap stops halfway"
+        stage: value
+        name: Get your ETH back from the Refund tab
+        components: [docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#a-swap-stopped-halfway-and-the-funds-are-still-locked"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: as-receipt
+        stage: value
+        name: Read the receipt and check both sides on a block explorer
+        components: [docs]
+        docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-5-read-your-receipt-and-verify-it"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  # ---- Bitcoin, Monero, Zcash --------------------------------------------------------------------
+  - id: j15-send-bitcoin
+    name: "Send Bitcoin"
+    persona: non-technical
+    launch_critical: false
+    value: "Bitcoin sent from an account whose keys you hold, read from a source you chose."
+    why: >-
+      The Bitcoin Wallet reads the chain from public sources or from your own node, takes its accounts
+      from the Keystore or a Keycard, and has the Signer approve every send.
+    branches:
+      "Your own node":
+        from: btc-sources
+        question: "Where does it read the chain?"
+        answers: ["Public sources", "Your own node"]
+        rejoin: btc-account
+        why: "Run Bitcoin Core in Basecamp with the Bitcoin Node app, and have the wallet read from it."
+    steps:
+      - id: btc-install
+        stage: first-app
+        name: Install the Bitcoin Wallet
+        components: [bitcoin, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-sources
+        stage: network
+        name: Choose where the wallet reads the chain
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-node
+        branch: "Your own node"
+        stage: network
+        name: Install the Bitcoin Node and let it sync
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-node-pick
+        branch: "Your own node"
+        stage: network
+        name: Pick your own node in the wallet
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-account
+        stage: keys
+        name: Open an account from the Keystore or a Keycard, approved in the Signer
+        components: [bitcoin, keystore, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-history
+        stage: value
+        name: Say whether the account is new or already has payments
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-receive
+        stage: value
+        name: Receive bitcoin to a fresh address or its QR code
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-send
+        stage: value
+        name: "Fill in Send: address, amount and fee"
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-approve
+        stage: keys
+        name: Review it, then approve it in the Signer
+        components: [bitcoin, signer]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: btc-done
+        stage: value
+        name: See it confirmed in activity
+        components: [bitcoin]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  - id: j16-send-monero
+    name: "Send Monero"
+    persona: non-technical
+    launch_critical: false
+    value: "Monero sent from a wallet on your own computer, read from a node you chose."
+    why: >-
+      The Monero Wallet is one app: create or restore a wallet, receive, review and send. It reads the
+      chain from a recommended node, one you pick, or your own node running in Basecamp.
+    branches:
+      "Your own node":
+        from: xmr-connect
+        question: "Which node?"
+        answers: ["A remote node", "Your own node"]
+        rejoin: xmr-wallet
+        why: "Run a Monero node in Basecamp with the Monero Node app, and have the wallet read from it."
+    steps:
+      - id: xmr-install
+        stage: first-app
+        name: Install the Monero Wallet
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-connect
+        stage: network
+        name: Connect to a node, the recommended one or one you choose
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-node
+        branch: "Your own node"
+        stage: network
+        name: Install the Monero Node and let it sync
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-node-pick
+        branch: "Your own node"
+        stage: network
+        name: Pick your own node in the wallet
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-wallet
+        stage: keys
+        name: Create or restore a wallet, with a password, and write down its seed
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-receive
+        stage: value
+        name: Receive Monero to an address or its QR code
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-send
+        stage: value
+        name: Fill in Send and review it
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: xmr-done
+        stage: value
+        name: See it in activity
+        components: [monero]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  - id: j17-send-zcash
+    name: "Send shielded Zcash"
+    persona: non-technical
+    launch_critical: false
+    value: "Zcash sent from a shielded balance, with the fee and anything made public shown before you approve."
+    why: >-
+      The Zcash Wallet keeps a shielded balance and says when a send would make an amount public. It reads
+      the chain from public servers or from your own Zebra node running in Basecamp.
+    branches:
+      "Your own node":
+        from: zec-source
+        question: "Where does it read the chain?"
+        answers: ["Public servers", "Your own node"]
+        rejoin: zec-wallet
+        why: "Run a Zcash node (Zebra) in Basecamp with the Zcash Zebra Node app, and have the wallet read from it."
+    steps:
+      - id: zec-install
+        stage: first-app
+        name: Install the Zcash Wallet
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-source
+        stage: network
+        name: Choose where the wallet reads the chain
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-node
+        branch: "Your own node"
+        stage: network
+        name: Install the Zcash Zebra Node and let it sync
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-node-pick
+        branch: "Your own node"
+        stage: network
+        name: Pick your own node in the wallet
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-wallet
+        stage: keys
+        name: Create or restore a wallet and keep its recovery phrase
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-receive
+        stage: value
+        name: Receive Zcash to a shielded address or its QR code
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-shield
+        stage: value
+        name: Shield any transparent funds
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-send
+        stage: value
+        name: Fill in Send and review the fee and anything made public
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-approve
+        stage: keys
+        name: Approve it with the wallet password
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: zec-done
+        stage: value
+        name: See it in history
+        components: [zcash]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  # ---- Requests between apps, and the operator's view --------------------------------------------
+  - id: j18-app-requests
+    name: "Answer a request from another app"
+    persona: non-technical
+    launch_critical: false
+    value: "You decide which app answers another app's request, once or for good, and can change your mind later."
+    why: >-
+      Apps ask each other for things: the Blockchain app's Bridge asks the LEZ Wallet for an account, a
+      wallet asks the Signer to approve. When more than one app can answer, Basecamp asks the person. A
+      link from the web can start a request too.
+    branches:
+      "A request from a web link":
+        from: ir-start
+        question: "Did it start in an app?"
+        answers: ["In an app", "From a web link"]
+        rejoin: ir-answer
+        why: "A link on a web page asks Basecamp for something. Basecamp can't tell who made the link, so it never remembers a choice made from one."
+    steps:
+      - id: ir-start
+        stage: first-app
+        name: Do something that needs another app (bridging to LEZ, say)
+        components: [basecamp, blockchain, lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ir-link
+        branch: "A request from a web link"
+        stage: first-app
+        name: Click a link that asks an app for something
+        components: [basecamp, website]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "The link's whole path, from no Basecamp to a filled-in request, is Open a link to Basecamp."
+      - id: ir-link-pick
+        branch: "A request from a web link"
+        stage: first-app
+        name: Pick the app that answers it, this time only
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "A request from a link never offers to remember the choice", checks: [understandable]}
+      - id: ir-choose
+        stage: first-app
+        name: Pick which app answers
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "The chooser selects, then 'Open in <app>' answers", checks: [understandable]}
+      - id: ir-remember
+        stage: first-app
+        name: "Choose: only this time, always, or never"
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/612", label: "Remembered provider choices", checks: [works, understandable]}
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "Remember the provider choice", checks: [works]}
+      - id: ir-answer
+        stage: first-app
+        name: The app answers, and you're back where you were
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: ir-auto
+        stage: first-app
+        name: Next time a remembered choice answers by itself, with a notice
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "A notice on every automatic switch", checks: [understandable]}
+      - id: ir-settings
+        stage: first-app
+        name: See and change remembered choices in Settings › Intents
+        components: [basecamp]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/612", label: "Settings › Intents: remembered choices, directory and history", checks: [findable, works]}
+
+  - id: j19-node-health
+    name: "Watch your node's health"
+    persona: operator
+    launch_critical: false
+    value: "See what your node and its modules are doing, on dashboards on your own computer, and spot trouble early."
+    why: >-
+      The Metrics app collects every loaded module's numbers and shows them on Grafana dashboards, with
+      one for Logos Delivery out of the box. A node run from the command line can serve the same metrics
+      to your own Prometheus.
+    branches:
+      "From the command line":
+        from: mx-node
+        question: "Running it in Basecamp?"
+        answers: ["In Basecamp", "Command line"]
+        rejoin: mx-dashboards
+        why: "Run the node with logosctl and serve its Blockchain, Storage and Delivery metrics on one endpoint for Prometheus."
+    steps:
+      - id: mx-node
+        stage: network
+        name: Have your node running
+        components: [blockchain, storage, delivery]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-cli-run
+        branch: "From the command line"
+        stage: network
+        name: Run a node from the command line
+        components: [blockchain, storage, delivery, docs]
+        docs: "https://docs.logos.co/run-a-node"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-cli-expose
+        branch: "From the command line"
+        stage: network
+        name: Serve its metrics on one endpoint
+        components: [metrics, docs]
+        docs: "https://docs.logos.co/run-a-node/expose-node-metrics"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-cli-scrape
+        branch: "From the command line"
+        stage: network
+        name: Scrape it with your own Prometheus
+        components: [docs]
+        docs: "https://docs.logos.co/run-a-node/expose-node-metrics#step-6-scrape-the-node-with-prometheus"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-install
+        stage: first-app
+        name: Install the Metrics app
+        components: [metrics]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-download
+        stage: first-app
+        name: Let it fetch Prometheus and Grafana on first open
+        components: [metrics]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-summary
+        stage: network
+        name: "Read the summary: the Delivery node and the services running"
+        components: [metrics]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-dashboards
+        stage: network
+        name: Open the dashboards in your browser
+        components: [metrics]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+      - id: mx-keep
+        stage: network
+        name: Keep the dashboards you changed after a restart
+        components: [metrics]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+
+  # ---- Future: above the line, not built yet -------------------------------------------------------
+  - id: f-feedback
+    group: future
+    name: "Send feedback to the team"
+    stage: prototype
+    value: "Tell the team what works and what doesn't from inside Basecamp, without an account."
+    why: >-
+      Feedback today needs an account somewhere else. An app inside Basecamp sends it over Logos
+      Messaging, asks for no contact details, and the sender stays anonymous.
+    links:
+      - {kind: prototype, url: "https://github.com/xAlisher/feedback-app", label: "Feedback app on our fork"}
+    help:
+      - {url: "https://github.com/xAlisher/feedback-app/releases", label: "Try the signed release"}
+      - {url: "https://github.com/logos-co/feedback-app", label: "The app's upstream repository"}
+
+  - id: f-notifications
+    group: future
+    name: "Get notified, and manage notifications"
+    stage: idea
+    value: "Know when something happened, like a transfer that arrived, a sync that finished or a membership granted, and choose what may notify you."
+    why: >-
+      Apps work in the background, and today a person learns what happened by opening each one. Things
+      that happened belong in Activity and in desktop notifications, managed in Basecamp and in the
+      system's own settings.
+    help:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues", label: "Open or upvote an issue on logos-basecamp"}
+      - {url: "https://github.com/logos-co/lambda-prize", label: "Propose it as a λ Prize"}
+
+  - id: f-restore
+    group: future
+    name: "Move to a new computer, or restore"
+    stage: idea
+    value: "Back up your keys and profile, and get them back on a new computer or after a reinstall, from a Keycard too."
+    why: >-
+      Keys and settings live in one computer's Basecamp profile. On Windows, uninstalling keeps them
+      without saying so, and there is no backup or restore flow yet.
+    links:
+      - {kind: issue, url: "https://github.com/logos-co/logos-basecamp/issues/638", label: "logos-basecamp#638: uninstalling keeps the profile and keys without saying so"}
+    help:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues/638", label: "Comment on logos-basecamp#638"}
+
+  - id: f-keep-running
+    group: future
+    name: "Keep Basecamp running"
+    stage: idea
+    value: "Basecamp starts when you log in, keeps your node, storage and messaging running in the background, and shows what runs."
+    why: >-
+      A node, storage and messaging only help the network, and earn, while they run, and a person should
+      be able to see at a glance what is running.
+    help:
+      - {url: "https://github.com/logos-co/logos-basecamp/issues", label: "Open or upvote an issue on logos-basecamp"}
+
+  - id: f-name
+    group: future
+    name: "Get a name others can pay or message"
+    stage: proposed
+    value: "One identifier you share so people can pay or message you, and later a name instead of a long address."
+    why: >-
+      Paying a never-used LEZ account needs its initial key, which apps can't pass today. A single
+      receive identifier (a LEZ Code) is proposed upstream; names could come later.
+    links:
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "logos-execution-zone#1197: the LEZ Code proposal is in its comments"}
+      - {kind: pr, url: "https://github.com/logos-blockchain/logos-execution-zone/pull/1199", label: "logos-execution-zone#1199: transfers to recipients named by their initial key"}
+    help:
+      - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "Comment on logos-execution-zone#1197"}
+
+  - id: f-community
+    group: future
+    name: "Join a community"
+    stage: idea
+    value: "Find a group and join its chat, or join through a friend who pays for your messaging membership and sends you a chat link."
+    why: >-
+      A first message needs someone to talk to. On mainnet a free messaging membership can't stop spam,
+      so one proposed way in is through a friend. It needs memberships paid by someone else to be picked up.
+    links:
+      - {kind: issue, url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "logos-rln-module#9: a membership paid by someone else is never picked up"}
+    help:
+      - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "Comment on logos-rln-module#9"}
+
+  - id: f-earn-infra
+    group: future
+    name: "Earn by running network infrastructure"
+    stage: idea
+    value: "Run a Blend node from Basecamp, see what it earns, and know the rules for joining and leaving."
+    why: >-
+      Running parts of the network is how people earn, and the rules for joining and leaving have to be
+      clear before anyone commits stake: today a join sent during a pending withdrawal is accepted, then waits for days.
+    links:
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain/issues/4387", label: "logos-blockchain#4387: a join that can't land is accepted"}
+      - {kind: prototype, url: "https://github.com/xAlisher/logos-blockchain-ui/pull/1", label: "A mining plan: a share of stake, with a schedule"}
+    help:
+      - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4387", label: "Comment on logos-blockchain#4387"}
+      - {url: "https://github.com/logos-co/lambda-prize", label: "Propose it as a λ Prize"}
+
+  - id: f-make-yours
+    group: future
+    name: "Make Basecamp yours"
+    stage: prototype
+    value: "Pick the colours and look that suit you, or try a different shell."
+    why: >-
+      People keep using what feels like theirs. Basecamp 0.4 takes colour themes in Settings › Appearance;
+      more of the look, and an optional new shell, are prototyped on forks.
+    links:
+      - {kind: prototype, url: "https://github.com/xAlisher/basecamp-themes", label: "basecamp-themes: Aurora, Hacker, Catppuccin Mocha, Field"}
+      - {kind: prototype, url: "https://github.com/xAlisher/basecamp-themes/tree/main/field", label: "Field theme by terricola"}
+      - {kind: prototype, url: "https://github.com/xAlisher/basecamp-experiments", label: "Experiments: themes, custom shells, phone layouts"}
+    help:
+      - {url: "https://github.com/logos-co/logos-design-system/blob/master/docs/themes.md", label: "Make a theme: the theme file format"}
+      - {url: "https://github.com/xAlisher/basecamp-themes", label: "Add yours to basecamp-themes"}
+
+  - id: f-phone
+    group: future
+    name: "Use Basecamp on your phone"
+    stage: prototype
+    value: "Apps that work at phone width, down to 390 px, with controls big enough to touch."
+    why: >-
+      Most people's main computer is a phone. Apps built with the design system's responsive layouts
+      already work in a narrow window, so they are ready when Basecamp runs on a phone.
+    links:
+      - {kind: pr, url: "https://github.com/xAlisher/logos-design-system/pull/1", label: "Responsive layout: window classes, app scaffold, responsive lab (our design-system fork)"}
+      - {kind: pr, url: "https://github.com/xAlisher/logos-design-system/pull/2", label: "Touch targets: every control reaches 44 px (our design-system fork)"}
+    help:
+      - {url: "https://github.com/xAlisher/logos-design-system/pull/1", label: "Review the responsive layout PR"}
+
+  - id: f-intents-settings
+    group: future
+    name: "Manage which app answers which request"
+    stage: proposed
+    value: "One place to see which app answers which request, what Basecamp remembers for you, and to change it."
+    why: >-
+      Remembered choices route requests without asking. Settings › Intents lists them with a way to
+      revoke, a directory of which app answers what, and a history.
+    links:
+      - {kind: pr, url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "logos-basecamp#630: remember the choice (first change)"}
+      - {kind: prototype, url: "https://github.com/xAlisher/logos-basecamp/tree/intents/settings-page", label: "Settings › Intents, the second change, on our fork"}
+      - {kind: issue, url: "https://github.com/logos-co/logos-basecamp/issues/612", label: "logos-basecamp#612: manage intents"}
+    help:
+      - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "Review logos-basecamp#630"}
+
+  - id: f-onboarding
+    group: future
+    name: "Know what to do after first launch"
+    stage: prototype
+    value: "After first launch, Basecamp says what it is, what runs on this computer, and what to do next."
+    why: >-
+      After first launch nothing says what to do next (Chat with someone, first step). Onboarding pages
+      are prototyped on an experimental Basecamp build.
+    links:
+      - {kind: prototype, url: "https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments", label: "Onboarding pages on our logos-basecamp fork"}
+    help:
+      - {url: "https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments", label: "Try the experiments branch"}
+
+  - id: f-after-download
+    group: future
+    name: "Know what to do after the download"
+    stage: prototype
+    value: "Right after the download, logos.co says how to check the file and how to install it on your system."
+    why: >-
+      Installing Basecamp has friction on every system (Install Basecamp). A prototype of logos.co opens a
+      modal after the download: try again, the SHA-256 and how to check it, the steps for your system.
+    links:
+      - {kind: prototype, url: "https://github.com/xAlisher/logos-web/tree/proto/basecamp-download-thanks", label: "Prototype on our logos-web fork"}
+    help:
+      - {url: "https://github.com/xAlisher/logos-web/tree/proto/basecamp-download-thanks", label: "Try the prototype branch"}
 
 crosscutting:
   - {url: "https://github.com/logos-co/logos-basecamp/issues/603", label: "App settings live outside the profile: a reset isn't a reset", teams: [basecamp]}

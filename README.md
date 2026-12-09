@@ -1,6 +1,6 @@
-# Basecamp journeys
+# Basecamp Journeys
 
-**Can a person do this in Basecamp today?** Live pages: https://xalisher.github.io/bc-journeys/
+**Where Basecamp works today, where it breaks, and what we're building next.** Live pages: https://xalisher.github.io/bc-journeys/
 
 Each journey is a goal a real user has (for example, *from install to a first chat message*), split into
 steps. Each step gets six user-experience checks, and a journey is as good as its worst step. Every step
@@ -10,6 +10,33 @@ so a post or issue can point at exactly the step it unblocks. Older links of the
 
 Red means a person can't get past that step today. It is not a verdict on any team: many parts move at
 once, and most reds sit where two teams' work meets.
+
+## Today and Future
+
+The board has a line across it. **Below the line, Today:** journeys checked step by step (`group: today`, the
+default). **Above it, Future:** cards for what isn't built yet (`group: future`): experiments and directions,
+not promises (what's committed is on the [public roadmap](https://roadmap.logos.co)). A future card has a
+`stage` instead of a status (`idea`, `prototype`, `proposed` for proposed upstream, `shipped`), a one-line goal
+(`value`), `why` Basecamp needs it, `links` (`{url, label, kind}`, kind one of `prototype`, `film`, `issue`,
+`pr`, `decision`) and `help` (`{url, label}`: how to help). Its steps are optional and only sketched: they may
+carry no check other than `unchecked`, and no check date or version. A shipped card moves below the line,
+into Today, with real checks. Future cards get no history and no status posts in the log.
+
+## Tracks
+
+Today's journeys sit on one of two tracks (`track: user`, the default, or `track: builder`), each hanging off
+its root journey (`tracks:` in journeys.yaml): people using Basecamp start from Install Basecamp, builders
+from Build for Basecamp. A step can hand off to a journey on either track with `continues_in: <journey id>`
+(Get your app to people continues in Open a link to Basecamp: the link a builder shares is the link a person
+clicks); the board shows it on the card and the lane, with a connector where the hand-off crosses tracks.
+
+## Platforms
+
+The board's platform switcher has All, Linux, macOS, Windows, Android and iOS, each with its count of open
+issues; the choice is kept in the URL (`?os=windows`). On All, every card and step shows one dot per
+platform (worst status there; hollow where nobody checked; one wide dot where the check was done once and
+not split by system). Platforms with `basecamp: false` under `platforms:` in journeys.yaml (Android and iOS:
+no Basecamp build yet) show every journey as "Not available", never "Blocked".
 
 ## Checks
 
@@ -27,6 +54,15 @@ Step status: any block → red · any friction → yellow · all pass → green 
 partly checked · nothing checked → not checked.
 
 Every check records when it ran and the Basecamp version it ran against. Since 2026-12-09 a run records the time too, as local time with its offset, quoted: `checked: "2026-12-09T12:00+01:00"` (a bare date still works for older entries). The board shows it as "Last run: today 12:00", "yesterday" or a date, in the viewer's own time zone, and "Last run: never" for steps nobody has checked.
+
+A step can link its docs page with `docs:` (one `https://docs.logos.co/` URL or a list); the step sheet
+shows "Docs: <page title>". `build.py --refresh` takes the titles from the docs index
+(https://docs.logos.co/llms.txt) and the lint warns about a page the index doesn't list, since docs.logos.co
+answers every URL, even a missing page.
+
+A branch (a side path) leaves the main path at a question (`from`, `question`) and either comes back
+(`rejoin: <step id>`), stops where a person gets stuck (`end: "..."`), or reaches a different, good ending
+(`done: "..."`). `answers: [main, side]` names the two answers (default Yes, No).
 
 A step that differs per operating system (installing, for example) adds an `os:` map with any of
 `linux`, `macos`, `windows`. Each OS can carry its own checks, notes, evidence, asks, reasons, checked
@@ -70,15 +106,15 @@ journeys.logos.co issues it builds on.
 
 | Page | What it is | Built by |
 |---|---|---|
-| `index.html` | The board: every journey as a lane of steps; a step opens its six checks, issues, reasons and log | `board.py` from `board/template.html` |
-| `classic/` | The same journeys as plain list pages, one per journey (linked from the board's Views panel) | `build.py` |
+| `index.html` | The board: Future cards above the line, Today's journeys below it, each a lane of steps; a step opens its six checks, issues, reasons, docs and log | `board.py` from `board/template.html` |
+| `classic/` | The same journeys as plain list pages, one per journey, and the future cards on the index (linked from the board's Views panel) | `build.py` |
 | `platforms.html` | Which official apps ship a build for Linux, macOS and Windows | `platforms.py` |
 | `<journey>.html` | The old journey links: each sends the browser to the journey (and `#<step-id>`) on the board | `board.py` |
 
 ## Updating
 
 ```
-python3 build.py --refresh      # classic pages and history.json; --refresh updates issue/PR states via gh
+python3 build.py --refresh      # classic pages and history.json; --refresh updates issue/PR states via gh, and docs titles
 python3 log.py --refresh        # log.json
 python3 platforms.py --refresh  # platforms.html, platforms.json
 python3 board.py                # the board (index.html) and the old journey links, from all of the above

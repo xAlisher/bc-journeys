@@ -14,6 +14,8 @@ Run it after build.py, which updates history.json. Posts come from:
     decision   decisions.yaml, kind decision
     proposal   decisions.yaml, kind proposal
 
+Future cards (group: future in journeys.yaml) are not built yet: they get no status, issue or check posts.
+
 Post: {id, date, time, kind, title, body, scope: [{journey, step}], links: [{url, label}], media,
 source, public_ok}. Bodies are plain text, at most 280 characters, with no em dashes. Everything is
 public (public_ok is always true): write nothing here or in decisions.yaml that isn't. Posts name
@@ -43,7 +45,10 @@ GH = "https://github.com/"
 cfg = yaml.safe_load((HERE / "journeys.yaml").read_text())
 hist = json.loads((HERE / "history.json").read_text())
 JOURNEYS = {j["id"]: j for j in cfg["journeys"]}
-STEPS = {(j["id"], s["id"]): s for j in cfg["journeys"] for s in j["steps"]}
+# Future cards (group: future) are not built yet: no status, no checks, so no status, issue or check posts.
+FUTURE = {j["id"] for j in cfg["journeys"] if j.get("group") == "future"}
+TODAY = [j for j in cfg["journeys"] if j["id"] not in FUTURE]
+STEPS = {(j["id"], s["id"]): s for j in cfg["journeys"] for s in j.get("steps") or []}
 # Steps removed from journeys.yaml that still have history rows.
 REMOVED_STEPS = {"get-basecamp": "Download and install Basecamp from the website"}
 
@@ -146,7 +151,7 @@ def on_os(s, o):
 
 def all_asks():
     """(journey, step, os, ask) for every ask in the yaml, per OS where the step has its own."""
-    for j in cfg["journeys"]:
+    for j in TODAY:
         for s in j["steps"]:
             for a in s.get("asks") or []:
                 yield j["id"], s["id"], None, a
@@ -196,7 +201,7 @@ def status_posts():
     for key, rows in hist.items():
         parts = key.split("/")
         jid, sid, o = parts[0], parts[1], (parts[2] if len(parts) > 2 else None)
-        if jid not in JOURNEYS:
+        if jid not in JOURNEYS or jid in FUTURE:
             continue
         removed = (jid, sid) not in STEPS
         prev = "unknown"
@@ -333,7 +338,7 @@ def check_posts():
             g["scope"].append(sc)
         used.add(f)
 
-    for j in cfg["journeys"]:
+    for j in TODAY:
         for s in j["steps"]:
             for o, v in [(None, s)] + [(o, on_os(s, o)) for o in (s.get("os") or {})]:
                 if o and "evidence" not in (s["os"][o] or {}):
@@ -388,7 +393,7 @@ def release_posts(cache):
             continue
         tag, day = r["tag"], r["published_at"][:10]
         scope = []
-        for j in cfg["journeys"]:
+        for j in TODAY:
             for o in [None] + [x for x in OSN if any(x in (s.get("os") or {}) for s in j["steps"])]:
                 for s in j["steps"]:
                     key = f'{j["id"]}/{s["id"]}' + (f"/{o}" if o else "")

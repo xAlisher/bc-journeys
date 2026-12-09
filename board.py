@@ -6,7 +6,9 @@
 Run it last, after build.py (history.json, issues.json, classic/), log.py (log.json) and
 platforms.py (platforms.json). It reads only this repo: journeys.yaml through build.py's helpers
 (including each ask's `checks:` and each step's `reasons:`), issues.json, history.json, log.json and
-platforms.json. board/template.html is the page; the data goes into it as JSON.
+platforms.json. board/template.html is the page; the data goes into it as JSON. Journeys checked today go
+in `journeys`; future cards (group: future) in `future`, with their links' issue states; `systems` lists
+the platform switcher (desktop systems, then systems with no Basecamp build yet).
 
 Old links keep working: issues and posts point at <journey>.html#<step-id>. Each of those pages is
 now a small one that sends the browser to index.html#<journey>/<step-id>, keeping the step. The
@@ -38,10 +40,18 @@ def ask(a, cache):
 
 def data(cfg, cache, hist, plat):
     out = {"stages": cfg.get("stages"), "components": cfg.get("components"), "crosscutting": cfg.get("crosscutting"),
-           "checks": B.CHECKS, "labels": B.LABEL, "check_help": B.CHECK_HELP, "oses": B.OSES, "journeys": []}
+           "checks": B.CHECKS, "labels": B.LABEL, "check_help": B.CHECK_HELP, "oses": B.OSES, "journeys": [],
+           "systems": B.platforms(cfg), "future_stages": B.FUTURE_STAGES, "link_kinds": B.LINK_KINDS, "future": [],
+           "tracks": cfg.get("tracks")}
     if plat:  # one line in the Views panel: apps with a build per system
         out["platforms"] = {"generatedAt": plat.get("generatedAt"), "summary": plat.get("summary") or []}
-    for j in cfg["journeys"]:
+    for j in B.future(cfg):  # cards above the line: a stage, never a status
+        jj = {k: v for k, v in j.items() if k not in ("steps", "links", "help")}
+        jj["links"] = [dict(x, **ask(x, cache)) for x in j.get("links") or []]
+        jj["help"] = [dict(x, **ask(x, cache)) for x in j.get("help") or []]
+        jj["steps"] = [{"id": s["id"], "name": s["name"]} for s in j.get("steps") or []]
+        out["future"].append(jj)
+    for j in B.today(cfg):
         oses = B.journey_oses(j)
         jj = {k: v for k, v in j.items() if k != "steps"}
         jj["oses"] = list(oses)
@@ -52,6 +62,7 @@ def data(cfg, cache, hist, plat):
             ss["status"] = B.step_status(s["checks"])
             ss["asks"] = [ask(a, cache) for a in s.get("asks") or []]
             ss["reasons"] = s.get("reasons") or {}  # check -> one sentence: why it isn't green
+            ss["docs"] = [{"url": u, "title": B.doc_title(u)} for u in B.docs_of(s)]  # "Docs: <page title>" in the sheet
             if s.get("os"):
                 ss["os"] = {}
                 for o, blk in s["os"].items():
@@ -99,9 +110,10 @@ def main():
     mid, tail = rest.split(SLOTS[1])  # in that order, so the data can't be mistaken for a slot
     page = head + blob(data(cfg, cache, B.load_history(), plat)) + mid + blob(log) + tail
     (HERE / "index.html").write_text(page)
-    for j in cfg["journeys"]:
+    tj = B.today(cfg)
+    for j in tj:  # future cards never had their own page, so they get no redirect
         (HERE / f"{j['id']}.html").write_text(redirect(j))
-    print(f"index.html {len(page)} bytes; {len(cfg['journeys'])} journey links redirect to it")
+    print(f"index.html {len(page)} bytes; {len(tj)} journey links redirect to it; {len(B.future(cfg))} future cards")
 
 
 if __name__ == "__main__":

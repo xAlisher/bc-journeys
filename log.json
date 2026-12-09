@@ -1,5 +1,53 @@
 [
  {
+  "id": "issue-logos-basecamp-619-closed",
+  "date": "2026-12-09",
+  "time": "11:56",
+  "kind": "issue",
+  "title": "logos-basecamp#619 closed",
+  "body": "Closed: \"Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window\". Filed on 2026-12-03.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/619",
+    "label": "logos-basecamp#619"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-basecamp-624-merged",
+  "date": "2026-12-09",
+  "time": "11:56",
+  "kind": "issue",
+  "title": "logos-basecamp#624 merged",
+  "body": "Merged: \"fix: let install/uninstall dialogs scroll in a short window\". Opened on 2026-12-04.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
+    "label": "logos-basecamp#624"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
   "id": "issue-logos-blockchain-ui-130-filed",
   "date": "2026-12-09",
   "time": "10:50",
@@ -260,6 +308,42 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/issues/632",
     "label": "logos-basecamp#632"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-630-opened",
+  "date": "2026-12-09",
+  "time": "06:02",
+  "kind": "issue",
+  "title": "logos-basecamp#630 opened",
+  "body": "PR opened: \"Intents: remember the provider choice; toast on every automatic switch\". Still open.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-auto"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/630",
+    "label": "logos-basecamp#630"
    }
   ],
   "media": [],
@@ -2115,6 +2199,26 @@
    {
     "journey": "j6-find-community-apps",
     "step": "add-install"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-add-repo"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
    }
   ],
   "links": [
@@ -2438,6 +2542,10 @@
    {
     "journey": "j1-first-chat",
     "step": "rln-fail-fund"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
    }
   ],
   "links": [
@@ -2457,7 +2565,7 @@
   "time": "22:22",
   "kind": "issue",
   "title": "logos-basecamp#624 opened",
-  "body": "PR opened: \"fix: let install/uninstall dialogs scroll in a short window\". Still open.",
+  "body": "PR opened: \"fix: let install/uninstall dialogs scroll in a short window\". Merged.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -2473,7 +2581,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "issue-logos-basecamp-623-filed",
@@ -2505,7 +2613,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 19, in Install Basecamp; From first launch to a first message; Store and share a file.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 19, in Install Basecamp; Chat with someone; Store and share a file.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -2655,7 +2763,7 @@
   "time": "20:51",
   "kind": "issue",
   "title": "logos-basecamp#619 filed",
-  "body": "Filed: \"Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window\". Still open.",
+  "body": "Filed: \"Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window\". Closed.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -2671,7 +2779,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-618-filed",
@@ -3093,6 +3201,34 @@
   "state": "open"
  },
  {
+  "id": "issue-logos-basecamp-612-filed",
+  "date": "2026-12-02",
+  "time": "15:56",
+  "kind": "issue",
+  "title": "logos-basecamp#612 filed",
+  "body": "Filed: \"Manage intents: remembered provider choices, Settings > Intents, and a toast on every automatic switch\". Still open.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-settings"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/612",
+    "label": "logos-basecamp#612"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-blockchain-4344-filed",
   "date": "2026-12-02",
   "time": "13:55",
@@ -3280,7 +3416,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html",
-    "label": "From first launch to a first message"
+    "label": "Chat with someone"
    }
   ],
   "media": [],
@@ -3902,7 +4038,7 @@
   "time": "00:16",
   "kind": "release",
   "title": "Basecamp 0.4.0 released",
-  "body": "Basecamp 0.4.0 released. Steps checked on it since: 19, in Install Basecamp; From first launch to a first message; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
+  "body": "Basecamp 0.4.0 released. Steps checked on it since: 19, in Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4030,7 +4166,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html",
-    "label": "From first launch to a first message"
+    "label": "Chat with someone"
    }
   ],
   "media": [],
@@ -4501,6 +4637,30 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/issues/594",
     "label": "logos-basecamp#594"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-62-filed",
+  "date": "2026-11-25",
+  "time": "10:02",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#62 filed",
+  "body": "Filed: \"Accept a payment request from a link: a transfer intent that opens Send prefilled\". Still open.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62",
+    "label": "logos-execution-zone-wallet-ui#62"
    }
   ],
   "media": [],

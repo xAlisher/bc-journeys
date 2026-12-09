@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Basecamp journeys</title>
-<meta name="description" content="Can a person do this in Basecamp today? Every journey as a lane of steps on one whiteboard, with the issues that turn it green.">
+<title>Basecamp Journeys</title>
+<meta name="description" content="Where Basecamp works today, where it breaks, and what we're building next. Every journey as a lane of steps on one whiteboard, with the issues that turn it green.">
 <style>
 :root{
   --bg:#f5f4ef; --dot:#d6d3c8; --surface:#ffffff; --surface-2:#faf9f5; --ink:#1c1c1f; --ink-2:#4f5157; --ink-3:#85878d;
@@ -50,17 +50,32 @@ a{color:var(--link)}
 .s-green{--st:var(--st-green);--stbg:var(--st-green-bg)}
 
 /* top bar */
-#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:60px;
+#bar{position:fixed;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "sub plat";
+  align-items:center;column-gap:16px;row-gap:4px;padding:7px 16px;
   background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-#where{min-width:0;flex:1}
+#brand{grid-area:brand;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-width:0}
+#brand .bt{font-weight:800;font-size:18px;line-height:1.2;color:var(--ink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+#brand .mtag{font-size:11.5px;line-height:1.5;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-weight:600;white-space:nowrap}
+#sub{grid-area:sub;min-width:0;font-size:13px;color:var(--ink-2)}
+#motto{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sub.deep #motto{display:none} #sub:not(.deep) #crumbs{display:none}
 #crumbs{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden}
 #crumbs a,#crumbs span{overflow:hidden;text-overflow:ellipsis;color:inherit;text-decoration:none}
 #crumbs a:hover{color:var(--ink);text-decoration:underline}
 #crumbs .cur{color:var(--ink-2);font-weight:600}
 #crumbs .sep{flex:none}
-#summary{font-weight:650;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#summary .ic{color:var(--st)}
-.tools{display:flex;gap:6px;align-items:center;flex:none}
+.tools{grid-area:tools;display:flex;gap:6px;align-items:center;flex:none}
+/* platform switcher: one platform at a time, a radio group */
+#plat{grid-area:plat;justify-self:end;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#plat button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-size:13px;color:var(--ink-2);font-weight:600;white-space:nowrap}
+#plat button:hover{color:var(--ink);background:var(--surface-2)}
+#plat button[aria-checked="true"]{background:var(--ink);color:var(--surface)}
+#plat button.na:not([aria-checked="true"]) .pn{color:var(--ink-3)}
+#plat .ic{width:15px;height:15px}
+#plat .pc{min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+#plat button[aria-checked="true"] .pc{background:transparent;color:inherit;border-color:currentColor}
+#platbtn{display:none}
+@media (max-width: 1100px){ .lbl{display:none} #q{width:180px} }
 .tbtn,.tsel{height:36px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .tbtn:hover,.tsel:hover{border-color:var(--ink-3)}
 a.tbtn{color:var(--ink);text-decoration:none}
@@ -271,16 +286,25 @@ body.narrow .card .cbody{justify-content:flex-start;padding:14px 24px}
 body.narrow .card .ct{font-size:36px}
 body.narrow .card .cl{font-size:26px;-webkit-line-clamp:3}
 @media (max-width: 760px){
-  #q{display:none} #q.open{display:block;position:fixed;left:12px;right:12px;top:66px;width:auto;z-index:30;padding-left:12px}
+  #q{display:none} #q.open{display:block;position:fixed;left:12px;right:12px;top:calc(var(--barh,90px) + 6px);width:auto;z-index:30;padding-left:12px}
   #searchwrap .ic.si{display:none}
   #qbtn{display:inline-flex}
-  #results{position:fixed;top:108px;left:12px;right:12px;width:auto}
+  #results{position:fixed;top:calc(var(--barh,90px) + 48px);left:12px;right:12px;width:auto}
   .wide-only{display:none!important}
   #legend{display:none}
   #mini{display:none}
   #mini.show{display:block;width:150px;height:110px}
-  #bar{padding:6px 12px;gap:8px}
-  #summary{font-size:14px;white-space:normal;line-height:1.25}
+  #bar{padding:6px 12px;column-gap:8px;grid-template-areas:"brand tools" "sub sub"}
+  #brand{flex-direction:column;align-items:flex-start;gap:1px}
+  #brand .bt{font-size:15px}
+  #brand .mtag{font-size:10.5px;padding:0 6px}
+  #sub{font-size:12px} #motto{white-space:normal;line-height:1.3}
+  .tools{gap:4px} .tbtn{height:34px;padding:0 8px} #pbtn{display:none}
+  #platbtn{display:inline-flex}
+  #plat{display:none}
+  #plat.open{display:flex;flex-direction:column;align-items:stretch;position:fixed;top:calc(var(--barh,90px) + 6px);right:12px;z-index:31;box-shadow:var(--shadow);padding:4px;min-width:200px}
+  #plat.open button{height:42px;justify-content:flex-start}
+  #plat.open .pc{margin-left:auto}
   #dlg,#views{inset:auto 0 0 0;width:auto;max-width:none;height:auto;max-height:72vh;border-left:none;border-radius:18px 18px 0 0}
   .dh{position:relative;padding-top:18px}
   .dh::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line)}
@@ -373,6 +397,70 @@ body.narrow .card .cst{width:auto;height:22px;padding:0}
 body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size:15px;line-height:22px;padding-left:24px}
 @media (prefers-reduced-motion: reduce){ .node.hl{animation:none;outline:4px solid var(--focus)} }
 
+/* the line: Future above, Today below */
+.s-na{--st:var(--st-unknown);--stbg:var(--st-unknown-bg)}
+.card.s-na{opacity:.72;border-style:dotted}
+.card.s-na .cst{background:repeating-linear-gradient(135deg,var(--st-unknown-bg) 0 6px,transparent 6px 12px)}
+.node.s-na{opacity:.6;border-style:dotted;background:var(--surface)}
+.grp{position:absolute;color:var(--ink)}
+.grp h2{margin:0;font-size:52px;line-height:1.12;letter-spacing:-.01em}
+.grp p{margin:12px 0 0;font-size:30px;color:var(--ink-2);line-height:1.35}
+.grp p a{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.grp .sm{display:inline-flex;align-items:center;gap:12px;font-weight:650;color:var(--ink)}
+.grp .sm .dot{width:22px;height:22px}
+.grp .stg{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;font-size:24px;color:var(--ink-2);align-items:center}
+.grp .stg span.ch{border:2px solid var(--line);border-radius:999px;padding:2px 14px;background:var(--surface)}
+.gline{position:absolute;height:0;border-top:4px solid var(--trunk)}
+.gline span{position:absolute;left:0;font-size:24px;font-weight:750;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.gline .gl-up{top:-44px} .gline .gl-dn{top:12px}
+.trk{position:absolute;font-size:28px;font-weight:750;color:var(--ink-2);white-space:nowrap;display:flex;gap:12px;align-items:center}
+.trk small{font-size:22px;font-weight:600;color:var(--ink-3)}
+.fcard{position:absolute;border:3px dashed var(--edge);border-radius:20px;background:var(--surface);box-shadow:none;text-align:left;cursor:pointer;padding:18px 22px;display:flex;flex-direction:column;gap:10px;overflow:hidden;color:var(--ink)}
+.fcard:hover{border-color:var(--ink-2)}
+.fcard .fh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fcard .ft{font-size:32px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fcard .fl{font-size:22px;line-height:1.3;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fcard .nb{font-size:17px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.stchip{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:750;color:var(--ink-2);border:2px solid var(--ink-3);border-radius:999px;padding:2px 12px;white-space:nowrap}
+.strack{display:inline-flex;gap:3px}
+.strack i{display:block;width:14px;height:6px;border-radius:3px;border:1.5px solid currentColor}
+.strack i.on{background:currentColor}
+.dlg .stchip,.db .stchip{font-size:13px;padding:1px 9px;border-width:1.5px}
+.db .strack i{width:12px;height:5px}
+.fsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.fsteps li{border:1.5px dashed var(--edge);border-radius:8px;padding:4px 10px;font-size:14px}
+.fsteps li+li::before{content:"→";margin:0 6px 0 -2px;color:var(--ink-3)}
+.lk{font-size:12px;font-weight:700;color:var(--ink-3);border:1.5px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px}
+.notyet{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--edge);color:var(--ink-2);font-size:14px}
+/* platform dots: worst-of colour per platform; hollow = not checked there; crossed = no Basecamp build */
+.pdots{display:inline-flex;gap:3px;align-items:center;flex:none}
+.pd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--st);border:1.5px solid var(--st)}
+.pd.ho{background:transparent}
+.pd.pj{width:30px;border-radius:6px}
+.pd.s-na{background:linear-gradient(135deg,transparent 42%,var(--st-unknown) 42% 58%,transparent 58%);border-color:var(--st-unknown)}
+.node .nlr{display:flex;gap:6px;align-items:center}
+.node .nlr .lrt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.node .nlr .pdots{margin-left:auto}
+.cps{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:14px;vertical-align:1px}
+.cps .pl{display:inline-flex;gap:7px;align-items:center;font-size:20px;color:var(--ink-2);white-space:nowrap}
+.cps .pd{width:16px;height:16px;border-width:2px}
+.cps .pd.pj{width:44px}
+.card .cx,.fcard .cx{font-size:18px;font-weight:650;color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnxp{position:absolute;border:2px solid var(--link);color:var(--link);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;line-height:1.2;text-align:left}
+.cnxp:hover{background:var(--link-bg)}
+.e.hand{stroke:var(--link);stroke-width:4}
+.endp.ok{border-color:var(--edge);border-style:solid}
+.endp.ok .ic{color:var(--st-green)}
+.dia .q.qb{align-items:flex-start;margin-top:16px}
+.docs{margin:10px 0 0;font-size:14px}
+.docs a{font-weight:600}
+.cnx{margin:10px 0 0;font-size:14px}
+.plrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.plrow button,.plrow span.pb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}
+.plrow button{cursor:pointer}
+.plrow button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.plrow .pd{width:11px;height:11px}
+.nab{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--st-unknown-bg);color:var(--ink-2);font-size:14px}
 #lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
 #lb::backdrop{background:rgba(0,0,0,.82)}
 #lb .lbw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:48px 16px 16px}
@@ -408,14 +496,20 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
   <symbol id="i-k-release" viewBox="0 0 20 20"><path d="M3 10.5V4a1 1 0 0 1 1-1h6.5L17 9.5 10.5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></symbol>
   <symbol id="i-apps" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-list" viewBox="0 0 20 20"><path d="M7.5 5H17M7.5 10H17M7.5 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.4" fill="currentColor"/><circle cx="3.5" cy="10" r="1.4" fill="currentColor"/><circle cx="3.5" cy="15" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-p-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
+  <symbol id="i-p-macos" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-p-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></symbol>
+  <symbol id="i-p-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+  <symbol id="i-p-ios" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4.6h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-p-all" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h15M10 2.5c-2.6 2.3-2.6 12.7 0 15M10 2.5c2.6 2.3 2.6 12.7 0 15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 20 20"><path d="M11 3h6v6M17 3l-8 8M14 11.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-na" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 15.5l11-11" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-stop" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 15.5l11-11" stroke="currentColor" stroke-width="2"/></symbol>
 </svg>
 
 <header id="bar">
-  <div id="where">
-    <nav id="crumbs" aria-label="Where you are"></nav>
-    <div id="summary" aria-live="polite"></div>
-  </div>
+  <div id="brand"><a class="bt" href="#">Basecamp Journeys</a><span class="mtag">maintained by Alisher</span></div>
+  <div id="sub"><span id="motto">Where Basecamp works today, where it breaks, and what we're building next.</span><nav id="crumbs" aria-label="Where you are"></nav></div>
   <div class="tools">
     <div id="searchwrap">
       <svg class="ic si"><use href="#i-search"/></svg>
@@ -423,12 +517,13 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
       <ul id="results" role="listbox"></ul>
     </div>
     <button class="tbtn" id="qbtn" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
-    <label class="wide-only"><span class="muted" style="font-size:13px">System</span>
-      <select class="tsel" id="os" aria-label="Operating system for the install journey"></select></label>
-    <a class="tbtn" id="pbtn" href="platforms.html" title="Official apps by system: which run on Linux, macOS and Windows" aria-label="Official apps by system"><svg class="ic"><use href="#i-apps"/></svg><span class="wide-only">Apps by system</span></a>
-    <button class="tbtn" id="vbtn" aria-haspopup="dialog"><svg class="ic"><use href="#i-views"/></svg><span class="wide-only">Views</span></button>
+    <button class="tbtn" id="platbtn" aria-haspopup="true" aria-expanded="false" aria-controls="plat" aria-label="Platform"></button>
+    <a class="tbtn" id="pbtn" href="platforms.html" title="Official apps by system: which run on Linux, macOS and Windows" aria-label="Official apps by system"><svg class="ic"><use href="#i-apps"/></svg><span class="lbl wide-only">Apps by system</span></a>
+    <a class="tbtn" id="rbtn" href="https://roadmap.logos.co" target="_blank" rel="noopener" title="Public roadmap: what's committed (opens in a new tab)" aria-label="Public roadmap (opens in a new tab)"><span class="lbl wide-only">Public roadmap</span><svg class="ic"><use href="#i-ext"/></svg></a>
+    <button class="tbtn" id="vbtn" aria-haspopup="dialog" aria-label="Views"><svg class="ic"><use href="#i-views"/></svg><span class="lbl wide-only">Views</span></button>
     <button class="tbtn" id="tbtn" aria-label="Switch light or dark"><svg class="ic"><use href="#i-moon"/></svg></button>
   </div>
+  <div id="plat" role="radiogroup" aria-label="Platform"></div>
 </header>
 
 <main id="vp" aria-label="Journeys whiteboard. Drag to pan, scroll or pinch to zoom.">
@@ -465,20 +560,36 @@ const LOG = (/*__LOG__*/[]).filter(e => e.public_ok === true);   // the site is 
 const SITE = "https://xalisher.github.io/bc-journeys/";          // the log links steps by their old page URLs
 
 /* ---------- data model ---------- */
-const J = D.journeys, JM = Object.fromEntries(J.map(j => [j.id, j]));
-const PREF = ["j0-install-basecamp","j1-first-chat","j4-mine-bridge","j3-sequence-lez","j2-store-share","j5-publish-app","j6-find-community-apps"];
-const ORDER = PREF.filter(id => JM[id]).concat(J.map(j => j.id).filter(id => !PREF.includes(id)));
-const ROOT = ORDER[0];                       // the install journey: every other journey starts after it
-const OTHERS = ORDER.slice(1);
-const WORD = D.labels;                       // red:"Blocked", yellow:"Friction", ...
+const J = D.journeys, JM = Object.fromEntries(J.map(j => [j.id, j]));   // journeys checked today
+const F = D.future || [], FM = Object.fromEntries(F.map(f => [f.id, f])); // cards above the line: not built yet
+const PREF = ["j0-install-basecamp","j1-first-chat","j4-mine-bridge","j3-sequence-lez","j7-open-link","j2-store-share","j6-find-community-apps",
+              "j8-build-for-basecamp","j9-first-app","j5-publish-app"];
+const ORD0 = PREF.filter(id => JM[id]).concat(J.map(j => j.id).filter(id => !PREF.includes(id)));
+/* Two tracks, each hanging off its root journey: people using Basecamp (Install Basecamp) and builders. */
+const TRACKS = Object.entries(D.tracks || {user: {root: ORD0[0]}}).filter(([, t]) => JM[t.root])
+  .map(([id, t]) => ({id, name: t.name || id, root: t.root}));
+for (const t of TRACKS) t.kids = ORD0.filter(id => (JM[id].track || "user") === t.id && id !== t.root);
+const ORDER = TRACKS.flatMap(t => [t.root, ...t.kids]).concat(ORD0.filter(id => !TRACKS.some(t => t.root === id || t.kids.includes(id))));
+const ROOT = TRACKS[0].root;                 // the install journey: every user journey starts after it
+const WORD = {...D.labels, na: "Not available"};   // red:"Blocked", yellow:"Friction", ...; na: no Basecamp build there
 const RANK = {red:0, yellow:1, partial:2, unknown:3, green:4};
 const CHECKV = {pass:"Pass", friction:"Friction", block:"Block", unchecked:"Not checked"};
 const CHECKI = {pass:"green", friction:"yellow", block:"red", unchecked:"unknown"};
 const XLINKS = [];  // cross-journey arrows removed (Alisher 12-09): journeys are read one at a time
 
-const S = {os: "linux", filter: "key", expanded: new Set(), map: false, level: 0, jid: null, sid: null, tab: "step", issue: null, force: new Set()};
-try { S.os = localStorage.getItem("bcj-os") || S.os; S.filter = localStorage.getItem("bcj-flt") || S.filter; } catch (e) {}
-if (!D.oses[S.os]) S.os = Object.keys(D.oses)[0];
+/* Platforms: All, the desktop systems a step can be checked on, and systems with no Basecamp build yet. */
+const SYS = D.systems || Object.entries(D.oses).map(([id, name]) => ({id, name, basecamp: true}));
+const SYSM = Object.fromEntries(SYS.map(p => [p.id, p]));
+const DESK = SYS.filter(p => p.basecamp !== false && D.oses[p.id]).map(p => p.id);
+const MOBILE = SYS.filter(p => p.basecamp === false).map(p => p.id);
+const PLAT = [{id: "all", name: "All"}, ...SYS];
+const avail = o => o === "all" || (!!SYSM[o] && SYSM[o].basecamp !== false);
+const platName = o => o === "all" ? "All" : ((SYSM[o] || {}).name || o);
+const PGLYPH = {all: "p-all", linux: "p-linux", macos: "p-macos", windows: "p-windows", android: "p-android", ios: "p-ios"};
+
+const S = {os: "all", filter: "key", expanded: new Set(), map: false, level: 0, jid: null, sid: null, tab: "step", issue: null, force: new Set()};
+try { S.filter = localStorage.getItem("bcj-flt") || S.filter; } catch (e) {}
+try { const q0 = new URLSearchParams(location.search).get("os"); if (q0 && (q0 === "all" || SYSM[q0])) S.os = q0; } catch (e) {}  // the choice lives in the URL
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icon = (st, cls="ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${st}"/></svg>`;
@@ -506,17 +617,52 @@ function jLastRun(j) {
   return last;
 }
 const hasOS = j => (j.oses || []).length > 0;
-function jStatus(j) { return typeof j.status === "string" ? j.status : (j.status[S.os] || "unknown"); }
-function view(j, s) {
+const worstOf = sts => sts.slice().sort((a, b) => RANK[a] - RANK[b])[0] || "unknown";
+/* A journey's status on a platform: "na" where Basecamp has no build; on All, the worst of the desktop systems. */
+function jStatusOn(j, o) {
+  if (!avail(o)) return "na";
+  if (typeof j.status === "string") return j.status;
+  if (o === "all") return worstOf(DESK.map(x => j.status[x] || "unknown"));
+  return j.status[o] || "unknown";
+}
+const jStatus = j => jStatusOn(j, S.os);
+/* The system whose record a step shows in detail: the chosen one, or on All (and where there is no build) the worst one. */
+function detailOS(j, s) {
+  if (!hasOS(j)) return null;
+  if (D.oses[S.os]) return S.os;
+  let best = null;
+  for (const o of DESK) { const st = ((s.os || {})[o] || {}).status || s.status; if (!best || RANK[st] < RANK[best.st]) best = {o, st}; }
+  return best ? best.o : DESK[0];
+}
+function view(j, s, os) {
   const base = {status: s.status, checks: s.checks, notes: s.notes, evidence: s.evidence || [], checked: s.checked, version: s.version, asks: s.asks || [], reasons: s.reasons || {}};
   if (!hasOS(j)) return base;
-  const o = (s.os || {})[S.os];
+  const o = (s.os || {})[os === undefined ? detailOS(j, s) : os];
   if (!o) return base;
   // An OS's own asks and reasons replace the step's, as in build.py (on_os), so the board agrees with its lint.
   const asks = "asks" in o ? (o.asks || []) : (s.asks || []);
   return {status: o.status || s.status, checks: o.checks || s.checks, notes: o.notes || s.notes, evidence: o.evidence || s.evidence || [],
     checked: o.checked || s.checked, version: o.version || s.version, asks, reasons: "reasons" in o ? (o.reasons || {}) : (s.reasons || {})};
 }
+const stOf = (j, s) => avail(S.os) ? view(j, s).status : "na";            // a step's status as shown
+const stepOn = (j, s, o) => !avail(o) ? "na" : hasOS(j) ? view(j, s, o).status : s.status;
+/* Small per-platform dots: worst-of colour, hollow where nobody checked, crossed where there's no Basecamp build.
+   A record not split by system is one wide dot for the three desktop systems. */
+function pdot(o, st, joined) {
+  const nm = joined ? DESK.map(platName).join(", ") : platName(o);
+  return `<span class="pd s-${st}${st === "unknown" ? " ho" : ""}${joined ? " pj" : ""}" title="${esc(nm)}: ${esc(WORD[st] || st)}${joined ? " (checked once, not split by system)" : ""}"></span>`;
+}
+function dotsHTML(j, s) {
+  const desk = hasOS(j) ? DESK.map(o => pdot(o, stepOn(j, s, o))).join("") : pdot(DESK[0], s.status, true);
+  return `<span class="pdots" aria-hidden="true">${desk}${MOBILE.map(o => pdot(o, "na")).join("")}</span>`;
+}
+function cardPlats(j) {
+  const pl = (o, st, label, joined) => `<span class="pl">${pdot(o, st, joined)}${esc(label)}</span>`;
+  const desk = hasOS(j) ? DESK.map(o => pl(o, jStatusOn(j, o), platName(o))).join("") : pl(DESK[0], jStatusOn(j, "all"), "Desktop", true);
+  return `<span class="cps">${desk}${MOBILE.map(o => pl(o, "na", platName(o))).join("")}</span>`;
+}
+const platLabel = j => !avail(S.os) || (hasOS(j) && D.oses[S.os]) ? platName(S.os) : "";
+const naNote = () => (SYSM[S.os] || {}).note || `There is no Basecamp build for ${platName(S.os)} yet.`;
 const akey = a => a.key || a.url;
 function ashort(a) {
   if (!a.key) return "link";
@@ -568,6 +714,7 @@ function waitsOn(j, s) {
   return `Waits on ${ashort(a)}.`;
 }
 function l0Line(j) {
+  if (!avail(S.os)) return naNote();
   const st = jStatus(j), vs = j.steps.map(s => [s, view(j, s).status]);
   const first = want => vs.find(([s, v]) => v === want && !s.branch) || vs.find(([s, v]) => v === want);
   if (st === "green") return "Works end to end.";
@@ -575,7 +722,7 @@ function l0Line(j) {
   if (st === "yellow") { const [s] = first("yellow"); const n = vs.filter(([s, v]) => v === "yellow" && !s.branch).length;
     return `Works with friction, first at: ${s.name}${n > 1 ? ` (and ${n - 1} more)` : ""}.`; }
   const checked = vs.filter(([, v]) => v !== "unknown").length;
-  return `Not checked yet${hasOS(j) ? " on " + D.oses[S.os] : ""}: ${checked} of ${vs.length} steps looked at.`;
+  return `Not checked yet${hasOS(j) && D.oses[S.os] ? " on " + D.oses[S.os] : ""}: ${checked} of ${vs.length} steps looked at.`;
 }
 function keyAsks(j) {
   const vs = j.steps.map(s => ({s, v: view(j, s)}));
@@ -590,8 +737,10 @@ function keyAsks(j) {
 }
 
 /* ---------- layout ---------- */
-const NW = 184, NH = 160, PITCH = 224, DPITCH = 210, STW = 204, STH = 126, SGAP = 12, LPAD = 40, HDR = 236, ROWGAP = 74, BGAP = 26;
+const NW = 184, NH = 160, PITCH = 224, DPITCH = 250, STW = 204, STH = 126, SGAP = 12, LPAD = 40, HDR = 236, ROWGAP = 74, BGAP = 26;
 let CW = 820, CH = 224; const GAPY = 36, MINLANE = 1180, TX = 44, COLX = 96;
+const KIDGAP = 96, COLGAP = 160, TRACKGAP = 240;    // L0: a track's root on top, its journeys below in columns
+const TLH = 130, THH = 180, LGAP = 70, FHH = 230, FG = 36;   // track label, Today header, the line, Future header
 let narrow;
 function setNarrow(n) { narrow = n; CW = n ? 560 : 820; CH = n ? 312 : 224; document.body.classList.toggle("narrow", n); }
 setNarrow(innerWidth <= 760);
@@ -599,32 +748,43 @@ let L = null;                // current layout
 const HH = {};               // measured lane header heights
 let FR = {};                 // current (animated) frame rects
 
+/* A lane: the main path on row 0; each side path on the row just below (1) or just above (-1) it, whichever is
+   free, so no connector crosses a step. When neither is free yet, the main path waits until one is. */
 function laneBase(j) {
   const main = mainSteps(j), br = j.branches || {};
-  const pos = {}, edges = [], minCol = {}, dia = new Set();
-  let c = -1, prev = null, prevLabel = null, nrow = 0;
+  const pos = {}, edges = [], minCol = {}, dia = new Set(), ROWS = [1, -1, 2, -2, 3, -3], occ = {}, pend = {};
+  ROWS.forEach(r => { occ[r] = -1; });   // the last column used in each side row; Infinity while a rejoin is still on its way
+  let c = -1, prev = null, prevLabel = null;
   for (const s of main) {
-    const col = Math.max(c + 1, minCol[s.id] || 0);
+    let col = Math.max(c + 1, minCol[s.id] || 0);
+    const mine = Object.entries(br).filter(([, b]) => b.from === s.id);
+    const near = Math.min(occ[1], occ[-1]);
+    if (mine.length && Number.isFinite(near)) col = Math.max(col, near);   // the diamond's column must be free in that row
+    for (const r of ROWS) if (pend[r] === s.id) { occ[r] = col; delete pend[r]; }
     pos[s.id] = {col, row: 0, kind: "step"};
     if (prev) edges.push({a: prev, b: s.id, label: prevLabel});
     prev = s.id; prevLabel = null; c = col;
-    for (const [name, b] of Object.entries(br)) {
-      if (b.from !== s.id) continue;
+    for (const [name, b] of mine) {
       const did = "dia:" + name; c += 1; dia.add(c);
-      pos[did] = {col: c, row: 0, kind: "dia", name, b};
-      edges.push({a: s.id, b: did});
-      nrow += 1;
+      const row = ROWS.find(r => occ[r] < c) || 4;
+      pos[did] = {col: c, row: 0, kind: "dia", name, b, up: row < 0};
+      edges.push({a: prev, b: did, label: prevLabel});
       const bs = j.steps.filter(x => x.branch === name); let bp = did;
-      bs.forEach((x, i) => { pos[x.id] = {col: c + 1 + i, row: nrow, kind: "step"}; edges.push({a: bp, b: x.id, label: i ? null : "No", t: i ? null : "down"}); bp = x.id; });
+      bs.forEach((x, i) => { pos[x.id] = {col: c + 1 + i, row, kind: "step"}; edges.push({a: bp, b: x.id, label: i ? null : ((b.answers || [])[1] || "No"), t: i ? null : "side"}); bp = x.id; });
       const endCol = c + 1 + bs.length;
-      if (b.rejoin) { minCol[b.rejoin] = Math.max(minCol[b.rejoin] || 0, endCol); edges.push({a: bp, b: b.rejoin, t: "up", label: "Rejoins"}); }
-      else { const eid = "end:" + name; pos[eid] = {col: endCol, row: nrow, kind: "end", text: b.end, name}; edges.push({a: bp, b: eid}); }
-      prev = did; prevLabel = "Yes";
+      if (b.rejoin) { minCol[b.rejoin] = Math.max(minCol[b.rejoin] || 0, endCol); edges.push({a: bp, b: b.rejoin, t: "rejoin", label: "Rejoins"}); occ[row] = Infinity; pend[row] = b.rejoin; }
+      else { const eid = "end:" + name; pos[eid] = {col: endCol, row, kind: "end", text: b.done || b.end, ok: !!b.done, name}; edges.push({a: bp, b: eid}); occ[row] = endCol + 1; }
+      prev = did; prevLabel = (b.answers || [])[0] || "Yes";
     }
   }
+  // a hand-off to another journey: a pill after the step that leads there
+  for (const s of j.steps) if (s.continues_in && pos[s.id] && JM[s.continues_in]) {
+    const p = pos[s.id], nid = "next:" + s.id; pos[nid] = {col: p.col + 1, row: p.row, kind: "next", to: s.continues_in}; edges.push({a: s.id, b: nid});
+  }
   const ncol = Math.max(...Object.values(pos).map(p => p.col)) + 1;
+  const rows = Object.values(pos).map(p => p.row), below = Math.max(0, ...rows), above = -Math.min(0, ...rows);
   const cx = []; let x = LPAD; for (let i = 0; i <= ncol; i++) { cx.push(x); x += dia.has(i) ? DPITCH : PITCH; }
-  return {pos, edges, nrow, cx, dia, width: x - (PITCH - NW) + LPAD};
+  return {pos, edges, nrow: below, above, cx, dia, width: x - (PITCH - NW) + LPAD + (Object.values(pos).some(p => p.kind === "next") ? 120 : 0)};
 }
 
 function visibleAskKeys() {
@@ -655,7 +815,7 @@ function layout() {
   for (const [jid, ln] of Object.entries(lanes)) {
     let top = 0, bot = 0;
     for (const [sk, n] of Object.entries(stackN)) { const [j, , b] = sk.split("|"); if (j !== jid) continue; if (b === "top") top = Math.max(top, n + 1); else bot = Math.max(bot, n + 1); }
-    ln.mainY = ln.hdr + (top ? top * (STH + SGAP) + BGAP : 0);
+    ln.mainY = ln.hdr + (top ? top * (STH + SGAP) + BGAP : 0) + (ln.above ? ln.above * (NH + ROWGAP) + 20 : 0);
     ln.rowsBottom = ln.mainY + ln.nrow * (NH + ROWGAP) + NH;
     const ports = XLINKS.filter(l => (l.a[0] === jid && !lanes[l.b[0]]) || (l.b[0] === jid && !lanes[l.a[0]])).length;
     ln.h = ln.rowsBottom + (bot ? BGAP + bot * (STH + SGAP) : 0) + LPAD + (ports ? 16 + ports * 36 : 0);
@@ -666,48 +826,96 @@ function layout() {
     st.x = ln.cx[p.col] + NW / 2 - STW / 2;
     st.y = st.band === "top" ? ln.mainY - BGAP - STH - st.i * (STH + SGAP) : ln.rowsBottom + BGAP + st.i * (STH + SGAP);
   }
-  // arrangement
-  const rects = {};
+  // arrangement: each track is its root journey with its journeys below it
+  const rects = {}, trunks = [];
   const size = jid => lanes[jid] ? {w: lanes[jid].w, h: lanes[jid].h} : {w: CW, h: CH};
-  const grid = !narrow && S.expanded.size === 0; const colOf = {}, colX = []; let busY = 0;
-  if (grid) {
-    const colH = OTHERS.length * CH + (OTHERS.length - 1) * GAPY;
-    rects[ROOT] = {x: 0, y: (colH - CH) / 2, w: CW, h: CH};
-    let y = 0; for (const jid of OTHERS) { rects[jid] = {x: CW + 200, y, w: CW, h: CH}; y += CH + GAPY; }
-  } else {
-    const r0 = size(ROOT); rects[ROOT] = {x: 0, y: 0, ...r0};
-    const y0 = r0.h + GAPY + (lanes[ROOT] ? 30 : 0), ncol = S.map && !narrow ? 2 : 1;
-    const items = OTHERS.map(jid => ({jid, ...size(jid), hh: size(jid).h + GAPY + (lanes[jid] ? 70 : 0)}));
-    const total = items.reduce((s, it) => s + it.hh, 0); let acc = 0;
-    for (const it of items) { colOf[it.jid] = ncol > 1 && acc + it.hh / 2 > total / 2 ? 1 : 0; acc += it.hh; }
-    const colW = [0, 0]; items.forEach(it => { colW[colOf[it.jid]] = Math.max(colW[colOf[it.jid]], it.w); });
-    colX.push(COLX, COLX + colW[0] + 220);
-    const ys = [y0, y0];
-    for (const it of items) { const c = colOf[it.jid]; ys[c] += lanes[it.jid] ? 70 : 0; rects[it.jid] = {x: colX[c], y: ys[c], w: it.w, h: it.h}; ys[c] += it.h + GAPY; }
-    busY = y0 - 18;
+  const grid = !narrow && S.expanded.size === 0;
+  if (grid) {   // L0 on a wide screen: tracks side by side
+    let x0 = 0;
+    for (const t of TRACKS) {
+      const nc = t.id === "user" ? 2 : 1, colX = [], colOf = {};
+      for (let c = 0; c < nc; c++) colX.push(x0 + COLX + c * (CW + COLGAP));
+      rects[t.root] = {x: x0, y: 0, w: CW, h: CH};
+      t.kids.forEach((jid, i) => { const c = i % nc, r = Math.floor(i / nc); colOf[jid] = c; rects[jid] = {x: colX[c], y: CH + KIDGAP + r * (CH + GAPY), w: CW, h: CH}; });
+      trunks.push({t, colX, colOf, busY: CH + KIDGAP - 22});
+      x0 = colX[nc - 1] + CW + TRACKGAP;
+    }
+  } else {      // one track under the other; on the map, a track's lanes in two columns
+    let y = 0;
+    for (const t of TRACKS) {
+      const r0 = size(t.root); rects[t.root] = {x: 0, y, ...r0};
+      const y0 = y + r0.h + GAPY + (lanes[t.root] ? 30 : 0) + 40, ncol = S.map && !narrow && t.kids.length > 2 ? 2 : 1, colOf = {};
+      const items = t.kids.map(jid => ({jid, ...size(jid), hh: size(jid).h + GAPY + (lanes[jid] ? 70 : 0)}));
+      const total = items.reduce((s, it) => s + it.hh, 0); let acc = 0;
+      for (const it of items) { colOf[it.jid] = ncol > 1 && acc + it.hh / 2 > total / 2 ? 1 : 0; acc += it.hh; }
+      const colW = [0, 0]; items.forEach(it => { colW[colOf[it.jid]] = Math.max(colW[colOf[it.jid]], it.w); });
+      const colX = [COLX, COLX + colW[0] + 220].slice(0, ncol);
+      const ys = [y0, y0];
+      for (const it of items) { const c = colOf[it.jid]; ys[c] += lanes[it.jid] ? 70 : 0; rects[it.jid] = {x: colX[c], y: ys[c], w: it.w, h: it.h}; ys[c] += it.h + GAPY; }
+      trunks.push({t, colX, colOf, busY: y0 - 18, label: true});
+      y = Math.max(...ys, y0) + TLH + 40;
+    }
   }
-  return {lanes, sticks, rects, grid, colOf, colX, busY};
+  return {lanes, sticks, rects, grid, trunks, groups: groupsLayout(rects)};
+}
+/* Above the journeys: the Today header and, above the line, the Future group. On a phone the future cards are
+   one strip that scrolls sideways; on a wide screen a grid as wide as the L0 board. */
+function l0Width() {
+  if (narrow) return COLX + CW;
+  let w = 0; TRACKS.forEach((t, i) => { const nc = t.id === "user" ? 2 : 1; w += COLX + nc * CW + (nc - 1) * COLGAP + (i ? TRACKGAP : 0); });
+  return w;
+}
+function groupsLayout(rects) {
+  const rs = Object.values(rects), todayW = Math.max(...rs.map(r => r.x + r.w)), w0 = l0Width();
+  const top = Math.min(...TRACKS.map(t => rects[t.root].y));
+  const thY = top - TLH - (narrow ? THH + 90 : THH), lineY = thY - LGAP;
+  const n = F.length, cols = narrow ? Math.max(1, n) : 6, fw = narrow ? 600 : (w0 - (cols - 1) * FG) / cols, fh = narrow ? 262 : 228;
+  const rows = Math.ceil(n / cols), gridH = rows ? rows * fh + (rows - 1) * FG : 0;
+  const fhh = narrow ? FHH + 70 : FHH, futTop = lineY - LGAP - gridH - fhh;
+  const cards = F.map((f, i) => ({f, x: (i % cols) * (fw + FG), y: futTop + fhh + Math.floor(i / cols) * (fh + FG), w: fw, h: fh}));
+  const futW = Math.min(n, cols) * (fw + FG) - FG;
+  return {thY, lineY, futTop, cards, todayW, w0, lineW: Math.max(todayW, futW, w0), hdrW: narrow ? COLX + CW : w0};
 }
 
 /* ---------- render ---------- */
 const $ = s => document.querySelector(s);
 const world = $("#world"), bgs = $("#bgs"), content = $("#content"), eg = $("#eg"), vp = $("#vp");
 
+const nextOf = j => { const s = j.steps.find(x => x.continues_in && JM[x.continues_in]); return s ? JM[s.continues_in] : null; };
 function cardHTML(j) {
-  const st = jStatus(j);
-  return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${hasOS(j) ? " on " + esc(D.oses[S.os]) : ""}. ${esc(l0Line(j))} Open the journey.">
-    <span class="cst" title="${esc(WORD[st])}">${hasOS(j) ? `<small>${esc(D.oses[S.os])}</small>` : ""}</span>
-    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span><span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}</span></span></button>`;
+  const st = jStatus(j), lab = platLabel(j), nx = nextOf(j);
+  return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${lab ? " on " + esc(lab) : ""}. ${esc(l0Line(j))}${nx ? " Continues in: " + esc(nx.name) + "." : ""} Open the journey.">
+    <span class="cst" title="${esc(WORD[st])}">${lab ? `<small>${esc(lab)}</small>` : ""}</span>
+    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span>${nx ? `<span class="cx">Continues in: ${esc(nx.name)} &rarr;</span>` : ""}<span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}${S.os === "all" ? cardPlats(j) : ""}</span></span></button>`;
+}
+const STAGES = Object.keys(D.future_stages || {});
+const stageChip = f => `<span class="stchip" title="Stage: ${esc((D.future_stages || {})[f.stage] || f.stage)}"><span class="strack" aria-hidden="true">${STAGES.map((x, i) => `<i class="${i <= STAGES.indexOf(f.stage) ? "on" : ""}"></i>`).join("")}</span>${esc((D.future_stages || {})[f.stage] || f.stage)}</span>`;
+function fcardHTML(c) {
+  const f = c.f;
+  return `<button class="fcard" data-f="${f.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${esc(f.name)}. Not built yet, stage: ${esc((D.future_stages || {})[f.stage] || f.stage)}. ${esc(f.value || "")}">
+    <span class="fh">${stageChip(f)}<span class="nb">Not built yet</span></span><span class="ft">${esc(f.name)}</span><span class="fl">${esc(f.value || "")}</span></button>`;
+}
+/* the Future group above the line, the line, the Today header and the track labels */
+function groupsHTML() {
+  const G = L.groups, fs = Object.keys(D.future_stages || {}).map(k => D.future_stages[k]);
+  let h = `<div class="grp" style="left:0;top:${G.futTop}px;width:${G.hdrW}px"><h2>What we're building next</h2>
+    <p>Experiments and directions we're exploring. Not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a></p>
+    <div class="stg">${fs.map((x, i) => `<span class="ch">${esc(x)}</span>${i < fs.length - 1 ? "&rarr;" : ""}`).join(" ")}${narrow && F.length > 1 ? `<span>&middot; ${F.length} cards, drag sideways for more</span>` : ""}</div></div>`;
+  h += G.cards.map(fcardHTML).join("");
+  h += `<div class="gline" style="left:-40px;top:${G.lineY}px;width:${G.lineW + 80}px" aria-hidden="true"><span class="gl-up">&uarr; Not built yet</span><span class="gl-dn">&darr; Checked in Basecamp today</span></div>`;
+  h += `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Basecamp journeys: can a person do this today?</h2><p id="tsum" aria-live="polite"></p></div>`;
+  for (const t of TRACKS) { const r = L.rects[t.root]; h += `<div class="trk" style="left:${r.x}px;top:${r.y - TLH + 30}px">${esc(t.name)}</div>`; }
+  return h;
 }
 function nodeHTML(j, s, x, y) {
-  const v = view(j, s), ch = recentChange(j.id, s.id);
+  const v = view(j, s), st = stOf(j, s), ch = recentChange(j.id, s.id);
   const n = v.asks.filter(a => arank(a) < 9).length;
   const pips = D.checks.map(c => { const val = (v.checks || {})[c] || "unchecked"; return `<span class="pip p-${val}" title="${esc(c)}: ${CHECKV[val]}"></span>`; }).join("");
-  return `<button class="node s-${v.status}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
-     aria-label="${esc(s.name)}: ${esc(WORD[v.status])}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[v.status])}">
+  return `<button class="node s-${st}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
+     aria-label="${esc(s.name)}: ${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[st])}">
     <span class="nt">${esc(s.name)}</span>
     <span class="nf"><span class="pips" aria-hidden="true">${pips}</span></span>
-    <span class="nlr" title="Last run: ${v.checked ? esc(lastRun(v.checked)) : "never"}">Last run: ${v.checked ? esc(lastRun(v.checked, true)) : "never"}</span>
+    <span class="nlr" title="Last run: ${v.checked ? esc(lastRun(v.checked)) : "never"}"><span class="lrt">Last run: ${v.checked ? esc(lastRun(v.checked, true)) : "never"}</span>${S.os === "all" ? dotsHTML(j, s) : ""}</span>
     ${n ? `<span class="cnt" aria-hidden="true">${n}</span>` : ""}
     ${ch ? `<span class="chg" title="Status changed on ${ch.date}">Changed ${sd(ch.date)}</span>` : ""}
     </button>`;
@@ -717,7 +925,7 @@ function laneHTML(j, ln, sticks) {
   const ch = CHANGES.filter(c => c.j === j.id && c.from && c.date >= WEEK).slice(0, 2);
   let h = `<button class="up" data-up>${icon("up")}All journeys</button>
   <div class="lh"><div class="l">
-    <h2>${esc(j.name)} <span class="pill sw s-${st}" title="${esc(WORD[st])}" aria-label="${esc(WORD[st])}">${hasOS(j) ? esc(D.oses[S.os]) : ""}</span>
+    <h2>${esc(j.name)} <span class="pill sw s-${st}" title="${esc(WORD[st])}" aria-label="${esc(WORD[st])}">${esc(platLabel(j))}</span>
       ${j.launch_critical ? `<span class="lc" style="font-size:.55em">${icon("flag")}Launch-critical</span>` : ""}</h2>
     <p class="val">${esc(j.value)}</p><p class="why">${esc(j.why)}</p></div>
     <div class="r"><h3>Fix first</h3>${(() => { const gaps = mainSteps(j).filter(s => view(j, s).status === "red" && !view(j, s).asks.some(x => arank(x) < 9));
@@ -730,10 +938,13 @@ function laneHTML(j, ln, sticks) {
     const x = ln.cx[p.col], y = ln.mainY + p.row * (NH + ROWGAP);
     if (p.kind === "step") h += nodeHTML(j, stepOf(j.id, id), x, y);
     else if (p.kind === "dia") {
-      const bs = j.steps.filter(x => x.branch === p.name), bst = bs.map(x => view(j, x).status).sort((a, b) => RANK[a] - RANK[b])[0] || "unknown";
-      h += `<div class="btag s-${bst}" title="${esc(WORD[bst])}" style="left:${ln.cx[p.col + 1]}px;top:${ln.mainY + NH + ROWGAP - 40}px"><span class="dot"></span><span>Side path: ${esc(p.name)}</span></div>`;
-      h += `<div class="dia" style="left:${x - 4}px;top:${y + NH / 2 - 84}px;width:${DPITCH - 32}px" title="${esc(p.b.why || "")}"><div class="q">${esc(p.b.question)}</div><div class="d"><span>?</span></div></div>`; }
-    else h += `<div class="endp" style="left:${x}px;top:${y + 26}px;width:${NW + 40}px">${icon("stop")}<span><b>Ends here.</b> ${esc(p.text)}</span></div>`;
+      const bs = j.steps.filter(x => x.branch === p.name), bst = avail(S.os) ? worstOf(bs.map(x => view(j, x).status)) : "na";
+      const brow = bs.length ? ln.pos[bs[0].id].row : 1;
+      h += `<div class="btag s-${bst}" title="${esc(WORD[bst])}" style="left:${ln.cx[p.col + 1]}px;top:${ln.mainY + brow * (NH + ROWGAP) - 40}px"><span class="dot"></span><span>Side path: ${esc(p.name)}</span></div>`;
+      // a side path that goes up leaves from the diamond's top, so its question sits underneath
+      h += `<div class="dia" style="left:${x - 4}px;top:${y + NH / 2 - 84}px;width:${DPITCH - 32}px" title="${esc(p.b.why || "")}">${p.up ? `<div class="q"></div>` : `<div class="q">${esc(p.b.question)}</div>`}<div class="d"><span>?</span></div>${p.up ? `<div class="q qb">${esc(p.b.question)}</div>` : ""}</div>`; }
+    else if (p.kind === "next") h += `<button class="cnxp" data-gojourney="${esc(p.to)}" style="left:${x}px;top:${y + NH / 2 - 30}px;width:${NW + 60}px"><span>Continues in: ${esc(JM[p.to].name)} &rarr;</span></button>`;
+    else h += `<div class="endp${p.ok ? " ok" : ""}" style="left:${x}px;top:${y + 26}px;width:${NW + 40}px">${icon(p.ok ? "green" : "stop")}<span><b>${p.ok ? "Done." : "Ends here."}</b> ${esc(p.text)}</span></div>`;
   }
   for (const st of sticks) {
     const A = st.A, a = A.a, s = astate(a), nsteps = A.targets.length, other = A.targets.filter(t => !S.expanded.has(t.j)).length;
@@ -751,6 +962,7 @@ function laneHTML(j, ln, sticks) {
 function render() {
   L = layout();
   bgs.innerHTML = ""; content.innerHTML = "";
+  const gw = document.createElement("div"); gw.id = "groups"; gw.innerHTML = groupsHTML(); content.appendChild(gw);
   for (const jid of ORDER) {
     const j = JM[jid], exp = !!L.lanes[jid], r = FR[jid] || L.rects[jid];
     const bg = document.createElement("div"); bg.className = "fbg " + (exp ? "exp" : "col"); bg.id = "b-" + jid;
@@ -766,7 +978,7 @@ function render() {
     if (Math.abs(need - L.lanes[jid].hdr) > 4) { HH[jid] = need; again = true; }
   }
   if (again && !render.busy) { render.busy = true; render(); render.busy = false; return; }
-  drawEdges();
+  drawEdges(); summary();
 }
 function place(jid, r) {
   for (const el of [document.getElementById("b-" + jid), document.getElementById("f-" + jid)]) {
@@ -781,6 +993,7 @@ function rectOf(jid, id, final) {
   const p = ln.pos[id], x = fr.x + ln.cx[p.col], y = fr.y + ln.mainY + p.row * (NH + ROWGAP);
   if (p.kind === "dia") { const cxx = x + (DPITCH - 40) / 2; return {x: cxx - 40, y: y + NH / 2 - 26, w: 80, h: 80, dia: true, cx: cxx, cy: y + NH / 2 + 14}; }
   if (p.kind === "end") return {x, y: y + 26, w: NW + 40, h: NH - 52};
+  if (p.kind === "next") return {x, y: y + NH / 2 - 30, w: NW + 60, h: 60};
   return {x, y, w: NW, h: NH};
 }
 const mid = r => ({x: r.x + r.w / 2, y: r.y + r.h / 2});
@@ -792,38 +1005,40 @@ function elbowHV(a, b, r = 22) { const s = Math.sign(b.y - a.y) || 1; return `M$
 function drawEdges() {
   let h = "";
   const path = (d, cls, mk) => `<path class="e ${cls}" d="${d}" ${mk ? `marker-end="url(#${mk})"` : ""}/>`;
+  // an answer longer than a short word wraps at its middle space, so it stays clear of the next step
+  const wrap = s => { if (typeof s !== "string" || s.length <= 10 || !s.includes(" ")) return s; const m = s.length / 2;
+    const i = [...s].reduce((b, ch, k) => ch === " " && Math.abs(k - m) < Math.abs(b - m) ? k : b, -99); return [s.slice(0, i), s.slice(i + 1)]; };
   const text = (x, y, t, cls = "", anchor = "middle") => { const ls = Array.isArray(t) ? t : [t]; return `<text class="el ${cls}" x="${x}" y="${y - (ls.length - 1) * 11}" text-anchor="${anchor}">${ls.map((l, i) => `<tspan x="${x}" dy="${i ? 23 : 0}">${esc(l)}</tspan>`).join("")}</text>`; };
-  // trunk: install comes first
-  const r0 = FR[ROOT] || L.rects[ROOT];
-  const ys = OTHERS.map(jid => { const r = FR[jid] || L.rects[jid]; return {jid, r, y: r.y + Math.min(r.h / 2, L.lanes[jid] ? 60 : CH / 2)}; });
-  if (L.grid) {
-    const tx = r0.x + r0.w + 90, y0 = r0.y + r0.h / 2;
-    h += path(`M${r0.x + r0.w},${y0} H${tx}`, "trunk");
-    h += path(`M${tx},${Math.min(...ys.map(o => o.y))} V${Math.max(...ys.map(o => o.y))}`, "trunk");
-    for (const o of ys) h += path(`M${tx},${o.y} H${o.r.x - 4}`, "trunk", "ah-t");
-    h += text(r0.x + r0.w + 12, y0 - 14, "then", "tr", "start");
-  } else {
-    const yb = r0.y + r0.h;
-    L.colX.forEach((cx, c) => {
-      const mine = ys.filter(o => (L.colOf[o.jid] || 0) === c); if (!mine.length) return;
+  // trunks: each track's journeys hang off its root (install for people using Basecamp, Build for Basecamp for builders)
+  for (const tr of L.trunks) {
+    const r0 = FR[tr.t.root] || L.rects[tr.t.root], yb = r0.y + r0.h, rx = r0.x;
+    const ys = tr.t.kids.map(jid => { const r = FR[jid] || L.rects[jid]; return {jid, r, y: r.y + Math.min(r.h / 2, L.lanes[jid] ? 60 : CH / 2)}; });
+    tr.colX.forEach((cx, c) => {
+      const mine = ys.filter(o => (tr.colOf[o.jid] || 0) === c); if (!mine.length) return;
       const tx = cx - 52, last = mine[mine.length - 1].y;
       if (c === 0) h += path(`M${tx},${yb} V${last}`, "trunk");
-      else h += path(`M${L.colX[0] - 52},${L.busY} H${tx} V${last}`, "trunk");
+      else h += path(`M${tr.colX[0] - 52},${tr.busY} H${tx} V${last}`, "trunk");
       for (const o of mine) h += path(`M${tx},${o.y} H${o.r.x - 4}`, "trunk", "ah-t");
     });
-    h += text(TX + 14, yb + 30, "Then, with Basecamp installed:", "tr", "start");
+    if (ys.length) h += text(rx + TX + 14, yb + 30, tr.t.id === "user" ? "Then, with Basecamp installed:" : "Then:", "tr", "start");
   }
+  // the hand-off from one track to the other: a builder's shared link is the link a person clicks
+  if (L.grid) for (const j of J) { const nx = nextOf(j); if (!nx || (nx.track || "user") === (j.track || "user")) continue;
+    const a = FR[j.id] || L.rects[j.id], b = FR[nx.id] || L.rects[nx.id]; if (!a || !b) continue;
+    const left = b.x < a.x, p = {x: left ? a.x : a.x + a.w, y: a.y + a.h * 0.8}, q = {x: left ? b.x + b.w + 6 : b.x - 6, y: b.y + b.h * 0.8}, k = Math.max(60, Math.abs(p.x - q.x) / 2), sg = left ? -1 : 1;
+    h += `<path class="e hand" d="M${p.x},${p.y} C${p.x + sg * k},${p.y} ${q.x - sg * k},${q.y} ${q.x},${q.y}" marker-end="url(#ah-x)"><title>${esc(j.name)} continues in ${esc(nx.name)}</title></path>`;
+    h += text((p.x + q.x) / 2, Math.min(p.y, q.y) - 16, "Continues in", "xl"); }
   // lane edges
   for (const [jid, ln] of Object.entries(L.lanes)) for (const e of ln.edges) {
     const a = rectOf(jid, e.a), b = rectOf(jid, e.b);
     if (!ln.pos[e.b]) continue;
     let d, lx, ly;
-    if (e.t === "down") { const p = {x: a.cx, y: a.cy + 40}, q = {x: b.x - 4, y: b.y + b.h / 2}; d = elbowVH(p, q); lx = p.x + 12; ly = p.y + 26; h += path(d, "br", "ah-e") + text(lx, ly, e.label, "", "start"); continue; }
-    if (e.t === "up") { const p = {x: a.x + a.w, y: a.y + a.h / 2}, q = {x: b.x + b.w / 2, y: b.y + b.h + 4}; d = elbowHV(p, q); h += path(d, "br", "ah-e") + text(q.x + 12, p.y - 10, e.label, "", "start"); continue; }
+    if (e.t === "side") { const up = b.y < a.cy, p = {x: a.cx, y: up ? a.cy - 40 : a.cy + 40}, q = {x: b.x - 4, y: b.y + b.h / 2}, lab = wrap(e.label), n = Array.isArray(lab) ? lab.length : 1; d = elbowVH(p, q); lx = p.x + 12; ly = up ? p.y - 16 - (n - 1) * 12 : p.y + 26 + (n - 1) * 12; h += path(d, "br", "ah-e") + text(lx, ly, lab, "", "start"); continue; }
+    if (e.t === "rejoin") { const up = b.y > a.y, p = {x: a.x + a.w, y: a.y + a.h / 2}, q = {x: b.x + b.w / 2, y: up ? b.y - 4 : b.y + b.h + 4}; d = elbowHV(p, q); h += path(d, "br", "ah-e") + text(q.x + 12, p.y - 10, e.label, "", "start"); continue; }
     const p = a.dia ? {x: a.cx + 40, y: a.cy} : {x: a.x + a.w, y: a.y + a.h / 2};
     const q = b.dia ? {x: b.cx - 40, y: b.cy} : {x: b.x - 4, y: b.y + b.h / 2};
     h += path(curveH(p, q), "", "ah-e");
-    if (e.label) h += text(p.x + 10, p.y - 12, e.label, "", "start");
+    if (e.label) { const lab = wrap(e.label); h += text(p.x + 10, p.y - 12 - (Array.isArray(lab) ? 12 : 0), lab, "", "start"); }
   }
   // sticky connectors
   for (const st of L.sticks) {
@@ -916,15 +1131,15 @@ function camFor(r, opt = {}) {
 function bounds(rects) {
   const rs = Object.values(rects); const x0 = Math.min(...rs.map(r => r.x)), y0 = Math.min(...rs.map(r => r.y));
   const x1 = Math.max(...rs.map(r => r.x + r.w)), y1 = Math.max(...rs.map(r => r.y + r.h));
-  const allCol = L && S.expanded.size === 0;
-  return {x: x0 - 20, y: y0 - 20, w: x1 - x0 + 40 + (allCol ? (narrow ? 70 : 400) : 0), h: y1 - y0 + 40};
+  return {x: x0 - 20, y: y0 - 20, w: x1 - x0 + 40, h: y1 - y0 + 40};
 }
 function levelCam() {
-  if (S.level === 0 || S.map) {
-    const b = bounds(L.rects);
-    if (narrow && !S.map) { const vb = viewBox(), k = Math.min(vb.w / b.w, 1); return {k, x: vb.x + (vb.w - b.w * k) / 2 - b.x * k, y: vb.y - b.y * k}; }
-    return camFor(b);
+  if (S.level === 0 && !S.map) {   // L0: as wide as the board, from the top of the Future group; pan down for the rest
+    const G = L.groups, b = {x: -30, y: G.futTop - 30, w: (narrow ? G.todayW : Math.max(G.todayW, G.w0)) + 60, h: 0};
+    const vb = viewBox(), k = Math.min(vb.w / b.w, 1);
+    return {k, x: vb.x + (vb.w - b.w * k) / 2 - b.x * k, y: vb.y - b.y * k};
   }
+  if (S.map) return camFor(bounds(L.rects));
   const r = L.rects[S.jid];
   return camFor({x: r.x - 10, y: r.y - 70, w: r.w + 20, h: r.h + 80}, {min: narrow ? 0.68 : 0.52, max: 1, topAlign: true});
 }
@@ -972,12 +1187,12 @@ function drawMini() {
   mmap = {s, ox, oy};
   mctx.setTransform(dpr, 0, 0, dpr, 0, 0); mctx.clearRect(0, 0, W, H);
   for (const jid of ORDER) {
-    const r = rects[jid], st = jStatus(JM[jid]);
+    const r = rects[jid], st0 = jStatus(JM[jid]), st = st0 === "na" ? "unknown" : st0;
     mctx.fillStyle = v("--st-" + st + "-bg"); mctx.strokeStyle = v("--st-" + st);
     mctx.lineWidth = 1.2; mctx.fillRect(ox + r.x * s, oy + r.y * s, r.w * s, r.h * s); mctx.strokeRect(ox + r.x * s, oy + r.y * s, r.w * s, r.h * s);
     const ln = L.lanes[jid]; if (!ln) continue;
     for (const [id, p] of Object.entries(ln.pos)) { if (p.kind !== "step") continue;
-      const rr = rectOf(jid, id), vs = view(JM[jid], stepOf(jid, id)).status; mctx.fillStyle = v("--st-" + vs);
+      const rr = rectOf(jid, id), vs = stOf(JM[jid], stepOf(jid, id)); mctx.fillStyle = v("--st-" + (vs === "na" ? "unknown" : vs));
       mctx.fillRect(ox + rr.x * s, oy + rr.y * s, Math.max(2, rr.w * s), Math.max(2, rr.h * s)); }
   }
   const vx = -cam.x / cam.k, vy = -cam.y / cam.k, vw = innerWidth / cam.k, vh = innerHeight / cam.k;
@@ -1021,8 +1236,10 @@ vp.addEventListener("wheel", e => {
   else { cam.x -= e.shiftKey ? e.deltaY : e.deltaX; cam.y -= e.shiftKey ? 0 : e.deltaY; applyCam(); }
 }, {passive: false});
 vp.addEventListener("click", e => {
-  const t = e.target.closest("[data-up],[data-gostep],[data-golog],.card,.node,.sticky,[data-issue]"); if (!t) return;
+  const t = e.target.closest("[data-up],[data-gostep],[data-golog],[data-gojourney],.fcard,.card,.node,.sticky,[data-issue]"); if (!t) return;
   if (t.matches("[data-up]")) go("");
+  else if (t.dataset.gojourney) go(t.dataset.gojourney);
+  else if (t.matches(".fcard")) go(t.dataset.f);
   else if (t.dataset.gostep) go(t.dataset.gostep);
   else if (t.dataset.golog) go(t.dataset.golog + "/log");
   else if (t.matches(".card")) go(t.dataset.j);
@@ -1032,7 +1249,7 @@ vp.addEventListener("click", e => {
 let kbd = false;
 addEventListener("keydown", () => { kbd = true; }, true); addEventListener("pointerdown", () => { kbd = false; }, true);
 vp.addEventListener("focusin", e => {
-  if (!kbd) return; const el = e.target.closest(".node,.card,.sticky"); if (!el) return;
+  if (!kbd) return; const el = e.target.closest(".node,.card,.fcard,.sticky,.cnxp"); if (!el) return;
   const r = el.getBoundingClientRect(), vb = viewBox();
   if (r.left < vb.x || r.right > vb.x + vb.w || r.top < vb.y || r.bottom > vb.y + vb.h)
     fly({k: cam.k, x: cam.x + (vb.x + vb.w / 2 - (r.left + r.width / 2)), y: cam.y + (vb.y + vb.h / 2 - (r.top + r.height / 2))}, 250);
@@ -1062,6 +1279,7 @@ function parse() {
   if (h === "map") return {level: 0, map: true};
   if (h === "log") return {level: 0, log: "all"};
   if (h.startsWith("issue/")) { const p = h.slice(6).split("/"); const k = p.length >= 3 ? `${p[0]}/${p[1]}#${p[2]}` : h.slice(6); return {level: 2, issue: k}; }
+  if (FM[h]) return {level: 0, fut: h};
   const [jid, sid, tab] = h.split("/");
   if (!JM[jid]) return {level: 0};
   if (sid === "log") return {level: 1, jid, log: "journey"};
@@ -1072,7 +1290,7 @@ function parse() {
 let lastSig = "", lastBase = "";
 function route(first) {
   const p = parse();
-  S.level = p.level; S.map = !!p.map; S.jid = p.jid || null; S.sid = p.sid || null; S.tab = p.tab || "step"; S.issue = p.issue || null; S.log = p.log || null; S.check = p.check || null;
+  S.level = p.level; S.map = !!p.map; S.jid = p.jid || null; S.sid = p.sid || null; S.tab = p.tab || "step"; S.issue = p.issue || null; S.log = p.log || null; S.check = p.check || null; S.fut = p.fut || null;
   const exp = new Set();
   if (S.map) ORDER.forEach(j => exp.add(j));
   else if (S.issue) {
@@ -1095,6 +1313,8 @@ function route(first) {
     if (t0) showNode(t0.j, t0.s, {ms: first ? 0 : 520, fresh: first || relayout});
   } else if (S.log) {
     openLog(); if (relayout || first || base !== lastBase) fly(levelCam(), first ? 0 : 560);
+  } else if (S.fut) {
+    openFuture(); showFuture(S.fut, first ? 0 : 520);
   } else {
     if ($("#dlg").open) { closingByRoute = true; $("#dlg").close(); }
     if (relayout || first || base !== lastBase) fly(levelCam(), first ? 0 : 560);
@@ -1104,6 +1324,7 @@ function route(first) {
 addEventListener("hashchange", () => route());
 
 function crumbs() {
+  $("#sub").classList.toggle("deep", !(S.level === 0 && !S.map && !S.log));
   const parts = [`<a href="#">All journeys</a>`];
   if (S.map) parts.push(`<span class="cur">Every lane</span>`);
   if (S.jid && !S.map) parts.push(S.level === 1 ? `<span class="cur">${esc(JM[S.jid].name)}</span>` : `<a href="#${S.jid}">${esc(JM[S.jid].name)}</a>`);
@@ -1112,16 +1333,24 @@ function crumbs() {
   if (S.level === 0 && !S.map && !S.log) parts[0] = `<span class="cur">Basecamp journeys: can a person do this today?</span>`;
   $("#crumbs").innerHTML = parts.join(`<span class="sep" aria-hidden="true">&rsaquo;</span>`);
 }
+/* The live summary, in the Today header on the board. */
 function summary() {
+  const el = document.getElementById("tsum"); if (!el) return;
+  if (!avail(S.os)) { el.innerHTML = `<span class="sm s-na"><span class="dot"></span>${esc(naNote())} None of these journeys can be done on ${esc(platName(S.os))} yet.</span>`; return; }
   const lc = J.filter(j => j.launch_critical), ok = lc.filter(j => jStatus(j) === "green").length;
   const worst = lc.map(jStatus).sort((a, b) => RANK[a] - RANK[b])[0] || "unknown";
-  $("#summary").innerHTML = `<span class="s-${ok === lc.length ? "green" : worst}"><span class="dot"></span></span> ${ok} of ${lc.length} launch-critical journeys ${ok === 1 ? "works" : "work"}. Last change: ${sd(LAST)}.`;
+  el.innerHTML = `<span class="sm s-${ok === lc.length ? "green" : worst}"><span class="dot"></span>${ok} of ${lc.length} launch-critical journeys ${ok === 1 ? "works" : "work"}${D.oses[S.os] ? " on " + esc(platName(S.os)) : ""}. Last change: ${sd(LAST)}.</span>`;
+}
+function showFuture(fid, ms = 520) {
+  const c = L.groups.cards.find(x => x.f.id === fid); if (!c) return;
+  const vb = viewBox(), k = levelCam().k, yFrac = narrow ? 0.1 : 0.3;
+  fly({k, x: vb.x + vb.w / 2 - (c.x + c.w / 2) * k, y: vb.y + vb.h * yFrac - c.y * k}, ms);
 }
 
 /* ---------- L2 / L3: the step sheet ---------- */
 let closingByRoute = false;
 const dlg = $("#dlg");
-dlg.addEventListener("close", () => { if (closingByRoute) { closingByRoute = false; return; } if (S.level >= 2 || S.log) go(lastBase === "map" ? "map" : S.jid || ""); });
+dlg.addEventListener("close", () => { if (closingByRoute) { closingByRoute = false; return; } if (S.fut) go(""); else if (S.level >= 2 || S.log) go(lastBase === "map" ? "map" : S.jid || ""); });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 function md(t) {
   let s = esc(t);
@@ -1139,12 +1368,18 @@ function openStep() {
   const br = s.branch ? (j.branches || {})[s.branch] : null;
   const xl = XLINKS.filter(l => (l.a[0] === j.id && l.a[1] === s.id) || (l.b[0] === j.id && l.b[1] === s.id));
   const base = `#${j.id}/${s.id}`;
+  const st = stOf(j, s), dos = detailOS(j, s), nx = s.continues_in && JM[s.continues_in];
   let body = `<div class="dh"><nav aria-label="Where you are"><a href="#">All journeys</a>&rsaquo;<a href="#${j.id}">${esc(j.name)}</a></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div>
   <div class="db"><h2 id="dtitle">${esc(s.name)}</h2>
-   <div class="meta s-${v.status}"><span class="badge">${icon(v.status)}${esc(WORD[v.status])}</span>
-     ${since && !hasOS(j) ? `<span>since ${sd(since)}</span>` : ""}
-     <span>${v.checked ? `Checked ${esc(v.checked)}${v.version ? ` on Basecamp ${esc(v.version)}` : ""}` : "Not checked yet"}</span></div>
-   ${hasOS(j) ? `<div class="ostabs" role="group" aria-label="Operating system">${Object.entries(D.oses).map(([o, name]) => { const st = (s.os || {})[o] ? (s.os[o].status || s.status) : s.status; return `<button data-os="${o}" aria-pressed="${o === S.os}" class="s-${st}">${icon(st)}${esc(name)}</button>`; }).join("")}</div>` : ""}
+   <div class="meta s-${st}"><span class="badge">${icon(st === "na" ? "na" : st)}${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}</span>
+     ${since && !hasOS(j) && st !== "na" ? `<span>since ${sd(since)}</span>` : ""}
+     <span>${v.checked ? `Checked ${esc(v.checked)}${v.version ? ` on Basecamp ${esc(v.version)}` : ""}` : "Not checked yet"}${hasOS(j) && dos && !D.oses[S.os] ? ` (showing ${esc(platName(dos))}, the worst of ${DESK.length})` : ""}</span></div>
+   ${st === "na" ? `<p class="nab">${esc(naNote())} What follows is the step on desktop.</p>` : ""}
+   <div class="plrow" role="group" aria-label="This step on each platform">${hasOS(j)
+      ? DESK.map(o => { const so = stepOn(j, s, o); return `<button data-os="${o}" aria-pressed="${o === S.os}" title="Show ${esc(platName(o))}">${pdot(o, so)}${esc(platName(o))}: ${esc(WORD[so])}</button>`; }).join("")
+      : `<span class="pb">${pdot(DESK[0], s.status, true)}Linux, macOS, Windows: ${esc(WORD[s.status])}, checked once, not split by system</span>`}${MOBILE.map(o => `<button data-os="${o}" aria-pressed="${o === S.os}" title="${esc((SYSM[o] || {}).note || "")}">${pdot(o, "na")}${esc(platName(o))}: Not available</button>`).join("")}</div>
+   ${(s.docs || []).length ? `<p class="docs">Docs: ${s.docs.map(d => `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join(" &middot; ")}</p>` : ""}
+   ${nx ? `<p class="cnx"><b>Continues in:</b> <a href="#${nx.id}">${esc(nx.name)}</a></p>` : ""}
    <nav class="tabs"><a href="${base}" ${S.tab === "step" ? 'aria-current="page"' : ""}>The step</a><a href="${base}/log" ${S.tab === "log" ? 'aria-current="page"' : ""}>Log (${logFor(j.id, s.id).length})</a></nav>`;
   if (S.tab === "step") {
     body += `<h3>Six checks</h3>${checksHTML(j, s, v)}
@@ -1223,6 +1458,24 @@ function openLog() {
     <div class="db"><h2 id="dtitle">${all ? "Log: everything" : "Log: " + esc(j.name)}</h2><p class="muted" style="margin:0 0 6px">Status changes, issues, decisions, checks and releases, newest first.</p>${feedHTML(posts, {scope: true})}</div>`;
   showDlg();
 }
+/* A future card's sheet: not built yet, so a stage, the goal, why, links and how to help; no checks. */
+function openFuture() {
+  const f = FM[S.fut]; if (!f) return;
+  const fs = D.future_stages || {}, lk = D.link_kinds || {};
+  const li = x => { const s = x.state ? astate(x) : null;
+    return `<li><div class="ak">${x.kind ? `<span class="lk">${esc(lk[x.kind] || x.kind)}</span>` : ""}${s && s.kind !== "link" ? `<span class="chip ${s.cls}">${esc(s.word)}</span>` : ""}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || x.url)}</a></div></li>`; };
+  $("#dbody").innerHTML = `<div class="dh"><nav aria-label="Where you are"><a href="#">All journeys</a>&rsaquo;<span>What we're building next</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div>
+   <div class="db"><h2 id="dtitle">${esc(f.name)}</h2>
+   <div class="meta"><span class="badge s-unknown" style="border-style:dashed">Not built yet</span>${stageChip(f)}</div>
+   <p class="notyet">Experiments and directions we're exploring, not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a>. Stages: ${Object.values(fs).map(esc).join(" &rarr; ")}. A shipped card moves below the line, into the journeys checked today.</p>
+   <h3>The goal</h3><p>${esc(f.value || "")}</p>
+   <h3>Why Basecamp needs it</h3><p>${esc(f.why || "")}</p>
+   ${(f.steps || []).length ? `<h3>Sketched steps</h3><ol class="fsteps">${f.steps.map(s => `<li>${esc(s.name)}</li>`).join("")}</ol>` : ""}
+   ${(f.links || []).length ? `<h3>Links</h3><ul class="asks">${f.links.map(li).join("")}</ul>` : ""}
+   ${(f.help || []).length ? `<h3>How to help</h3><ul class="asks">${f.help.map(li).join("")}</ul>` : ""}
+   <p class="muted" style="font-size:13px;margin-top:18px"><a href="classic/index.html#${esc(f.id)}">This card in the classic list view</a></p></div>`;
+  showDlg();
+}
 function openIssue() {
   const A = ASKS[S.issue]; if (!A) return;
   const a = A.a, st = astate(a);
@@ -1230,7 +1483,7 @@ function openIssue() {
    <div class="db"><h2 id="dtitle">${esc((a.state && a.state.title) || a.label)}</h2>
    <div class="meta"><span class="chip ${st.cls}">${unreleased(a) ? "Merged, not released" : st.word}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.key || a.url)} on GitHub</a></div>
    ${a.label && a.state && a.label !== a.state.title ? `<h3>Our note</h3><p>${esc(a.label)}</p>` : ""}<p class="muted" style="font-size:13px">State as of the board's last refresh from GitHub.</p>
-   <h3>Unblocks ${A.targets.length} step${A.targets.length > 1 ? "s" : ""}</h3><ul class="xlist">${A.targets.map(t => { const s = stepOf(t.j, t.s), v = view(JM[t.j], s); return `<li><button data-step="${t.j}/${t.s}" class="s-${v.status}">${icon(v.status)}<span>${esc(s.name)}<small>${esc(JM[t.j].name)}: ${esc(WORD[v.status])}</small></span></button></li>`; }).join("")}</ul></div>`;
+   <h3>Unblocks ${A.targets.length} step${A.targets.length > 1 ? "s" : ""}</h3><ul class="xlist">${A.targets.map(t => { const s = stepOf(t.j, t.s), st = stOf(JM[t.j], s); return `<li><button data-step="${t.j}/${t.s}" class="s-${st}">${icon(st === "na" ? "na" : st)}<span>${esc(s.name)}<small>${esc(JM[t.j].name)}: ${esc(WORD[st])}</small></span></button></li>`; }).join("")}</ul></div>`;
   showDlg();
 }
 document.addEventListener("click", e => {
@@ -1246,8 +1499,10 @@ document.addEventListener("click", e => {
 const LEG_STATUS = ["red", "yellow", "partial", "unknown", "green"];
 const lineSVG = cls => `<svg class="ln" viewBox="0 0 36 10"><path class="e ${cls}" d="M2 5H34" style="stroke-width:${cls.includes("trunk") ? 5 : 3}"/></svg>`;
 function legend() {
-  $("#legend").innerHTML = LEG_STATUS.map(s => `<span class="s-${s}"><span class="swl"></span>${esc(WORD[s])}</span>`).join("") +
-    `<span>${icon("flag")}Launch-critical</span>
+  $("#legend").innerHTML = (avail(S.os) ? LEG_STATUS : ["na"]).map(s => `<span class="s-${s}"><span class="swl"></span>${esc(WORD[s])}</span>`).join("") +
+    `<span><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Not built yet</span>
+     ${S.os === "all" ? `<span>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}Per platform</span>` : ""}
+     <span>${icon("flag")}Launch-critical</span>
      <span><span class="legend-pips"><span class="pip p-pass"></span><span class="pip p-friction"></span><span class="pip p-block"></span></span>Six checks</span><span><span class="cnt lg">3</span>Open issues</span>`;
 }
 /* one line from platforms.json: how many official apps ship a build for each system */
@@ -1263,16 +1518,20 @@ function openViews() {
   $("#vbody").innerHTML = `<div class="dh"><nav><span>Views and settings</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div><div class="db">
    <button class="big-btn" data-act="log" style="margin-bottom:8px">${icon("log")} Log: everything that changed, newest first (${LOG.length})</button>
    <a class="big-btn" href="platforms.html">${icon("apps")} Official apps by system: which run on Linux, macOS and Windows${platformLine()}</a>
+   <a class="big-btn" href="https://roadmap.logos.co" target="_blank" rel="noopener">${icon("ext")} Public roadmap: what's committed<small>roadmap.logos.co, opens in a new tab</small></a>
    <a class="big-btn" href="classic/index.html">${icon("list")} Classic list view: every journey and its steps on plain pages</a>
    <button class="big-btn" data-act="map">${icon("map")} Show every journey as a lane, all on one board</button>
-   <h3>System for the install journey</h3><div class="seg">${Object.entries(D.oses).map(([o, n]) => `<button data-os="${o}" aria-pressed="${o === S.os}">${esc(n)}</button>`).join("")}</div>
+   <h3>Platform</h3><div class="seg">${PLAT.map(x => `<button data-os="${x.id}" aria-pressed="${x.id === S.os}">${esc(x.name)}</button>`).join("")}</div>
 
    <h3>Issues that unblock the most steps</h3><ul class="xlist">${lev.map(({A, n}) => `<li><button data-goissue="${esc(A.k)}"><span class="chip ${astate(A.a).cls}">${esc(ashort(A.a))}</span><span>${esc(A.a.label)}<small>Unblocks ${n} steps that don't work yet</small></span></button></li>`).join("")}</ul>
    ${(D.crosscutting || []).length ? `<h3>Affects every journey</h3><ul class="asks">${D.crosscutting.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a></li>`).join("")}</ul>` : ""}
    <h3>How to read the board</h3><div class="lgd">${LEG_STATUS.map(s => `<div class="s-${s}"><span class="swl"></span><b>${esc(WORD[s])}</b></div>`).join("")}
      <div>${icon("flag")}Launch-critical: must work when Basecamp launches</div>
-     <div>${lineSVG("trunk")}Every journey starts after installing Basecamp</div>
-     <div>${lineSVG("xl")}One journey feeds another (stated in our notes)</div><div>${lineSVG("xl inf")}Our reading of how they connect (inferred)</div>
+     <div><span class="s-na"><span class="swl"></span></span>Not available: no Basecamp build for that platform yet</div>
+     <div>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}On All: one dot per platform (${PLAT.slice(1).map(x => esc(x.name)).join(", ")}); hollow = not checked there; one wide dot = checked once, not split by system</div>
+     <div><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Above the line: not built yet, with its stage</div>
+     <div>${lineSVG("trunk")}User journeys start after installing Basecamp; builder journeys after Build for Basecamp</div>
+     <div>${lineSVG("hand")}A hand-off between tracks: the link a builder shares is the link a person clicks</div>
      <div><span class="cnt lg">3</span>A step's open issues and PRs. Open the step to see which check each one fixes.</div>
      <p class="muted" style="margin:6px 0 0">Each step gets six checks (${D.checks.join(", ")}). A step is as good as its worst check; a journey as good as its worst step. Red means a person can't get past that step today. It is not a verdict on any team.</p>
      <p class="muted" style="margin:0">Keys: drag or arrow keys to move, scroll, pinch or + and - to zoom, F to fit, / to search, Esc to go back up.</p></div>
@@ -1290,10 +1549,41 @@ $("#views").addEventListener("click", e => {
   else if (t.dataset.goissue) { $("#views").close(); go(issueHash(t.dataset.goissue)); }
   e.stopPropagation();
 });
-function setOS(o) { S.os = o; try { localStorage.setItem("bcj-os", o); } catch (_) {} $("#os").value = o; lastSig = ""; route(); }
-
-$("#os").innerHTML = Object.entries(D.oses).map(([o, n]) => `<option value="${o}">${esc(n)}</option>`).join(""); $("#os").value = S.os;
-$("#os").onchange = e => setOS(e.target.value);
+/* The platform switcher: a radio group in the top bar (a compact button and menu on a phone); the choice lives in ?os=. */
+function openAsksOn(o) {
+  if (!avail(o)) return 0;
+  const keys = new Set();
+  for (const j of J) for (const s of j.steps) {
+    const lists = o === "all" ? [s.asks || [], ...Object.values(s.os || {}).map(b => b.asks || [])] : [view(j, s, hasOS(j) ? o : null).asks];
+    for (const l of lists) for (const a of l) if (arank(a) < 9) keys.add(akey(a));
+  }
+  return keys.size;
+}
+function platRow() {
+  $("#plat").innerHTML = PLAT.map(x => { const n = openAsksOn(x.id), on = S.os === x.id, ok = avail(x.id);
+    const tip = ok ? (n ? `${n} open issue${n === 1 ? "" : "s"}${x.id === "all" ? " in all" : " on " + x.name}` : x.name) : ((SYSM[x.id] || {}).note || "Not available");
+    return `<button role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" data-plat="${x.id}" class="${ok ? "" : "na"}" title="${esc(tip)}">${icon(PGLYPH[x.id] || "p-all")}<span class="pn">${esc(x.name)}</span>${n ? `<span class="pc" aria-label="${n} open issues">${n}</span>` : ok ? "" : `<span class="sr">, not available yet</span>`}</button>`; }).join("");
+  $("#platbtn").innerHTML = icon(PGLYPH[S.os] || "p-all");
+  $("#platbtn").setAttribute("aria-label", "Platform: " + platName(S.os));
+}
+function setOS(o) {
+  if (o !== "all" && !SYSM[o]) o = "all";
+  S.os = o;
+  try { const u = new URL(location.href); if (o === "all") u.searchParams.delete("os"); else u.searchParams.set("os", o); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (_) {}
+  platRow(); legend(); lastSig = ""; route();
+}
+const closePlat = () => { $("#plat").classList.remove("open"); $("#platbtn").setAttribute("aria-expanded", "false"); };
+$("#plat").addEventListener("click", e => { const b = e.target.closest("[data-plat]"); if (!b) return; setOS(b.dataset.plat); if ($("#plat").classList.contains("open")) { closePlat(); $("#platbtn").focus(); } });
+$("#plat").addEventListener("keydown", e => {
+  if (e.key === "Escape") { closePlat(); $("#platbtn").focus(); e.stopPropagation(); return; }
+  if (!["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Home", "End"].includes(e.key)) return;
+  e.preventDefault(); e.stopPropagation();
+  const ids = PLAT.map(x => x.id); let i = ids.indexOf(S.os);
+  i = e.key === "Home" ? 0 : e.key === "End" ? ids.length - 1 : (i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1) + ids.length) % ids.length;
+  setOS(ids[i]); const b = $(`#plat [data-plat="${ids[i]}"]`); if (b) b.focus();
+});
+$("#platbtn").onclick = () => { const pl = $("#plat"), open = !pl.classList.contains("open"); pl.classList.toggle("open", open); $("#platbtn").setAttribute("aria-expanded", String(open)); if (open) (pl.querySelector('[aria-checked="true"]') || pl.querySelector("button")).focus(); };
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#plat,#platbtn")) closePlat(); });
 
 
 /* ---------- theme ---------- */
@@ -1308,13 +1598,14 @@ try { const t = localStorage.getItem("bcj-theme"); if (t) document.documentEleme
 const q = $("#q"), res = $("#results");
 const IDX = [];
 for (const j of J) { IDX.push({t: "j", label: j.name, sub: "Journey", hash: j.id, st: () => jStatus(j), text: (j.name + " " + j.value).toLowerCase()});
-  for (const s of j.steps) IDX.push({t: "s", label: s.name, sub: j.name, hash: `${j.id}/${s.id}`, st: () => view(j, s).status, text: (s.name + " " + s.id + " " + j.name).toLowerCase()}); }
+  for (const s of j.steps) IDX.push({t: "s", label: s.name, sub: j.name, hash: `${j.id}/${s.id}`, st: () => stOf(j, s), text: (s.name + " " + s.id + " " + j.name).toLowerCase()}); }
+for (const f of F) IDX.push({t: "f", label: f.name, sub: "Not built yet · " + ((D.future_stages || {})[f.stage] || f.stage), hash: f.id, st: () => "unknown", text: (f.name + " " + (f.value || "") + " " + (f.why || "") + " future not built yet").toLowerCase()});
 for (const A of Object.values(ASKS)) if (A.a.key) IDX.push({t: "i", label: A.a.label, sub: ashort(A.a) + " · " + astate(A.a).word, hash: issueHash(A.k), st: () => "unknown", text: (A.a.label + " " + A.k + " " + ashort(A.a) + " " + ((A.a.state || {}).title || "")).toLowerCase()});
 let hits = [], sel = 0;
 function doSearch() {
   const v = q.value.trim().toLowerCase(); if (!v) { res.classList.remove("on"); q.setAttribute("aria-expanded", "false"); return; }
   const words = v.split(/\s+/); hits = IDX.filter(x => words.every(w => x.text.includes(w))).slice(0, 12); sel = 0;
-  res.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="r${i}" aria-selected="${i === sel}" data-i="${i}" class="s-${x.st()}">${x.t === "i" ? `<span class="chip open" style="flex:none">issue</span>` : icon(x.st())}<span>${esc(x.label)}<div class="rk">${esc(x.sub)}</div></span></li>`).join("") : `<li class="muted">Nothing matches.</li>`;
+  res.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="r${i}" aria-selected="${i === sel}" data-i="${i}" class="s-${x.st()}">${x.t === "i" ? `<span class="chip open" style="flex:none">issue</span>` : x.t === "f" ? `<span class="chip closed" style="flex:none;border-style:dashed">future</span>` : icon(x.st() === "na" ? "na" : x.st())}<span>${esc(x.label)}<div class="rk">${esc(x.sub)}</div></span></li>`).join("") : `<li class="muted">Nothing matches.</li>`;
   res.classList.add("on"); q.setAttribute("aria-expanded", "true");
 }
 function pick(i) {
@@ -1334,9 +1625,10 @@ function openSearch() { q.classList.add("open"); q.focus(); }
 $("#qbtn").onclick = openSearch;
 
 /* ---------- start ---------- */
-addEventListener("resize", () => { const n = innerWidth <= 760; if (n !== narrow) { setNarrow(n); for (const k in HH) delete HH[k]; lastSig = ""; FR = {}; route(true); } else { drawMini(); } });
+const barH = () => document.documentElement.style.setProperty("--barh", $("#bar").offsetHeight + "px");
+addEventListener("resize", () => { barH(); const n = innerWidth <= 760; if (n !== narrow) { setNarrow(n); for (const k in HH) delete HH[k]; lastSig = ""; FR = {}; route(true); } else { drawMini(); } });
 if (narrow) $("#zm").style.display = "flex";
-legend(); route(true); applyCam();
+barH(); platRow(); legend(); route(true); applyCam();
 
 // Screenshots open in a lightbox over the page, not a new tab.
 (function(){

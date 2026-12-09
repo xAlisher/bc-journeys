@@ -44,6 +44,65 @@ JOURNEYS_SITE = "https://github.com/logos-co/journeys.logos.co/issues/"
 OSES = {"linux": "Linux", "macos": "macOS", "windows": "Windows"}
 OS_FIELDS = {"checks", "notes", "evidence", "asks", "reasons", "checked", "version"}
 REASON_MAX = 140  # characters in one reason: a short plain sentence
+# Platforms on the board's platform switcher: the three desktop systems a step can be checked on (OSES),
+# plus systems with no Basecamp build yet, from `platforms:` in journeys.yaml (basecamp: false).
+PLATFORM_DEFAULT = [{"id": o, "name": n, "basecamp": True} for o, n in OSES.items()]
+# Journeys come in two groups. `group: today` (the default) is checked step by step. `group: future` is
+# a card above the line on the board: not built yet, with a stage instead of a status.
+GROUPS = ("today", "future")
+FUTURE_STAGES = {"idea": "Idea", "prototype": "Prototype", "proposed": "Proposed upstream", "shipped": "Shipped"}
+LINK_KINDS = {"prototype": "Prototype", "film": "Film", "issue": "Issue", "pr": "PR", "decision": "Decision"}
+# Today journeys sit on a track, each hanging off its root journey (`tracks:` in journeys.yaml).
+TRACKS = ("user", "builder")
+DOCS = "https://docs.logos.co/"
+DOCS_INDEX = DOCS + "llms.txt"  # every page's title; docs.logos.co answers 200 even for pages that don't exist
+
+
+def docs_of(s):
+    """A step's docs pages: `docs:` is one URL or a list of them."""
+    d = s.get("docs")
+    return [d] if isinstance(d, str) else list(d or [])
+
+
+def doc_key(url):
+    """A docs URL without its #anchor: the key its title is cached under (issues.json)."""
+    return url.split("#")[0].rstrip("/")
+
+
+def refresh_docs(cfg, cache):
+    """Titles of the docs pages steps link to, from the docs index. A page missing from it is reported by the lint."""
+    try:
+        out = subprocess.run(["curl", "-fsS", "--max-time", "30", "-A", "bc-journeys", DOCS_INDEX],
+                             capture_output=True, text=True, check=True).stdout
+    except Exception as ex:
+        print("docs index fetch failed:", ex, file=sys.stderr)
+        return cache
+    titles = {doc_key(u[:-3] if u.endswith(".md") else u): t
+              for t, u in re.findall(r"\[([^\]]+)\]\((https://docs\.logos\.co/[^)\s]+)\)", out)}
+    for k in [k for k, v in cache.items() if isinstance(v, dict) and v.get("kind") == "docs"]:
+        del cache[k]  # only pages a step still links to
+    for j in today(cfg):
+        for s in j["steps"]:
+            for u in docs_of(s):
+                k = doc_key(u)
+                cache[k] = {"kind": "docs", "title": titles.get(k), "listed": k in titles}
+    return cache
+
+
+def today(cfg):
+    """The journeys checked today (group: today, the default)."""
+    return [j for j in cfg["journeys"] if j.get("group", "today") != "future"]
+
+
+def future(cfg):
+    """The cards above the line: not built yet (group: future)."""
+    return [j for j in cfg["journeys"] if j.get("group") == "future"]
+
+
+def platforms(cfg):
+    """Every platform on the switcher, desktop systems first: [{id, name, basecamp, note}]."""
+    extra = [p for p in cfg.get("platforms") or [] if p.get("id") not in OSES]
+    return PLATFORM_DEFAULT + extra
 
 
 def on_os(s, o):
@@ -82,17 +141,17 @@ def load_history():
     return json.loads(f.read_text()) if f.exists() else {}
 
 
-def update_history(cfg, hist, today):
+def update_history(cfg, hist, day):
     """Appends a dated entry whenever a step's status differs from its last recorded one.
     The date is the step's own check date when it has one, so the record says when it was
     observed, not when the page was rebuilt."""
     changed = False
-    for j in cfg["journeys"]:
+    for j in today(cfg):  # future cards have no status, so no history
         for _, _, s, key in views(j):
             st = step_status(s["checks"])
             rows = hist.setdefault(key, [])
             if not rows or rows[-1]["status"] != st:
-                rows.append({"date": str(s.get("checked") or today)[:10], "status": st,
+                rows.append({"date": str(s.get("checked") or day)[:10], "status": st,
                              "version": s.get("version") or ""})
                 changed = True
     return changed
@@ -115,11 +174,13 @@ def issue_key(url):
 
 def refresh_states(cfg, cache):
     urls = set()
-    for j in cfg["journeys"]:
+    for j in today(cfg):
         for n in j.get("upstream", []):
             urls.add(f"{JOURNEYS_SITE}{n}")
         for _, _, s, _ in views(j):
             urls.update(a["url"] for a in s.get("asks") or [])
+    for j in future(cfg):  # a future card's issue and PR links show their state too
+        urls.update(x["url"] for x in (j.get("links") or []) + (j.get("help") or []))
     urls.update(c["url"] for c in cfg.get("crosscutting", []))
     for url in sorted(urls):
         k = issue_key(url)
@@ -227,7 +288,8 @@ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:6px 0}
 .team{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;margin-right:4px}
 .ev{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .ev img{height:96px;border-radius:6px;border:1px solid var(--line)}
-.step:target{outline:2px solid var(--accent)}
+.step:target,.future:target{outline:2px solid var(--accent)}
+.card.future{border-style:dashed;border-width:2px}
 .recheck{color:var(--yel);font-weight:600}
 .note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -279,9 +341,19 @@ def branches(j):
 
 
 def branch_meta(j, name):
-    """`branches:` entries are {why, question, from, rejoin | end}; a bare string is just the why."""
+    """`branches:` entries are {why, question, from, rejoin | end | done, answers}; a bare string is just the why.
+    `rejoin` names the main-path step the branch comes back to; `end` says where a person gets stuck;
+    `done` is a different, good ending (the branch reaches its own goal).
+    `answers: [main, side]` names the two answers to the question (default Yes, No): the first continues the
+    main path, the second takes the branch, so a fork can read as a choice ("Keystore key" / "Keycard").
+    (Not `yes:` / `no:` keys: YAML reads those as true and false.)"""
     m = (j.get("branches") or {}).get(name) or {}
     return {"why": m} if isinstance(m, str) else m
+
+
+def answers(m):
+    a = m.get("answers") or []
+    return (a[0] if len(a) > 0 else "Yes", a[1] if len(a) > 1 else "No")
 
 
 def flow(j, href=""):
@@ -310,13 +382,15 @@ def flow(j, href=""):
                 if m.get("rejoin"):
                     end = (f'<a class="node rejoin" href="{href}#{e(m["rejoin"])}">↩ Back to: '
                            f'{e(names.get(m["rejoin"], m["rejoin"]))}</a>')
+                elif m.get("done"):
+                    end = f'<div class="node rejoin">✓ {e(m["done"])}</div>'
                 else:
                     end = f'<div class="node endbox">✕ {e(m.get("end") or "Stops here")}</div>'
                 rest = run(steps[i + 1:])
                 out.append(f'<div class="arrow">↓</div><div class="fork">'
                            f'<div class="diamond">{e(m.get("question") or name)}</div>'
-                           f'<div class="paths"><div class="path yes"><div class="lbl">Yes ↓</div>{rest}</div>'
-                           f'<div class="path no"><div class="lbl">No ↓ {e(name)}</div>{"".join(side)}'
+                           f'<div class="paths"><div class="path yes"><div class="lbl">{e(answers(m)[0])} ↓</div>{rest}</div>'
+                           f'<div class="path no"><div class="lbl">{e(answers(m)[1])} ↓ {e(name)}</div>{"".join(side)}'
                            f'<div class="arrow">↓</div>{end}</div></div></div>')
                 return "".join(out)
         return "".join(out)
@@ -447,13 +521,26 @@ def step_detail(s, cfg, cache, wstate, rows):
     imgs = "".join(f'<a href="{e(up(x))}"><img src="{e(up(x))}" alt="evidence screenshot" loading="lazy"></a>'
                    for x in ev if str(x).endswith(".png"))
     links = " · ".join(f'<a href="{e(x)}">{e(short(x))}</a>' for x in ev if str(x).startswith("http"))
+    docs = " · ".join(f'<a href="{e(u)}">{e(doc_title(u))}</a>' for u in docs_of(s))
+    nxt = s.get("continues_in")
     return f"""<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
+{f'<div class="small">Docs: {docs}</div>' if docs else ''}
+{f'<div class="small"><b>Continues in:</b> <a href="{e(nxt)}.html">{e(JOURNEY_NAMES.get(nxt, nxt))}</a></div>' if nxt else ''}
 <div class="checks">{checks}</div>
 {notes_html(s.get('notes', ''))}
 <div class="small"><b>What turns it green</b></div>{ask_html}
 {f'<div class="small muted" style="margin-top:6px">Evidence: {links}</div>' if links else ''}
 {f'<div class="ev">{imgs}</div>' if imgs else ''}
 {hist_html}"""
+
+
+JOURNEY_NAMES = {}  # id -> name, filled in by main() for "Continues in" links
+
+
+def doc_title(url):
+    """A docs page's title from the cache (build.py --refresh), else its last path segment."""
+    t = (ISSUE_CACHE.get(doc_key(url)) or {}).get("title")
+    return t or doc_key(url).rsplit("/", 1)[-1].replace("-", " ").capitalize()
 
 
 def render_journey(j, cfg, cache, wstate, built, hist=None):
@@ -485,7 +572,9 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
         status_html, strip_html, open_, close_ = os_chips(j, oses), os_strips(j, oses), \
             f'<div class="osj">{os_switcher(j["id"], oses)}', "</div>"
     else:
-        status_html, strip_html, open_, close_ = chip(w), (flow(j) if branches(j) else strip(j)), "", ""
+        # A flowchart nests each fork inside the last one's Yes path, so past two forks it gets too narrow
+        # to read: then the main path and each branch are strips.
+        status_html, strip_html, open_, close_ = chip(w), (flow(j) if 0 < len(branches(j)) <= 2 else strip(j)), "", ""
     body = f"""<div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#{e(j['id'])}">This journey on the board</a></div>
 <h1>{e(j['name'])}</h1>
 <div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{status_html}{crit}</div>
@@ -498,10 +587,38 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
     return page(j["name"], body, j.get("why", ""), OS_CSS if oses else "")
 
 
+FUTURE_INTRO = """<p><b>Experiments and directions we're exploring. Not promises:</b> what's committed is on the
+<a href="https://roadmap.logos.co" target="_blank" rel="noopener">public roadmap</a>. None of these is built yet.
+Each card shows how far it got: Idea, Prototype, Proposed upstream, Shipped. A shipped card moves to the
+journeys above, with real checks.</p>"""
+
+
+def link_html(x, cache):
+    return f'<a href="{e(x["url"])}">{e(x.get("label") or short(x["url"]))}</a>{state_chip(x["url"], cache)}'
+
+
+def render_future(cfg, cache):
+    """The future cards, on the classic index: stage, goal, why, sketched steps, links and how to help."""
+    out = ""
+    for j in future(cfg):
+        links = "".join(f'<li><span class="team">{e(LINK_KINDS.get(x.get("kind"), x.get("kind") or "Link"))}</span> '
+                        f'{link_html(x, cache)}</li>' for x in j.get("links") or [])
+        helps = "".join(f"<li>{link_html(x, cache)}</li>" for x in j.get("help") or [])
+        steps = " → ".join(e(s["name"]) for s in j.get("steps") or [])
+        out += f"""<section class="card future" id="{e(j['id'])}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+<h3>{e(j['name'])}</h3><span class="chip unknown">Not built yet · {e(FUTURE_STAGES.get(j.get('stage'), j.get('stage')))}</span></div>
+<p class="small"><b>Goal:</b> {e(j.get('value', ''))}</p>
+<p class="small"><b>Why Basecamp needs it:</b> {e(j.get('why', ''))}</p>
+{f'<p class="small muted">Sketched steps: {steps}</p>' if steps else ''}
+{f'<div class="small"><b>Links</b></div><ul class="asks small">{links}</ul>' if links else ''}
+{f'<div class="small"><b>How to help</b></div><ul class="asks small">{helps}</ul>' if helps else ''}</section>"""
+    return out
+
+
 def render_index(cfg, cache, built):
     rows = ""
     any_os = False
-    for j in cfg["journeys"]:
+    for j in today(cfg):
         w = worst(j)
         oses = journey_oses(j)
         any_os = any_os or bool(oses)
@@ -524,8 +641,10 @@ def render_index(cfg, cache, built):
         cc_html = "<h2>Across journeys</h2><ul class='asks'>" + "".join(
             f'<li><a href="{e(c["url"])}">{e(short(c["url"]))}</a> {e(c["label"])}{state_chip(c["url"], cache)}</li>'
             for c in cc) + "</ul>"
+    fut = render_future(cfg, cache)
+    fut_html = f'<h2 id="future">Future: not built yet</h2>{FUTURE_INTRO}{fut}' if fut else ""
     body = f"""<div class="small"><a href="../index.html">← The journeys board</a> · Classic list view</div>
-<h1>Basecamp journeys</h1>{INTRO}<p class="small"><a href="../platforms.html">Which official apps run on Linux, macOS and Windows</a></p><h2>Journeys</h2>{rows}{cc_html}
+<h1>Basecamp journeys</h1>{INTRO}<p class="small"><a href="../platforms.html">Which official apps run on Linux, macOS and Windows</a></p><h2>Journeys</h2>{rows}{cc_html}{fut_html}
 <h2>How to read it</h2>{LEGEND}
 <h2>How this relates to journeys.logos.co</h2>
 <p><a href="https://journeys.logos.co">journeys.logos.co</a> tracks whether R&amp;D shipped and documented a
@@ -604,15 +723,116 @@ CHECKED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2
 ISSUE_CACHE = json.loads((HERE / "issues.json").read_text()) if (HERE / "issues.json").exists() else {}
 
 
+def lint_future(j, errors, warns):
+    """A future card: a stage, a goal (value), why Basecamp needs it, links and how to help. It is never
+    checked: sketched steps may carry only unchecked checks and no check date or version."""
+    jid = j["id"]
+    if j.get("stage") not in FUTURE_STAGES:
+        errors.append(f"{jid}: future journeys need a stage: {', '.join(FUTURE_STAGES)} (got {j.get('stage')!r})")
+    elif j["stage"] == "shipped":
+        warns.append(f"{jid}: shipped: move it to the journeys checked today (group: today) with real checks")
+    if not str(j.get("why", "")).strip():
+        errors.append(f"{jid}: no why (why Basecamp needs it)")
+    for k in ("launch_critical", "upstream", "branches"):
+        if j.get(k):
+            errors.append(f"{jid}: {k} is for journeys checked today, not future cards")
+    for field, kinds in (("links", LINK_KINDS), ("help", None)):
+        xs = j.get(field) or []
+        if not isinstance(xs, list):
+            errors.append(f"{jid}: {field} must be a list of {{url, label{', kind' if kinds else ''}}}")
+            continue
+        for x in xs:
+            if not isinstance(x, dict) or not str(x.get("url", "")).startswith("https://") or not x.get("label"):
+                errors.append(f"{jid}: {field}: each needs an https url and a label (got {x!r})")
+            elif kinds and x.get("kind") not in kinds:
+                errors.append(f"{jid}: link {x['url']}: kind must be one of {', '.join(kinds)} (got {x.get('kind')!r})")
+    if not j.get("help"):
+        warns.append(f"{jid}: no 'how to help' links")
+    for s in j.get("steps") or []:
+        where = f"{jid}#{s.get('id')}"
+        if not s.get("id") or not s.get("name"):
+            errors.append(f"{where}: a sketched step needs an id and a name")
+        bad = [c for c, v in (s.get("checks") or {}).items() if v != "unchecked"]
+        if bad:
+            errors.append(f"{where}: future journeys aren't checked: {', '.join(bad)} must be unchecked")
+        for k in ("checked", "version", "evidence", "reasons", "os", "branch"):
+            if s.get(k):
+                errors.append(f"{where}: {k} is for journeys checked today, not a sketched step")
+
+
 def lint(cfg):
     """Errors break grounding (a status nobody can trace); warnings are things to act on."""
     errors, warns = [], []
-    today = date.today()
-    journeys = {f"{x['id']}.html" for x in cfg["journeys"]}
+    today_ = date.today()
+    journeys = {f"{x['id']}.html" for x in today(cfg)}
+    ids = [j["id"] for j in cfg["journeys"]]
+    for x in {i for i in ids if ids.count(i) > 1}:
+        errors.append(f"{x}: two journeys share this id")
+    pids = [p.get("id") for p in platforms(cfg)]
+    for p in cfg.get("platforms") or []:
+        if not p.get("id") or not p.get("name") or not isinstance(p.get("basecamp", True), bool):
+            errors.append(f"platforms: each needs an id, a name and basecamp: true|false (got {p!r})")
+        if pids.count(p.get("id")) > 1:
+            errors.append(f"platforms: {p.get('id')} is listed twice")
     for j in cfg["journeys"]:
+        if j.get("group", "today") not in GROUPS:
+            errors.append(f"{j['id']}: group must be today or future (got {j.get('group')!r})")
         # Every journey ends in something a person values; a path to nowhere isn't a journey.
         if not str(j.get("value", "")).strip():
             errors.append(f"{j['id']}: no value (what the person gets at the end)")
+    for j in future(cfg):
+        lint_future(j, errors, warns)
+    tracks = cfg.get("tracks") or {}
+    tids = {j["id"]: j for j in today(cfg)}
+    for name, tr in tracks.items():
+        if name not in TRACKS:
+            errors.append(f"tracks: unknown track {name!r} (use {', '.join(TRACKS)})")
+        root = (tr or {}).get("root")
+        if root not in tids:
+            errors.append(f"tracks: {name}: root {root!r} is not a journey checked today")
+        elif tids[root].get("track", "user") != name:
+            errors.append(f"tracks: {name}: its root {root} sits on track {tids[root].get('track', 'user')!r}")
+    for j in cfg["journeys"]:
+        if j.get("track", "user") not in TRACKS:
+            errors.append(f"{j['id']}: track must be one of {', '.join(TRACKS)} (got {j.get('track')!r})")
+        elif tracks and j.get("track", "user") not in tracks:
+            errors.append(f"{j['id']}: track {j.get('track')!r} has no root in tracks:")
+    for j in today(cfg):
+        for s in j["steps"]:
+            where = f"{j['id']}#{s['id']}"
+            for u in docs_of(s):
+                if not isinstance(u, str) or not u.startswith(DOCS):
+                    errors.append(f"{where}: docs must be a {DOCS} page (got {u!r})")
+                elif (ISSUE_CACHE.get(doc_key(u)) or {}).get("listed") is False:
+                    warns.append(f"{where}: docs page not in {DOCS_INDEX}: check it exists ({u})")
+            nxt = s.get("continues_in")
+            if nxt is not None and (nxt not in tids or nxt == j["id"]):
+                errors.append(f"{where}: continues_in must name another journey checked today (got {nxt!r})")
+        ids_ = {s["id"] for s in j["steps"]}
+        for name, m in (j.get("branches") or {}).items():
+            if not isinstance(m, dict):
+                continue
+            ends = [k for k in ("rejoin", "end", "done") if m.get(k)]
+            if len(ends) > 1:
+                errors.append(f"{j['id']}: branch {name!r} has {' and '.join(ends)}: pick one way it ends")
+            if m.get("from") not in ids_:
+                errors.append(f"{j['id']}: branch {name!r} leaves from no step: {m.get('from')!r}")
+            if m.get("rejoin") and m["rejoin"] not in ids_:
+                errors.append(f"{j['id']}: branch {name!r} rejoins no step: {m['rejoin']!r}")
+            if not any(s.get("branch") == name for s in j["steps"]):
+                errors.append(f"{j['id']}: branch {name!r} has no steps")
+    for j in today(cfg):
+        for k in ("stage", "links", "help"):
+            if j.get(k):
+                errors.append(f"{j['id']}: {k} is for future cards; a journey checked today has steps with checks")
+        for name, m in (j.get("branches") or {}).items():
+            m = m if isinstance(m, dict) else {}
+            a = m.get("answers")
+            if a is not None and not (isinstance(a, list) and len(a) == 2 and all(isinstance(x, str) and x.strip() for x in a)):
+                errors.append(f"{j['id']}: branch {name!r}: answers must be two short answers: [main path, branch]")
+            for k in (True, False, "yes", "no"):
+                if k in m:
+                    errors.append(f"{j['id']}: branch {name!r}: use answers: [main, side], not yes:/no: (YAML reads them as true/false)")
         for s in j["steps"]:
             lint_explained(f"{j['id']}#{s['id']}", s, errors, warns)
             for o, v in (s.get("os") or {}).items():
@@ -645,7 +865,7 @@ def lint(cfg):
             if miss:
                 warns.append(f"{where}: no issue or reason for " + ", ".join(f"{c} ({v})" for c, v in miss))
             if s.get("checked"):
-                age = (today - date.fromisoformat(str(s["checked"])[:10])).days
+                age = (today_ - date.fromisoformat(str(s["checked"])[:10])).days
                 if age > STALE_DAYS:
                     warns.append(f"{where}: checked {age} days ago")
     return errors, warns
@@ -654,8 +874,8 @@ def lint(cfg):
 def status(cfg, wstate):
     """Short state of every journey, for session start: what's red, unchecked, stale or due a recheck."""
     lines = []
-    today = date.today()
-    for j in cfg["journeys"]:
+    now = date.today()
+    for j in today(cfg):
         crit = " [launch-critical]" if j.get("launch_critical") else ""
         for o in journey_oses(j) or [None]:  # one line per OS for a journey that varies by OS
             sts = [(s, step_status(s["checks"])) for x, _, s, _ in views(j) if x == o]
@@ -667,28 +887,32 @@ def status(cfg, wstate):
                 why = []
                 rc = recheck(s, cfg, wstate)
                 if rc: why.append("recheck: " + ", ".join(rc[:2]) + " shipped since")
-                if s.get("checked") and (today - date.fromisoformat(str(s["checked"])[:10])).days > STALE_DAYS:
+                if s.get("checked") and (now - date.fromisoformat(str(s["checked"])[:10])).days > STALE_DAYS:
                     why.append("stale")
                 if x == "unknown": why.append("never checked")
                 if x == "red" and not s.get("asks"): why.append("red, no issue filed")
                 if why: flags.append((s["id"], why))
-            if o and len(flags) > 1 and all(why == ["never checked"] for _, why in flags) and len(flags) == len(sts):
+            if len(flags) > 1 and all(why == ["never checked"] for _, why in flags) and len(flags) == len(sts):
                 flags = [("all steps", ["never checked"])]
             lines += [f"  - {sid}: " + "; ".join(why) for sid, why in flags]
     # Every friction or block check needs an ask mapped to it or a reason (README: Why a check isn't green).
     miss = [(f"{j['id']}#{s['id']}" + (f" on {o}" if o else ""), unexplained(v))
-            for j in cfg["journeys"] for o, s, v, _ in views(j)]
+            for j in today(cfg) for o, s, v, _ in views(j)]
     miss = [(w, m) for w, m in miss if m]
     n = sum(len(m) for _, m in miss)
     lines.append(f"No issue or reason: {n} friction/block check(s) on {len(miss)} step(s)" if n
                  else "No issue or reason: none (every friction/block check has one)")
     lines += [f"  - {w}: " + ", ".join(f"{c} ({v})" for c, v in m) for w, m in miss]
     fit = [(f"{j['id']}#{s['id']}" + (f" on {o}" if o else ""), ask_fit(v, ISSUE_CACHE))
-           for j in cfg["journeys"] for o, s, v, _ in views(j)]
+           for j in today(cfg) for o, s, v, _ in views(j)]
     fit = [(w, m) for w, m in fit if m]
     if fit:
         lines.append(f"Links that don't fit their step: {sum(len(m) for _, m in fit)}")
         lines += [f"  - {w}: " + "; ".join(m) for w, m in fit]
+    fut = future(cfg)  # not built yet: a stage, no status
+    if fut:
+        lines.append(f"Future, not built yet ({len(fut)}): " + ", ".join(
+            f"{j['id']} [{FUTURE_STAGES.get(j.get('stage'), j.get('stage'))}]" for j in fut))
     return "\n".join(lines)
 
 
@@ -697,7 +921,8 @@ def main():
     cf = HERE / "issues.json"
     cache = json.loads(cf.read_text()) if cf.exists() else {}
     if "--refresh" in sys.argv:
-        cache = refresh_states(cfg, cache)
+        cache = refresh_docs(cfg, refresh_states(cfg, cache))
+        ISSUE_CACHE.clear(); ISSUE_CACHE.update(cache)
         cf.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
     wstate = None
     if "--state" in sys.argv:
@@ -715,7 +940,8 @@ def main():
         (HERE / "history.json").write_text(json.dumps(hist, indent=1, sort_keys=True) + "\n")
     CLASSIC.mkdir(exist_ok=True)
     (CLASSIC / "index.html").write_text(render_index(cfg, cache, built))
-    for j in cfg["journeys"]:
+    JOURNEY_NAMES.update({j["id"]: j["name"] for j in cfg["journeys"]})
+    for j in today(cfg):  # future cards are listed on the index only
         (CLASSIC / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built, hist))
         print(f"{worst(j):8} classic/{j['id']}.html")
     print("classic/index.html; run log.py, platforms.py, then board.py for the board")
