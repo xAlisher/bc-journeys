@@ -675,6 +675,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j12-swap-ethereum/sw-keycard": [
@@ -689,6 +694,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j12-swap-ethereum/sw-quote": [
@@ -696,6 +706,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j12-swap-ethereum/sw-review": [
@@ -710,6 +725,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j13-lez-tokens/lt-connect": [

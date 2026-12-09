@@ -1178,6 +1178,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j12-swap-ethereum-sw-install-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Uniswap and Token Lists: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-install",
+    "label": "Install Uniswap and Token Lists"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-keystore-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Use a Keystore account, unlocked in the Signer: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keystore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-keystore",
+    "label": "Use a Keystore account, unlocked in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-quote-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Enter an amount and read the quote: rate, minimum received, price impact: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-quote"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-quote",
+    "label": "Enter an amount and read the quote: rate, minimum received, price impact"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-tokens-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick the two tokens, from the built-in list or one you add: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-tokens"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-tokens",
+    "label": "Pick the two tokens, from the built-in list or one you add"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j13-lez-tokens-lt-connect-1",
   "date": "2026-12-09",
   "time": null,
@@ -4180,6 +4272,110 @@
   "public_ok": true
  },
  {
+  "id": "check-j12-swap-ethereum-sw-install-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Uniswap and Token Lists",
+  "body": "Uniswap 0.2.0 installed in 41 s and opened on 'SEPOLIA (TESTNET)', following the scope set in Ethereum RPC in j10.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-install",
+    "label": "Install Uniswap and Token Lists"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-36-amm.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-37-wallet-cat.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-39-uniswap-detail.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-41-uniswap-installed.png",
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-42-uniswap-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j12-swap-ethereum-sw-keystore-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Use a Keystore account, unlocked in the Signer",
+  "body": "The same Keystore account as j10 (Ethereum 0); Uniswap used it with no extra step.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keystore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-keystore",
+    "label": "Use a Keystore account, unlocked in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-42-uniswap-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j12-swap-ethereum-sw-tokens-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick the two tokens, from the built-in list or one you add",
+  "body": "On Sepolia the token picker offers ETH, UNI and WETH, from the Uniswap list.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-tokens"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-tokens",
+    "label": "Pick the two tokens, from the built-in list or one you add"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-43-select-token.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j12-swap-ethereum-sw-quote-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Enter an amount and read the quote: rate, minimum received, price impact",
+  "body": "Without funds, 0.001 ETH quotes 0.00006 UNI, with the rate, minimum received, price impact 0.01%, route (Uniswap V3, 0.01% pool) and 0.5% max slippage.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-quote"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-quote",
+    "label": "Enter an amount and read the quote: rate, minimum received, price impact"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-44-quote.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j13-lez-tokens-lt-start-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -5320,7 +5516,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 76, in 14 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 7 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 80, in 15 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 8 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5569,6 +5765,22 @@
    {
     "journey": "j10-send-ethereum",
     "step": "eth-rpc-endpoint"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-install"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keystore"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-tokens"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-quote"
    },
    {
     "journey": "j13-lez-tokens",

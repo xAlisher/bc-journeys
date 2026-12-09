@@ -1967,6 +1967,7 @@ journeys:
     name: "Swap on Ethereum"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [uniswap_ui, token_list_ui, evm_signer_ui, evm_keystore_ui]
     value: "One token swapped for another on Uniswap, from your own account, with the rate and costs shown before you approve."
     why: >-
@@ -1984,8 +1985,13 @@ journeys:
         stage: first-app
         name: Install Uniswap and Token Lists
         components: [uniswap, token-lists]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:23+01:00"
+        checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        reasons:
+          findable: "Uniswap is listed under Wallet; the Amm category, where a swap app would be looked for, holds only the Logos DEX App."
+        notes: "Uniswap 0.2.0 installed in 41 s and opened on 'SEPOLIA (TESTNET)', following the scope set in Ethereum RPC in j10. Token Lists 0.2.0 was installed separately. Scenario j12.sw-install@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-36-amm.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-37-wallet-cat.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-39-uniswap-detail.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-41-uniswap-installed.png, evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-42-uniswap-open.png]
       - id: sw-keycard
         branch: "Sign with Keycard"
         stage: keys
@@ -1993,42 +1999,57 @@ journeys:
         components: [keycard, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 12-09 (Linux): Keycard branch not run: no card on this lane."
       - id: sw-keystore
         stage: keys
         name: Use a Keystore account, unlocked in the Signer
         components: [keystore, signer]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:23+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "The same Keystore account as j10 (Ethereum 0); Uniswap used it with no extra step. Scenario j12.sw-keystore@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-42-uniswap-open.png]
       - id: sw-tokens
         stage: value
         name: Pick the two tokens, from the built-in list or one you add
         components: [token-lists, uniswap]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:23+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "On Sepolia the token picker offers ETH, UNI and WETH, from the Uniswap list. Scenario j12.sw-tokens@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-43-select-token.png]
       - id: sw-quote
         stage: value
         name: "Enter an amount and read the quote: rate, minimum received, price impact"
         components: [uniswap]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        version: "0.4.1"
+        checked: "2026-12-09T16:23+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "'Fee: Market < 0.01 gwei' is a gas price; the quote doesn't say what the swap costs in ETH."
+        notes: "Without funds, 0.001 ETH quotes 0.00006 UNI, with the rate, minimum received, price impact 0.01%, route (Uniswap V3, 0.01% pool) and 0.5% max slippage. The button reads 'Insufficient ETH balance'. Scenario j12.sw-quote@1 (draft)."
+        evidence: [evidence/2026-12-09/j12-swap-ethereum/j12-lin-eth-44-quote.png]
       - id: sw-review
         stage: value
         name: Review the swap
         components: [uniswap]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: sw-approve
         stage: keys
         name: Approve it in the Signer, as one decision
         components: [signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After sw-review: approve the swap in the Signer.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
       - id: sw-done
         stage: value
         name: See the new balance
         components: [uniswap, eth-wallet]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Paused on 12-09 (Linux): After sw-approve: UNI shows in the account.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
 
   # ---- LEZ tokens --------------------------------------------------------------------------------
   - id: j13-lez-tokens
