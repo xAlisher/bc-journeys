@@ -6180,6 +6180,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j1-first-chat-grp-create-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a group and give it a name (macOS)",
+  "body": "Two Basecamps on one Mac, each with its own fresh profile; Chat 0.4.0 installed from Applications › Chat on both (about 1.5 min) and Online · logos.test within 30 s of opening.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-create",
+    "label": "Create a group and give it a name"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g01-new-group-dialog.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g02-group-created.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j1-first-chat-grp-invite-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6209,6 +6235,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j1-first-chat-grp-invite-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Invite members by their address (macOS)",
+  "body": "Same as on Linux.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-invite",
+    "label": "Invite members by their address"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g03-add-members.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g05-address-listed.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g06-waiting-to-join.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g07-b-joined.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g08-roster.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j1-first-chat-grp-send-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -6233,6 +6288,34 @@
    "evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png",
    "evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png",
    "evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-send-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send a message the whole group gets (macOS)",
+  "body": "Same as on Linux.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-send",
+    "label": "Send a message the whole group gets"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g09-a-sent.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g10-b-receives.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g11-b-reply.png",
+   "evidence/2026-12-09/j1-first-chat/j1-mac-g12-a-after-b-reply.png"
   ],
   "source": "yaml",
   "public_ok": true
