@@ -2046,6 +2046,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-done-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it in activity: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
+    "label": "See it in activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-install-1",
   "date": "2026-12-09",
   "time": null,
@@ -2085,6 +2108,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-receive",
     "label": "Receive Monero to an address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-send-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send and review it: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
+    "label": "Fill in Send and review it"
    }
   ],
   "media": [],
@@ -8000,6 +8046,58 @@
   "public_ok": true
  },
  {
+  "id": "check-j16-send-monero-xmr-send-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fill in Send and review it",
+  "body": "0.0005 stagenet XMR showed, unlocked.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
+    "label": "Fill in Send and review it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png",
+   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png",
+   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-done-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it in activity",
+  "body": "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
+    "label": "See it in activity"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j17-send-zcash-zec-install-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -9197,7 +9295,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 114, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 116, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -9606,6 +9704,14 @@
    {
     "journey": "j16-send-monero",
     "step": "xmr-receive"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
    },
    {
     "journey": "j17-send-zcash",

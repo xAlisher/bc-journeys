@@ -2945,16 +2945,22 @@ journeys:
         stage: value
         name: Fill in Send and review it
         components: [monero]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): funds from Alisher arrive at 55Go32KXj2dM… (stagenet; full address in the run record). Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:49+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "The review reads 'Status: previewed' and 'Confirm and broadcast', with no warning that the address is the wallet's own."
+        notes: "0.0005 stagenet XMR showed, unlocked. Send: address, amount, fee level, Review: amount, fee 0.00003034 XMR, total. Sent 0.0002 to the wallet's own address; no password was asked for an open wallet. Scenario j16.xmr-send@1 (draft)."
+        evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png]
       - id: xmr-done
         stage: value
         name: See it in activity
         components: [monero]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Paused on 12-09 (Linux): After xmr-send: the payment shows in activity.. Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+        version: "0.4.1"
+        checked: "2026-12-09T18:51+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min. Transaction 9f218199c9ef43166db1da6cd05f2051ac114614468049bef20f1b9539988a9d. Scenario j16.xmr-done@1 (draft)."
+        evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png]
 
   - id: j17-send-zcash
     name: "Send shielded Zcash"

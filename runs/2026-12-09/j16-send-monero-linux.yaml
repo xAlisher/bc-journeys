@@ -101,13 +101,29 @@ steps:
     evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png]
   xmr-send:
     scenario: "j16.xmr-send@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "funds from Alisher arrive at 55Go32KXj2dM… (stagenet; full address in the run record)"
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:49+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The review reads 'Status: previewed' and 'Confirm and broadcast', with no warning that the address is the wallet's own."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png]
   xmr-done:
     scenario: "j16.xmr-done@1"
-    status: waiting
-    resume_after: "2026-12-10T09:00+01:00"
-    resume_check: "After xmr-send: the payment shows in activity."
-    note: "Calendar wait: test funds asked from Alisher at 16:45; no faucet used."
+    checked: "2026-12-09T18:51+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png]

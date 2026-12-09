@@ -32,7 +32,5 @@ level: user goal
 | 7 | xmr-send | [xmr-send](xmr-send.md) |
 | 8 | xmr-done | [xmr-done](xmr-done.md) |
 
-xmr-send, xmr-done are paused for test funds on 2026-12-09 (see the run record).
-
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).
