@@ -693,7 +693,7 @@ function cardHTML(j) {
   const st = jStatus(j);
   return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${hasOS(j) ? " on " + esc(D.oses[S.os]) : ""}. ${esc(l0Line(j))} Open the journey.">
     <span class="cst" title="${esc(WORD[st])}">${hasOS(j) ? `<small>${esc(D.oses[S.os])}</small>` : ""}</span>
-    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span>${jLastRun(j) ? `<span class="lr">Last run: ${esc(lastRun(jLastRun(j)))}</span>` : ""}</span></button>`;
+    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span><span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}</span></span></button>`;
 }
 function nodeHTML(j, s, x, y) {
   const v = view(j, s), ch = recentChange(j.id, s.id);
@@ -703,7 +703,7 @@ function nodeHTML(j, s, x, y) {
      aria-label="${esc(s.name)}: ${esc(WORD[v.status])}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[v.status])}">
     <span class="nt">${esc(s.name)}</span>
     <span class="nf"><span class="pips" aria-hidden="true">${pips}</span></span>
-    ${v.checked ? `<span class="nlr" title="Last run: ${esc(lastRun(v.checked))}">Last run: ${esc(lastRun(v.checked, true))}</span>` : ""}
+    <span class="nlr" title="Last run: ${v.checked ? esc(lastRun(v.checked)) : "never"}">Last run: ${v.checked ? esc(lastRun(v.checked, true)) : "never"}</span>
     ${n ? `<span class="cnt" aria-hidden="true">${n}</span>` : ""}
     ${ch ? `<span class="chg" title="Status changed on ${ch.date}">Changed ${sd(ch.date)}</span>` : ""}
     </button>`;
