@@ -185,7 +185,8 @@ journeys:
             checks: {findable: friction, installs: unchecked, works: friction, understandable: unchecked, documented: friction, leads-on: unchecked}
             notes: "Still there on 0.4.1 (2026-12-09, fresh profile): the first launch writes the menu entry, Logos Basecamp, into .local/share/applications in the home folder and registers basecamp:// links. It points at wherever the file is (the Downloads folder), so moving the file later breaks the entry until the next launch. The entry names an icon, logos-basecamp, but nothing installs one: the AppImage carries a 256 px logos-basecamp.png inside and doesn't copy it out, so the menu shows Basecamp without its icon. The code that writes the entry is the same as in 0.4.0. The install guide doesn't mention the app menu. Minor: on distros that ship the 37signals Basecamp web app (Omarchy), the menu shows two Basecamp entries."
             evidence: [https://github.com/logos-co/logos-basecamp/blob/0.4.1/app/links/SchemeRegistrar.cpp, https://docs.logos.co/basecamp/install-logos-basecamp]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
           macos:
             notes: "Not checked yet: opening it again from Launchpad or the Dock."
           windows:
@@ -228,6 +229,9 @@ journeys:
             notes: "0.4.0 → 0.4.1, first check (2026-12-09). Nothing in Basecamp says a new release is out: 0.4.1 has no update notice, so people hear of it from the site or GitHub. To upgrade, download the new AppImage, make it executable again and start it; every release has the same file name, so a second download into the same folder gets a browser's (1) suffix (not walked in a browser) and the old file stays. 0.4.1 opened a profile made by 0.4.0 straight to the home screen, skipping the setup screen as the guide says, and rewrote the menu entry to point at the 0.4.1 file; that profile had no apps installed, so keeping installed apps wasn't checked. After the upgrade only 0.4.1 · Portable at the bottom of the sidebar shows the change; the release notes warn that some apps no longer open in 0.4.1. Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade."
             evidence: [evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
             asks:
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it"}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
       - id: upgrade-data
         stage: install
