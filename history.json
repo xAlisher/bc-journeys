@@ -1590,6 +1590,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-dashboards/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-download": [
   {
    "date": "2026-12-09",
@@ -1602,12 +1609,26 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-download/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-install": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-install/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1633,6 +1654,13 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-keep/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-node": [
   {
    "date": "2026-12-09",
@@ -1645,12 +1673,26 @@
    "version": "0.4.1"
   }
  ],
+ "j19-node-health/mx-node/macos": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j19-node-health/mx-summary": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j19-node-health/mx-summary/macos": [
   {
    "date": "2026-12-09",
    "status": "yellow",

@@ -3265,6 +3265,75 @@
   "public_ok": true
  },
  {
+  "id": "status-j19-node-health-mx-dashboards-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the dashboards in your browser (macOS): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-dashboards"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-dashboards",
+    "label": "Open the dashboards in your browser"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-download-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Let it fetch Prometheus and Grafana on first open (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-install-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Metrics app (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j19-node-health-mx-install-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -3281,6 +3350,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
     "label": "Install the Metrics app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-keep-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Keep the dashboards you changed after a restart (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-keep",
+    "label": "Keep the dashboards you changed after a restart"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-node-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Have your node running (macOS): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j19-node-health-mx-summary-macos-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Read the summary: the Delivery node and the services running (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-summary",
+    "label": "Read the summary: the Delivery node and the services running"
    }
   ],
   "media": [],
@@ -9121,6 +9259,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j19-node-health-mx-node-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Have your node running (macOS)",
+  "body": "Mac (Apple silicon), Basecamp 0.4.1, fresh profile.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-mac-07-running.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j19-node-health-mx-install-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -9143,6 +9306,33 @@
    "evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png",
    "evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png",
    "evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-install-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Metrics app (macOS)",
+  "body": "Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2); installed in under 2 min with progress on the tile.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-mac-02-install-dialog.png",
+   "evidence/2026-12-09/j19-node-health/j19-mac-03-installing.png",
+   "evidence/2026-12-09/j19-node-health/j19-mac-04-installed.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9173,6 +9363,32 @@
   "public_ok": true
  },
  {
+  "id": "check-j19-node-health-mx-download-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Let it fetch Prometheus and Grafana on first open (macOS)",
+  "body": "First open showed Exporter › Prometheus › Grafana with 'Downloading Prometheus 3.16.0 (51 MB, first run only)'; all three ran about 2 min later (Grafana 13.3.2), darwin-arm64 builds.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-mac-05-first-open.png",
+   "evidence/2026-12-09/j19-node-health/j19-mac-06-after-1min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j19-node-health-mx-summary-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -9193,6 +9409,31 @@
   ],
   "media": [
    "evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-summary-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Read the summary: the Delivery node and the services running (macOS)",
+  "body": "Summary: Logos Delivery v0.41.0, 50 peers, 68,8 msgs/min (a comma, while kbps use a point), relay in and out, peer store 106, Mix pool 0; uptime shows a dash.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-summary",
+    "label": "Read the summary: the Delivery node and the services running"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-mac-07-running.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -9219,6 +9460,31 @@
   "media": [
    "evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png",
    "evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-dashboards-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the dashboards in your browser (macOS)",
+  "body": "Open in browser opened the Logos Delivery dashboard in the default browser (Chrome), read-only without a login; it filled in (peers, relay, messages), with Uptime 'No data'.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-dashboards"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-dashboards",
+    "label": "Open the dashboards in your browser"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j19-node-health/j19-mac-08-grafana-browser.png"
   ],
   "source": "yaml",
   "public_ok": true

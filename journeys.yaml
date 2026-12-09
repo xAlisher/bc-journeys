@@ -3345,7 +3345,7 @@ journeys:
     name: "Watch your node's health"
     persona: operator
     launch_critical: false
-    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
@@ -3374,6 +3374,13 @@ journeys:
           understandable: "When the Blockchain node crashed (its port was taken), the app kept saying 'Status unavailable, retrying' with no reason."
         notes: "Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics. A Blockchain node started with Quick start on a computer where another node already held its ports crashed at once ('Failed to listen on …udp/3000'), and the app kept showing 'Bootstrapping…' and 'Status unavailable, retrying in 10s'. No issue found yet; draft filing kept with the run. Scenario j19.mx-node@1 (draft)."
         evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png, evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png, evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:20+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Mac (Apple silicon), Basecamp 0.4.1, fresh profile. Storage runs with Basecamp and the Delivery node came with Chat Module (and with a community app that needs it); Metrics showed both. A Blockchain node was not started on this profile, so the Linux run's crashed-node case was not repeated. Scenario j19.mx-node@1 (draft)."
+            evidence: ["evidence/2026-12-09/j19-node-health/j19-mac-07-running.png"]
       - id: mx-cli-run
         branch: "From the command line"
         stage: network
@@ -3410,6 +3417,14 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:18+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway', and its catalog icon is a crossed-out placeholder."
+            notes: "Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2); installed in under 2 min with progress on the tile. The size in the details changed while installing (44.2 MB, then 30.1 MB, then 14.1 MB), and the signer line read 'Couldn't check who signed it' during the install. Scenario j19.mx-install@1 (draft)."
+            evidence: ["evidence/2026-12-09/j19-node-health/j19-mac-02-install-dialog.png", "evidence/2026-12-09/j19-node-health/j19-mac-03-installing.png", "evidence/2026-12-09/j19-node-health/j19-mac-04-installed.png"]
         stage: first-app
         name: Install the Metrics app
         components: [metrics]
@@ -3433,6 +3448,15 @@ journeys:
         evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png]
         asks:
           - {url: "https://github.com/logos-co/openmetrics-ui/issues/3", label: "Metrics: Prometheus and Grafana downloaded without a checksum", checks: [installs]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:20+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Prometheus and Grafana are downloaded and run without a checksum check."
+            notes: "First open showed Exporter › Prometheus › Grafana with 'Downloading Prometheus 3.16.0 (51 MB, first run only)'; all three ran about 2 min later (Grafana 13.3.2), darwin-arm64 builds. Their files go under the user's Library/Application Support/logos/openmetrics_ui, not the Basecamp profile; the app says so in its footer. Scenario j19.mx-download@1 (draft)."
+            evidence: ["evidence/2026-12-09/j19-node-health/j19-mac-05-first-open.png", "evidence/2026-12-09/j19-node-health/j19-mac-06-after-1min.png"]
       - id: mx-summary
         stage: network
         name: "Read the summary: the Delivery node and the services running"
@@ -3446,6 +3470,15 @@ journeys:
         evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png]
         asks:
           - {url: "https://github.com/logos-co/openmetrics-module/issues/13", label: "openmetrics: /metrics listens on every interface, unauthenticated", checks: [understandable]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:20+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The exporter is shown as 127.0.0.1:9464 but listens on every interface, without a login."
+            notes: "Summary: Logos Delivery v0.41.0, 50 peers, 68,8 msgs/min (a comma, while kbps use a point), relay in and out, peer store 106, Mix pool 0; uptime shows a dash. Modules reporting: delivery_module, libp2p_module (No series yet), storage_module. On the Mac the ports are 9464 (exporter, on every interface), 9465 (Prometheus) and 9466 (Grafana), both on 127.0.0.1. Scenario j19.mx-summary@1 (draft)."
+            evidence: ["evidence/2026-12-09/j19-node-health/j19-mac-07-running.png"]
       - id: mx-dashboards
         stage: network
         name: Open the dashboards in your browser
@@ -3455,6 +3488,13 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         notes: "Grafana on 127.0.0.1:9467 opens read-only without a login (admin/admin to edit) and has two dashboards, Logos Delivery and Logos Modules. With a Delivery node the Delivery dashboard fills in; without one it shows 'No data'. The page was opened in a separate browser; the app's 'Open in browser' button was not clicked. Scenario j19.mx-dashboards@1 (draft)."
         evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a29-grafana-delivery-dashboard.png, evidence/2026-12-09/j19-node-health/j19-lin-c10-delivery-dashboard-no-data.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:20+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Open in browser opened the Logos Delivery dashboard in the default browser (Chrome), read-only without a login; it filled in (peers, relay, messages), with Uptime 'No data'. Scenario j19.mx-dashboards@1 (draft)."
+            evidence: ["evidence/2026-12-09/j19-node-health/j19-mac-08-grafana-browser.png"]
       - id: mx-keep
         stage: network
         name: Keep the dashboards you changed after a restart
@@ -3466,6 +3506,15 @@ journeys:
           works: "A new dashboard survives a restart, but an edit saved to a bundled dashboard is put back on restart."
           understandable: "Grafana lets you save the bundled dashboard and says nothing about the edit being replaced later."
         notes: "A new dashboard made in Grafana was still there after restarting Basecamp. A change saved to the bundled Logos Modules dashboard (its title) was undone on restart. The stack starts only once the Metrics app is opened. No issue found yet; draft filing kept with the run. Scenario j19.mx-keep@1 (draft)."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-09T19:24+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              works: "A new dashboard survives a restart, but an edit saved to a bundled dashboard is put back on restart."
+              understandable: "Grafana lets you save the bundled dashboard and says nothing about the edit being replaced later."
+            notes: "Same as on Linux. A new dashboard and a renamed Logos Modules dashboard were saved as admin (through Grafana's API, the same save the editor makes); after restarting Basecamp and opening Metrics, the new one was there and the bundled one had its old title back. The stack starts only once the Metrics app is opened. Scenario j19.mx-keep@1 (draft)."
 
   # ---- Future: below the line, not built yet -------------------------------------------------------
   - id: f-feedback
