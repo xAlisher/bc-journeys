@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-blockchain-ui-130-filed",
+  "date": "2026-12-09",
+  "time": "10:50",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#130 filed",
+  "body": "Filed: \"Mining button: call it 'Start mining', and let it be pressed before the node is synced\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130",
+    "label": "logos-blockchain-ui#130"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-634-filed",
   "date": "2026-12-09",
   "time": "09:43",

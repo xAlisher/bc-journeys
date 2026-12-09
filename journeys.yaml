@@ -727,6 +727,8 @@ journeys:
         reasons:
           understandable: "The mining button says Fund, and stays disabled with no reason until the node is synced."
         notes: "The Blockchain app is in the default catalog. Quick start reaches Online and syncs."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
       - id: empowering
         stage: network
         name: Earn test tokens (Empowering claim)

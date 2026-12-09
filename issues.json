@@ -47,6 +47,12 @@
   "state": "open",
   "title": "feat(combine): say how far the limit moved, the exact rounds left, and Combine until it fits"
  },
+ "logos-blockchain/logos-blockchain-ui#130": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Mining button: call it \"Start mining\", and let it be pressed before the node is synced"
+ },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
   "labels": [],
