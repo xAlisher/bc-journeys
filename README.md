@@ -4,8 +4,9 @@
 
 Each journey is a goal a real user has (for example, *from install to a first chat message*), split into
 steps. Each step gets six user-experience checks, and a journey is as good as its worst step. Every step
-names the issue or PR that would turn it green and has its own link (`<journey>.html#<step-id>`), so a
-post or issue can point at exactly the step it unblocks.
+names the issue or PR that would turn it green and has its own link (`index.html#<journey>/<step-id>`),
+so a post or issue can point at exactly the step it unblocks. Older links of the form
+`<journey>.html#<step-id>` still work: they lead to the same step.
 
 Red means a person can't get past that step today. It is not a verdict on any team: many parts move at
 once, and most reds sit where two teams' work meets.
@@ -56,10 +57,22 @@ never stop a publish.
 This site checks whether a whole path works end to end for a person, and links each journey to the
 journeys.logos.co issues it builds on.
 
+## Pages
+
+| Page | What it is | Built by |
+|---|---|---|
+| `index.html` | The board: every journey as a lane of steps; a step opens its six checks, issues, reasons and log | `board.py` from `board/template.html` |
+| `classic/` | The same journeys as plain list pages, one per journey (linked from the board's Views panel) | `build.py` |
+| `platforms.html` | Which official apps ship a build for Linux, macOS and Windows | `platforms.py` |
+| `<journey>.html` | The old journey links: each sends the browser to the journey (and `#<step-id>`) on the board | `board.py` |
+
 ## Updating
 
 ```
-python3 build.py --refresh      # re-render; --refresh updates issue/PR states via gh
+python3 build.py --refresh      # classic pages and history.json; --refresh updates issue/PR states via gh
+python3 log.py --refresh        # log.json
+python3 platforms.py --refresh  # platforms.html, platforms.json
+python3 board.py                # the board (index.html) and the old journey links, from all of the above
 ```
 
 Data: `journeys.yaml` (hand-edited).

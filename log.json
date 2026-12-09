@@ -92,12 +92,35 @@
   "state": "open"
  },
  {
+  "id": "status-j0-install-basecamp-first-launch-macos-2",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch, without a terminal that has to stay open (macOS): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on findable, installs.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "First launch, without a terminal that has to stay open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-app-menu-macos-1",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Open it again from the app menu, with its icon (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -143,7 +166,7 @@
   "time": null,
   "kind": "status",
   "title": "Download the right file (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -281,7 +304,7 @@
   "time": null,
   "kind": "status",
   "title": "Install it: executable, in a stable place (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, works, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -315,6 +338,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
     "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-apps-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Update installed apps and modules (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
    }
   ],
   "media": [],
@@ -396,7 +442,7 @@
   "time": null,
   "kind": "status",
   "title": "Learn there's a new version (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, leads-on. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -511,7 +557,7 @@
   "time": null,
   "kind": "status",
   "title": "Verify the download (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -645,7 +691,8 @@
   ],
   "media": [
    "evidence/2026-12-09/j0-macos/j0-macos-find-download-basecamp-page.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-find-download-get-started.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-find-download-get-started.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-find-download-safari-release-assets.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -708,7 +755,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Download the right file (macOS)",
-  "body": "The release page lists seven files; the Mac one is logos-basecamp-aarch64-unsigned.app.tar.gz (97.1 MB), an archive instead of the DMG that 0.3.x shipped.",
+  "body": "Walked in Safari and Chrome on 2026-12-09.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -722,8 +769,10 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-download-file-release-notes.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-download-file-release-assets.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-download-file-safari-unpacked-tar.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-download-file-finder-downloads.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-download-file-chrome-done.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-download-file-release-notes.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -786,7 +835,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Verify the download (macOS)",
-  "body": "On 2026-12-09 the guide's command, shasum -a 256 logos-basecamp-aarch64-unsigned.app.tar.gz, printed the value listed for the macOS file in SHA256SUMS.txt (0.4.0's archive matched its own list too).",
+  "body": "Rechecked in Terminal on 2026-12-09.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -800,7 +849,9 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-shasum-output-text.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-shasum-output.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-safari-no-such-file.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-sha256sums-textedit.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -863,7 +914,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Install it: executable, in a stable place (macOS)",
-  "body": "Unpacking gives LogosBasecamp.app (289 MB), and it keeps the downloaded-from-the-internet flag.",
+  "body": "Walked on 2026-12-09 (macOS 26.5.1).",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -877,7 +928,10 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-install-app-gatekeeper-damaged-text.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-install-app-archive-utility-unpacked.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-install-app-gatekeeper-damaged.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-install-app-finder-move-password.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-install-app-terminal-commands.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -941,7 +995,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: First launch, without a terminal that has to stay open (macOS)",
-  "body": "After the Terminal commands, 0.4.1 with a fresh profile opened on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (2026-12-09, macOS 26.5.1).",
+  "body": "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (2026-12-09, macOS 26.5.1).",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -955,7 +1009,8 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-first-launch-041-welcome.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-first-launch-041-welcome-real.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1019,7 +1074,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Open it again from the app menu, with its icon (macOS)",
-  "body": "A Mac has no menu entry to write: Basecamp is wherever the person leaves the .app.",
+  "body": "A Mac has no menu entry to write: Basecamp is wherever the person keeps the .app, and macOS finds it there.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -1033,7 +1088,8 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-app-menu-icon.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-app-menu-apps-search.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-app-menu-dock.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1136,7 +1192,7 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-040-home.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-notice-040-home-real.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1211,7 +1267,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Replace the old version (macOS)",
-  "body": "0.4.0 → 0.4.1, first check on a Mac (2026-12-09).",
+  "body": "0.4.0 → 0.4.1 in Finder (2026-12-09).",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -1225,7 +1281,10 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-over-040-profile.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-finder-replace.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-replace-password.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1261,7 +1320,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Keep your profile, apps and settings (macOS)",
-  "body": "On a Mac (2026-12-09), a profile set up in 0.4.0, with the Accounts app installed from the catalogue, opened in 0.4.1 straight on the home screen, without the setup screen.",
+  "body": "On a Mac (2026-12-09): a profile set up in 0.4.0, with Token Lists 0.1.0 installed, its built-in list switched on and one token (1INCH) turned on, opened in 0.4.1 straight on the home screen, without the setup screen.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -1275,8 +1334,8 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-040-app-installed.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-over-040-profile.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-token-lists-kept.png",
    "evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-app-opens.png"
   ],
   "source": "yaml",
@@ -1347,7 +1406,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Update installed apps and modules (macOS)",
-  "body": "Not checked on a Mac: the only app installed before the upgrade (Accounts 0.4.1, installed in 0.4.0 on 2026-12-09) had no newer release, so there was nothing to update.",
+  "body": "On a Mac (2026-12-09): in 0.4.0, Token Lists (Wallet category) offered v0.2.0 by default; v0.1.0 was picked in its version menu and installed with token_list_module 0.1.0 after a confirmation saying it isn't signed (Install anyway).",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -1361,7 +1420,11 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-040-app-installed.png"
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-040-install-unsigned.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-040-installed-010.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-upgrade-badge.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-upgrade-dialog.png",
+   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-token-lists-020.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -4347,6 +4410,10 @@
    },
    {
     "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   },
+   {
+    "journey": "j0-install-basecamp",
     "step": "upgrade"
    }
   ],
@@ -4436,6 +4503,10 @@
    {
     "journey": "j0-install-basecamp",
     "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
    },
    {
     "journey": "j0-install-basecamp",

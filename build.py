@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Render journeys.yaml into a static site (index.html + one page per journey).
+"""Render journeys.yaml into the classic list pages (classic/index.html + one page per journey).
 
     python3 build.py              # render with cached issue states (issues.json)
     python3 build.py --refresh    # also refresh issue/PR states via `gh` first
     python3 build.py --state PATH # add RECHECK flags from a watcher's state.json
 
-Every step has a stable anchor: <journey>.html#<step-id>.
+The site's front page is the whiteboard, built by board.py after this; the classic pages stay for
+anyone who prefers a list, linked from the board's Views panel. Every step has a stable link,
+<journey>.html#<step-id>: board.py makes those pages send the browser to the step on the board.
 
 A step can differ per operating system: its optional `os:` map (linux, macos, windows) holds
 per-OS checks, notes, evidence, asks, reasons, checked and version, each falling back to the step's
@@ -24,6 +26,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
+CLASSIC = HERE / "classic"  # the list pages; evidence/, platforms.html and the board are one level up
 CHECKS = ["findable", "installs", "works", "understandable", "documented", "leads-on"]
 RANK = {"red": 0, "yellow": 1, "partial": 2, "unknown": 3, "green": 4}
 LABEL = {"red": "Blocked", "yellow": "Friction", "partial": "Partly checked",
@@ -439,7 +442,8 @@ def step_detail(s, cfg, cache, wstate, rows):
     else:
         ask_html = '<div class="small muted">Nothing open.</div>'
     ev = s.get("evidence") or []
-    imgs = "".join(f'<a href="{e(x)}"><img src="{e(x)}" alt="evidence screenshot" loading="lazy"></a>'
+    up = lambda x: x if "://" in str(x) else f"../{x}"
+    imgs = "".join(f'<a href="{e(up(x))}"><img src="{e(up(x))}" alt="evidence screenshot" loading="lazy"></a>'
                    for x in ev if str(x).endswith(".png"))
     links = " · ".join(f'<a href="{e(x)}">{e(short(x))}</a>' for x in ev if str(x).startswith("http"))
     return f"""<div class="meta"><span>{e(stage)}</span><span>{checked}</span>{since_html}<span>{teams}</span>{rc_html}</div>
@@ -481,7 +485,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
             f'<div class="osj">{os_switcher(j["id"], oses)}', "</div>"
     else:
         status_html, strip_html, open_, close_ = chip(w), (flow(j) if branches(j) else strip(j)), "", ""
-    body = f"""<div class="small"><a href="index.html">← All journeys</a></div>
+    body = f"""<div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#{e(j['id'])}">This journey on the board</a></div>
 <h1>{e(j['name'])}</h1>
 <div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{status_html}{crit}</div>
 <p><b>Value:</b> {e(j.get('value', ''))}</p>
@@ -519,14 +523,15 @@ def render_index(cfg, cache, built):
         cc_html = "<h2>Across journeys</h2><ul class='asks'>" + "".join(
             f'<li><a href="{e(c["url"])}">{e(short(c["url"]))}</a> {e(c["label"])}{state_chip(c["url"], cache)}</li>'
             for c in cc) + "</ul>"
-    body = f"""<h1>Basecamp journeys</h1>{INTRO}<p class="small"><a href="platforms.html">Which official apps run on Linux, macOS and Windows</a></p><h2>Journeys</h2>{rows}{cc_html}
+    body = f"""<div class="small"><a href="../index.html">← The journeys board</a> · Classic list view</div>
+<h1>Basecamp journeys</h1>{INTRO}<p class="small"><a href="../platforms.html">Which official apps run on Linux, macOS and Windows</a></p><h2>Journeys</h2>{rows}{cc_html}
 <h2>How to read it</h2>{LEGEND}
 <h2>How this relates to journeys.logos.co</h2>
 <p><a href="https://journeys.logos.co">journeys.logos.co</a> tracks whether R&amp;D shipped and documented a
 capability. This site checks whether a person can actually get through a whole path in Basecamp today,
 step by step, and links each step to the journeys.logos.co issues it builds on.</p>
 <p class="small muted" style="margin-top:40px">Built {built}. Source and data: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p>"""
-    return page("Basecamp journeys", body, "Can a person do this in Basecamp today?", OS_CSS if any_os else "")
+    return page("Basecamp journeys: classic list", body, "Can a person do this in Basecamp today?", OS_CSS if any_os else "")
 
 
 # ---- grounding lint + status summary -----------------------------------------------------------
@@ -666,11 +671,12 @@ def main():
     hist = load_history()
     if update_history(cfg, hist, datetime.now(timezone.utc).strftime("%Y-%m-%d")):
         (HERE / "history.json").write_text(json.dumps(hist, indent=1, sort_keys=True) + "\n")
-    (HERE / "index.html").write_text(render_index(cfg, cache, built))
+    CLASSIC.mkdir(exist_ok=True)
+    (CLASSIC / "index.html").write_text(render_index(cfg, cache, built))
     for j in cfg["journeys"]:
-        (HERE / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built, hist))
-        print(f"{worst(j):8} {j['id']}.html")
-    print(HERE / "index.html")
+        (CLASSIC / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built, hist))
+        print(f"{worst(j):8} classic/{j['id']}.html")
+    print("classic/index.html; run log.py, platforms.py, then board.py for the board")
 
 
 if __name__ == "__main__":
