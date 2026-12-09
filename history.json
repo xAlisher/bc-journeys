@@ -1314,7 +1314,35 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-add-repo/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-add-repo/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-back": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-back/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-back/windows": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1328,7 +1356,35 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-click/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-click/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j7-open-link/ol-confirm": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-confirm/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-confirm/windows": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1340,6 +1396,20 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j7-open-link/ol-find/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-find/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-install": [
@@ -1356,7 +1426,49 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-install-app/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-install-app/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-install/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-install/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-keep": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-keep/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-keep/windows": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1370,6 +1482,20 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-landing/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-landing/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j7-open-link/ol-open": [
   {
    "date": "2026-12-09",
@@ -1377,7 +1503,35 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-open/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-open/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j7-open-link/ol-prefilled": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-prefilled/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-prefilled/windows": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1391,6 +1545,20 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-setup/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-setup/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-start-app": [
   {
    "date": "2026-12-09",
@@ -1398,7 +1566,35 @@
    "version": ""
   }
  ],
+ "j7-open-link/ol-start-app/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j7-open-link/ol-start-app/windows": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j7-open-link/ol-trust": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-trust/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j7-open-link/ol-trust/windows": [
   {
    "date": "2026-12-09",
    "status": "unknown",

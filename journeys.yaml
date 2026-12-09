@@ -1206,15 +1206,63 @@ journeys:
         stage: explore
         name: Click a link to an app on a web page
         components: [basecamp, website]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "Load app doesn't say it opens Basecamp, or that Basecamp has to be installed and opened once first."
+              documented: "docs.logos.co has no page about basecamp:// links: what Load app does and what it needs."
+            notes: "logos.co/basecamp lists 15 apps under 'Apps you can run today', each card with a Load app → link of the form basecamp://app/<package> and a Guide link: LEZ Wallet, LEZ Explorer, Blockchain, Monero Node, Monero Wallet, Storage, Delivery Demo, Verified Proxy, Chat, Token Lists, Signer, Keystore, Ethereum Wallet, Ethereum RPC and Accounts. With Basecamp 0.4.1 installed and opened once, Firefox 159 asks 'Allow this site to open the basecamp link with Logos Basecamp?' (Open Link, Cancel, and a box to always allow logos.co), and Open Link hands the link to Basecamp. Nothing on the card or the page says that the link needs Basecamp; an Install Basecamp card closes the grid."
+            evidence: [https://logos.co/basecamp, evidence/2026-12-09/link/j7-lin-01-page-apps-load-app-links.png, evidence/2026-12-09/link/j7-lin-04-firefox-open-with-basecamp-prompt.png]
+            asks: []
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T14:15+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "Edge asks 'This site is trying to open LogosBasecamp' with Cancel as the default, and Load app doesn't say Basecamp is needed."
+              documented: "docs.logos.co has no page about basecamp:// links: what Load app does and what it needs."
+            notes: "Edge on Windows 11 with Basecamp 0.4.1 installed: Load app → on logos.co/basecamp shows 'This site is trying to open LogosBasecamp. https://logos.co wants to open this application.' with a box to always allow logos.co, Open and Cancel, Cancel being the highlighted button. Open hands the link to Basecamp and starts it if it is closed. The page is the same as on Linux: nothing says that the link needs Basecamp."
+            evidence: [evidence/2026-12-09/link/j7-win-02-edge-open-logosbasecamp-prompt.png]
+            asks: []
       - id: ol-landing
         branch: "No Basecamp yet"
         stage: install
         name: Land on a page that says what the link does and how to get Basecamp
         components: [website]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: block, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: friction}
+            reasons:
+              findable: "There is no landing page: Load app is a bare basecamp:// link, so without Basecamp the click goes nowhere."
+              works: "Firefox does nothing at all; Chromium asks to open xdg-open, and after Open nothing happens."
+              understandable: "Nothing says that Basecamp is needed or that the click didn't work."
+              leads-on: "An Install Basecamp card closes the same grid, but nothing points to it after a click that did nothing."
+            notes: "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09). Every Load app → link is a bare basecamp://app/<package> link, with no web page in front of it that could explain it. In Firefox 159 a click on Chat's Load app does nothing: no dialog, no message, and the page stays as it was. Chromium 153 asks 'Open xdg-open? https://logos.co wants to open this application.'; after Open xdg-open nothing happens. The page's Install Basecamp buttons (top right, and a card at the end of the apps grid) are the only way on, and nothing points to them."
+            evidence: [evidence/2026-12-09/link/j7-lin-02-firefox-no-basecamp-nothing-happens.png, evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png]
+            asks: []
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T14:15+01:00"
+            checks: {findable: block, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: friction}
+            reasons:
+              findable: "There is no landing page: Load app is a bare basecamp:// link, so without Basecamp the click goes nowhere."
+              works: "Edge does nothing at all: no prompt, no message, and the page stays as it was."
+              understandable: "Nothing says that Basecamp is needed or that the click didn't work."
+              leads-on: "An Install Basecamp card closes the same grid, but nothing points to it after a click that did nothing."
+            notes: "Edge on a Windows 11 without Basecamp (2026-12-09): a click on Storage's Load app → does nothing at all. There is no Edge prompt, no Windows dialog offering to look for an app, and no message; the page stays as it was."
+            evidence: [evidence/2026-12-09/link/j7-win-01-edge-no-basecamp-nothing-happens.png]
+            asks: []
       - id: ol-install
         branch: "No Basecamp yet"
         stage: install
@@ -1228,18 +1276,54 @@ journeys:
         stage: orientation
         name: First launch picks up the link's request
         components: [basecamp]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "On Linux the link only works after Basecamp's first launch, and a click from before is lost: the person must click again."
+              understandable: "Nothing says to click the link again; a first launch that does carry it shows a 'shared library' error first."
+            notes: "On Linux the AppImage registers basecamp:// only when it first runs: it writes logos-basecamp.desktop into .local/share/applications, with the AppImage's path. Until then, even with Basecamp downloaded, a link goes nowhere, as with no Basecamp, and the first launch opens the Welcome screen with nothing about the link, so the person has to go back to the page and click again. When a first launch does carry the link (started with --uri=basecamp://app/chat_ui on a fresh profile), the request survives onboarding: 'Couldn't Load App' ('chat_ui' failed to load. Details: The shared library was not found.) shows over the Welcome screen first, and after Let's go the 'Install an app for this?' offer appears. On macOS and Windows an installer could register the link before the first launch; not checked there."
+            evidence: [evidence/2026-12-09/link/j7-lin-14-first-launch-with-link-error.png, evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Open question there: what a link does when Basecamp isn't installed yet", checks: [works]}
       - id: ol-open
         stage: explore
         name: Basecamp opens and says what the link asks for
         components: [basecamp]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "One dialog that says what the link asks for, and that Basecamp can't tell who made it", checks: [understandable, works]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The offer says 'chat_ui can handle this' by package name, not that a link asked, and a developer error waits behind it."
+            notes: "Basecamp 0.4.1 AppImage (2026-12-09). With Basecamp running, the link goes to the running Basecamp (a second launch prints 'Basecamp is already running ...; asked it to come forward. The URL was handed over.'), and its window comes to the front; this ran without a window manager, so whether GNOME raises it too is unchecked. With Basecamp closed, the link starts it and the request is handled about a second after the window opens. For an installed app there is no dialog: the app opens. For an app that isn't installed, Basecamp shows 'Install an app for this? chat_ui can handle this, but it is not installed yet. You will be asked to confirm the install, then can try the action again.' (Not now, Install). It names the package, not Chat, and doesn't say that a link from a web page asked. Behind it sits 'Couldn't Load App: 'chat_ui' failed to load. Details: The shared library was not found.', which shows again once the offer is gone."
+            evidence: [evidence/2026-12-09/link/j7-lin-05-install-an-app-for-this.png, evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "One dialog that says what the link asks for, and that Basecamp can't tell who made it", checks: [understandable]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T14:15+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: unchecked, leads-on: block}
+            reasons:
+              works: "With Basecamp running the link arrives, but the window stays behind Edge; only its taskbar button flashes."
+              understandable: "Instead of an offer the person sees 'Couldn't Load App ... The shared library was not found.' and nothing else."
+              leads-on: "After OK there is only the home screen: no install offer, because the catalog never loads on Windows."
+            notes: "Edge on Windows 11, Basecamp 0.4.1 (2026-12-09). With Basecamp closed, Open starts it on the home screen with 'Couldn't Load App: 'lez_wallet_ui' failed to load. Details: The shared library was not found.' After OK there is only the home screen, with no install offer even a minute later: the offer waits for the catalog, which never loads on Windows (logos-package-downloader#61). With Basecamp running, the link is handed to it (no second window opens), but its window stays behind Edge and only the taskbar button flashes; brought forward, it shows the same error for storage_ui, an app that does have a Windows build."
+            evidence: [evidence/2026-12-09/link/j7-win-03-cold-start-couldnt-load-lez-wallet.png, evidence/2026-12-09/link/j7-win-04-after-ok-nothing-offered.png, evidence/2026-12-09/link/j7-win-05-running-link-window-stays-behind.png, evidence/2026-12-09/link/j7-win-06-couldnt-load-storage.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [understandable, leads-on]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "One dialog that says what the link asks for, and that Basecamp can't tell who made it", checks: [understandable]}
       - id: ol-trust
         branch: "No repository yet"
         stage: explore
@@ -1247,6 +1331,7 @@ journeys:
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Doesn't apply to the 15 Load app links on logos.co/basecamp: they name apps from the official repository, which Basecamp has by default. A basecamp://app/ link can't name a repository today; on Linux (2026-12-09) a link to an app that no added repository has only shows 'Couldn't Load App ... The shared library was not found.'"
       - id: ol-add-repo
         branch: "No repository yet"
         stage: explore
@@ -1254,52 +1339,144 @@ journeys:
         components: [basecamp, catalog-infra]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "The same moment as 'Add a repository and install from one link' in Find apps beyond the default catalog, reached from a link to an app."
+        notes: "The same moment as 'Add a repository and install from one link' in Find apps beyond the default catalog, reached from a link to an app. Not checked on 2026-12-09: the 15 links on logos.co/basecamp all name apps from the official repository."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs, understandable]}
       - id: ol-find
         stage: explore
         name: Basecamp finds the app that answers the link
         components: [basecamp]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "All 15 Load app links on logos.co/basecamp name packages in the default catalog (the official repository's index, 2026-12-09): accounts_ui, blockchain_ui, chat_ui, delivery_demo, eth_rpc_ui, eth_wallet_ui, evm_keystore_ui, evm_signer_ui, lez_explorer_ui, lez_wallet_ui, monerod_ui, monero_wallet_ui, storage_ui, token_list_ui and verified_proxy_ui, and every one has a build for Linux (x86_64 and ARM) and for macOS. On Linux Basecamp found chat_ui and lez_wallet_ui from their links and offered to install them, after its catalog had loaded. A link to an app that no added repository has gets only 'Couldn't Load App ... The shared library was not found.'"
+            evidence: [https://xalisher.github.io/bc-journeys/platforms.html, evidence/2026-12-09/link/j7-lin-05-install-an-app-for-this.png, evidence/2026-12-09/link/j7-lin-16-unknown-app-link.png]
+            asks: []
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T14:15+01:00"
+            checks: {findable: block, installs: block, works: block, understandable: block, documented: unchecked, leads-on: block}
+            reasons:
+              findable: "6 of the 15 links name apps with no Windows build or with missing modules, and the page doesn't say so."
+              installs: "The catalog never loads on Windows (curl error 60), so Basecamp can't find any app that a link names."
+              works: "No link finds its app: Basecamp shows 'Couldn't Load App' instead of an offer, for apps with a Windows build too."
+              understandable: "'The shared library was not found.' doesn't say that the app isn't installed or has no Windows build."
+              leads-on: "Nothing offers a way on: after OK the person is on Basecamp's home screen."
+            notes: "On Windows 4 of the 15 apps on logos.co/basecamp have no build (accounts_ui, blockchain_ui, lez_explorer_ui, lez_wallet_ui) and 2 need modules that have none (chat_ui and delivery_demo need delivery_module, rln_lez_module and membership_allocation_client_module), per the official catalog (2026-12-09); the page shows all 15 with the same Load app link on every system. The other 9 have Windows builds, but the catalog doesn't load on Windows (logos-package-downloader#61), so on 0.4.1 no link finds its app: the LEZ Wallet link (no Windows build) and the Storage link (has one) end the same way, in 'Couldn't Load App ... The shared library was not found.'"
+            evidence: [https://xalisher.github.io/bc-journeys/platforms.html, evidence/2026-12-09/link/j7-win-03-cold-start-couldnt-load-lez-wallet.png, evidence/2026-12-09/link/j7-win-06-couldnt-load-storage.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs, works, leads-on]}
       - id: ol-install-app
         branch: "App not installed"
         stage: explore
         name: Install the app
         components: [basecamp, catalog-infra]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Install the app from the same confirmation, then show the request again", checks: [installs, works]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: friction}
+            reasons:
+              works: "After the install the app doesn't open: Basecamp stays on Applications, with the link's 'Couldn't Load App' error on top."
+              understandable: "The gate says the official app isn't signed or from a publisher you trust, so the person picks Install anyway."
+              leads-on: "To reach the app the person presses Open or clicks the link again; the offer only said 'then can try the action again'."
+            notes: "Install on the offer opens Applications on the app's details and Basecamp's usual install gate: 'Install App? Install 'chat_ui' v0.4.0, which isn't signed. Installing it also applies the dependency changes listed below', five modules to install, an optional libp2p module already ticked, and 'Not everything here is from a publisher you trust. Install only if you trust its source.' (Cancel, Install anyway). Install anyway installed Chat and its modules in about 40 seconds (LEZ Wallet and lez_core in about 25). The app didn't open afterwards: Basecamp stays on Applications with an Open button, and the 'Couldn't Load App ... The shared library was not found.' error from the link is back on top until OK. The 0.4.0 and 0.4.1 release notes say catalog packages aren't signed yet."
+            evidence: [evidence/2026-12-09/link/j7-lin-06-install-gate-chat.png, evidence/2026-12-09/link/j7-lin-07-couldnt-load-app-after-install.png, evidence/2026-12-09/link/j7-lin-08-installed-app-not-opened.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "After the install, offer to open the app", checks: [works, leads-on]}
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-09T14:15+01:00"
+            checks: {findable: block, installs: block, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              findable: "No install offer appears: it waits for the catalog, which never loads on Windows."
+              installs: "No app can be installed on Windows 0.4.1: the catalog never loads (curl error 60)."
+              works: "The link ends in 'Couldn't Load App'; nothing is installed."
+            notes: "Not reachable on Windows 0.4.1 (2026-12-09): the install offer never appears (see Basecamp opens and says what the link asks for), because the catalog doesn't load (logos-package-downloader#61)."
+            evidence: [evidence/2026-12-09/link/j7-win-04-after-ok-nothing-offered.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [findable, installs, works]}
       - id: ol-start-app
         stage: first-app
         name: Open the app
         components: [basecamp]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "With the app installed, the link opens it directly, with no dialog. With Basecamp running, Chat opened in its own tab from the Applications page. With Basecamp closed, the link started Basecamp and Chat was open within about three seconds of the click, online shortly after; the LEZ Wallet link opened the wallet's unlock screen. A second launch hands the link to the running Basecamp, and no second window opens."
+            evidence: [evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png, evidence/2026-12-09/link/j7-lin-10-cold-start-link-opens-chat.png, evidence/2026-12-09/link/j7-lin-13-cold-start-lez-wallet-unlock.png]
+            asks: []
+          windows:
+            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Can't be checked: no app installs on Windows 0.4.1, the catalog doesn't load (logos-package-downloader#61)."
+            notes: "Not checked on Windows 0.4.1 (2026-12-09): no app can be installed there, so there was no installed app for a link to open (logos-package-downloader#61)."
+            asks: []
       - id: ol-setup
         branch: "App not set up"
         stage: first-app
         name: Set the app up (an account or a wallet)
         components: [basecamp, lez]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Checked with LEZ Wallet, which needs a wallet before it can be used. The LEZ Wallet link, clicked again after the install, lands on the wallet's own start screen, 'Set up your wallet', and its four steps (Setup, Network, Password, Keys) end with Open Wallet once the person confirms the recovery phrase is saved. Chat has no setup step: its link lands in the chat list, with 'Add your name' and the connection status."
+            evidence: [evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
+            asks: []
+          windows:
+            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Can't be checked: no app installs on Windows 0.4.1, the catalog doesn't load (logos-package-downloader#61)."
+            notes: "Not checked on Windows 0.4.1 (2026-12-09): LEZ Wallet has no Windows build, and no app can be installed there (logos-package-downloader#61)."
+            asks: []
       - id: ol-back
         branch: "App not set up"
         stage: first-app
         name: Come back to the request after setup
         components: [basecamp]
-        checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "Keep the request pending through setup and show it again", checks: [works, leads-on]}
+        notes: "Not checked on this system yet."
+        asks: []
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T14:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "For an app link the request is the app itself: after setup the person is in LEZ Wallet's main screen (Accounts, Send), where the link pointed. A link that carries a request (a payment, say) wasn't checked: none of the links on logos.co/basecamp carries one."
+            evidence: [evidence/2026-12-09/link/j7-lin-12-lez-wallet-after-setup.png]
+            asks: []
+          windows:
+            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Can't be checked: no app installs on Windows 0.4.1, the catalog doesn't load (logos-package-downloader#61)."
+            notes: "Not checked on Windows 0.4.1 (2026-12-09): no app can be installed there, so no app could be set up (logos-package-downloader#61)."
+            asks: []
       - id: ol-prefilled
         stage: first-app
         name: The app opens with the request filled in (a donation, say)
         components: [lez, basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on 2026-12-09: the 15 links on logos.co/basecamp only open apps (basecamp://app/<package>), and none carries a request to fill in."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [works]}
       - id: ol-confirm
@@ -1308,6 +1485,7 @@ journeys:
         components: [lez]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not checked on 2026-12-09: the links on logos.co/basecamp carry no request to confirm."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "A first payment to a never-used LEZ account fails", checks: [works]}
 

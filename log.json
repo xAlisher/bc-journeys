@@ -206,6 +206,18 @@
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade-apps"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
    }
   ],
   "links": [
@@ -943,6 +955,328 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
     "label": "Learn there's a new version"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-back-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Come back to the request after setup (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-click-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-click-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (Windows): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-find-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp finds the app that answers the link (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-find-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp finds the app that answers the link (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-install-app-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the app (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install-app",
+    "label": "Install the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-install-app-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the app (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install-app",
+    "label": "Install the app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-keep-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "First launch picks up the link's request (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
+    "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-landing-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-landing-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-open-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp opens and says what the link asks for (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-open",
+    "label": "Basecamp opens and says what the link asks for"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-open-windows-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Basecamp opens and says what the link asks for (Windows): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable, leads-on. Friction on works.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-open",
+    "label": "Basecamp opens and says what the link asks for"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-setup-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Set the app up (an account or a wallet) (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-start-app-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the app (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
    }
   ],
   "media": [],
@@ -1754,6 +2088,369 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-click-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link to an app on a web page (Linux)",
+  "body": "logos.co/basecamp lists 15 apps under 'Apps you can run today', each card with a Load app → link of the form basecamp://app/<package> and a Guide link: LEZ Wallet, LEZ Explorer, Blockchain, Monero Node, Monero Wallet, Storage, Delivery Demo, Verified Proxy, Chat, Token .",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-01-page-apps-load-app-links.png",
+   "evidence/2026-12-09/link/j7-lin-04-firefox-open-with-basecamp-prompt.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-click-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link to an app on a web page (Windows)",
+  "body": "Edge on Windows 11 with Basecamp 0.4.1 installed: Load app → on logos.co/basecamp shows 'This site is trying to open LogosBasecamp.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-02-edge-open-logosbasecamp-prompt.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Linux)",
+  "body": "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-02-firefox-no-basecamp-nothing-happens.png",
+   "evidence/2026-12-09/link/j7-lin-03-chromium-no-basecamp-open-xdg-open.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Windows)",
+  "body": "Edge on a Windows 11 without Basecamp (2026-12-09): a click on Storage's Load app → does nothing at all.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-01-edge-no-basecamp-nothing-happens.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-keep-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: First launch picks up the link's request (Linux)",
+  "body": "On Linux the AppImage registers basecamp:// only when it first runs: it writes logos-basecamp.desktop into .local/share/applications, with the AppImage's path.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-keep",
+    "label": "First launch picks up the link's request"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-14-first-launch-with-link-error.png",
+   "evidence/2026-12-09/link/j7-lin-15-first-launch-offer-after-onboarding.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-open-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp opens and says what the link asks for (Linux)",
+  "body": "Basecamp 0.4.1 AppImage (2026-12-09).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-open",
+    "label": "Basecamp opens and says what the link asks for"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-05-install-an-app-for-this.png",
+   "evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-open-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp opens and says what the link asks for (Windows)",
+  "body": "Edge on Windows 11, Basecamp 0.4.1 (2026-12-09).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-open",
+    "label": "Basecamp opens and says what the link asks for"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-03-cold-start-couldnt-load-lez-wallet.png",
+   "evidence/2026-12-09/link/j7-win-04-after-ok-nothing-offered.png",
+   "evidence/2026-12-09/link/j7-win-05-running-link-window-stays-behind.png",
+   "evidence/2026-12-09/link/j7-win-06-couldnt-load-storage.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-find-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp finds the app that answers the link (Linux)",
+  "body": "All 15 Load app links on logos.co/basecamp name packages in the default catalog (the official repository's index, 2026-12-09): accounts_ui, blockchain_ui, chat_ui, delivery_demo, eth_rpc_ui, eth_wallet_ui, evm_keystore_ui, evm_signer_ui, lez_explorer_ui, lez_wallet_ui, .",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-05-install-an-app-for-this.png",
+   "evidence/2026-12-09/link/j7-lin-16-unknown-app-link.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-find-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp finds the app that answers the link (Windows)",
+  "body": "On Windows 4 of the 15 apps on logos.co/basecamp have no build (accounts_ui, blockchain_ui, lez_explorer_ui, lez_wallet_ui) and 2 need modules that have none (chat_ui and delivery_demo need delivery_module, rln_lez_module and membership_allocation_client_module), per th.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-03-cold-start-couldnt-load-lez-wallet.png",
+   "evidence/2026-12-09/link/j7-win-06-couldnt-load-storage.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-install-app-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the app (Linux)",
+  "body": "Install on the offer opens Applications on the app's details and Basecamp's usual install gate: 'Install App? Install 'chat_ui' v0.4.0, which isn't signed.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install-app",
+    "label": "Install the app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-06-install-gate-chat.png",
+   "evidence/2026-12-09/link/j7-lin-07-couldnt-load-app-after-install.png",
+   "evidence/2026-12-09/link/j7-lin-08-installed-app-not-opened.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-install-app-windows-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the app (Windows)",
+  "body": "Not reachable on Windows 0.4.1 (2026-12-09): the install offer never appears (see Basecamp opens and says what the link asks for), because the catalog doesn't load (logos-package-downloader#61)..",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install-app",
+    "label": "Install the app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-win-04-after-ok-nothing-offered.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-start-app-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the app (Linux)",
+  "body": "With the app installed, the link opens it directly, with no dialog.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-09-running-link-opens-chat.png",
+   "evidence/2026-12-09/link/j7-lin-10-cold-start-link-opens-chat.png",
+   "evidence/2026-12-09/link/j7-lin-13-cold-start-lez-wallet-unlock.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-setup-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set the app up (an account or a wallet) (Linux)",
+  "body": "Checked with LEZ Wallet, which needs a wallet before it can be used.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-back-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Come back to the request after setup (Linux)",
+  "body": "For an app link the request is the app itself: after setup the person is in LEZ Wallet's main screen (Accounts, Send), where the link pointed.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-back",
+    "label": "Come back to the request after setup"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-12-lez-wallet-after-setup.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "decision-intents-pr2-waits",
   "date": "2026-12-09",
   "time": null,
@@ -2167,10 +2864,6 @@
    {
     "journey": "j7-open-link",
     "step": "ol-install-app"
-   },
-   {
-    "journey": "j7-open-link",
-    "step": "ol-back"
    }
   ],
   "links": [
@@ -2565,7 +3258,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 19, in Install Basecamp; Chat with someone; Store and share a file.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 28, in Install Basecamp; Chat with someone; Store and share a file; Open a link to Basecamp.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -2642,6 +3335,42 @@
    {
     "journey": "j2-store-share",
     "step": "upload-share"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-keep"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-open"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install-app"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-back"
    }
   ],
   "links": [
