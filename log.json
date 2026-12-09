@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-web-417-closed",
+  "date": "2026-12-09",
+  "time": "16:34",
+  "kind": "issue",
+  "title": "logos-web#417 closed",
+  "body": "Closed: \"Basecamp page: 'Checksums and signatures' links to a release with no signatures\". Filed on 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-web/issues/417",
+    "label": "logos-web#417"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-web-421-filed",
   "date": "2026-12-09",
   "time": "13:41",
@@ -309,7 +333,7 @@
   "time": "07:15",
   "kind": "issue",
   "title": "logos-web#417 filed",
-  "body": "Filed: \"Basecamp page: 'Checksums and signatures' links to a release with no signatures\". Still open.",
+  "body": "Filed: \"Basecamp page: 'Checksums and signatures' links to a release with no signatures\". Closed.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -325,7 +349,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-docs-695-filed",
@@ -11464,6 +11488,54 @@
   "state": "open"
  },
  {
+  "id": "issue-openmetrics-ui-3-filed",
+  "date": "2026-12-06",
+  "time": "11:49",
+  "kind": "issue",
+  "title": "openmetrics-ui#3 filed",
+  "body": "Filed: \"Prometheus and Grafana are downloaded and run without a checksum\". Still open.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/openmetrics-ui/issues/3",
+    "label": "openmetrics-ui#3"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-openmetrics-module-13-filed",
+  "date": "2026-12-06",
+  "time": "11:49",
+  "kind": "issue",
+  "title": "openmetrics-module#13 filed",
+  "body": "Filed: \"`/metrics` listens on every interface, unauthenticated\". Still open.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-summary"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/openmetrics-module/issues/13",
+    "label": "openmetrics-module#13"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-blockchain-ui-126-opened",
   "date": "2026-12-06",
   "time": "08:37",
@@ -13137,6 +13209,30 @@
   "state": "merged"
  },
  {
+  "id": "issue-logos-docs-660-filed",
+  "date": "2026-12-01",
+  "time": "17:53",
+  "kind": "issue",
+  "title": "logos-docs#660 filed",
+  "body": "Filed: \"[Journey] Run a combined Logos Mix + Delivery node\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/660",
+    "label": "logos-docs#660"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-blockchain-ui-116-filed",
   "date": "2026-12-01",
   "time": "17:33",
@@ -13920,6 +14016,46 @@
   "state": "open"
  },
  {
+  "id": "issue-lez-programs-494-opened",
+  "date": "2026-11-23",
+  "time": "13:17",
+  "kind": "issue",
+  "title": "lez-programs#494 opened",
+  "body": "PR opened: \"LEZ v0.4.x upgrade branch\". Still open.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-pool"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-swap"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-position"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/lez-programs/pull/494",
+    "label": "lez-programs#494"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-delivery-module-193-filed",
   "date": "2026-11-18",
   "time": "08:54",
@@ -13936,6 +14072,30 @@
    {
     "url": "https://github.com/logos-co/logos-delivery-module/issues/193",
     "label": "logos-delivery-module#193"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-delivery-module-183-filed",
+  "date": "2026-10-29",
+  "time": "13:22",
+  "kind": "issue",
+  "title": "logos-delivery-module#183 filed",
+  "body": "Filed: \"Proposal: Include Mix inside delivery_module with Edge and Core modes\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-delivery-module/issues/183",
+    "label": "logos-delivery-module#183"
    }
   ],
   "media": [],
