@@ -1251,11 +1251,25 @@
    "version": ""
   }
  ],
+ "j5-publish-app/package/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j5-publish-app/publish-repo": [
   {
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j5-publish-app/publish-repo/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j5-publish-app/share-link": [
@@ -1265,11 +1279,25 @@
    "version": ""
   }
  ],
+ "j5-publish-app/share-link/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j5-publish-app/sign": [
   {
    "date": "2026-12-07",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j5-publish-app/sign/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j6-find-community-apps/add-install": [
@@ -1608,11 +1636,25 @@
    "version": ""
   }
  ],
+ "j8-build-for-basecamp/bfb-basecamp/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j8-build-for-basecamp/bfb-choose": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j8-build-for-basecamp/bfb-choose/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j8-build-for-basecamp/bfb-tools": [
@@ -1622,6 +1664,13 @@
    "version": ""
   }
  ],
+ "j8-build-for-basecamp/bfb-tools/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-api": [
   {
    "date": "2026-12-09",
@@ -1629,7 +1678,21 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-api/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-core": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j9-first-app/fa-core/linux": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1643,11 +1706,25 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-cpp/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j9-first-app/fa-load": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j9-first-app/fa-load/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j9-first-app/fa-scaffold": [
@@ -1657,6 +1734,13 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-scaffold/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-start": [
   {
    "date": "2026-12-09",
@@ -1664,7 +1748,21 @@
    "version": ""
   }
  ],
+ "j9-first-app/fa-start/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j9-first-app/fa-test": [
+  {
+   "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j9-first-app/fa-test/linux": [
   {
    "date": "2026-12-09",
    "status": "unknown",
@@ -1676,6 +1774,13 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j9-first-app/fa-works/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ]
 }

@@ -1050,6 +1050,16 @@ journeys:
         docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:14+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "A dev package is refused with 'package provides: linux-amd64-dev', which doesn't say to build .#lgx-portable."
+              documented: "The Chat and Delivery guides say nix build .#lgx packages for Basecamp; a released Basecamp refuses that dev package."
+            notes: "nix build .#lgx-portable (or lgs basecamp build --variant lgx-portable, Scaffold guide Step 7) made a 2.3 KB package with a linux-amd64 variant that the released 0.4.1 installs. The dev package (.#lgx, linux-amd64-dev) was refused: Install Failed, Package does not contain variant for platform: linux-x86_64. The LGX reference explains portable and dev variants. The manifest's author is empty, though the reference lists it as required. Scenario j5.package@1 (draft)."
+            evidence: [https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference, evidence/2026-12-09/j5-publish-app/j5-lin-06-dev-variant-lgx-refused-by-041.png]
       - id: publish-repo
         stage: publish
         name: Publish it in your own repository (logos-repo.json)
@@ -1059,6 +1069,18 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/500", label: "Custom catalog: the rough edges of shipping a community app", checks: [documented, installs]}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:15+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Publishing a repository is only in a GitHub spec and the release tool's README, linked from the LGX reference."
+              documented: "docs.logos.co has no procedure for publishing to your own repository."
+            notes: "Made a throwaway public repository (xAlisher/journeys-test-catalog): the signed .lgx as a release asset, index.json built and fully validated with logos-modules-release-tool's index.py, and a hand-written logos-repo.json, both on the main branch. The index keeps icons as icons/<hash>.png next to it, so hosting index.json as a release asset would need its icons there too. A fresh 0.4.1 added the repository by its raw logos-repo.json URL, listed Hello Lane B under it, installed and opened it. Scenario j5.publish-repo@1 (draft)."
+            evidence: [https://github.com/xAlisher/journeys-test-catalog, https://github.com/logos-co/logos-modules-release-tool/blob/main/docs/catalog-format.md, evidence/2026-12-09/j5-publish-app/j5-lin-00-throwaway-repo.png, evidence/2026-12-09/j5-publish-app/j5-lin-02-own-repository-added.png, evidence/2026-12-09/j5-publish-app/j5-lin-03-app-listed-from-own-repo.png, evidence/2026-12-09/j5-publish-app/j5-lin-05-installed-from-own-repo-opens.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/500", label: "Custom catalog: the rough edges of shipping a community app", checks: [documented]}
       - id: sign
         stage: publish
         name: Sign it, so people aren't asked to install anyway
@@ -1067,6 +1089,16 @@ journeys:
         notes: "docs.logos.co has no step-by-step procedure for signing yet; the LGX reference describes the lgx tool that signs packages."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:13+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "docs.logos.co has no signing procedure; lgx keygen and lgx sign are only in the logos-package README on GitHub."
+              documented: "The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps."
+            notes: "Built lgx with nix build github:logos-co/logos-package#lgx, then lgx keygen, lgx sign and lgx verify (Signature is valid) with a throwaway key. On a fresh 0.4.1 the install dialog named the signer and its key and offered Trust & install, although the repository lists that key under trustedSigners: by design, trust comes only from the installer's own keyring (LGX reference). Scenario j5.sign@1 (draft)."
+            evidence: [https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference#signing-and-verification, https://github.com/logos-co/logos-package#command-reference, evidence/2026-12-09/j5-publish-app/j5-lin-04-signed-trust-and-install.png]
       - id: share-link
         stage: publish
         name: Share one link that installs it
@@ -1473,6 +1505,15 @@ journeys:
         docs: "https://docs.logos.co/build-an-app"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T15:58+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "The integration page's Start building list leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app."
+            notes: "Run as a builder from docs.logos.co (2026-12-09, Linux). Choose your path, set to Developer, lists every builder procedure, including Develop a Logos module with Logos Scaffold, and its tip links Integrate Logos into your application. That page explains the two ways to integrate well, but its Start building list names the core module, C library and C++ UI module guides, not Logos Scaffold, which has its own Build an app section in the navigation. Scenario j8.bfb-choose@1 (draft)."
+            evidence: [https://docs.logos.co/get-started/choose-your-path, https://docs.logos.co/build-an-app, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png]
       - id: bfb-basecamp
         stage: install
         name: Install Basecamp to run your app in
@@ -1480,6 +1521,17 @@ journeys:
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T15:59+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "The install guide is still marked for v0.4.0 while 0.4.1 is the release it installs."
+            notes: "The latest-release AppImage (116 MB) downloaded in 5 s, matched SHA256SUMS.txt, and after chmod +x started to the welcome screen and the home screen, which shows 0.4.1 Portable in the sidebar. A builder in a terminal meets no surprise here; the newcomer's side of the same install is j0. Scenario j8.bfb-basecamp@1 (draft)."
+            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-03-basecamp-041-welcome.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-04-basecamp-041-home-portable.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
       - id: bfb-tools
         stage: build
         name: Install the build tools
@@ -1487,6 +1539,16 @@ journeys:
         docs: "https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T15:59+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "The guide says Scaffold supports Basecamp 0.3.0 only, without saying what that means for a builder on the current 0.4.1."
+              documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
+            notes: "The guide's command (cargo install --locked --git https://github.com/logos-co/scaffold --rev d4b15ff logos-scaffold) built in 27 s and lgs --version printed logos-scaffold 0.4.0. Nix with flakes and Rust were already there. The guide pins Scaffold 0.4.0 at d4b15ff and says it supports Basecamp 0.3.0 only. Scaffold 0.5.0 (crates.io, 2026-11-15) and master still pin Basecamp 0.3.0. The test machine has the Logos binary cache configured, which the Scaffold guide doesn't ask for, so later waits are shorter than a newcomer's. Scenario j8.bfb-tools@1 (draft)."
+            evidence: [https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-01-docs-scaffold-guide-basecamp-030.png]
 
   - id: j9-first-app
     name: "Build your first app"
@@ -1524,6 +1586,16 @@ journeys:
         docs: "https://docs.logos.co/build-an-app"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:00+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Integrate Logos into your application lists three ways to start building but not Logos Scaffold, found only in the navigation."
+              documented: "The guides pin four template releases (logos-module-builder 0.3.0, 0.3.1, 0.3.2, 0.4.0); 0.4.0 is the newest."
+            notes: "Picked Logos Scaffold for a QML-only first app. The template a builder gets depends on the guide: Scaffold pins logos-module-builder 0.3.0, Chat and Delivery 0.3.1, the core and C++ UI module guides 0.3.2, Storage 0.4.0; 0.4.0 (2026-12-01) is the newest. Scenario j9.fa-start@1 (draft)."
+            evidence: [https://docs.logos.co/build-an-app, https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png]
       - id: fa-core
         branch: "Build a core module by hand"
         stage: build
@@ -1539,6 +1611,16 @@ journeys:
         docs: "https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:10+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "Scaffold builds and launches Basecamp 0.3.0 Dev, not the 0.4.1 release; only the window's corner and the guide say so."
+              documented: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."
+            notes: "Followed Develop a Logos module with Logos Scaffold as written: the ui-qml template from logos-module-builder 0.3.0, lgs init, lgs basecamp setup (4 min 22 s with the Logos binary cache, 5.9 GB peak memory, progress shown), modules, install (1 s), doctor (Ready, 6 PASS) and launch alice. The module opened from the sidebar of the launched Basecamp, which says 0.3.0 Dev in its corner. Scaffold's master still pins Basecamp 0.3.0. Scenario j9.fa-scaffold@1 (draft)."
+            evidence: [https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-03-scaffold-launch-alice-basecamp-030-dev.png, evidence/2026-12-09/j9-first-app/j9-lin-04-scaffold-alice-app-open.png]
       - id: fa-cpp
         branch: "Build a C++ UI module"
         stage: build
@@ -1557,6 +1639,17 @@ journeys:
           - "https://docs.logos.co/messaging/delivery/use-delivery-module-api-in-app"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:08+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              installs: "Installed from the file, the app came without chat_module and delivery_module; Chat Module had to be found in the catalog."
+              understandable: "Missing Dependencies names chat_module and delivery_module but offers only OK, no way to install them."
+              documented: "Step 8 says nix build .#lgx is for Basecamp, but a released Basecamp refuses that dev package; nor does it say to install Chat Module."
+            notes: "Followed Build a Logos module that uses the Chat module API, Steps 1-4 (ui-qml-backend template from logos-module-builder 0.3.1, chat_module v0.4.0, subscribe, init on logos.test) and Step 8 with .#lgx-portable instead of .#lgx (48 s first build, binary cache on). Installed in a released 0.4.1, the app wouldn't open until Chat Module 0.4.0 was installed from the catalog (54 s; it brought delivery_module and the RLN modules). Then the app's status read delivery: online. Steps 5-7, 9 and 10 (messages between two instances) not run. Basecamp logs the 0.3.1 template's ui-host backend as deprecated. Scenario j9.fa-api@1 (draft)."
+            evidence: [https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api, evidence/2026-12-09/j9-first-app/j9-lin-10-chat-app-install-dialog-no-deps-listed.png, evidence/2026-12-09/j9-first-app/j9-lin-11-chat-app-missing-dependencies.png, evidence/2026-12-09/j9-first-app/j9-lin-12-chat-module-from-catalog-lists-deps.png, evidence/2026-12-09/j9-first-app/j9-lin-13-chat-app-delivery-online.png]
       - id: fa-load
         stage: build
         name: Install it in Basecamp from the local .lgx and load it
@@ -1564,6 +1657,15 @@ journeys:
         docs: "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:02+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              understandable: "The confirmation says dependencies could not be determined and other packages may be installed; for a local file none are."
+            notes: "Package Manager, Install Local Package, pick the .lgx, Install anyway: the app joined the sidebar within a few seconds, as the guide says. The same wording showed for an app with no dependencies and for one with two, and neither install added any package. Scenario j9.fa-load@1 (draft)."
+            evidence: [https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file, evidence/2026-12-09/j9-first-app/j9-lin-05-package-manager-install-local.png, evidence/2026-12-09/j9-first-app/j9-lin-06-file-dialog-lgx.png, evidence/2026-12-09/j9-first-app/j9-lin-07-install-dialog-deps-could-not-be-determined.png, evidence/2026-12-09/j9-first-app/j9-lin-08-sidebar-entry-after-install.png]
       - id: fa-test
         branch: "Test it before you share it"
         stage: build
@@ -1581,6 +1683,15 @@ journeys:
         continues_in: j5-publish-app
 
   # ---- Ethereum and signing -------------------------------------------------------------------
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-09T16:03+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: friction}
+            reasons:
+              leads-on: "Neither the Scaffold guide nor the module install guide says how to get the app to other people next."
+            notes: "The app opened from the sidebar of the released 0.4.1 with its own text. Cosmetic: the 0.3.0 ui-qml template draws plain white Qt controls and a placeholder icon, unlike Basecamp's own apps. Scenario j9.fa-works@1 (draft)."
+            evidence: [evidence/2026-12-09/j9-first-app/j9-lin-09-app-open-in-041.png]
   - id: j10-send-ethereum
     name: "Send on Ethereum"
     persona: non-technical
