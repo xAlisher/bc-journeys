@@ -224,6 +224,12 @@
   "state": "open",
   "title": "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod"
  },
+ "logos-co/logos-basecamp#618": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes"
+ },
  "logos-co/logos-basecamp#623": {
   "kind": "issue",
   "labels": [],
@@ -235,6 +241,12 @@
   "labels": [],
   "state": "open",
   "title": "A link that adds a repository and installs one or more apps, with one confirmation"
+ },
+ "logos-co/logos-chat-module#124": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "A message that delivery fails to send still looks sent: Chat never learns, nothing re-sends it (first messages and invites lost before the RLN membership)"
  },
  "logos-co/logos-delivery-module#193": {
   "kind": "issue",
@@ -266,6 +278,12 @@
   "state": "open",
   "title": "Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't"
  },
+ "logos-co/logos-membership-allocation-module#3": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "A sequencer rejection during registration is answered as a final refusal, so a new user is sent to \"fund your payer\""
+ },
  "logos-co/logos-modules-release-action#34": {
   "kind": "issue",
   "labels": [],
@@ -278,10 +296,22 @@
   "state": "open",
   "title": "A timed-out allocator request counts as a refusal, so the node stops asking and waits for funds"
  },
+ "logos-co/logos-rln-module#9": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "A membership registered for this node's commitment by someone else is never picked up, and the commitment isn't stable enough to share"
+ },
  "logos-co/logos-storage-module#126": {
   "kind": "issue",
   "labels": [],
   "state": "closed",
   "title": "3.1.0 migration can't move data across filesystems, so Storage never starts (\"Invalid cross-device link\")"
+ },
+ "logos-co/logos-storage-module#127": {
+  "kind": "pr",
+  "labels": [],
+  "state": "merged",
+  "title": "fix: copy the old data when the move crosses filesystems"
  }
 }
