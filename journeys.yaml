@@ -85,9 +85,12 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: unchecked, works: pass, understandable: friction, documented: pass, leads-on: pass}
-            notes: "On a Mac (2026-12-09), logos.co/basecamp shows Basecamp v0.4.1 and lists macOS · Apple silicon under its Install Basecamp button. Every Install button on the page, and macOS (Apple silicon) under Get started > Download Basecamp, opens the GitHub release page in a new tab instead of downloading a file (Windows gets its installer directly). The Install Basecamp button on the home page goes to /basecamp first, so it takes two clicks to reach GitHub, where the macOS file sits under Assets below the release notes."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-find-download-basecamp-page.png, evidence/2026-12-09/j0-macos/j0-macos-find-download-get-started.png, https://logos.co/basecamp]
+            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              findable: "The Install button on the home page goes to /basecamp first, then to GitHub: two clicks before the Mac file is in sight."
+              understandable: "Every Install button opens the GitHub release page in a new tab instead of downloading, while Windows gets its installer."
+            notes: "On a Mac (2026-12-09), logos.co/basecamp shows Basecamp v0.4.1 and lists macOS · Apple silicon under its Install Basecamp button. Every Install button on the page, and macOS (Apple silicon) under Get started > Download Basecamp, opens the GitHub release page in a new tab instead of downloading a file (Windows gets its installer directly). There the Mac file sits under Assets, below the release notes; one click on it in Safari or Chrome starts the download, with no prompt or account."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-find-download-basecamp-page.png, evidence/2026-12-09/j0-macos/j0-macos-find-download-get-started.png, evidence/2026-12-09/j0-macos/j0-macos-find-download-safari-release-assets.png, https://logos.co/basecamp]
             asks: []
           windows:
             version: "0.4.1"
@@ -118,11 +121,18 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: unchecked, works: pass, understandable: friction, documented: pass, leads-on: friction}
-            notes: "The release page lists seven files; the Mac one is logos-basecamp-aarch64-unsigned.app.tar.gz (97.1 MB), an archive instead of the DMG that 0.3.x shipped. The release notes put a Download section first that says macOS (Apple Silicon) is the aarch64-unsigned file and warns that macOS will call it damaged. On 2026-12-09 the 0.4.1 archive downloaded from the release and matched SHA256SUMS.txt. 'aarch64' and 'unsigned' mean nothing to most Mac users, and nothing after the download says what to do next: the steps are in the release notes and the install guide. Not walked in a browser: Safari or Chrome would add a (1) to the name of a second download, since every release uses the same file name."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-download-file-release-notes.png, evidence/2026-12-09/j0-macos/j0-macos-download-file-release-assets.png, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              findable: "The Mac file is one of seven under Assets, below the release notes."
+              installs: "Safari unpacks the download to a 299 MB .tar and moves the .tar.gz to the Trash; Chrome keeps the 97 MB .tar.gz."
+              understandable: "The file is logos-basecamp-aarch64-unsigned.app.tar.gz: aarch64 and unsigned mean little to most Mac users."
+              documented: "The guide names the .tar.gz, but Safari leaves a .tar in Downloads and nothing says so."
+              leads-on: "Nothing after the download says what to do next: the steps are only in the release notes and the install guide."
+            notes: "Walked in Safari and Chrome on 2026-12-09. Clicking logos-basecamp-aarch64-unsigned.app.tar.gz (97.1 MB) on the release page downloads it to Downloads without asking. Safari, with its default setting to open safe files after downloading, unpacks the gzip layer on its own: Downloads then holds logos-basecamp-aarch64-unsigned.app.tar (298.9 MB, a tar archive), and Safari moved the original .tar.gz to the Trash. Safari also opened SHA256SUMS.txt in TextEdit when it was clicked (it was saved to Downloads too). Chrome keeps the file as it is (97.1 MB, Done). A second download of a same-named file gets a (1) in Chrome: the 0.4.0 archive arrived as logos-basecamp-aarch64-unsigned.app (1).tar.gz. The release notes put a Download section first that names the Mac file and warns that macOS will call it damaged."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-download-file-safari-unpacked-tar.png, evidence/2026-12-09/j0-macos/j0-macos-download-file-finder-downloads.png, evidence/2026-12-09/j0-macos/j0-macos-download-file-chrome-done.png, evidence/2026-12-09/j0-macos/j0-macos-download-file-release-notes.png, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -156,12 +166,17 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: unchecked, works: pass, understandable: friction, documented: pass, leads-on: pass}
-            notes: "On 2026-12-09 the guide's command, shasum -a 256 logos-basecamp-aarch64-unsigned.app.tar.gz, printed the value listed for the macOS file in SHA256SUMS.txt (0.4.0's archive matched its own list too). Checking means comparing 64 characters by eye in Terminal. shasum -a 256 -c SHA256SUMS.txt --ignore-missing works on macOS and just prints the file name followed by OK, as the Linux command does, but the guide doesn't use it. The checksum is only on GitHub: the release page now also shows a shortened sha256 next to each file, and the site's Checksums and signatures link opens that page, which has no signatures. The install guide is still marked for v0.4.0; its command works unchanged."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-verify-file-shasum-output-text.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "The checksum list is only on the GitHub release, and working out the file's own value takes Terminal."
+              works: "After a Safari download the check can't be done: the .tar.gz is in the Trash and the .tar's value isn't in the list."
+              understandable: "The guide's command prints 64 characters to compare by eye; shasum -c, which prints OK, isn't in the guide."
+              documented: "The guide's shasum command names the .tar.gz, which Safari has already unpacked and moved to the Trash."
+            notes: "Rechecked in Terminal on 2026-12-09. With Chrome's download, the guide's command, shasum -a 256 logos-basecamp-aarch64-unsigned.app.tar.gz, printed the value listed for that file in SHA256SUMS.txt, and shasum -a 256 -c SHA256SUMS.txt --ignore-missing printed the file name followed by OK. With only Safari's download in the folder, the same command says No such file or directory, the .tar has a different value, and shasum -c says no file was verified. shasum comes with macOS. The site's Checksums and signatures link opens the release page, which has no signatures. The install guide is still marked for v0.4.0; its command works unchanged on the .tar.gz."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-verify-file-shasum-output.png, evidence/2026-12-09/j0-macos/j0-macos-verify-file-safari-no-such-file.png, evidence/2026-12-09/j0-macos/j0-macos-verify-file-sha256sums-textedit.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
-              - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures"}
-              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
+              - {url: "https://github.com/logos-co/logos-web/issues/417", label: "Website: Checksums and signatures links to a release with no signatures", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -197,11 +212,16 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: pass}
-            notes: "Unpacking gives LogosBasecamp.app (289 MB), and it keeps the downloaded-from-the-internet flag. Opened as it is (macOS 26.5.1, 2026-12-09), macOS says '“LogosBasecamp” is damaged and can’t be opened. You should move it to the Trash.', names the browser that downloaded it, and offers only Move to Trash and Cancel. The app isn't damaged, but its signature no longer matches: codesign reports the main program changed after signing, in 0.4.0 and 0.4.1 alike. The dialog offers no way to open it, and the release notes' way in is Terminal. The guide's commands (chmod -R u+w LogosBasecamp.app && xattr -cr LogosBasecamp.app) remove the flag, and then it opens. The release notes and the install guide both give them, with the shasum check first. The files unpack read-only, which is what the chmod is for: without it the app can't even be deleted (Permission denied). Moving it to Applications first and running the commands there also worked (done in a test folder here, not the real /Applications)."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-install-app-gatekeeper-damaged-text.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: pass}
+            reasons:
+              findable: "Only the install guide and the release notes give the Terminal commands; the dialog doesn't point to them."
+              installs: "Moving the unpacked app in Finder asks for Touch ID or the password, and it opens only after two Terminal commands."
+              works: "Opened from Finder as downloaded, it doesn't start: macOS says it is damaged."
+              understandable: "macOS says the app is damaged and offers only Move to Trash or Cancel, with no way to open it."
+            notes: "Walked on 2026-12-09 (macOS 26.5.1). Double-clicking the archive unpacks it with Archive Utility into LogosBasecamp, an Application of 297.1 MB in Downloads. Opened from Finder as it is, macOS first shows Verifying “LogosBasecamp”…, then says '“LogosBasecamp” is damaged and can’t be opened. You should move it to the Trash.', names the browser that downloaded it (Chrome downloaded this file today at 10:53) and offers only Move to Trash and Cancel. The guide says to move the app to Applications first: Finder's move then asked 'Finder wants to move “LogosBasecamp”. Touch ID or enter your password to allow this.' (the unpacked files are read-only; mv in Terminal says Permission denied). Nobody answered the prompt here; it closed after a while and the move finished. In Applications, the guide's commands (chmod -R u+w LogosBasecamp.app && xattr -cr LogosBasecamp.app) ran without output, made the app writable and removed the downloaded-from-the-internet flag. Done in the Applications folder inside the home folder, since this Mac's /Applications already holds its own running Basecamp."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-install-app-archive-utility-unpacked.png, evidence/2026-12-09/j0-macos/j0-macos-install-app-gatekeeper-damaged.png, evidence/2026-12-09/j0-macos/j0-macos-install-app-finder-move-password.png, evidence/2026-12-09/j0-macos/j0-macos-install-app-terminal-commands.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)", checks: [findable, installs, works, understandable]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -234,10 +254,14 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: pass, documented: pass, leads-on: pass}
-            notes: "After the Terminal commands, 0.4.1 with a fresh profile opened on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (2026-12-09, macOS 26.5.1). The guide ends its command with open LogosBasecamp.app, which hands the app to macOS, so no Terminal has to stay open. In this check it was started directly, in a test copy with its own profile. The menu bar reads Logos Basecamp. Getting here took the Terminal step in Install it (previous step)."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-first-launch-041-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
-            asks: []
+            checks: {findable: friction, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            reasons:
+              findable: "Until the Terminal commands are run, opening it from Finder only shows the damaged dialog."
+              installs: "There is only an Apple silicon build: Intel Macs can't run it, and the guide asks for macOS 14 or later."
+            notes: "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on Welcome to Basecamp with Let's go and Advanced setup, as the guide describes (2026-12-09, macOS 26.5.1). The release has one Mac file, for Apple silicon. In this check it was started directly as a test copy with its own profile, not by a double-click or the guide's open LogosBasecamp.app, because this Mac's own Basecamp was running on the default profile; the damaged dialog was the only thing a double-click showed before the commands."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-first-launch-041-welcome-real.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)", checks: [findable]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -276,12 +300,14 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: unchecked, works: unchecked, understandable: friction, documented: friction, leads-on: unchecked}
-            notes: "A Mac has no menu entry to write: Basecamp is wherever the person leaves the .app. Spotlight indexed every copy, wherever it was; Launchpad (the Apps view in macOS 26) lists apps in Applications, not checked on screen here. The guide makes moving it optional ('To keep Basecamp in /Applications'). The app carries its icon (the orange λ tile, logos.icns, up to 1024 px). While it runs, the Dock names it LogosBasecamp, the file name without a space, and Spotlight shows the same name; only the menu bar says Logos Basecamp. Not checked on screen (no screenshots of the Dock or Launchpad were possible): how the icon looks there, and keeping it in the Dock. Checked on macOS 26.5.1, 2026-12-09."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-app-menu-icon.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              understandable: "Finder, the Apps view and the Dock call it LogosBasecamp, without a space; only the menu bar says Logos Basecamp."
+              documented: "The install guide doesn't mention the Apps view or the Dock; it makes moving to Applications optional."
+            notes: "A Mac has no menu entry to write: Basecamp is wherever the person keeps the .app, and macOS finds it there. Searching Basecamp, or Logos Basecamp, in the Apps view (Launchpad's replacement in macOS 26, part of Spotlight) lists it as LogosBasecamp with its orange λ icon; it lists every copy on the Mac, wherever it is (this test Mac has several). While Basecamp runs, the Dock shows the same icon, named LogosBasecamp, and clicking it brings the running Basecamp to the front. Not done here: starting a Basecamp that isn't running from the Apps view, and Keep in Dock, since this Mac's own Basecamp was running on the default profile. Checked on macOS 26.5.1, 2026-12-09."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-app-menu-apps-search.png, evidence/2026-12-09/j0-macos/j0-macos-app-menu-dock.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/637", label: "Labels: installed builds say Portable; on macOS the app shows as LogosBasecamp"}
-              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
           windows:
             version: "0.4.1"
             checked: 2026-12-09
@@ -327,11 +353,18 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: block}
+            checks: {findable: block, installs: block, works: block, understandable: friction, documented: friction, leads-on: block}
+            reasons:
+              findable: "Basecamp never says a new release is out; people find out from the site, GitHub or chat."
+              installs: "Basecamp offers no way to get or install the new version from inside it."
+              works: "0.4.0 on a Mac, five days after 0.4.1 shipped, showed nothing about it on the home screen."
+              understandable: "The sidebar shows 0.4.0 · Portable, with nothing saying whether that is the latest."
+              documented: "Neither the install guide nor the release notes say how to learn about new releases."
+              leads-on: "Nothing in Basecamp leads to the new release, so the upgrade has to start outside it."
             notes: "0.4.0 on a Mac, run on 2026-12-09 (five days after 0.4.1 shipped), showed nothing about a new release: the home screen has only 0.4.0 · Portable at the bottom of the sidebar, and 'Portable' is the label on the Mac app too. As on Linux, people find out from the site, GitHub or chat."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-040-home.png]
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-notice-040-home-real.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
       - id: upgrade
         stage: install
         name: Replace the old version
@@ -376,13 +409,18 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: unchecked}
-            notes: "0.4.0 → 0.4.1, first check on a Mac (2026-12-09). Upgrading means downloading the new archive, unpacking it, replacing the old LogosBasecamp.app with it, and running the Terminal commands again: the new copy carries the download flag again, so without them macOS says it is damaged again. Replacing worked because the guide's chmod had made the old copy writable; a copy that skipped the chmod can't be deleted (Permission denied). Done in a test Applications folder, not the real /Applications; Finder's Replace dialog was not walked. Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade or that the commands are needed every time."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-over-040-profile.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Nothing in Basecamp says a new release is out, so people hear of it from the site or GitHub."
+              installs: "Finder's Replace removes 0.4.0, asks for Touch ID or the password, and the new copy is called damaged again."
+              understandable: "After Replace, 0.4.1 opens to the same damaged dialog, and nothing says the Terminal commands are needed again."
+              documented: "Neither the install guide (still marked for v0.4.0) nor the release notes say how to upgrade on a Mac."
+            notes: "0.4.0 → 0.4.1 in Finder (2026-12-09). The new archive, unpacked by Archive Utility, was moved onto 0.4.0 in Applications: Finder asked 'An item named “LogosBasecamp” already exists in this location. Do you want to replace it with the one you’re moving?' with Keep Both, Stop and Replace. After Replace, 0.4.0 was gone from the folder (not in the Trash) while Finder asked for Touch ID or the password to move the new copy; nobody answered here, the prompt closed after about 80 seconds and the move finished. Opened from Finder, 0.4.1 got the damaged dialog again; after the guide's commands it opened on the profile 0.4.0 had used. Done in the Applications folder inside the home folder, since this Mac's /Applications holds its own running Basecamp."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-finder-replace.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-replace-password.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1]
             asks:
-              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)"}
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself"}
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/27", label: "macOS signing and notarized DMG (closed, but 0.4.0 and 0.4.1 shipped unsigned)", checks: [installs, understandable]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable]}
       - id: upgrade-data
         stage: install
         name: Keep your profile, apps and settings
@@ -413,10 +451,13 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: unchecked, documented: friction, leads-on: unchecked}
-            notes: "On a Mac (2026-12-09), a profile set up in 0.4.0, with the Accounts app installed from the catalogue, opened in 0.4.1 straight on the home screen, without the setup screen. Accounts was still in the sidebar and opened on its Add your first account page. Only 0.4.1 · Portable at the bottom of the sidebar shows the change. The release notes warn that some apps no longer open in 0.4.1, and nothing in Basecamp says which. Not documented in the install guide."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-040-app-installed.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-over-040-profile.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-app-opens.png]
-            asks: []
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "The install guide doesn't say an upgrade keeps the profile and its apps."
+            notes: "On a Mac (2026-12-09): a profile set up in 0.4.0, with Token Lists 0.1.0 installed, its built-in list switched on and one token (1INCH) turned on, opened in 0.4.1 straight on the home screen, without the setup screen. Token Lists was still in the sidebar and opened with 1INCH still on. Only 0.4.1 · Portable at the bottom of the sidebar shows the change. An earlier run the same day (Accounts) kept its app too. The test copies used their own profile folder, the same one for both versions, as the real app uses one profile folder for every version."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-token-lists-kept.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-app-opens.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install guide: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
       - id: upgrade-apps
         stage: install
         name: Update installed apps and modules
@@ -458,9 +499,13 @@ journeys:
           macos:
             version: "0.4.1"
             checked: 2026-12-09
-            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-            notes: "Not checked on a Mac: the only app installed before the upgrade (Accounts 0.4.1, installed in 0.4.0 on 2026-12-09) had no newer release, so there was nothing to update. It kept working after the upgrade (see Keep your profile). Installing it in 0.4.0 showed the same unsigned-package confirmation as on Linux (Install anyway), adding lez_core 0.8.0 and libp2p_module 1.1.1."
-            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-040-app-installed.png]
+            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "An update shows only as an UPGRADE badge in Applications; the Welcome page and the sidebar show nothing."
+              understandable: "Before the update, Details said Required Packages 0 / 2 while version 0.1.0 of both was installed."
+              documented: "Neither the install guide nor the Install and load a module guide says how to update an installed app."
+            notes: "On a Mac (2026-12-09): in 0.4.0, Token Lists (Wallet category) offered v0.2.0 by default; v0.1.0 was picked in its version menu and installed with token_list_module 0.1.0 after a confirmation saying it isn't signed (Install anyway). Its tile showed an UPGRADE badge straight away. After the upgrade to 0.4.1, Applications > Installed showed Token Lists with the UPGRADE badge and Details showed v0.1.0 → v0.2.0; nothing on the Welcome page or the sidebar. Upgrade opened a confirmation that fitted the 1280×800 window and listed token_list_module and Token Lists as running and to be temporarily unloaded; Upgrade anyway finished in about 9 seconds with both at 0.2.0, and Token Lists opened from the sidebar with 1INCH still on."
+            evidence: [evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-040-install-unsigned.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-040-installed-010.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-upgrade-badge.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-upgrade-dialog.png, evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-token-lists-020.png, https://docs.logos.co/basecamp/install-and-load-module-in-basecamp]
             asks: []
 
   - id: j1-first-chat
