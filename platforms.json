@@ -112,7 +112,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j15-send-bitcoin"
+   ]
   },
   {
    "name": "blockchain_ui",
@@ -250,7 +252,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j10-send-ethereum"
+   ]
   },
   {
    "name": "keycard_ui",
@@ -275,7 +279,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j11-keycard-signer"
+   ]
   },
   {
    "name": "evm_keystore_ui",
@@ -300,7 +306,10 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j10-send-ethereum",
+    "j12-swap-ethereum"
+   ]
   },
   {
    "name": "lez_explorer_ui",
@@ -325,9 +334,7 @@
      "missing": []
     }
    },
-   "journeys": [
-    "j4-mine-bridge"
-   ]
+   "journeys": []
   },
   {
    "name": "lez_wallet_ui",
@@ -354,7 +361,8 @@
    },
    "journeys": [
     "j4-mine-bridge",
-    "j3-sequence-lez"
+    "j3-sequence-lez",
+    "j13-lez-tokens"
    ]
   },
   {
@@ -380,7 +388,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j13-lez-tokens"
+   ]
   },
   {
    "name": "openmetrics_ui",
@@ -405,7 +415,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j19-node-health"
+   ]
   },
   {
    "name": "monerod_ui",
@@ -455,7 +467,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j16-send-monero"
+   ]
   },
   {
    "name": "evm_signer_ui",
@@ -480,7 +494,12 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j10-send-ethereum",
+    "j11-keycard-signer",
+    "j12-swap-ethereum",
+    "j15-send-bitcoin"
+   ]
   },
   {
    "name": "storage_ui",
@@ -532,7 +551,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j13-lez-tokens"
+   ]
   },
   {
    "name": "token_list_ui",
@@ -557,7 +578,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j12-swap-ethereum"
+   ]
   },
   {
    "name": "tor_ui",
@@ -607,7 +630,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j12-swap-ethereum"
+   ]
   },
   {
    "name": "verified_proxy_ui",
@@ -657,7 +682,9 @@
      "missing": []
     }
    },
-   "journeys": []
+   "journeys": [
+    "j17-send-zcash"
+   ]
   },
   {
    "name": "zebrad_ui",

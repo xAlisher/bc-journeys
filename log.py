@@ -11,13 +11,13 @@ Run it after build.py, which updates history.json. Posts come from:
     issue      the asks in journeys.yaml: filed/opened, then closed/merged (dates from GitHub)
     check      the evidence/ files a step (or one OS of it) names, plus the files matched by name below
     release    Basecamp releases since the journeys began, and catalog module releases tied to a re-check
-    decision   decisions.yaml, kind decision
+    decision   decisions.yaml, kind decision (open: true = still to be decided, with its question)
     proposal   decisions.yaml, kind proposal
 
 Future cards (group: future in journeys.yaml) are not built yet: they get no status, issue or check posts.
 
 Post: {id, date, time, kind, title, body, scope: [{journey, step}], links: [{url, label}], media,
-source, public_ok}. Bodies are plain text, at most 280 characters, with no em dashes. Everything is
+source, public_ok}, plus {open: true, question} on a decision that is still to be made. Bodies are plain text, at most 280 characters, with no em dashes. Everything is
 public (public_ok is always true): write nothing here or in decisions.yaml that isn't. Posts name
 no people: issue posts carry the issue's title and state, not its author.
 
@@ -427,7 +427,9 @@ def release_posts(cache):
 
 
 # ---- decisions and proposals (decisions.yaml) --------------------------------------------------
-FIELDS = {"id", "date", "kind", "title", "body", "scope", "links"}
+FIELDS = {"id", "date", "kind", "title", "body", "scope", "links", "open", "question"}
+OPTIONAL = {"links", "open", "question"}
+QUESTION_MAX = 160  # one line: the choice itself
 
 
 def decision_posts():
@@ -436,16 +438,26 @@ def decision_posts():
     for d in entries:
         extra = set(d) - FIELDS
         assert not extra, f"decisions.yaml {d.get('id')}: fields not allowed (public fields only): {sorted(extra)}"
-        assert FIELDS - {"links"} <= set(d), f"decisions.yaml {d.get('id')}: missing {sorted(FIELDS - set(d))}"
+        assert FIELDS - OPTIONAL <= set(d), f"decisions.yaml {d.get('id')}: missing {sorted(FIELDS - OPTIONAL - set(d))}"
+        assert d.get("open", False) in (True, False), f"decisions.yaml {d['id']}: open is true or false"
+        if d.get("open"):
+            q = d.get("question")
+            assert isinstance(q, str) and q.strip(), f"decisions.yaml {d['id']}: open needs a question (the choice itself)"
+            assert len(q) <= QUESTION_MAX and "—" not in q, f"decisions.yaml {d['id']}: question: one line, at most {QUESTION_MAX} characters, no em dash"
+        else:
+            assert "question" not in d, f"decisions.yaml {d['id']}: a question goes with open: true"
         assert d["kind"] in ("decision", "proposal"), (d["id"], d["kind"])
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d["date"])), (d["id"], d["date"])
         for l in d.get("links") or []:
             assert set(l) == {"url", "label"} and l["url"].startswith("https://"), (d["id"], l)
-        posts.append({"id": d["id"], "date": str(d["date"]), "time": None, "kind": d["kind"],
-                      "title": clean(d["title"]), "body": clean(d["body"]),
-                      "scope": [{"journey": s["journey"], "step": s.get("step")} for s in d["scope"]],
-                      "links": d.get("links") or [], "media": [],
-                      "source": "fork" if d["kind"] == "proposal" else "decisions", "public_ok": True})
+        post = {"id": d["id"], "date": str(d["date"]), "time": None, "kind": d["kind"],
+                "title": clean(d["title"]), "body": clean(d["body"]),
+                "scope": [{"journey": s["journey"], "step": s.get("step")} for s in d["scope"]],
+                "links": d.get("links") or [], "media": [],
+                "source": "fork" if d["kind"] == "proposal" else "decisions", "public_ok": True}
+        if d.get("open"):  # still to be decided: the Brief lists it under Waiting for a decision
+            post.update(open=True, question=clean(d["question"]))
+        posts.append(post)
     return posts
 
 

@@ -21,6 +21,7 @@ h3{font-size:17px;margin:0}
 .red{background:var(--red-bg);color:var(--red)} .yellow{background:var(--yel-bg);color:var(--yel)}
 .green{background:var(--grn-bg);color:var(--grn)} .unknown{background:var(--gry-bg);color:var(--gry)}
 .partial{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}
+.na{background:repeating-linear-gradient(135deg,var(--gry-bg) 0 6px,transparent 6px 12px);color:var(--gry);box-shadow:inset 0 0 0 1px var(--line)}
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .branch{margin:-4px 0 10px 18px;padding-left:10px;border-left:2px solid var(--line)}
 .branch .strip{margin:6px 0}
@@ -60,17 +61,37 @@ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.osj:has(.os-seg input[value="linux"]:checked) .osp:not(.os-linux){display:none}
+.osj:has(.os-seg input[value="macos"]:checked) .osp:not(.os-macos){display:none}
+.osj:has(.os-seg input[value="windows"]:checked) .osp:not(.os-windows){display:none}
+
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
 </style></head><body><main><div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#j1-first-chat">This journey on the board</a></div>
 <h1>Chat with someone</h1>
-<div class="meta"><span>Persona: non-technical</span><span class="chip red">Blocked</span><span class="chip red" style="margin-left:6px">launch-critical (proposed)</span></div>
+<div class="meta"><span>Persona: non-technical</span><span class="oss"><span class="osc">Linux <span class="chip red">Blocked</span></span><span class="osc">macOS <span class="chip unknown">Not checked</span></span><span class="osc">Windows <span class="chip na">Not available</span></span></span><span class="chip red" style="margin-left:6px">launch-critical (proposed)</span></div>
 <p><b>Value:</b> Talk privately with someone, with no account, no tokens and no company in the middle.</p>
 <p>The newcomer&#x27;s first goal once Basecamp is installed (j0): talk to someone. The messaging membership (RLN) is handed out automatically, so nothing here needs tokens or a running node; earning and moving tokens is its own journey (j4).</p>
-<div class="strip"><a class="yellow" href="#orientation" title="Friction">First launch, know what to do next</a><a class="yellow" href="#rln-membership" title="Friction">Get a messaging membership (RLN, automatic)</a><a class="red" href="#find-someone" title="Blocked">Find someone to talk to</a><a class="red" href="#first-message" title="Blocked">Send a first chat message</a><a class="yellow" href="#keep-talking" title="Friction">Keep a conversation going after a restart</a></div><div class="branch"><span class="branch-tag">↳ If the free membership fails</span><span class="chip red">Blocked</span><div class="strip"><a class="yellow" href="#rln-fail-notice" title="Friction">See that the free membership failed</a><a class="red" href="#rln-fail-retry" title="Blocked">Try the free membership again</a><a class="red" href="#rln-fail-fund" title="Blocked">Fund the node&#x27;s own payer account</a><a class="yellow" href="#rln-fail-register" title="Friction">Membership registers after funding</a></div></div><div class="branch"><span class="branch-tag">↳ Chat in a group</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#grp-create" title="Not checked">Create a group and give it a name</a><a class="unknown" href="#grp-invite" title="Not checked">Invite members by their address</a><a class="unknown" href="#grp-send" title="Not checked">Send a message the whole group gets</a></div></div><div class="branch"><span class="branch-tag">↳ Hide who&#x27;s sending</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#mix-start" title="Not checked">Start the Chat app built for the mix network</a><a class="unknown" href="#mix-pool" title="Not checked">Wait until it has found enough mix nodes</a><a class="unknown" href="#mix-send" title="Not checked">Send a message without showing who sent it</a></div></div>
+<div class="osj"><fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg"><input type="radio" name="os-j1-first-chat" id="os-j1-first-chat-linux" value="linux" checked><label for="os-j1-first-chat-linux">Linux</label><input type="radio" name="os-j1-first-chat" id="os-j1-first-chat-macos" value="macos"><label for="os-j1-first-chat-macos">macOS</label><input type="radio" name="os-j1-first-chat" id="os-j1-first-chat-windows" value="windows"><label for="os-j1-first-chat-windows">Windows</label></div></fieldset><div class="osp os-linux"><span class="os-tag">Linux</span><div class="strip"><a class="yellow" href="#orientation" title="Friction">First launch, know what to do next</a><a class="yellow" href="#rln-membership" title="Friction">Get a messaging membership (RLN, automatic)</a><a class="red" href="#find-someone" title="Blocked">Find someone to talk to</a><a class="red" href="#first-message" title="Blocked">Send a first chat message</a><a class="yellow" href="#keep-talking" title="Friction">Keep a conversation going after a restart</a></div><div class="branch"><span class="branch-tag">↳ If the free membership fails</span><span class="chip red">Blocked</span><div class="strip"><a class="yellow" href="#rln-fail-notice" title="Friction">See that the free membership failed</a><a class="unknown" href="#rln-fail-retry" title="Not checked">Try the free membership again</a><a class="red" href="#rln-fail-fund" title="Blocked">Fund the node&#x27;s own payer account</a><a class="unknown" href="#rln-fail-register" title="Not checked">Membership registers after funding</a></div></div><div class="branch"><span class="branch-tag">↳ Chat in a group</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#grp-create" title="Not checked">Create a group and give it a name</a><a class="unknown" href="#grp-invite" title="Not checked">Invite members by their address</a><a class="unknown" href="#grp-send" title="Not checked">Send a message the whole group gets</a></div></div><div class="branch"><span class="branch-tag">↳ Hide who&#x27;s sending</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#mix-start" title="Not checked">Start the Chat app built for the mix network</a><a class="unknown" href="#mix-pool" title="Not checked">Wait until it has found enough mix nodes</a><a class="unknown" href="#mix-send" title="Not checked">Send a message without showing who sent it</a></div></div></div><div class="osp os-macos"><span class="os-tag">macOS</span><div class="strip"><a class="unknown" href="#orientation" title="Not checked">First launch, know what to do next</a><a class="unknown" href="#rln-membership" title="Not checked">Get a messaging membership (RLN, automatic)</a><a class="unknown" href="#find-someone" title="Not checked">Find someone to talk to</a><a class="unknown" href="#first-message" title="Not checked">Send a first chat message</a><a class="unknown" href="#keep-talking" title="Not checked">Keep a conversation going after a restart</a></div><div class="branch"><span class="branch-tag">↳ If the free membership fails</span><span class="chip red">Blocked</span><div class="strip"><a class="unknown" href="#rln-fail-notice" title="Not checked">See that the free membership failed</a><a class="red" href="#rln-fail-retry" title="Blocked">Try the free membership again</a><a class="unknown" href="#rln-fail-fund" title="Not checked">Fund the node&#x27;s own payer account</a><a class="yellow" href="#rln-fail-register" title="Friction">Membership registers after funding</a></div></div><div class="branch"><span class="branch-tag">↳ Chat in a group</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#grp-create" title="Not checked">Create a group and give it a name</a><a class="unknown" href="#grp-invite" title="Not checked">Invite members by their address</a><a class="unknown" href="#grp-send" title="Not checked">Send a message the whole group gets</a></div></div><div class="branch"><span class="branch-tag">↳ Hide who&#x27;s sending</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#mix-start" title="Not checked">Start the Chat app built for the mix network</a><a class="unknown" href="#mix-pool" title="Not checked">Wait until it has found enough mix nodes</a><a class="unknown" href="#mix-send" title="Not checked">Send a message without showing who sent it</a></div></div></div><div class="osp os-windows"><span class="os-tag">Windows</span><div class="strip"><a class="na" href="#orientation" title="Not available">First launch, know what to do next</a><a class="na" href="#rln-membership" title="Not available">Get a messaging membership (RLN, automatic)</a><a class="na" href="#find-someone" title="Not available">Find someone to talk to</a><a class="na" href="#first-message" title="Not available">Send a first chat message</a><a class="na" href="#keep-talking" title="Not available">Keep a conversation going after a restart</a></div><div class="branch"><span class="branch-tag">↳ If the free membership fails</span><span class="chip na">Not available</span><div class="strip"><a class="na" href="#rln-fail-notice" title="Not available">See that the free membership failed</a><a class="na" href="#rln-fail-retry" title="Not available">Try the free membership again</a><a class="na" href="#rln-fail-fund" title="Not available">Fund the node&#x27;s own payer account</a><a class="na" href="#rln-fail-register" title="Not available">Membership registers after funding</a></div></div><div class="branch"><span class="branch-tag">↳ Chat in a group</span><span class="chip na">Not available</span><div class="strip"><a class="na" href="#grp-create" title="Not available">Create a group and give it a name</a><a class="na" href="#grp-invite" title="Not available">Invite members by their address</a><a class="na" href="#grp-send" title="Not available">Send a message the whole group gets</a></div></div><div class="branch"><span class="branch-tag">↳ Hide who&#x27;s sending</span><span class="chip na">Not available</span><div class="strip"><a class="na" href="#mix-start" title="Not available">Start the Chat app built for the mix network</a><a class="na" href="#mix-pool" title="Not available">Wait until it has found enough mix nodes</a><a class="na" href="#mix-send" title="Not available">Send a message without showing who sent it</a></div></div></div>
 <p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
 <h2>Steps</h2><section class="card step" id="orientation">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#orientation" style="color:inherit;text-decoration:none">First launch, know what to do next</a></h3><span class="chip yellow">Friction</span></div>
-<div class="meta"><span>First launch</span><span>checked 2026-12-01 on 0.4.0</span><span>Friction since 2026-12-01</span><span><span class="team">basecamp</span></span><span class="recheck">⟳ recheck: logos-basecamp 0.4.1 shipped since</span></div>
+<h3><a href="#orientation" style="color:inherit;text-decoration:none">First launch, know what to do next</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>First launch</span><span>checked 2026-12-01 on 0.4.0</span><span>Friction since 2026-12-01</span><span><span class="team">basecamp</span></span></div>
 
 
 <div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-friction" title="The next step of the journey is reachable from here"><b>leads-on</b>friction</div></div>
@@ -78,11 +99,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>First launch</span><span>not checked yet</span><span><span class="team">basecamp</span></span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>First launch</span><span>not checked yet</span><span><span class="team">basecamp</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="rln-membership">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#rln-membership" style="color:inherit;text-decoration:none">Get a messaging membership (RLN, automatic)</a></h3><span class="chip yellow">Friction</span></div>
-<div class="meta"><span>Run the network</span><span>checked 2026-12-08 on 0.4.1</span><span>Friction since 2026-12-01</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+<h3><a href="#rln-membership" style="color:inherit;text-decoration:none">Get a messaging membership (RLN, automatic)</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-08 on 0.4.1</span><span>Friction since 2026-12-01</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
 
 
 <div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-friction" title="The outcome actually happens"><b>works</b>friction</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
@@ -90,11 +127,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/logos-delivery-module/issues/193">logos-co/logos-delivery-module#193</a> delivery: allocator discovery field report (Testnet v0.4)<span class="st s-open">open</span></li></ul>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: If the free membership fails <span class="chip red">Blocked</span></h3><p class="small">The allocator hands out one free membership per node. If that fails, the node falls back to paying for its own membership and waits for its account to be funded. A person on this branch can&#x27;t send yet.</p><section class="card step" id="rln-fail-notice">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#rln-fail-notice" style="color:inherit;text-decoration:none">See that the free membership failed</a></h3><span class="chip yellow">Friction</span></div>
-<div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Friction since 2026-12-07</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
+<h3><a href="#rln-fail-notice" style="color:inherit;text-decoration:none">See that the free membership failed</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Friction since 2026-12-07</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
 
 
 <div class="checks"><div class="check c-friction" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>friction</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-friction" title="The next step of the journey is reachable from here"><b>leads-on</b>friction</div></div>
@@ -102,11 +155,35 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/logos-rln-module/issues/7">logos-co/logos-rln-module#7</a> rln_module: a reason code apps can act on (follow-up comment)<span class="st s-open">open</span></li></ul>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="rln-fail-retry">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#rln-fail-retry" style="color:inherit;text-decoration:none">Try the free membership again</a></h3><span class="chip red">Blocked</span></div>
-<div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Blocked since 2026-12-07</span><span><span class="team">messaging</span></span></div>
+<h3><a href="#rln-fail-retry" style="color:inherit;text-decoration:none">Try the free membership again</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip red">Blocked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Blocked since 2026-12-07</span><span><span class="team">messaging</span></span></div>
 
 
 <div class="checks"><div class="check c-friction" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>friction</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-block" title="The outcome actually happens"><b>works</b>block</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-block" title="The next step of the journey is reachable from here"><b>leads-on</b>block</div></div>
@@ -114,11 +191,19 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/logos-rln-module/issues/7">logos-co/logos-rln-module#7</a> rln_module: a timed-out allocator request counts as a refusal and still uses the free credential<span class="st s-open">open</span></li><li><a href="https://github.com/logos-co/logos-membership-allocation-module/issues/3">logos-co/logos-membership-allocation-module#3</a> Allocator: a sequencer rejection is answered as a final refusal<span class="st s-open">open</span></li><li><a href="https://github.com/logos-co/logos-rln-module/issues/9">logos-co/logos-rln-module#9</a> rln_module: a membership registered by someone else (or granted late) is never picked up<span class="st s-open">open</span></li></ul>
 
 
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span></span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="rln-fail-fund">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#rln-fail-fund" style="color:inherit;text-decoration:none">Fund the node&#x27;s own payer account</a></h3><span class="chip red">Blocked</span></div>
-<div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Blocked since 2026-12-07</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+<h3><a href="#rln-fail-fund" style="color:inherit;text-decoration:none">Fund the node&#x27;s own payer account</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip red">Blocked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Blocked since 2026-12-07</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
 
 
 <div class="checks"><div class="check c-friction" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>friction</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-block" title="The outcome actually happens"><b>works</b>block</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-block" title="The next step of the journey is reachable from here"><b>leads-on</b>block</div></div>
@@ -126,11 +211,35 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-blockchain/logos-execution-zone/issues/1197">logos-blockchain/logos-execution-zone#1197</a> LEZ: apps can&#x27;t pass a recipient&#x27;s initial key for a first transfer<span class="st s-open">open</span></li><li><a href="https://github.com/logos-co/logos-docs/issues/688">logos-co/logos-docs#688</a> Docs: the send step for a new payer (CLI, by initial key) and macOS paths<span class="st s-open">open</span></li></ul>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="rln-fail-register">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#rln-fail-register" style="color:inherit;text-decoration:none">Membership registers after funding</a></h3><span class="chip yellow">Friction</span></div>
-<div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Friction since 2026-12-07</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+<h3><a href="#rln-fail-register" style="color:inherit;text-decoration:none">Membership registers after funding</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip yellow">Friction</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on Linux yet. This step&#x27;s checks were run on macOS.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Run the network</span><span>checked 2026-12-07 on 0.4.1</span><span>Friction since 2026-12-07</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
 
 
 <div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
@@ -138,11 +247,19 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/logos-docs/issues/688">logos-co/logos-docs#688</a> Docs: the send step for a new payer (CLI, by initial key) and macOS paths<span class="st s-open">open</span></li></ul>
 
 
-<div class="small muted" style="margin-top:6px">History: 2026-12-07 Not checked → 2026-12-07 Friction</div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-07 Not checked → 2026-12-07 Friction</div></div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Run the network</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">zones</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="find-someone">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#find-someone" style="color:inherit;text-decoration:none">Find someone to talk to</a></h3><span class="chip red">Blocked</span></div>
-<div class="meta"><span>Use an app</span><span>checked 2026-12-01 on 0.4.0</span><span>Blocked since 2026-12-01</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
+<h3><a href="#find-someone" style="color:inherit;text-decoration:none">Find someone to talk to</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip red">Blocked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-01 on 0.4.0</span><span>Blocked since 2026-12-01</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
 
 
 <div class="checks"><div class="check c-block" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>block</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -150,11 +267,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
 
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">basecamp</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: Chat in a group <span class="chip unknown">Not checked</span></h3><p class="small">An end-to-end encrypted group in the Chat app: name it, invite members by address, and write to all of them at once.</p><section class="card step" id="grp-create">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#grp-create" style="color:inherit;text-decoration:none">Create a group and give it a name</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
+<h3><a href="#grp-create" style="color:inherit;text-decoration:none">Create a group and give it a name</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-3-create-the-group">Send group messages with the Logos Chat app</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -162,11 +295,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-3-create-the-group">Send group messages with the Logos Chat app</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-3-create-the-group">Send group messages with the Logos Chat app</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="grp-invite">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#grp-invite" style="color:inherit;text-decoration:none">Invite members by their address</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
+<h3><a href="#grp-invite" style="color:inherit;text-decoration:none">Invite members by their address</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol">Send group messages with the Logos Chat app</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -174,11 +323,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol">Send group messages with the Logos Chat app</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol">Send group messages with the Logos Chat app</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="grp-send">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#grp-send" style="color:inherit;text-decoration:none">Send a message the whole group gets</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
+<h3><a href="#grp-send" style="color:inherit;text-decoration:none">Send a message the whole group gets</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group">Send group messages with the Logos Chat app</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -186,11 +351,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group">Send group messages with the Logos Chat app</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group">Send group messages with the Logos Chat app</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="first-message">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#first-message" style="color:inherit;text-decoration:none">Send a first chat message</a></h3><span class="chip red">Blocked</span></div>
-<div class="meta"><span>Use an app</span><span>checked 2026-12-08 on 0.4.1</span><span>Blocked since 2026-12-08</span><span><span class="team">messaging</span><span class="team">docs</span><span class="team">core</span></span></div>
+<h3><a href="#first-message" style="color:inherit;text-decoration:none">Send a first chat message</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip red">Blocked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-08 on 0.4.1</span><span>Blocked since 2026-12-08</span><span><span class="team">messaging</span><span class="team">docs</span><span class="team">core</span></span></div>
 
 
 <div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-friction" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>friction</div><div class="check c-friction" title="The outcome actually happens"><b>works</b>friction</div><div class="check c-block" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>block</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-friction" title="The next step of the journey is reachable from here"><b>leads-on</b>friction</div></div>
@@ -198,11 +379,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/logos-chat-module/issues/124">logos-co/logos-chat-module#124</a> Chat: a failed send still looks sent; first messages and invites lost before the RLN membership<span class="st s-open">open</span></li><li><a href="https://github.com/logos-co/logos-docs/issues/656">logos-co/logos-docs#656</a> Docs: Chat pages ask for an RLN registration the allocator does<span class="st s-closed">closed</span></li><li><a href="https://github.com/logos-co/logos-docs/pull/657">logos-co/logos-docs#657</a> Docs PR: reword the prerequisite<span class="st s-merged">merged</span></li></ul>
 
 <div class="ev"><a href="../evidence/2026-12-01/c2-confirm.png"><img src="../evidence/2026-12-01/c2-confirm.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-01/c7-sent.png"><img src="../evidence/2026-12-01/c7-sent.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-01/b2-recv.png"><img src="../evidence/2026-12-01/b2-recv.png" alt="evidence screenshot" loading="lazy"></a></div>
-<div class="small muted" style="margin-top:6px">History: 2026-12-01 Partly checked → 2026-12-01 Friction → 2026-12-08 Blocked</div>
+<div class="small muted" style="margin-top:6px">History: 2026-12-01 Partly checked → 2026-12-01 Friction → 2026-12-08 Blocked</div></div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">docs</span><span class="team">core</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span><span class="team">messaging</span><span class="team">docs</span><span class="team">core</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">↳ Branch: Hide who&#x27;s sending <span class="chip unknown">Not checked</span></h3><p class="small">Messages travel over the mix network, so others can&#x27;t tell who sent them. Today that is a separate Chat build, run from source.</p><section class="card step" id="mix-start">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mix-start" style="color:inherit;text-decoration:none">Start the Chat app built for the mix network</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
+<h3><a href="#mix-start" style="color:inherit;text-decoration:none">Start the Chat app built for the mix network</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet">Send anonymised messages over the mix network</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -210,11 +407,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet">Send anonymised messages over the mix network</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet">Send anonymised messages over the mix network</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mix-pool">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mix-pool" style="color:inherit;text-decoration:none">Wait until it has found enough mix nodes</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
+<h3><a href="#mix-pool" style="color:inherit;text-decoration:none">Wait until it has found enough mix nodes</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet">Send anonymised messages over the mix network</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -222,11 +435,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet">Send anonymised messages over the mix network</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet">Send anonymised messages over the mix network</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><section class="card step" id="mix-send">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#mix-send" style="color:inherit;text-decoration:none">Send a message without showing who sent it</a></h3><span class="chip unknown">Not checked</span></div>
-<div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
+<h3><a href="#mix-send" style="color:inherit;text-decoration:none">Send a message without showing who sent it</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span>Not checked since 2026-12-09</span><span></span></div>
 <div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-a-second-instance-and-exchange-messages">Send anonymised messages over the mix network</a></div>
 
 <div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
@@ -234,11 +463,27 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
 
 
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-a-second-instance-and-exchange-messages">Send anonymised messages over the mix network</a></div>
 
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span></span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-a-second-instance-and-exchange-messages">Send anonymised messages over the mix network</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
 </section><h3 class="branch-h">Main path continues</h3><section class="card step" id="keep-talking">
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
-<h3><a href="#keep-talking" style="color:inherit;text-decoration:none">Keep a conversation going after a restart</a></h3><span class="chip yellow">Friction</span></div>
-<div class="meta"><span>Use an app</span><span>checked 2026-12-01 on 0.4.0</span><span>Friction since 2026-12-01</span><span><span class="team">messaging</span></span></div>
+<h3><a href="#keep-talking" style="color:inherit;text-decoration:none">Keep a conversation going after a restart</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Use an app</span><span>checked 2026-12-01 on 0.4.0</span><span>Friction since 2026-12-01</span><span><span class="team">messaging</span></span></div>
 
 
 <div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-friction" title="The outcome actually happens"><b>works</b>friction</div><div class="check c-pass" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>pass</div><div class="check c-pass" title="The docs match what shipped"><b>documented</b>pass</div><div class="check c-friction" title="The next step of the journey is reachable from here"><b>leads-on</b>friction</div></div>
@@ -246,8 +491,24 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;
 <div class="small"><b>What turns it green</b></div><div class="small none">No issue filed yet.</div>
 
 <div class="ev"><a href="../evidence/2026-12-01/c9-prev.png"><img src="../evidence/2026-12-01/c9-prev.png" alt="evidence screenshot" loading="lazy"></a></div>
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span><span class="team">messaging</span></span></div>
 
-</section><h2>On journeys.logos.co</h2><p class="small muted">The R&amp;D and docs tracker for the
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Use an app</span><span>not checked yet</span><span><span class="team">messaging</span></span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: Chat (chat_ui) has a Windows build, but these modules it needs don&#x27;t: delivery_module, rln_lez_module, membership_allocation_client_module. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section></div><h2>On journeys.logos.co</h2><p class="small muted">The R&amp;D and docs tracker for the
 capabilities this path uses. "Closed" there means built and documented; this page checks whether a person
 can do it end to end.</p><ul class="asks small"><li><a href="https://github.com/logos-co/journeys.logos.co/issues/47">#47</a> Start a Logos blockchain node via UI<span class="st s-closed">closed</span></li><li><a href="https://github.com/logos-co/journeys.logos.co/issues/36">#36</a> Onboard by minting stake via PoW<span class="st s-open">open</span></li><li><a href="https://github.com/logos-co/journeys.logos.co/issues/24">#24</a> Bridge assets from base layer to LEZ using the blockchain dashboard<span class="st s-closed">closed</span></li><li><a href="https://github.com/logos-co/journeys.logos.co/issues/41">#41</a> Use the LEZ wallet to bridge asset back to the blockchain<span class="st s-open">open</span></li><li><a href="https://github.com/logos-co/journeys.logos.co/issues/21">#21</a> Register an RLN membership on the LEZ testnet<span class="st s-closed">closed</span></li><li><a href="https://github.com/logos-co/journeys.logos.co/issues/15">#15</a> Use the Chat App to send 1:1 messages<span class="st s-closed">closed</span></li></ul>
-<p class="small muted" style="margin-top:40px">Built 2026-12-09 12:11 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>
+<p class="small muted" style="margin-top:40px">Built 2026-12-09 12:45 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>

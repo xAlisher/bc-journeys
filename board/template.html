@@ -445,10 +445,14 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
 .cps .pl{display:inline-flex;gap:7px;align-items:center;font-size:20px;color:var(--ink-2);white-space:nowrap}
 .cps .pd{width:16px;height:16px;border-width:2px}
 .cps .pd.pj{width:44px}
-.card .cx,.fcard .cx{font-size:18px;font-weight:650;color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* a hand-off to another journey: a link on the card's lower edge (Get your app to people -> Open a link to Basecamp) */
+.cxl{position:absolute;right:28px;top:calc(100% - 22px);z-index:2;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 56px);
+  font-size:18px;font-weight:700;color:var(--link);background:var(--surface);border:2px solid var(--link);border-radius:999px;padding:6px 16px;
+  text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxl:hover{background:var(--link-bg)}
+.frame.exp .cxl{display:none}
 .cnxp{position:absolute;border:2px solid var(--link);color:var(--link);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;line-height:1.2;text-align:left}
 .cnxp:hover{background:var(--link-bg)}
-.e.hand{stroke:var(--link);stroke-width:4}
 .endp.ok{border-color:var(--edge);border-style:solid}
 .endp.ok .ic{color:var(--st-green)}
 .dia .q.qb{align-items:flex-start;margin-top:16px}
@@ -470,6 +474,119 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
 #lb .lbx,#lb .lbn{position:fixed;background:rgba(30,30,30,.8);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
 #lb .lbx{top:12px;right:12px}
 #lb .lbn.prev{left:12px;top:50%}#lb .lbn.next{right:12px;top:50%}
+/* ---------- the Brief (index.html#brief): one screen for leadership, a plain page over the board ---------- */
+#brief{display:none}
+body.brief #brief{display:block}
+body.brief #vp,body.brief #legend,body.brief #mini,body.brief #zoom,body.brief #hint{visibility:hidden}
+body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
+#bbtn[aria-current="page"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#brief{max-width:1280px;margin:0 auto;padding:calc(var(--barh,56px) + 6px) 16px 6px;font-size:12.5px;line-height:1.3;color:var(--ink)}
+#brief a{color:inherit;text-decoration:none}
+#brief a:hover{text-decoration:underline}
+#brief a.bref{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.bhd{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0 0 6px}
+.bhd h1{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em;display:inline;margin-right:10px}
+.bhd h1:focus{outline:none}
+.bhd p{margin:1px 0 0;color:var(--ink-2)}
+.bhd .blead{color:var(--ink-2)} .bhd .blead b{color:var(--ink)}
+.bact{display:flex;gap:6px;flex:none}
+.bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.bs{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 12px 8px;min-width:0}
+.bs h2{margin:0 0 5px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:4px 10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.bs h2 .hx{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink-2)}
+.b-ready{grid-column:span 8} .b-trend{grid-column:span 4}
+.b-fix,.b-chg,.b-wait{grid-column:span 4} .b-dir{grid-column:span 12}
+.bgt{width:100%;border-collapse:collapse;table-layout:fixed}
+.bgt th,.bgt td{padding:4px 2px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.bgt th[scope=row]{padding-right:12px}
+.bgt thead th{border-top:none;font-size:11.5px;color:var(--ink-3);font-weight:650;padding-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgt thead th .ic{margin-right:4px}
+.bgt col.jc{width:51%}
+.bgt th[scope=row]{font-weight:400}
+.bgt .bjn{font-weight:700}
+.bgt .bwhy{display:block;font-size:11.5px;line-height:1.3;color:var(--ink-2);margin-top:1px}
+.bv{display:inline-flex;gap:4px;align-items:flex-start;padding:2px 6px;border-radius:7px;background:var(--stbg);color:var(--st);border:1.5px solid var(--st);font-weight:650;font-size:11.5px;line-height:1.3}
+.bv .ic{margin-top:1px}
+.bc.s-unknown .bv,.bc.s-partial .bv{border-style:dashed}
+.bc.s-na .bv{background:repeating-linear-gradient(135deg,var(--st-unknown-bg) 0 5px,transparent 5px 10px);border-style:dotted}
+.bnote{margin:4px 0 0;font-size:12px;color:var(--ink-2)}
+.btile{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
+.btile b{font-size:28px;line-height:1;letter-spacing:-.02em}
+.btile span{color:var(--ink-2);font-size:12.5px}
+.bchart{display:block;width:100%;height:auto;max-height:88px;margin:2px 0 0}
+.bchart .gl{stroke:var(--line);stroke-width:1}
+.bchart .ax{fill:var(--ink-3);font-size:10px}
+.bchart .ln{fill:none;stroke:var(--link);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.bchart .pt{fill:var(--link);stroke:var(--surface);stroke-width:2}
+.bchart .vl{fill:var(--ink);font-size:11px;font-weight:700}
+.bchart .hit{fill:transparent}
+.bvals{margin:2px 0 0;padding:0;list-style:none;font-size:12px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:0 12px}
+.bvals b{color:var(--ink)}
+.bl{list-style:none;margin:0;padding:0}
+.bl>li{display:flex;gap:8px;padding:3px 0;border-top:1px solid var(--line);align-items:flex-start;min-width:0}
+.bl>li:first-child{border-top:none;padding-top:0}
+.bl>li>div{min-width:0;flex:1}
+.bfx .bn{flex:none;min-width:28px;height:22px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12.5px}
+.bft{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bfm{font-size:12px;color:var(--ink-2)}
+.bst{display:inline-block;font-size:10.5px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 6px;white-space:nowrap;line-height:1.4;vertical-align:1px}
+.bst.open{color:var(--st-yellow)} .bst.merged{color:var(--st-green)} .bst.closed{color:var(--st-red)}
+.bch time{flex:none;width:34px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.bch .bk{flex:none;display:inline-flex;margin-top:2px;color:var(--ink-3)}
+.bch .bk.s-red,.bch .bk.s-yellow,.bch .bk.s-green{color:var(--st)}
+.bch .bj{color:var(--ink-3);font-size:11.5px;white-space:nowrap}
+.bmore{margin:4px 0 0;font-size:12px}
+.bwt .bq{margin:0;font-weight:650}
+.bwt .bwm{margin:0;font-size:12px;color:var(--ink-2)}
+.bdir{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 16px}
+.bds h3{margin:0 0 1px;font-size:12.5px;display:flex;gap:6px;align-items:center}
+.bds h3 .cnt{position:static;min-width:18px;height:18px;font-size:11px;padding:0 5px;box-shadow:none}
+.bds p{margin:0;font-size:11.5px;line-height:1.28;color:var(--ink-2)}
+.bfoot{margin:5px 2px 0;font-size:12px;color:var(--ink-3)}
+.bfoot a{color:var(--ink-2)!important;text-decoration:underline!important}
+@media (max-width:1020px){ .b-ready,.b-trend{grid-column:span 12} .b-fix,.b-chg{grid-column:span 6} .b-wait{grid-column:span 12} .bdir{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:680px){
+  .bgrid>.bs{grid-column:span 12}
+  .bdir{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bgt colgroup{display:none}
+  .bgt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .bgt,.bgt tbody{display:block}
+  .bgt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 6px;border-top:1px solid var(--line);padding:8px 0}
+  .bgt tbody tr:first-child{border-top:none;padding-top:0}
+  .bgt th,.bgt td{border:none;padding:0}
+  .bgt th[scope=row]{grid-column:1/-1;margin-bottom:4px}
+  .bgt td{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .bgt td.bmob{grid-column:1/-1}
+  .bgt td::before{content:attr(data-p);font-size:11px;color:var(--ink-3);font-weight:650}
+  .bv{padding:2px 5px;font-size:11.5px;gap:4px;max-width:100%}
+  .bft{white-space:normal}
+}
+@media (max-width:430px){ #bbtn .blbl{display:none} }
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  :root:not(#_),:root[data-theme="dark"]:not(#_){
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#f6f5f1; --ink:#1c1c1f; --ink-2:#4f5157; --ink-3:#6f7177; --line:#d8d5cc; --link:#5a36d6;
+    --st-red:#bf3328; --st-red-bg:#fdecea; --st-yellow:#8a5800; --st-yellow-bg:#fff3d6; --st-partial:#2d6bb0; --st-partial-bg:#e6effa;
+    --st-unknown:#6a6d75; --st-unknown-bg:#efeff1; --st-green:#2b7a37; --st-green-bg:#e4f3e6; color-scheme:light}
+  html,body{height:auto;background:#fff}
+  body.brief #bar,body.brief #vp,body.brief #legend,body.brief #mini,body.brief #zoom,body.brief #hint,body.brief dialog{display:none!important}
+  #brief{padding:0;max-width:none;font-size:10.5px}
+  #brief *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #brief a{color:inherit;text-decoration:none}
+  .bact{display:none}
+  .bgrid{gap:6px}
+  .b-ready{grid-column:span 8} .b-trend{grid-column:span 4} .b-fix,.b-chg,.b-wait{grid-column:span 4} .b-dir{grid-column:span 12}
+  .bdir{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bs{break-inside:avoid;padding:6px 9px 7px;border-radius:8px}
+  .bhd h1{font-size:17px} .bhd .blead{font-size:11px}
+  .bgt th,.bgt td{padding:3px 3px}
+  .bgt thead th{font-size:9px} .bgt col.jc{width:46%}
+  .bgt .bwhy,.bfm,.bwt .bwm,.bch .bj,.bnote,.bvals,.bds p,.bfoot{font-size:9.5px}
+  .bv{font-size:9.5px;padding:1px 5px}
+  .btile b{font-size:22px}
+  .bchart{max-height:92px}
+  .bl>li{padding:3px 0}
+}
 </style>
 </head>
 <body>
@@ -504,6 +621,7 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
   <symbol id="i-p-all" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h15M10 2.5c-2.6 2.3-2.6 12.7 0 15M10 2.5c2.6 2.3 2.6 12.7 0 15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-ext" viewBox="0 0 20 20"><path d="M11 3h6v6M17 3l-8 8M14 11.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-na" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 15.5l11-11" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 20 20"><rect x="3.5" y="2.5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h6M7 10.5h6M7 14h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-stop" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 15.5l11-11" stroke="currentColor" stroke-width="2"/></symbol>
 </svg>
 
@@ -518,6 +636,7 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
     </div>
     <button class="tbtn" id="qbtn" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
     <button class="tbtn" id="platbtn" aria-haspopup="true" aria-expanded="false" aria-controls="plat" aria-label="Platform"></button>
+    <a class="tbtn" id="bbtn" href="#brief" title="Brief: launch readiness, the trend and the fixes that matter most, on one screen" aria-label="Brief"><svg class="ic"><use href="#i-brief"/></svg><span class="blbl">Brief</span></a>
     <a class="tbtn" id="pbtn" href="platforms.html" title="Official apps by system: which run on Linux, macOS and Windows" aria-label="Official apps by system"><svg class="ic"><use href="#i-apps"/></svg><span class="lbl wide-only">Apps by system</span></a>
     <a class="tbtn" id="rbtn" href="https://roadmap.logos.co" target="_blank" rel="noopener" title="Public roadmap: what's committed (opens in a new tab)" aria-label="Public roadmap (opens in a new tab)"><span class="lbl wide-only">Public roadmap</span><svg class="ic"><use href="#i-ext"/></svg></a>
     <button class="tbtn" id="vbtn" aria-haspopup="dialog" aria-label="Views"><svg class="ic"><use href="#i-views"/></svg><span class="lbl wide-only">Views</span></button>
@@ -537,6 +656,7 @@ body.narrow .card .cst small{writing-mode:horizontal-tb;transform:none;font-size
     <div id="content"></div>
   </div>
 </main>
+<section id="brief" aria-labelledby="btitle"></section>
 <div id="hint">Drag to move around. Scroll or pinch to zoom. Click a journey to open it.</div>
 <div id="legend" aria-label="Legend"></div>
 <canvas id="mini" width="200" height="130" aria-label="Minimap: click to move there"></canvas>
@@ -561,7 +681,7 @@ const SITE = "https://xalisher.github.io/bc-journeys/";          // the log link
 
 /* ---------- data model ---------- */
 const J = D.journeys, JM = Object.fromEntries(J.map(j => [j.id, j]));   // journeys checked today
-const F = D.future || [], FM = Object.fromEntries(F.map(f => [f.id, f])); // cards above the line: not built yet
+const F = D.future || [], FM = Object.fromEntries(F.map(f => [f.id, f])); // cards below the line: not built yet
 const PREF = ["j0-install-basecamp","j1-first-chat","j4-mine-bridge","j3-sequence-lez","j7-open-link","j2-store-share","j6-find-community-apps",
               "j8-build-for-basecamp","j9-first-app","j5-publish-app"];
 const ORD0 = PREF.filter(id => JM[id]).concat(J.map(j => j.id).filter(id => !PREF.includes(id)));
@@ -572,7 +692,7 @@ for (const t of TRACKS) t.kids = ORD0.filter(id => (JM[id].track || "user") === 
 const ORDER = TRACKS.flatMap(t => [t.root, ...t.kids]).concat(ORD0.filter(id => !TRACKS.some(t => t.root === id || t.kids.includes(id))));
 const ROOT = TRACKS[0].root;                 // the install journey: every user journey starts after it
 const WORD = {...D.labels, na: "Not available"};   // red:"Blocked", yellow:"Friction", ...; na: no Basecamp build there
-const RANK = {red:0, yellow:1, partial:2, unknown:3, green:4};
+const RANK = {red:0, yellow:1, partial:2, unknown:3, green:4, na:5};   // na: no build there, ranked after every result
 const CHECKV = {pass:"Pass", friction:"Friction", block:"Block", unchecked:"Not checked"};
 const CHECKI = {pass:"green", friction:"yellow", block:"red", unchecked:"unknown"};
 const XLINKS = [];  // cross-journey arrows removed (Alisher 12-09): journeys are read one at a time
@@ -635,14 +755,16 @@ function detailOS(j, s) {
   return best ? best.o : DESK[0];
 }
 function view(j, s, os) {
-  const base = {status: s.status, checks: s.checks, notes: s.notes, evidence: s.evidence || [], checked: s.checked, version: s.version, asks: s.asks || [], reasons: s.reasons || {}};
+  const base = {status: s.status, checks: s.checks, notes: s.notes, evidence: s.evidence || [], checked: s.checked, version: s.version, asks: s.asks || [], reasons: s.reasons || {}, na: false, notRun: false};
   if (!hasOS(j)) return base;
   const o = (s.os || {})[os === undefined ? detailOS(j, s) : os];
   if (!o) return base;
   // An OS's own asks and reasons replace the step's, as in build.py (on_os), so the board agrees with its lint.
   const asks = "asks" in o ? (o.asks || []) : (s.asks || []);
+  // Where nothing was run (checked_on) or an app has no build (na), board.py sends checked: null: no fallback to another system's run.
   return {status: o.status || s.status, checks: o.checks || s.checks, notes: o.notes || s.notes, evidence: o.evidence || s.evidence || [],
-    checked: o.checked || s.checked, version: o.version || s.version, asks, reasons: "reasons" in o ? (o.reasons || {}) : (s.reasons || {})};
+    checked: "checked" in o ? o.checked : s.checked, version: "version" in o ? o.version : s.version, asks,
+    reasons: "reasons" in o ? (o.reasons || {}) : (s.reasons || {}), na: !!o.na, notRun: !!o.not_run};
 }
 const stOf = (j, s) => avail(S.os) ? view(j, s).status : "na";            // a step's status as shown
 const stepOn = (j, s, o) => !avail(o) ? "na" : hasOS(j) ? view(j, s, o).status : s.status;
@@ -713,9 +835,11 @@ function waitsOn(j, s) {
   if (astate(a).kind === "pr") return `PR open: ${ashort(a)}.`;
   return `Waits on ${ashort(a)}.`;
 }
+const jNaNote = (j, o) => ((j.na || {})[o] || {}).note || "";   // an app it needs has no build on o
 function l0Line(j) {
   if (!avail(S.os)) return naNote();
   const st = jStatus(j), vs = j.steps.map(s => [s, view(j, s).status]);
+  if (st === "na") return jNaNote(j, S.os);
   const first = want => vs.find(([s, v]) => v === want && !s.branch) || vs.find(([s, v]) => v === want);
   if (st === "green") return "Works end to end.";
   if (st === "red") { const [s] = first("red"); return `${s.branch ? "Blocked on a side path at" : "Blocked at"}: ${s.name}. ${waitsOn(j, s)}`; }
@@ -739,7 +863,6 @@ function keyAsks(j) {
 /* ---------- layout ---------- */
 const NW = 184, NH = 160, PITCH = 224, DPITCH = 250, STW = 204, STH = 126, SGAP = 12, LPAD = 40, HDR = 236, ROWGAP = 74, BGAP = 26;
 let CW = 820, CH = 224; const GAPY = 36, MINLANE = 1180, TX = 44, COLX = 96;
-const KIDGAP = 96, COLGAP = 160, TRACKGAP = 240;    // L0: a track's root on top, its journeys below in columns
 const TLH = 130, THH = 180, LGAP = 70, FHH = 230, FG = 36;   // track label, Today header, the line, Future header
 let narrow;
 function setNarrow(n) { narrow = n; CW = n ? 560 : 820; CH = n ? 312 : 224; document.body.classList.toggle("narrow", n); }
@@ -826,55 +949,34 @@ function layout() {
     st.x = ln.cx[p.col] + NW / 2 - STW / 2;
     st.y = st.band === "top" ? ln.mainY - BGAP - STH - st.i * (STH + SGAP) : ln.rowsBottom + BGAP + st.i * (STH + SGAP);
   }
-  // arrangement: each track is its root journey with its journeys below it
+  // arrangement: one column. Each track is its root journey with its journeys under it, one per row; the builders'
+  // track sits under the users' track. An expanded journey opens full width in place.
   const rects = {}, trunks = [];
   const size = jid => lanes[jid] ? {w: lanes[jid].w, h: lanes[jid].h} : {w: CW, h: CH};
-  const grid = !narrow && S.expanded.size === 0;
-  if (grid) {   // L0 on a wide screen: tracks side by side
-    let x0 = 0;
-    for (const t of TRACKS) {
-      const nc = t.id === "user" ? 2 : 1, colX = [], colOf = {};
-      for (let c = 0; c < nc; c++) colX.push(x0 + COLX + c * (CW + COLGAP));
-      rects[t.root] = {x: x0, y: 0, w: CW, h: CH};
-      t.kids.forEach((jid, i) => { const c = i % nc, r = Math.floor(i / nc); colOf[jid] = c; rects[jid] = {x: colX[c], y: CH + KIDGAP + r * (CH + GAPY), w: CW, h: CH}; });
-      trunks.push({t, colX, colOf, busY: CH + KIDGAP - 22});
-      x0 = colX[nc - 1] + CW + TRACKGAP;
-    }
-  } else {      // one track under the other; on the map, a track's lanes in two columns
-    let y = 0;
-    for (const t of TRACKS) {
-      const r0 = size(t.root); rects[t.root] = {x: 0, y, ...r0};
-      const y0 = y + r0.h + GAPY + (lanes[t.root] ? 30 : 0) + 40, ncol = S.map && !narrow && t.kids.length > 2 ? 2 : 1, colOf = {};
-      const items = t.kids.map(jid => ({jid, ...size(jid), hh: size(jid).h + GAPY + (lanes[jid] ? 70 : 0)}));
-      const total = items.reduce((s, it) => s + it.hh, 0); let acc = 0;
-      for (const it of items) { colOf[it.jid] = ncol > 1 && acc + it.hh / 2 > total / 2 ? 1 : 0; acc += it.hh; }
-      const colW = [0, 0]; items.forEach(it => { colW[colOf[it.jid]] = Math.max(colW[colOf[it.jid]], it.w); });
-      const colX = [COLX, COLX + colW[0] + 220].slice(0, ncol);
-      const ys = [y0, y0];
-      for (const it of items) { const c = colOf[it.jid]; ys[c] += lanes[it.jid] ? 70 : 0; rects[it.jid] = {x: colX[c], y: ys[c], w: it.w, h: it.h}; ys[c] += it.h + GAPY; }
-      trunks.push({t, colX, colOf, busY: y0 - 18, label: true});
-      y = Math.max(...ys, y0) + TLH + 40;
-    }
+  let y = 0;
+  for (const t of TRACKS) {
+    const r0 = size(t.root); rects[t.root] = {x: 0, y, ...r0};
+    const y0 = y + r0.h + GAPY + (lanes[t.root] ? 30 : 0) + 40, colOf = {};
+    let yy = y0;
+    for (const jid of t.kids) { const sz = size(jid); yy += lanes[jid] ? 70 : 0; rects[jid] = {x: COLX, y: yy, ...sz}; colOf[jid] = 0; yy += sz.h + GAPY; }
+    trunks.push({t, colX: [COLX], colOf, busY: y0 - 18, label: true});
+    y = Math.max(yy, y0) + TLH + 40;
   }
-  return {lanes, sticks, rects, grid, trunks, groups: groupsLayout(rects)};
+  return {lanes, sticks, rects, trunks, groups: groupsLayout(rects)};
 }
-/* Above the journeys: the Today header and, above the line, the Future group. On a phone the future cards are
-   one strip that scrolls sideways; on a wide screen a grid as wide as the L0 board. */
-function l0Width() {
-  if (narrow) return COLX + CW;
-  let w = 0; TRACKS.forEach((t, i) => { const nc = t.id === "user" ? 2 : 1; w += COLX + nc * CW + (nc - 1) * COLGAP + (i ? TRACKGAP : 0); });
-  return w;
-}
+/* Around the journeys: the Today header above them; below them the line and the Future group. On a phone the
+   future cards are one strip that scrolls sideways; on a wide screen a grid as wide as the journey cards. */
+function l0Width() { return COLX + CW; }
 function groupsLayout(rects) {
   const rs = Object.values(rects), todayW = Math.max(...rs.map(r => r.x + r.w)), w0 = l0Width();
-  const top = Math.min(...TRACKS.map(t => rects[t.root].y));
-  const thY = top - TLH - (narrow ? THH + 90 : THH), lineY = thY - LGAP;
-  const n = F.length, cols = narrow ? Math.max(1, n) : 6, fw = narrow ? 600 : (w0 - (cols - 1) * FG) / cols, fh = narrow ? 262 : 228;
+  const top = Math.min(...TRACKS.map(t => rects[t.root].y)), bottom = Math.max(...rs.map(r => r.y + r.h));
+  const thY = top - TLH - (narrow ? THH + 90 : THH), lineY = bottom + LGAP + 30;   // room for a "Continues in" link on the last card
+  const n = F.length, cols = narrow ? Math.max(1, n) : Math.max(1, Math.floor((w0 + FG) / (420 + FG))), fw = narrow ? 600 : (w0 - (cols - 1) * FG) / cols, fh = narrow ? 262 : 228;
   const rows = Math.ceil(n / cols), gridH = rows ? rows * fh + (rows - 1) * FG : 0;
-  const fhh = narrow ? FHH + 70 : FHH, futTop = lineY - LGAP - gridH - fhh;
+  const fhh = narrow ? FHH + 70 : FHH, futTop = lineY + LGAP;
   const cards = F.map((f, i) => ({f, x: (i % cols) * (fw + FG), y: futTop + fhh + Math.floor(i / cols) * (fh + FG), w: fw, h: fh}));
   const futW = Math.min(n, cols) * (fw + FG) - FG;
-  return {thY, lineY, futTop, cards, todayW, w0, lineW: Math.max(todayW, futW, w0), hdrW: narrow ? COLX + CW : w0};
+  return {thY, lineY, futTop, futBottom: futTop + fhh + gridH, cards, todayW, w0, lineW: Math.max(todayW, futW, w0), hdrW: narrow ? COLX + CW : w0};
 }
 
 /* ---------- render ---------- */
@@ -883,10 +985,15 @@ const world = $("#world"), bgs = $("#bgs"), content = $("#content"), eg = $("#eg
 
 const nextOf = j => { const s = j.steps.find(x => x.continues_in && JM[x.continues_in]); return s ? JM[s.continues_in] : null; };
 function cardHTML(j) {
-  const st = jStatus(j), lab = platLabel(j), nx = nextOf(j);
-  return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${lab ? " on " + esc(lab) : ""}. ${esc(l0Line(j))}${nx ? " Continues in: " + esc(nx.name) + "." : ""} Open the journey.">
+  const st = jStatus(j), lab = platLabel(j);
+  return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${lab ? " on " + esc(lab) : ""}. ${esc(l0Line(j))} Open the journey.">
     <span class="cst" title="${esc(WORD[st])}">${lab ? `<small>${esc(lab)}</small>` : ""}</span>
-    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span>${nx ? `<span class="cx">Continues in: ${esc(nx.name)} &rarr;</span>` : ""}<span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}${S.os === "all" ? cardPlats(j) : ""}</span></span></button>`;
+    <span class="cbody">${j.launch_critical ? `<span class="lc" title="Must work at launch">${icon("flag")}Launch-critical</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span><span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}${S.os === "all" ? cardPlats(j) : ""}</span></span></button>`;
+}
+/* the hand-off to another journey, as a link on the card's lower edge */
+function cxHTML(j) {
+  const nx = nextOf(j);
+  return nx ? `<a class="cxl" href="#${nx.id}" title="${esc(j.name)} continues in ${esc(nx.name)}">Continues in: ${esc(nx.name)} &rarr;</a>` : "";
 }
 const STAGES = Object.keys(D.future_stages || {});
 const stageChip = f => `<span class="stchip" title="Stage: ${esc((D.future_stages || {})[f.stage] || f.stage)}"><span class="strack" aria-hidden="true">${STAGES.map((x, i) => `<i class="${i <= STAGES.indexOf(f.stage) ? "on" : ""}"></i>`).join("")}</span>${esc((D.future_stages || {})[f.stage] || f.stage)}</span>`;
@@ -895,20 +1002,24 @@ function fcardHTML(c) {
   return `<button class="fcard" data-f="${f.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${esc(f.name)}. Not built yet, stage: ${esc((D.future_stages || {})[f.stage] || f.stage)}. ${esc(f.value || "")}">
     <span class="fh">${stageChip(f)}<span class="nb">Not built yet</span></span><span class="ft">${esc(f.name)}</span><span class="fl">${esc(f.value || "")}</span></button>`;
 }
-/* the Future group above the line, the line, the Today header and the track labels */
-function groupsHTML() {
+/* part "today": the Today header and the track labels, before the journeys; part "future": the line and the
+   Future group, after them, so the reading order is the order on the board */
+function groupsHTML(part) {
   const G = L.groups, fs = Object.keys(D.future_stages || {}).map(k => D.future_stages[k]);
-  let h = `<div class="grp" style="left:0;top:${G.futTop}px;width:${G.hdrW}px"><h2>What we're building next</h2>
+  if (part === "today") {
+    let h = `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Basecamp journeys: can a person do this today?</h2><p id="tsum" aria-live="polite"></p></div>`;
+    for (const t of TRACKS) { const r = L.rects[t.root]; h += `<div class="trk" style="left:${r.x}px;top:${r.y - TLH + 30}px">${esc(t.name)}</div>`; }
+    return h;
+  }
+  let h = `<div class="gline" style="left:-40px;top:${G.lineY}px;width:${G.lineW + 80}px" aria-hidden="true"><span class="gl-up">&uarr; Checked in Basecamp today</span><span class="gl-dn">&darr; Not built yet</span></div>`;
+  h += `<div class="grp" style="left:0;top:${G.futTop}px;width:${G.hdrW}px"><h2>What we're building next</h2>
     <p>Experiments and directions we're exploring. Not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a></p>
     <div class="stg">${fs.map((x, i) => `<span class="ch">${esc(x)}</span>${i < fs.length - 1 ? "&rarr;" : ""}`).join(" ")}${narrow && F.length > 1 ? `<span>&middot; ${F.length} cards, drag sideways for more</span>` : ""}</div></div>`;
   h += G.cards.map(fcardHTML).join("");
-  h += `<div class="gline" style="left:-40px;top:${G.lineY}px;width:${G.lineW + 80}px" aria-hidden="true"><span class="gl-up">&uarr; Not built yet</span><span class="gl-dn">&darr; Checked in Basecamp today</span></div>`;
-  h += `<div class="grp" style="left:0;top:${G.thY}px;width:${G.hdrW}px"><h2>Basecamp journeys: can a person do this today?</h2><p id="tsum" aria-live="polite"></p></div>`;
-  for (const t of TRACKS) { const r = L.rects[t.root]; h += `<div class="trk" style="left:${r.x}px;top:${r.y - TLH + 30}px">${esc(t.name)}</div>`; }
   return h;
 }
 function nodeHTML(j, s, x, y) {
-  const v = view(j, s), st = stOf(j, s), ch = recentChange(j.id, s.id);
+  const v = view(j, s), st = stOf(j, s), ch = v.notRun || v.na ? null : recentChange(j.id, s.id);   // no change badge where nothing ran
   const n = v.asks.filter(a => arank(a) < 9).length;
   const pips = D.checks.map(c => { const val = (v.checks || {})[c] || "unchecked"; return `<span class="pip p-${val}" title="${esc(c)}: ${CHECKV[val]}"></span>`; }).join("");
   return `<button class="node s-${st}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
@@ -962,15 +1073,16 @@ function laneHTML(j, ln, sticks) {
 function render() {
   L = layout();
   bgs.innerHTML = ""; content.innerHTML = "";
-  const gw = document.createElement("div"); gw.id = "groups"; gw.innerHTML = groupsHTML(); content.appendChild(gw);
+  const gw = document.createElement("div"); gw.id = "groups"; gw.innerHTML = groupsHTML("today"); content.appendChild(gw);
   for (const jid of ORDER) {
     const j = JM[jid], exp = !!L.lanes[jid], r = FR[jid] || L.rects[jid];
     const bg = document.createElement("div"); bg.className = "fbg " + (exp ? "exp" : "col"); bg.id = "b-" + jid;
     const fr = document.createElement("div"); fr.className = "frame " + (exp ? "exp" : "col"); fr.id = "f-" + jid;
-    fr.innerHTML = exp ? `<div class="lane" role="group" aria-label="${esc(j.name)}">${laneHTML(j, L.lanes[jid], L.sticks.filter(s => s.home.j === jid))}</div>` : cardHTML(j);
+    fr.innerHTML = exp ? `<div class="lane" role="group" aria-label="${esc(j.name)}">${laneHTML(j, L.lanes[jid], L.sticks.filter(s => s.home.j === jid))}</div>` : cardHTML(j) + cxHTML(j);
     bgs.appendChild(bg); content.appendChild(fr);
     place(jid, r);
   }
+  const gf = document.createElement("div"); gf.id = "groups-future"; gf.innerHTML = groupsHTML("future"); content.appendChild(gf);
   let again = false;
   for (const jid of Object.keys(L.lanes)) {
     const lh = document.querySelector(`#f-${jid} .lh`); if (!lh) continue;
@@ -1022,12 +1134,6 @@ function drawEdges() {
     });
     if (ys.length) h += text(rx + TX + 14, yb + 30, tr.t.id === "user" ? "Then, with Basecamp installed:" : "Then:", "tr", "start");
   }
-  // the hand-off from one track to the other: a builder's shared link is the link a person clicks
-  if (L.grid) for (const j of J) { const nx = nextOf(j); if (!nx || (nx.track || "user") === (j.track || "user")) continue;
-    const a = FR[j.id] || L.rects[j.id], b = FR[nx.id] || L.rects[nx.id]; if (!a || !b) continue;
-    const left = b.x < a.x, p = {x: left ? a.x : a.x + a.w, y: a.y + a.h * 0.8}, q = {x: left ? b.x + b.w + 6 : b.x - 6, y: b.y + b.h * 0.8}, k = Math.max(60, Math.abs(p.x - q.x) / 2), sg = left ? -1 : 1;
-    h += `<path class="e hand" d="M${p.x},${p.y} C${p.x + sg * k},${p.y} ${q.x - sg * k},${q.y} ${q.x},${q.y}" marker-end="url(#ah-x)"><title>${esc(j.name)} continues in ${esc(nx.name)}</title></path>`;
-    h += text((p.x + q.x) / 2, Math.min(p.y, q.y) - 16, "Continues in", "xl"); }
   // lane edges
   for (const [jid, ln] of Object.entries(L.lanes)) for (const e of ln.edges) {
     const a = rectOf(jid, e.a), b = rectOf(jid, e.b);
@@ -1134,9 +1240,9 @@ function bounds(rects) {
   return {x: x0 - 20, y: y0 - 20, w: x1 - x0 + 40, h: y1 - y0 + 40};
 }
 function levelCam() {
-  if (S.level === 0 && !S.map) {   // L0: as wide as the board, from the top of the Future group; pan down for the rest
-    const G = L.groups, b = {x: -30, y: G.futTop - 30, w: (narrow ? G.todayW : Math.max(G.todayW, G.w0)) + 60, h: 0};
-    const vb = viewBox(), k = Math.min(vb.w / b.w, 1);
+  if (S.level === 0 && !S.map) {   // L0: as wide as the board, from the Today header; pan down for the rest
+    const G = L.groups, b = {x: -30, y: G.thY - 30, w: (narrow ? G.todayW : Math.max(G.todayW, G.w0)) + 60, h: 0};
+    const vb = viewBox(), k = Math.min(vb.w / b.w, narrow ? 1 : 0.62);   // one column: at list size, not poster size
     return {k, x: vb.x + (vb.w - b.w * k) / 2 - b.x * k, y: vb.y - b.y * k};
   }
   if (S.map) return camFor(bounds(L.rects));
@@ -1255,7 +1361,7 @@ vp.addEventListener("focusin", e => {
     fly({k: cam.k, x: cam.x + (vb.x + vb.w / 2 - (r.left + r.width / 2)), y: cam.y + (vb.y + vb.h / 2 - (r.top + r.height / 2))}, 250);
 });
 addEventListener("keydown", e => {
-  if (e.target.closest("input,select,textarea") || $("#dlg").open || $("#views").open) return;
+  if (e.target.closest("input,select,textarea") || $("#dlg").open || $("#views").open || S.brief) return;
   const k = e.key;
   if (k === "+" || k === "=") zoomAt(1.25); else if (k === "-" || k === "_") zoomAt(0.8);
   else if (k === "0") zoomAt(1 / cam.k); else if (k === "f" || k === "F" || k === "1") fit();
@@ -1276,6 +1382,7 @@ function go(h) { if (("#" + h) === location.hash || (h === "" && !location.hash)
 function parse() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h) return {level: 0};
+  if (h === "brief") return {level: 0, brief: true};
   if (h === "map") return {level: 0, map: true};
   if (h === "log") return {level: 0, log: "all"};
   if (h.startsWith("issue/")) { const p = h.slice(6).split("/"); const k = p.length >= 3 ? `${p[0]}/${p[1]}#${p[2]}` : h.slice(6); return {level: 2, issue: k}; }
@@ -1290,6 +1397,7 @@ function parse() {
 let lastSig = "", lastBase = "";
 function route(first) {
   const p = parse();
+  setBrief(!!p.brief, first);
   S.level = p.level; S.map = !!p.map; S.jid = p.jid || null; S.sid = p.sid || null; S.tab = p.tab || "step"; S.issue = p.issue || null; S.log = p.log || null; S.check = p.check || null; S.fut = p.fut || null;
   const exp = new Set();
   if (S.map) ORDER.forEach(j => exp.add(j));
@@ -1337,9 +1445,9 @@ function crumbs() {
 function summary() {
   const el = document.getElementById("tsum"); if (!el) return;
   if (!avail(S.os)) { el.innerHTML = `<span class="sm s-na"><span class="dot"></span>${esc(naNote())} None of these journeys can be done on ${esc(platName(S.os))} yet.</span>`; return; }
-  const lc = J.filter(j => j.launch_critical), ok = lc.filter(j => jStatus(j) === "green").length;
+  const lc = J.filter(j => j.launch_critical), ok = lc.filter(j => jStatus(j) === "green").length, na = lc.filter(j => jStatus(j) === "na").length;
   const worst = lc.map(jStatus).sort((a, b) => RANK[a] - RANK[b])[0] || "unknown";
-  el.innerHTML = `<span class="sm s-${ok === lc.length ? "green" : worst}"><span class="dot"></span>${ok} of ${lc.length} launch-critical journeys ${ok === 1 ? "works" : "work"}${D.oses[S.os] ? " on " + esc(platName(S.os)) : ""}. Last change: ${sd(LAST)}.</span>`;
+  el.innerHTML = `<span class="sm s-${ok === lc.length ? "green" : worst}"><span class="dot"></span>${ok} of ${lc.length} launch-critical journeys ${ok === 1 ? "works" : "work"}${D.oses[S.os] ? " on " + esc(platName(S.os)) : ""}${na ? `; ${na} not available there` : ""}. Last change: ${sd(LAST)}.</span>`;
 }
 function showFuture(fid, ms = 520) {
   const c = L.groups.cards.find(x => x.f.id === fid); if (!c) return;
@@ -1374,7 +1482,7 @@ function openStep() {
    <div class="meta s-${st}"><span class="badge">${icon(st === "na" ? "na" : st)}${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}</span>
      ${since && !hasOS(j) && st !== "na" ? `<span>since ${sd(since)}</span>` : ""}
      <span>${v.checked ? `Checked ${esc(v.checked)}${v.version ? ` on Basecamp ${esc(v.version)}` : ""}` : "Not checked yet"}${hasOS(j) && dos && !D.oses[S.os] ? ` (showing ${esc(platName(dos))}, the worst of ${DESK.length})` : ""}</span></div>
-   ${st === "na" ? `<p class="nab">${esc(naNote())} What follows is the step on desktop.</p>` : ""}
+   ${st === "na" ? `<p class="nab">${avail(S.os) ? esc(jNaNote(j, S.os)) : esc(naNote()) + " What follows is the step on desktop."}</p>` : ""}
    <div class="plrow" role="group" aria-label="This step on each platform">${hasOS(j)
       ? DESK.map(o => { const so = stepOn(j, s, o); return `<button data-os="${o}" aria-pressed="${o === S.os}" title="Show ${esc(platName(o))}">${pdot(o, so)}${esc(platName(o))}: ${esc(WORD[so])}</button>`; }).join("")
       : `<span class="pb">${pdot(DESK[0], s.status, true)}Linux, macOS, Windows: ${esc(WORD[s.status])}, checked once, not split by system</span>`}${MOBILE.map(o => `<button data-os="${o}" aria-pressed="${o === S.os}" title="${esc((SYSM[o] || {}).note || "")}">${pdot(o, "na")}${esc(platName(o))}: Not available</button>`).join("")}</div>
@@ -1383,7 +1491,7 @@ function openStep() {
    <nav class="tabs"><a href="${base}" ${S.tab === "step" ? 'aria-current="page"' : ""}>The step</a><a href="${base}/log" ${S.tab === "log" ? 'aria-current="page"' : ""}>Log (${logFor(j.id, s.id).length})</a></nav>`;
   if (S.tab === "step") {
     body += `<h3>Six checks</h3>${checksHTML(j, s, v)}
-      <h3>What we saw</h3><div class="notes">${notesHTML(v.notes)}</div>
+      ${v.na ? "" : `<h3>What we saw</h3><div class="notes">${notesHTML(v.notes)}</div>`}
       ${br ? `<h3>Side path</h3><p><b>${esc(s.branch)}.</b> ${esc(br.why || "")}</p>` : ""}
       ${xl.length ? `<h3>Linked journeys</h3><ul class="xlist">${xl.map(l => { const o = l.a[0] === j.id && l.a[1] === s.id ? l.b : l.a, os = stepOf(o[0], o[1]), ov = view(JM[o[0]], os); return `<li><button data-step="${o[0]}/${o[1]}" class="s-${ov.status}">${icon(ov.status)}<span>${esc(os.name)}<small>${esc(JM[o[0]].name)}. ${esc(l.why)}${l.inferred ? " (our reading)" : ""}</small></span></button></li>`; }).join("")}</ul>` : ""}
       <p class="muted" style="font-size:13px;margin-top:18px"><a href="classic/${j.id}.html#${s.id}">This step in the classic list view</a></p>`;
@@ -1446,7 +1554,7 @@ function feedHTML(posts, opt = {}) {
     const scope = opt.scope ? (e.scope || []).map(sc => { const j = JM[sc.journey]; if (!j) return ""; const s = sc.step && stepOf(sc.journey, sc.step);
       return `<button class="sc" data-step="${sc.journey}${s ? "/" + s.id : ""}">${esc(j.name)}${s ? " &rsaquo; " + esc(s.name) : ""}</button>`; }).join("") : "";
     return `<li class="post k-${esc(e.kind)}"><span class="av" aria-hidden="true">${icon("k-" + (KIND[e.kind] ? e.kind : "check"))}</span><div class="pb">
-      <div class="ph"><b>${esc(KIND[e.kind] || e.kind)}</b> <span class="muted">&middot; <time datetime="${esc(e.date)}">${esc(e.date)}${e.time ? " " + esc(e.time) : ""}</time></span></div>
+      <div class="ph"><b>${esc(e.open ? "Waiting for a decision" : (KIND[e.kind] || e.kind))}</b> <span class="muted">&middot; <time datetime="${esc(e.date)}">${esc(e.date)}${e.time ? " " + esc(e.time) : ""}</time></span></div>
       <p class="pt">${esc(e.title)}</p>${e.body ? `<p class="pbody">${esc(e.body)}</p>` : ""}
       ${media.length ? `<div class="pm n${Math.min(media.length, 2)}">${media.map(u => isImg(u) ? `<a href="${esc(u)}" data-lb="${esc(u)}" data-cap="${esc(e.title)}"><img src="${esc(u)}" alt="Screenshot for: ${esc(e.title)}" loading="lazy" onerror="this.parentNode.classList.add('broken')"></a>` : `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join("")}</div>` : ""}
       ${(e.links || []).length ? `<div class="pl">${e.links.map(l => { const h = selfHash(l.url); return h ? `<a href="#${esc(h)}">${esc(l.label || l.url)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)}</a>`; }).join("")}</div>` : ""}
@@ -1467,7 +1575,7 @@ function openFuture() {
   $("#dbody").innerHTML = `<div class="dh"><nav aria-label="Where you are"><a href="#">All journeys</a>&rsaquo;<span>What we're building next</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div>
    <div class="db"><h2 id="dtitle">${esc(f.name)}</h2>
    <div class="meta"><span class="badge s-unknown" style="border-style:dashed">Not built yet</span>${stageChip(f)}</div>
-   <p class="notyet">Experiments and directions we're exploring, not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a>. Stages: ${Object.values(fs).map(esc).join(" &rarr; ")}. A shipped card moves below the line, into the journeys checked today.</p>
+   <p class="notyet">Experiments and directions we're exploring, not promises: what's committed is on the <a href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a>. Stages: ${Object.values(fs).map(esc).join(" &rarr; ")}. A shipped card moves above the line, into the journeys checked today.</p>
    <h3>The goal</h3><p>${esc(f.value || "")}</p>
    <h3>Why Basecamp needs it</h3><p>${esc(f.why || "")}</p>
    ${(f.steps || []).length ? `<h3>Sketched steps</h3><ol class="fsteps">${f.steps.map(s => `<li>${esc(s.name)}</li>`).join("")}</ol>` : ""}
@@ -1498,8 +1606,9 @@ document.addEventListener("click", e => {
 /* ---------- views: cross-cutting lists, filter, legend ---------- */
 const LEG_STATUS = ["red", "yellow", "partial", "unknown", "green"];
 const lineSVG = cls => `<svg class="ln" viewBox="0 0 36 10"><path class="e ${cls}" d="M2 5H34" style="stroke-width:${cls.includes("trunk") ? 5 : 3}"/></svg>`;
+const naShown = () => J.some(j => j.na && (S.os === "all" ? Object.keys(j.na).length : j.na[S.os]));
 function legend() {
-  $("#legend").innerHTML = (avail(S.os) ? LEG_STATUS : ["na"]).map(s => `<span class="s-${s}"><span class="swl"></span>${esc(WORD[s])}</span>`).join("") +
+  $("#legend").innerHTML = (avail(S.os) ? LEG_STATUS.concat(naShown() ? ["na"] : []) : ["na"]).map(s => `<span class="s-${s}"><span class="swl"></span>${esc(WORD[s])}</span>`).join("") +
     `<span><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Not built yet</span>
      ${S.os === "all" ? `<span>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}Per platform</span>` : ""}
      <span>${icon("flag")}Launch-critical</span>
@@ -1516,6 +1625,7 @@ function openViews() {
     .filter(x => x.n > 1).sort((a, b) => b.n - a.n).slice(0, 8);
   const wk = CHANGES.filter(c => c.date >= WEEK);
   $("#vbody").innerHTML = `<div class="dh"><nav><span>Views and settings</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div><div class="db">
+   <button class="big-btn" data-act="brief" style="margin-bottom:8px">${icon("brief")} Brief: launch readiness, the trend and the fixes that matter most, on one screen</button>
    <button class="big-btn" data-act="log" style="margin-bottom:8px">${icon("log")} Log: everything that changed, newest first (${LOG.length})</button>
    <a class="big-btn" href="platforms.html">${icon("apps")} Official apps by system: which run on Linux, macOS and Windows${platformLine()}</a>
    <a class="big-btn" href="https://roadmap.logos.co" target="_blank" rel="noopener">${icon("ext")} Public roadmap: what's committed<small>roadmap.logos.co, opens in a new tab</small></a>
@@ -1527,9 +1637,9 @@ function openViews() {
    ${(D.crosscutting || []).length ? `<h3>Affects every journey</h3><ul class="asks">${D.crosscutting.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a></li>`).join("")}</ul>` : ""}
    <h3>How to read the board</h3><div class="lgd">${LEG_STATUS.map(s => `<div class="s-${s}"><span class="swl"></span><b>${esc(WORD[s])}</b></div>`).join("")}
      <div>${icon("flag")}Launch-critical: must work when Basecamp launches</div>
-     <div><span class="s-na"><span class="swl"></span></span>Not available: no Basecamp build for that platform yet</div>
+     <div><span class="s-na"><span class="swl"></span></span>Not available: no Basecamp build for that platform yet, or an app the journey needs has no build there (Apps by system)</div>
      <div>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}On All: one dot per platform (${PLAT.slice(1).map(x => esc(x.name)).join(", ")}); hollow = not checked there; one wide dot = checked once, not split by system</div>
-     <div><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Above the line: not built yet, with its stage</div>
+     <div><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Below the line: not built yet, with its stage</div>
      <div>${lineSVG("trunk")}User journeys start after installing Basecamp; builder journeys after Build for Basecamp</div>
      <div>${lineSVG("hand")}A hand-off between tracks: the link a builder shares is the link a person clicks</div>
      <div><span class="cnt lg">3</span>A step's open issues and PRs. Open the step to see which check each one fixes.</div>
@@ -1544,6 +1654,7 @@ $("#views").addEventListener("click", e => {
   const t = e.target.closest("[data-act],[data-flt],[data-os],[data-goissue]"); if (!t) return;
   if (t.dataset.act === "map") { $("#views").close(); go("map"); }
   else if (t.dataset.act === "log") { $("#views").close(); go("log"); }
+  else if (t.dataset.act === "brief") { $("#views").close(); go("brief"); }
   else if (t.dataset.flt) { setFilter(t.dataset.flt); openViews(); }
   else if (t.dataset.os) { setOS(t.dataset.os); openViews(); }
   else if (t.dataset.goissue) { $("#views").close(); go(issueHash(t.dataset.goissue)); }
@@ -1585,6 +1696,84 @@ $("#plat").addEventListener("keydown", e => {
 $("#platbtn").onclick = () => { const pl = $("#plat"), open = !pl.classList.contains("open"); pl.classList.toggle("open", open); $("#platbtn").setAttribute("aria-expanded", String(open)); if (open) (pl.querySelector('[aria-checked="true"]') || pl.querySelector("button")).focus(); };
 document.addEventListener("pointerdown", e => { if (!e.target.closest("#plat,#platbtn")) closePlat(); });
 
+
+
+/* ---------- the Brief (index.html#brief): one screen for leadership. board.py works out D.brief from the same
+   data as the board; this only lays it out. It names repos and issues, never teams or owners. ---------- */
+const BR = D.brief || null, TITLE0 = document.title;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const ghRef = u => { const m = /github\.com\/([^/]+\/[^/]+)\/(?:issues|pull)\/(\d+)/.exec(u || ""); return m ? ashort({key: m[1] + "#" + m[2]}) : u; };
+const longDate = d => { const [y, m, dd] = String(d).split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"}); };
+function briefCell(r, o) {
+  const st = (r.cells || {})[o] || "unknown", tip = st === "na" ? (r.na || {})[o] || "" : st === "unknown" ? `Not checked on ${platName(o)} yet` : "";
+  return `<td class="bc s-${st}" data-p="${esc(platName(o))}"${tip ? ` title="${esc(tip)}"` : ""}><span class="bv">${icon(st)}${esc(WORD[st])}</span></td>`;
+}
+/* one series, a share from 0 to 100%: a thin line, a dot per week with its value, the weeks under it */
+function briefChart(pts) {
+  const W = 300, H = 92, l = 30, r = 16, t = 14, b = 18, iw = W - l - r - 20, ih = H - t - b, sh = pts.map(p => pct(p.pass, p.checked));
+  const x = i => l + 10 + (pts.length > 1 ? i * iw / (pts.length - 1) : iw / 2), y = v => t + ih - v * ih / 100;
+  const end = i => pts.length < 2 ? "middle" : i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle";
+  const grid = [0, 50, 100].map(v => `<line class="gl" x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${l - 5}" y="${y(v) + 3.5}" text-anchor="end">${v}%</text>`).join("");
+  const line = pts.length > 1 ? `<polyline class="ln" points="${sh.map((v, i) => `${x(i)},${y(v)}`).join(" ")}"/>` : "";
+  const dots = pts.map((p, i) => `<g><title>Week to ${sd(p.end)}: ${p.pass} of ${p.checked} step checks pass (${sh[i]}%)</title><circle class="hit" cx="${x(i)}" cy="${y(sh[i])}" r="14"/><circle class="pt" cx="${x(i)}" cy="${y(sh[i])}" r="4.5"/><text class="vl" x="${x(i) + (end(i) === "start" ? -4 : end(i) === "end" ? 4 : 0)}" y="${y(sh[i]) - 9}" text-anchor="${end(i)}">${sh[i]}%</text></g>`).join("");
+  const xs = pts.map((p, i) => `<text class="ax" x="${x(i) + (end(i) === "start" ? -4 : end(i) === "end" ? 4 : 0)}" y="${H - 4}" text-anchor="${end(i)}">week to ${sd(p.end)}</text>`).join("");
+  return `<svg class="bchart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="btrend-t"><title id="btrend-t">Share of launch-critical step checks that pass, per week: ${pts.map((p, i) => `week to ${sd(p.end)}, ${sh[i]}%`).join("; ")}.</title>${grid}${line}${dots}${xs}</svg>`;
+}
+const STATE_WORD = f => f.state === "merged" ? ["merged", "Merged, not released"] : f.state === "closed" ? ["closed", "Closed, still failing"] : ["open", f.kind === "pr" ? "Open PR" : "Open"];
+const KIND_ICON = {release: "k-release", issue: "k-issue", decision: "k-decision"};
+function renderBrief() {
+  const el = $("#brief");
+  if (!BR) { el.innerHTML = `<div class="bhd"><h1 id="btitle" tabindex="-1">Brief</h1></div><p>This build has no brief.</p>`; return; }
+  const n = BR.grid.length, works = o => BR.grid.filter(r => r.cells[o] === "green").length;
+  const lead = DESK.every(o => !works(o)) ? `None of the ${n} launch-critical journeys works end to end yet, on any system.`
+    : `Launch-critical journeys that work end to end: ${DESK.map(o => `${esc(platName(o))} ${works(o)} of ${n}`).join(" · ")}.`;
+  const tr = BR.trend || {points: []}, pts = tr.points || [], last = pts[pts.length - 1], run = BR.run || {};
+  const mob = MOBILE.length ? `<td class="bc s-na bmob" colspan="${MOBILE.length}" data-p="${esc(MOBILE.map(platName).join(", "))}" title="${esc(MOBILE.map(o => (SYSM[o] || {}).note || "").join(" "))}"><span class="bv">${icon("na")}${esc(WORD.na)}</span></td>` : "";
+  const rows = BR.grid.map(r => `<tr><th scope="row"><a class="bjn" href="#${esc(r.id)}">${esc(r.name)}</a><a class="bwhy" href="#${esc(r.id)}${r.line.step ? "/" + esc(r.line.step) : ""}">${esc(r.line.text)}</a></th>${DESK.map(o => briefCell(r, o)).join("")}${mob}</tr>`).join("");
+  const fixes = (BR.fixes || []).map(f => { const [cls, word] = STATE_WORD(f);
+    return `<li><span class="bn" title="${f.checks} failing launch-critical checks are mapped to it, ${f.blocks} of them blocking">${f.checks}</span><div><a class="bft" href="#${esc(f.hash)}" title="${esc(f.label)}">${esc(f.label)}</a>
+      <div class="bfm">${esc(f.journeys.join(", "))}${f.on ? ` on ${esc(f.on)}` : ""} waits on <a class="bref" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.ref)}</a> <span class="bst ${cls}">${esc(word)}</span></div></div></li>`; }).join("");
+  const ch = BR.changed || {items: []};
+  const changed = ch.items.map(x => { const k = x.kind === "status" || x.kind === "check" ? icon(x.tone || "unknown") : icon(KIND_ICON[x.kind] || "k-check");
+    const txt = x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)}</a>` : x.hash ? `<a href="#${esc(x.hash)}">${esc(x.text)}</a>` : esc(x.text);
+    return `<li><time datetime="${esc(x.date)}">${esc(sd(x.date))}</time><span class="bk s-${esc(x.tone || "none")}" aria-hidden="true">${k}</span><div>${txt}${x.journey ? ` <span class="bj">· ${esc(x.journey)}</span>` : ""}</div></li>`; }).join("");
+  const waiting = (BR.waiting || []).map(w => `<li><div><p class="bq">${esc(w.question)}</p><p class="bwm">Since ${esc(sd(w.since))} · ${w.journeys.map(id => JM[id] ? `<a href="#${esc(id)}">${esc(JM[id].name)}</a>` : "").filter(Boolean).join(", ")}${w.links.length ? " · " + w.links.map(l => `<a class="bref" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.ref)}</a>`).join(", ") : ""}</p></div></li>`).join("");
+  const dir = (BR.direction || []).map(d => `<div class="bds"><h3>${esc(d.name)} <span class="cnt lg">${d.cards.length}</span></h3><p>${d.cards.length ? d.cards.map(c => `<a href="#${esc(c.id)}">${esc(c.name)}</a>`).join(" · ") : "None yet"}</p></div>`).join("");
+  el.innerHTML = `<div class="bhd"><div><h1 id="btitle" tabindex="-1">Brief</h1><span class="blead"><b>${lead}</b> As of ${esc(longDate(BR.today))}.</span></div>
+      <div class="bact"><a class="tbtn" href="#">Open the board</a><button class="tbtn" type="button" id="bprint">Print</button></div></div>
+    <div class="bgrid">
+    <section class="bs b-ready" aria-labelledby="b1"><h2 id="b1">Launch readiness <span class="hx">Main path, per system</span></h2>
+      <table class="bgt"><caption class="sr">Launch-critical journeys on each platform, and where each breaks</caption><colgroup><col class="jc">${SYS.map(() => "<col>").join("")}</colgroup>
+      <thead><tr><th scope="col">Journey, and where it breaks</th>${SYS.map(p => `<th scope="col">${icon(PGLYPH[p.id] || "p-all")}${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></section>
+    <section class="bs b-trend" aria-labelledby="b2"><h2 id="b2">Trend: steps that pass</h2>
+      ${last ? `<div class="btile"><b>${pct(last.pass, last.checked)}%</b><span>of launch-critical step checks pass</span></div>
+      ${briefChart(pts)}
+      <ul class="bvals">${pts.map(p => `<li>Week to ${esc(sd(p.end))}: <b>${pct(p.pass, p.checked)}%</b>, ${p.pass} of ${p.checked}</li>`).join("")}</ul>
+      <p class="bnote">A step check is one step on one system; it passes when all six checks pass. History starts ${esc(sd(tr.since))}, so the line is short: ${pts.length} weekly point${pts.length === 1 ? "" : "s"} so far.</p>` : `<p class="bnote">No checks recorded yet.</p>`}
+      <p class="bnote"><b>Checks run this week:</b> ${run.all || 0} (${run.launch_critical || 0} launch-critical), ${esc(sd(run.from))} to ${esc(sd(BR.today))}.</p></section>
+    <section class="bs b-fix" aria-labelledby="b3"><h2 id="b3">Top ${(BR.fixes || []).length} fixes <span class="hx">by failing launch-critical checks mapped to each</span></h2>
+      <ol class="bl bfx">${fixes}</ol></section>
+    <section class="bs b-chg" aria-labelledby="b4"><h2 id="b4">What changed this week <a class="hx bref" href="#log">Full log</a></h2>
+      <ul class="bl bch">${changed || `<li>Nothing recorded since ${esc(sd(ch.from))}.</li>`}</ul>${ch.more ? `<p class="bmore"><a class="bref" href="#log">${ch.more} more since ${esc(sd(ch.from))}, in the log</a></p>` : ""}</section>
+    <section class="bs b-wait" aria-labelledby="b5"><h2 id="b5">Waiting for a decision</h2>
+      <ul class="bl bwt">${waiting || "<li>Nothing waiting.</li>"}</ul></section>
+    <section class="bs b-dir" aria-labelledby="b6"><h2 id="b6">Direction: what we're building next <span class="hx">Experiments, not promises: what's committed is on the <a class="bref" href="https://roadmap.logos.co" target="_blank" rel="noopener">Public roadmap&nbsp;&#8599;</a></span></h2>
+      <div class="bdir">${dir}</div></section>
+    </div>
+    <p class="bfoot">Checked on real releases with screenshots; each check shows when it last ran. Launch-critical: what must work when Basecamp launches (a proposed list).
+      <a href="#">The board</a> · <a href="classic/index.html">Classic view</a> · <a href="#log">Log</a> · <a href="platforms.html">Apps by system</a></p>`;
+  $("#bprint").onclick = () => print();
+}
+let briefBuilt = false;
+function setBrief(on, first) {
+  const was = !!S.brief;
+  S.brief = on;
+  if (on && !briefBuilt) { renderBrief(); briefBuilt = true; }
+  document.body.classList.toggle("brief", on);
+  $("#bbtn").setAttribute("aria-current", on ? "page" : "false");
+  document.title = on ? "Brief: " + TITLE0 : TITLE0;
+  if (on !== was) { barH(); if (on) { scrollTo(0, 0); if (!first) $("#btitle").focus({preventScroll: true}); } }
+}
 
 /* ---------- theme ---------- */
 $("#tbtn").onclick = () => {

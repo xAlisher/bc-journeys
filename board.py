@@ -10,11 +10,18 @@ platforms.json. board/template.html is the page; the data goes into it as JSON. 
 in `journeys`; future cards (group: future) in `future`, with their links' issue states; `systems` lists
 the platform switcher (desktop systems, then systems with no Basecamp build yet).
 
+The Brief (index.html#brief, and brief.html for a clean link) is one screen for leadership, worked out
+here as `brief` in the data: launch readiness per platform, the weekly share of launch-critical steps that
+pass, the fixes mapped to the most failing launch-critical checks, what changed this week, what is
+waiting for a decision (decisions.yaml entries with open: true, through log.json) and the future cards
+by stage. It names repos and issues, never teams or owners.
+
 Old links keep working: issues and posts point at <journey>.html#<step-id>. Each of those pages is
 now a small one that sends the browser to index.html#<journey>/<step-id>, keeping the step. The
 full list pages are in classic/ (built by build.py) and linked from the board's Views panel.
 """
 import json
+from datetime import date, timedelta
 
 import yaml
 
@@ -45,7 +52,7 @@ def data(cfg, cache, hist, plat):
            "tracks": cfg.get("tracks")}
     if plat:  # one line in the Views panel: apps with a build per system
         out["platforms"] = {"generatedAt": plat.get("generatedAt"), "summary": plat.get("summary") or []}
-    for j in B.future(cfg):  # cards above the line: a stage, never a status
+    for j in B.future(cfg):  # cards below the line: a stage, never a status
         jj = {k: v for k, v in j.items() if k not in ("steps", "links", "help")}
         jj["links"] = [dict(x, **ask(x, cache)) for x in j.get("links") or []]
         jj["help"] = [dict(x, **ask(x, cache)) for x in j.get("help") or []]
@@ -56,6 +63,9 @@ def data(cfg, cache, hist, plat):
         jj = {k: v for k, v in j.items() if k != "steps"}
         jj["oses"] = list(oses)
         jj["status"] = B.worst(j) if not oses else {o: B.worst(j, o) for o in oses}
+        na = {o: {"note": B.na_note(j, o), "apps": B.unavailable(j, o)} for o in oses if B.unavailable(j, o)}
+        if na:  # an app it needs has no build there (platforms.json): "Not available on <system>"
+            jj["na"] = na
         jj["steps"] = []
         for s in j["steps"]:
             ss = {k: v for k, v in s.items() if k != "os"}
@@ -63,10 +73,17 @@ def data(cfg, cache, hist, plat):
             ss["asks"] = [ask(a, cache) for a in s.get("asks") or []]
             ss["reasons"] = s.get("reasons") or {}  # check -> one sentence: why it isn't green
             ss["docs"] = [{"url": u, "title": B.doc_title(u)} for u in B.docs_of(s)]  # "Docs: <page title>" in the sheet
-            if s.get("os"):
+            if oses:
                 ss["os"] = {}
-                for o, blk in s["os"].items():
-                    b = dict(blk or {})
+                for o in oses:
+                    v = B.on_os(s, o, j)
+                    if v.get("na") or v.get("not_run"):  # nothing was run here: the sheet says why
+                        ss["os"][o] = {k: v[k] for k in ("checks", "checked", "version", "evidence", "asks", "reasons", "notes")}
+                        ss["os"][o].update(status=B.view_status(v), na=bool(v.get("na")), not_run=bool(v.get("not_run")))
+                        continue
+                    if o not in (s.get("os") or {}):
+                        continue  # the step's own record stands for this system
+                    b = dict(s["os"][o] or {})
                     b["status"] = B.step_status(b.get("checks") or s["checks"])
                     # asks and reasons only when the OS sets its own; otherwise the step's apply (build.py's on_os)
                     if "asks" in b:
@@ -78,6 +95,272 @@ def data(cfg, cache, hist, plat):
             jj["steps"].append(ss)
         out["journeys"].append(jj)
     return out
+
+
+# ---- the Brief (index.html#brief) -------------------------------------------------------------
+# One screen for leadership, read in a minute. Everything is worked out here from the same data as the
+# board; the template only lays it out. A "step check" is one step on one system: it passes when all six
+# checks pass there. Journeys that aren't split by system were checked once, for all three desktops.
+
+WEEK = 7
+MAX_CHANGED = 7
+REPO_SHORT = {"execution-zone": "LEZ", "execution-zone-wallet-ui": "LEZ wallet", "execution-zone-module": "LEZ module"}
+
+
+def ref(key):
+    """logos-co/logos-basecamp#319 -> basecamp#319: the board's short name for an issue or PR."""
+    repo, n = key.split("#")
+    r = repo.split("/")[1]
+    r = r[len("logos-"):] if r.startswith("logos-") else r
+    return f"{REPO_SHORT.get(r, r)}#{n}"
+
+
+def ask_state(key, cache):
+    """open / merged / closed, and whether it is a PR, from issues.json."""
+    c = cache.get(key) or {}
+    return c.get("state") or "open", c.get("kind") or "issue"
+
+
+def first_block(v):
+    """The check a step view fails worst, and the sentence that says why (its reason)."""
+    for want in ("block", "friction"):
+        for c in B.CHECKS:
+            if v["checks"].get(c) == want and (v.get("reasons") or {}).get(c):
+                return c, v["reasons"][c]
+    return None, ""
+
+
+def systems_label(oses, desk):
+    """Linux, macOS ... for a subset of the desktop systems; "" when it is all of them (or not split)."""
+    if not oses or None in oses or set(oses) >= set(desk):
+        return ""
+    return ", ".join(B.OSES[o] for o in desk if o in oses)
+
+
+def ran_on(j, s, o):
+    """The systems one record stands for: its OS, or where the step's own checks were run."""
+    return [o] if o else B.checked_on(j, s)
+
+
+def where_it_breaks(j, desk):
+    """One line: the first blocked step on the main path (with the systems it is blocked on), else a
+    blocked side path, else the first step with friction. Its reason says what a person hits."""
+    oses = B.journey_oses(j) or [None]
+    views = [(o, s, B.on_os(s, o, j)) for s in j["steps"] for o in oses]
+
+    def first(want, branch):
+        for s in j["steps"]:
+            if bool(s.get("branch")) != branch:
+                continue
+            hit = [(o, v) for o, ss, v in views if ss is s and B.view_status(v) == want]
+            if hit:
+                return s, [o for o, _ in hit], hit[0][1]
+        return None
+
+    for want, branch in (("red", False), ("red", True), ("yellow", False)):
+        f = first(want, branch)
+        if not f:
+            continue
+        s, on, v = f
+        on = [x for o in on for x in ran_on(j, s, o)]
+        _, why = first_block(v)
+        where = systems_label(on, desk)
+        if want == "red" and not branch:  # the cells say on which systems
+            head = f"Blocked at {s['name']}."
+        elif want == "red":
+            head = f"{s['branch']}: blocked" + (f" on {where}" if where else "") + "."
+        else:
+            head = f"Friction from {s['name']}."
+        return {"text": head + (f" {why}" if why else ""), "step": s["id"]}
+    return {"text": "Works end to end.", "step": None}
+
+
+def lc_views(cfg, runs=False):
+    """(journey, os, step, step-as-seen-there, history key) for every step of the launch-critical journeys:
+    as shown on each system, or (runs=True) only the records of runs that happened, one per history key."""
+    for j in B.today(cfg):
+        if j.get("launch_critical"):
+            for o, s, v, key in (B.records(j) if runs else B.views(j)):
+                yield j, o, s, v, key
+
+
+def status_at(rows, day):
+    """A step's status at the end of a day, from its history rows (unknown before its first row)."""
+    st = "unknown"
+    for r in rows or []:
+        if r["date"] <= day:
+            st = r["status"]
+    return st
+
+
+def trend(cfg, hist, today):
+    """Per week (seven days ending today, then a week earlier, ...): of the launch-critical step checks
+    with a status by then, how many pass. history.json records each step's status per system, dated by
+    the day it was checked, so a week's point is the status at its last day."""
+    keys = [key for *_, key in lc_views(cfg, runs=True)]
+    days = [r["date"] for k in keys for r in hist.get(k) or [] if r["status"] != "unknown"]
+    if not days:
+        return {"points": [], "since": None}
+    start, pts, end = min(days), [], today
+    while end.isoformat() >= start and len(pts) < 12:
+        d = end.isoformat()
+        sts = [status_at(hist.get(k), d) for k in keys]
+        checked = [s for s in sts if s != "unknown"]
+        pts.append({"end": d, "pass": sts.count("green"), "checked": len(checked), "blocked": sts.count("red")})
+        end -= timedelta(days=WEEK)
+    return {"points": pts[::-1], "since": start}
+
+
+def checks_run(cfg, today):
+    """Step checks run in the last seven days (a step's last run on each system), all and launch-critical."""
+    lo = (today - timedelta(days=WEEK - 1)).isoformat()
+    n = lc = 0
+    for j in B.today(cfg):
+        for _, _, v, _ in B.records(j):
+            c = str(v.get("checked") or "")[:10]
+            if lo <= c <= today.isoformat():
+                n += 1
+                lc += bool(j.get("launch_critical"))
+    return {"all": n, "launch_critical": lc, "from": lo}
+
+
+def top_fixes(cfg, cache, desk, n=5):
+    """Issues and PRs ranked by the failing checks on launch-critical journeys they are mapped to (each
+    ask's `checks:`), blocks first on a tie. Closed or merged ones count while their checks still fail."""
+    acc = {}
+    for j, o, s, v, _ in lc_views(cfg):
+        for a in v.get("asks") or []:
+            k = B.issue_key(a["url"])
+            hit = [c for c in a.get("checks") or [] if v["checks"].get(c) in ("friction", "block")]
+            if not k or not hit:
+                continue
+            x = acc.setdefault(k, {"key": k, "url": a["url"], "label": a.get("label") or "", "checks": 0, "blocks": 0,
+                                   "oses": set(), "steps": [], "journeys": []})
+            x["checks"] += len(hit)
+            x["blocks"] += sum(v["checks"][c] == "block" for c in hit)
+            x["oses"].add(o)
+            if (j["id"], s["id"]) not in x["steps"]:
+                x["steps"].append((j["id"], s["id"]))
+            if j["name"] not in x["journeys"]:
+                x["journeys"].append(j["name"])
+    out = []
+    for x in sorted(acc.values(), key=lambda x: (-x["checks"], -x["blocks"], x["key"]))[:n]:
+        st, kind = ask_state(x["key"], cache)
+        out.append({"ref": ref(x["key"]), "url": x["url"], "label": x["label"], "checks": x["checks"], "blocks": x["blocks"],
+                    "state": st, "kind": kind, "on": systems_label(x["oses"], desk), "journeys": x["journeys"],
+                    "steps": len(x["steps"]), "hash": "/".join(x["steps"][0])})
+    return out
+
+
+def changed(cfg, hist, log, today):
+    """What changed in the last seven days, at most MAX_CHANGED lines, newest first. Status lines come
+    from history.json (the source of log.json's status posts): a step's first checks on a day are summed
+    up per journey; a change from one checked status to another gets its own line. Merges and closures,
+    decisions made and releases come from log.json. When there is more, the lines that matter most for
+    launch are kept: releases and changes on launch-critical journeys first."""
+    lo, hi = (today - timedelta(days=WEEK - 1)).isoformat(), today.isoformat()
+    lcids = {j["id"] for j in B.today(cfg) if j.get("launch_critical")}
+    items = []
+    for j in B.today(cfg):
+        lc = j["id"] in lcids
+        firsts = {}
+        for o, s, v, key in B.records(j):
+            rows = hist.get(key) or []
+            on = systems_label(ran_on(j, s, o), list(B.OSES))
+            for day in sorted({r["date"] for r in rows if lo <= r["date"] <= hi}):
+                before = status_at([r for r in rows if r["date"] < day], day)
+                after = status_at(rows, day)
+                if before == after:
+                    continue
+                if before == "unknown":
+                    f = firsts.setdefault(day, {"n": {}, "oses": set(), "step": s["id"]})
+                    f["n"][after] = f["n"].get(after, 0) + 1
+                    f["oses"].update(ran_on(j, s, o))
+                    continue
+                better = B.RANK[after] > B.RANK[before]
+                items.append({"date": day, "kind": "status", "score": 5 if lc else 3, "journey": j["name"],
+                              "text": f"{s['name']}{' (' + on + ')' if on else ''}: {B.LABEL[before]} → {B.LABEL[after]}",
+                              "tone": "green" if better else "red", "hash": f"{j['id']}/{s['id']}"})
+        for day, f in firsts.items():
+            total = sum(f["n"].values())
+            parts = [f"{f['n'][st]} {w}" for st, w in (("red", "blocked"), ("yellow", "with friction"),
+                     ("partial", "partly checked"), ("green", "work")) if f["n"].get(st)]
+            where = ", ".join(B.OSES[o] for o in B.OSES if o in f["oses"])
+            items.append({"date": day, "kind": "check", "score": (4 if total > 2 else 3) if lc else 2, "journey": j["name"],
+                          "text": f"First checks{' on ' + where if where else ''}: {total} step{'s' if total > 1 else ''}, " + ", ".join(parts),
+                          "tone": "red" if f["n"].get("red") else "yellow" if f["n"].get("yellow") else "green",
+                          "hash": j["id"] if total > 1 else f"{j['id']}/{f['step']}"})
+    ends = {}
+    for p in log:
+        if not lo <= p["date"] <= hi:
+            continue
+        lc = any(sc["journey"] in lcids for sc in p.get("scope") or [])
+        if p["kind"] == "issue" and p["id"].endswith(("-merged", "-closed")):
+            u = p["links"][0]["url"]
+            e = ends.setdefault(p["date"], {"merged": [], "closed": [], "lc": False, "urls": []})
+            e["merged" if p["id"].endswith("-merged") else "closed"].append(ref(B.issue_key(u)))
+            e["urls"].append(u)
+            e["lc"] |= lc
+        elif p["kind"] == "release":
+            items.append({"date": p["date"], "kind": "release", "score": 6, "journey": "", "text": p["title"],
+                          "tone": "", "url": p["links"][0]["url"] if p.get("links") else None})
+        elif p["kind"] == "decision" and not p.get("open"):
+            items.append({"date": p["date"], "kind": "decision", "score": 2 if lc else 1, "journey": "",
+                          "text": "Decided: " + p["title"], "tone": "", "hash": "log"})
+    for day, e in ends.items():  # one line a day: "Merged a, b; closed c"
+        txt = "; ".join(f"{w} " + ", ".join(e[w]) for w in ("merged", "closed") if e[w])
+        one = len(e["urls"]) == 1
+        items.append({"date": day, "kind": "issue", "score": 4 if e["lc"] else 2, "journey": "",
+                      "text": txt[0].upper() + txt[1:], "tone": "", "url": e["urls"][0] if one else None,
+                      "hash": None if one else "log"})
+    keep = sorted(items, key=lambda x: (x["score"], x["date"]), reverse=True)[:MAX_CHANGED]
+    keep.sort(key=lambda x: (x["date"], x["score"]), reverse=True)
+    return {"items": keep, "more": len(items) - len(keep), "from": lo}
+
+
+def waiting(log):
+    """Decisions still to be made (decisions.yaml open: true), longest waiting first."""
+    out = []
+    for p in log:
+        if p.get("open") and p.get("question"):
+            js = []
+            for sc in p.get("scope") or []:
+                if sc["journey"] not in js:
+                    js.append(sc["journey"])
+            out.append({"question": p["question"], "since": p["date"], "journeys": js,
+                        "links": [{"url": l["url"], "ref": ref(B.issue_key(l["url"])) if B.issue_key(l["url"]) else l["label"]}
+                                  for l in p.get("links") or []]})
+    return sorted(out, key=lambda w: w["since"])
+
+
+def brief(cfg, cache, hist, log, today):
+    desk = list(B.OSES)
+    rows = []
+    for j in B.today(cfg):
+        if not j.get("launch_critical"):
+            continue
+        oses = B.journey_oses(j)
+        cells = {o: B.worst(j, o) for o in oses} if oses else {o: B.worst(j) for o in desk}
+        rows.append({"id": j["id"], "name": j["name"], "split": bool(oses), "cells": cells,
+                     "na": {o: B.na_note(j, o) for o in desk if B.unavailable(j, o)},
+                     "line": where_it_breaks(j, desk)})
+    fut = {}
+    for c in B.future(cfg):
+        fut.setdefault(c["stage"], []).append({"id": c["id"], "name": c["name"]})
+    return {"today": today.isoformat(), "grid": rows, "trend": trend(cfg, hist, today), "run": checks_run(cfg, today),
+            "fixes": top_fixes(cfg, cache, desk), "changed": changed(cfg, hist, log, today), "waiting": waiting(log),
+            "direction": [{"stage": k, "name": v, "cards": fut.get(k, [])} for k, v in B.FUTURE_STAGES.items()]}
+
+
+BRIEF_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Brief: Basecamp journeys</title>
+<script>location.replace("index.html" + location.search + "#brief");</script>
+<noscript><meta http-equiv="refresh" content="0; url=index.html#brief"></noscript>
+</head><body style="font:15px/1.5 system-ui,sans-serif;margin:24px 16px">
+<p>The Brief is on the <a href="index.html#brief">journeys site</a>.</p>
+</body></html>
+"""
 
 
 def redirect(j):
@@ -108,11 +391,15 @@ def main():
         raise SystemExit(f"board.py: {TEMPLATE.name} needs exactly one {' and one '.join(SLOTS)}, in that order")
     head, rest = tpl.split(SLOTS[0])
     mid, tail = rest.split(SLOTS[1])  # in that order, so the data can't be mistaken for a slot
-    page = head + blob(data(cfg, cache, B.load_history(), plat)) + mid + blob(log) + tail
+    hist = B.load_history()
+    d = data(cfg, cache, hist, plat)
+    d["brief"] = brief(cfg, cache, hist, log, date.today())
+    page = head + blob(d) + mid + blob(log) + tail
     (HERE / "index.html").write_text(page)
     tj = B.today(cfg)
     for j in tj:  # future cards never had their own page, so they get no redirect
         (HERE / f"{j['id']}.html").write_text(redirect(j))
+    (HERE / "brief.html").write_text(BRIEF_PAGE)  # a clean link to the Brief
     print(f"index.html {len(page)} bytes; {len(tj)} journey links redirect to it; {len(B.future(cfg))} future cards")
 
 

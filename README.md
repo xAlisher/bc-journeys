@@ -13,22 +13,25 @@ once, and most reds sit where two teams' work meets.
 
 ## Today and Future
 
-The board has a line across it. **Below the line, Today:** journeys checked step by step (`group: today`, the
-default). **Above it, Future:** cards for what isn't built yet (`group: future`): experiments and directions,
-not promises (what's committed is on the [public roadmap](https://roadmap.logos.co)). A future card has a
+The board reads top to bottom, in one column. **Today** comes first: journeys checked step by step (`group: today`,
+the default). Then a line across the board, and **below it, Future:** cards for what isn't built yet
+(`group: future`): experiments and directions, not promises (what's committed is on the
+[public roadmap](https://roadmap.logos.co)). A future card has a
 `stage` instead of a status (`idea`, `prototype`, `proposed` for proposed upstream, `shipped`), a one-line goal
 (`value`), `why` Basecamp needs it, `links` (`{url, label, kind}`, kind one of `prototype`, `film`, `issue`,
 `pr`, `decision`) and `help` (`{url, label}`: how to help). Its steps are optional and only sketched: they may
-carry no check other than `unchecked`, and no check date or version. A shipped card moves below the line,
+carry no check other than `unchecked`, and no check date or version. A shipped card moves above the line,
 into Today, with real checks. Future cards get no history and no status posts in the log.
 
 ## Tracks
 
 Today's journeys sit on one of two tracks (`track: user`, the default, or `track: builder`), each hanging off
 its root journey (`tracks:` in journeys.yaml): people using Basecamp start from Install Basecamp, builders
-from Build for Basecamp. A step can hand off to a journey on either track with `continues_in: <journey id>`
-(Get your app to people continues in Open a link to Basecamp: the link a builder shares is the link a person
-clicks); the board shows it on the card and the lane, with a connector where the hand-off crosses tracks.
+from Build for Basecamp. The builders' track sits under the users' track, each journey under its root, one per
+row; an opened journey spreads out full width in place. A step can hand off to a journey on either track with
+`continues_in: <journey id>` (Get your app to people continues in Open a link to Basecamp: the link a builder
+shares is the link a person clicks); the board shows it as a "Continues in" link on the card's lower edge and
+as a pill at the end of the lane.
 
 ## Platforms
 
@@ -37,6 +40,19 @@ issues; the choice is kept in the URL (`?os=windows`). On All, every card and st
 platform (worst status there; hollow where nobody checked; one wide dot where the check was done once and
 not split by system). Platforms with `basecamp: false` under `platforms:` in journeys.yaml (Android and iOS:
 no Basecamp build yet) show every journey as "Not available", never "Blocked".
+
+Two journey fields say where a journey was checked and where it can be done at all:
+
+- **`checked_on: [linux | macos | windows]`** (on a journey, or on a step to override it; default all three)
+  names the systems a step's own checks were run on. On any other desktop system the step shows Not checked,
+  with a line saying where its checks were run, unless the step has its own `os:` block there. This keeps a
+  run on one computer from reading as a result for all three. history.json stays keyed as before: one record
+  per step (per OS only for steps with `os:` blocks), for the runs that happened.
+- **`apps: [package names]`** (journey) lists the catalog apps it needs, by package name (`chat_ui`,
+  `blockchain_ui`). Where platforms.json (built by `platforms.py` from the official catalog) says one of them
+  has "No build" or "Missing modules" on a system, the journey shows **Not available on <system>** there:
+  greyed, its own state, never Blocked, and the step sheet names the app and the missing modules. The lint
+  rejects a package name the catalog doesn't have. `platforms.html` lists, per app, the journeys that need it.
 
 ## Checks
 
@@ -106,7 +122,9 @@ journeys.logos.co issues it builds on.
 
 | Page | What it is | Built by |
 |---|---|---|
-| `index.html` | The board: Future cards above the line, Today's journeys below it, each a lane of steps; a step opens its six checks, issues, reasons, docs and log | `board.py` from `board/template.html` |
+| `index.html` | The board: Today's journeys first, each a lane of steps, then the line and the Future cards; a step opens its six checks, issues, reasons, docs and log | `board.py` from `board/template.html` |
+| `index.html#brief` | The Brief: launch readiness per platform, the weekly trend, the fixes that clear the most, what changed this week, what is waiting for a decision, and the direction, on one screen (prints on one A4 landscape page) | `board.py` (data) and `board/template.html` (layout) |
+| `brief.html` | A clean link to the Brief: sends the browser to `index.html#brief` | `board.py` |
 | `classic/` | The same journeys as plain list pages, one per journey, and the future cards on the index (linked from the board's Views panel) | `build.py` |
 | `platforms.html` | Which official apps ship a build for Linux, macOS and Windows | `platforms.py` |
 | `<journey>.html` | The old journey links: each sends the browser to the journey (and `#<step-id>`) on the board | `board.py` |
@@ -142,4 +160,28 @@ local cache). Every post names the journeys and steps it belongs to.
 | decision | `decisions.yaml`: why something was chosen |
 | proposal | `decisions.yaml`: an idea prototyped on a public fork, not decided |
 
-`decisions.yaml` is hand-edited and fully public: write entries from public sources only.
+`decisions.yaml` is hand-edited and fully public: write entries from public sources only. Each entry has
+`id`, `date`, `kind` (decision or proposal), `title`, `body`, `scope` and `links`. A choice still to be made
+adds `open: true` and `question:`, the choice itself in one line ("Ship 'Always for this app' before caller
+identity (core 0.5)?"), with no names and no owners. Such an entry shows in the log as "Waiting for a decision"
+and on the Brief under Waiting for a decision; once decided, drop `open` and `question` and say in the title and
+body what was chosen.
+
+## Brief
+
+`index.html#brief` (or `brief.html`) is one screen for people who want the state in a minute; the "Brief"
+button in the top bar opens it. It is worked out by `board.py` from the same data as the board:
+
+- **Launch readiness:** the launch-critical journeys on Linux, macOS, Windows, Android and iOS (main path, as on
+  the board), with one line each saying where it breaks.
+- **Trend:** per week (seven days ending on the build day, and each week before it back to the first history
+  row), the share of launch-critical step checks that pass, from history.json. A step check is one step on one
+  system; it passes when all six checks pass. Also the step checks run in the last seven days.
+- **Top fixes:** issues and PRs ranked by the failing checks on launch-critical journeys they are mapped to
+  (each ask's `checks:`), with their state: open, merged and not released, or closed while its checks still fail.
+- **What changed this week:** status changes, first checks, merges and closures, decisions and releases from the
+  last seven days, at most seven lines, launch-critical ones first, newest first; the rest is in the log.
+- **Waiting for a decision:** decisions.yaml entries with `open: true`.
+- **Direction:** the Future cards by stage, with the Public roadmap link.
+
+It names repos and issues ("waits on basecamp#319"), never teams or owners.

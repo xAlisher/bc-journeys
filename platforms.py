@@ -12,6 +12,8 @@ builds can't actually be installed there, so it shows as "needs <module>".
 import argparse, datetime, json, subprocess, sys
 from pathlib import Path
 
+import yaml
+
 import build as B
 
 HERE = Path(__file__).resolve().parent
@@ -129,11 +131,15 @@ def table(pk, names, journeys_by_app):
     return f"<div class='tw'><table class='plat'>{head}{rows}</table></div>"
 
 
-# Which journeys rely on which app (by package name), from the journeys' components and the yaml text.
-APP_JOURNEYS = {
-    "chat_ui": ["j1-first-chat"], "storage_ui": ["j2-store-share"], "blockchain_ui": ["j4-mine-bridge", "j3-sequence-lez"],
-    "lez_wallet_ui": ["j4-mine-bridge", "j3-sequence-lez"], "lez_explorer_ui": ["j4-mine-bridge"],
-}
+def app_journeys():
+    """Which journeys need which app (by package name): each journey's `apps:` in journeys.yaml. A journey is
+    Not available on a system where one of its apps shows No build or Missing modules here."""
+    cfg = yaml.safe_load((HERE / "journeys.yaml").read_text())
+    out = {}
+    for j in B.today(cfg):
+        for a in j.get("apps") or []:
+            out.setdefault(a, []).append(j["id"])
+    return out
 
 
 def main():
@@ -143,6 +149,7 @@ def main():
     if a.refresh or not INDEX.exists():
         fetch()
     idx, pk = load()
+    APP_JOURNEYS = app_journeys()
     apps = sorted((n for n, p in pk.items() if p["type"] == "ui_qml"), key=lambda n: pk[n]["display"].lower())
     mods = sorted((n for n, p in pk.items() if p["type"] != "ui_qml"), key=lambda n: n)
     # Summary per platform, for apps.

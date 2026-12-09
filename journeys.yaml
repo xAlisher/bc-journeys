@@ -10,6 +10,11 @@
 # can carry its own checks, notes, evidence, asks, reasons, checked and version; a field it leaves out
 # falls back to the step's own. Such a journey rolls up per OS (worst step on that OS) and gets an OS switcher.
 #
+# checked_on: [linux | macos | windows] (on a journey, or a step to override it) names the systems a step's own
+# checks were run on (default: all three). On any other desktop system the step shows Not checked, unless it has
+# its own os: block there. apps: [package names] (journey) lists the catalog apps it needs; where one has no
+# build or misses modules (platforms.json, from the official catalog), the journey is Not available there.
+#
 # Every friction or block check has an ask mapped to it, a reason, or both (README: Why a check isn't green):
 #   asks:    - {url: "...", label: "...", checks: [works, understandable]}   # checks the issue would turn green
 #   reasons: {understandable: "One plain sentence, at most 140 characters: what a person hits."}
@@ -21,7 +26,7 @@
 # to the question (default [Yes, No]): the first continues the main path, the second takes the branch.
 #
 # Journeys have a group and a track. group: today (default) is checked step by step; group: future is a card
-# above the line on the board: not built yet, with stage (idea | prototype | proposed | shipped), why, links
+# below the line on the board: not built yet, with stage (idea | prototype | proposed | shipped), why, links
 # ({url, label, kind: prototype | film | issue | pr | decision}) and help ({url, label}), never checks.
 # track: user (default) hangs off Install Basecamp; track: builder hangs off Build for Basecamp (tracks: below).
 
@@ -587,6 +592,8 @@ journeys:
     name: "Chat with someone"
     persona: non-technical
     launch_critical: true      # proposed
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [chat_ui]
     value: "Talk privately with someone, with no account, no tokens and no company in the middle."
     why: >-
       The newcomer's first goal once Basecamp is installed (j0): talk to someone. The messaging membership
@@ -661,6 +668,7 @@ journeys:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)", checks: [understandable, leads-on]}
       - id: rln-fail-retry
         branch: "If the free membership fails"
+        checked_on: [macos]    # the notes: run on a macOS Basecamp
         stage: network
         name: Try the free membership again
         components: [rln]
@@ -699,6 +707,7 @@ journeys:
           - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths", checks: [documented]}
       - id: rln-fail-register
         branch: "If the free membership fails"
+        checked_on: [macos]    # the notes: run on a macOS Basecamp
         stage: network
         name: Membership registers after funding
         components: [rln, lez]
@@ -811,6 +820,8 @@ journeys:
     name: "Mine tokens and bridge them to LEZ"
     persona: non-technical
     launch_critical: true      # proposed
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [blockchain_ui, lez_wallet_ui]
     value: "Tokens your node earned, in your LEZ account and ready to use in LEZ apps such as the Logos DEX."
     why: >-
       Run a node, earn test tokens by mining, and move them to LEZ where apps can use them. Every
@@ -906,6 +917,8 @@ journeys:
     name: "Store and share a file"
     persona: non-technical
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [storage_ui]
     value: "Your files stay available and shareable from your own node, with no cloud account."
     why: >-
       Keep your files on Logos Storage and share them, and install apps over Storage rather than
@@ -965,6 +978,8 @@ journeys:
     name: "Earn by sequencing LEZ"
     persona: operator
     launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [blockchain_ui, lez_wallet_ui]
     value: "Earn producer rewards for sequencing LEZ blocks with tokens your node earned, and get the stake back when you leave."
     why: >-
       The operator's path: earn tokens on the Logos Blockchain, move enough of them to LEZ to stake, and
@@ -1422,6 +1437,7 @@ journeys:
     name: "Send on Ethereum"
     persona: non-technical
     launch_critical: false
+    apps: [eth_wallet_ui, evm_signer_ui, evm_keystore_ui]
     value: "ETH or a token sent from an account whose keys you hold, approved by you, with no browser extension in the middle."
     why: >-
       The Ethereum Wallet sends on a network you pick and holds no keys: accounts live in the Keystore or
@@ -1522,6 +1538,7 @@ journeys:
     name: "Set up Keycard as your signer"
     persona: non-technical
     launch_critical: false
+    apps: [keycard_ui, evm_signer_ui]
     value: "Your keys on a card you hold: apps can ask, but nothing is signed until you approve and enter the card's PIN."
     why: >-
       A Keycard keeps keys off the computer. The Keycard app adds accounts from it, through a smart-card
@@ -1588,6 +1605,7 @@ journeys:
     name: "Swap on Ethereum"
     persona: non-technical
     launch_critical: false
+    apps: [uniswap_ui, token_list_ui, evm_signer_ui, evm_keystore_ui]
     value: "One token swapped for another on Uniswap, from your own account, with the rate and costs shown before you approve."
     why: >-
       Uniswap in Basecamp builds the swap and the Signer approves it. Tokens come from Token Lists, and
@@ -1655,6 +1673,7 @@ journeys:
     name: "Create and swap tokens on LEZ"
     persona: non-technical
     launch_critical: false
+    apps: [lez_wallet_ui, amm_ui, token_ui]
     value: "Your own token on LEZ, traded or pooled on the Logos DEX, or sent privately, from the account your node's tokens went to."
     why: >-
       Starts where Mine tokens and bridge them to LEZ ends: tokens in a LEZ account. The Token app
@@ -1815,6 +1834,7 @@ journeys:
     name: "Send Bitcoin"
     persona: non-technical
     launch_critical: false
+    apps: [bitcoin_wallet_ui, evm_signer_ui]
     value: "Bitcoin sent from an account whose keys you hold, read from a source you chose."
     why: >-
       The Bitcoin Wallet reads the chain from public sources or from your own node, takes its accounts
@@ -1894,6 +1914,7 @@ journeys:
     name: "Send Monero"
     persona: non-technical
     launch_critical: false
+    apps: [monero_wallet_ui]
     value: "Monero sent from a wallet on your own computer, read from a node you chose."
     why: >-
       The Monero Wallet is one app: create or restore a wallet, receive, review and send. It reads the
@@ -1961,6 +1982,7 @@ journeys:
     name: "Send shielded Zcash"
     persona: non-technical
     launch_critical: false
+    apps: [zcash_wallet_ui]
     value: "Zcash sent from a shielded balance, with the fee and anything made public shown before you approve."
     why: >-
       The Zcash Wallet keeps a shielded balance and says when a send would make an amount public. It reads
@@ -2121,6 +2143,7 @@ journeys:
     name: "Watch your node's health"
     persona: operator
     launch_critical: false
+    apps: [openmetrics_ui]
     value: "See what your node and its modules are doing, on dashboards on your own computer, and spot trouble early."
     why: >-
       The Metrics app collects every loaded module's numbers and shows them on Grafana dashboards, with
@@ -2195,7 +2218,7 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
 
-  # ---- Future: above the line, not built yet -------------------------------------------------------
+  # ---- Future: below the line, not built yet -------------------------------------------------------
   - id: f-feedback
     group: future
     name: "Send feedback to the team"

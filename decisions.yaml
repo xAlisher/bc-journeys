@@ -10,6 +10,10 @@
 #   body    plain text, at most 280 characters, no em dashes
 #   scope   where it shows: journey + step (step: null = the whole journey)
 #   links   public URLs with a label
+#   open      optional: true while the choice is still to be made (the Brief lists it under Waiting for a
+#             decision). Drop it, or set false, once decided, and say what was chosen in title and body.
+#   question  with open: true, the choice itself in one line, ending in "?" where it is a yes/no
+#             ("Ship 'Always for this app' before caller identity (core 0.5)?"). No names, no owners.
 
 - id: decision-journeys-default-catalog
   date: "2026-12-01"
@@ -201,6 +205,8 @@
   date: "2026-12-08"
   kind: decision
   title: "A membership app for when the free one fails: on hold"
+  open: true
+  question: "How do Chat, the membership and node settings fit together? A membership app for when the free one fails waits on it."
   body: >-
     An app that shows the membership's state, what failed and how to fund it waits until the
     Basecamp and messaging owners agree how chat, membership and node settings fit together.
@@ -243,6 +249,8 @@
   date: "2026-12-09"
   kind: decision
   title: "Sending to a new LEZ account: check again on 12-11"
+  open: true
+  question: "Sending to a never-used LEZ account: fixes landing; check again 12-11."
   body: >-
     If the fixes that let apps send to a never-used LEZ account haven't landed by Friday 12-11, we
     ping the owners again: it is the top block in a launch-critical journey, and it also blocks
@@ -261,6 +269,8 @@
   date: "2026-12-09"
   kind: decision
   title: "Proposal: join through a friend, the mainnet path to a first message"
+  open: true
+  question: "Mainnet path to a first message: join through a friend who pays for the newcomer's membership?"
   body: >-
     On mainnet a free membership can't stop spam, so the proposal is to join through a friend: the
     newcomer shares a link, a member pays for their messaging membership and opens a chat. It needs
@@ -272,6 +282,24 @@
   links:
     - url: https://github.com/logos-co/logos-rln-module/issues/9
       label: "logos-rln-module#9"
+
+- id: decision-intents-always-for-this-app
+  date: "2026-12-09"
+  kind: decision
+  title: "Open: 'Always for this app' before caller identity"
+  open: true
+  question: "Ship 'Always for this app' before caller identity (core 0.5)?"
+  body: >-
+    A remembered choice keys on the asking app's name, and an app picks its own name. Until the new
+    core's caller identity (testnet 0.5), another app could take that name and inherit 'Always for
+    this app'. Ship it now, or only 'any app' and 'only this time'?
+  scope:
+    - {journey: j18-app-requests, step: ir-remember}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/pull/630
+      label: "logos-basecamp#630"
+    - url: https://github.com/logos-co/logos-basecamp/issues/612
+      label: "logos-basecamp#612"
 
 # Proposals: prototypes on our public forks.
 

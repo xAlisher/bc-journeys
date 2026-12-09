@@ -13,6 +13,12 @@ A step can differ per operating system: its optional `os:` map (linux, macos, wi
 per-OS checks, notes, evidence, asks, reasons, checked and version, each falling back to the step's
 own field when absent. A journey with such steps is rolled up per OS and gets an OS switcher.
 
+`checked_on:` (a journey, or a step overriding it) names the systems a step's own checks were run on;
+on the other desktop systems the step is Not checked unless it has its own os block. `apps:` (a
+journey) names the catalog apps it needs; where platforms.json says one has no build or misses
+modules, the journey is Not available on that system ("na"), not Blocked. history.json keeps one
+record per step (per OS only for steps with os blocks): the runs that happened, nothing synthesized.
+
 Every friction or block check is explained by an ask mapped to it (`checks: [...]` on the ask), a
 `reasons:` sentence for it, or both. --status lists those with neither; the build warns about them.
 """
@@ -29,9 +35,9 @@ import yaml
 HERE = Path(__file__).resolve().parent
 CLASSIC = HERE / "classic"  # the list pages; evidence/, platforms.html and the board are one level up
 CHECKS = ["findable", "installs", "works", "understandable", "documented", "leads-on"]
-RANK = {"red": 0, "yellow": 1, "partial": 2, "unknown": 3, "green": 4}
+RANK = {"red": 0, "yellow": 1, "partial": 2, "unknown": 3, "green": 4, "na": 5}  # na: no build there, not a failure
 LABEL = {"red": "Blocked", "yellow": "Friction", "partial": "Partly checked",
-         "unknown": "Not checked", "green": "Works"}
+         "unknown": "Not checked", "green": "Works", "na": "Not available"}
 CHECK_HELP = {
     "findable": "A new user reaches it from a fresh Basecamp, without pasting a URL",
     "installs": "Installs from the default catalog, dependencies resolve, in reasonable time",
@@ -48,7 +54,7 @@ REASON_MAX = 140  # characters in one reason: a short plain sentence
 # plus systems with no Basecamp build yet, from `platforms:` in journeys.yaml (basecamp: false).
 PLATFORM_DEFAULT = [{"id": o, "name": n, "basecamp": True} for o, n in OSES.items()]
 # Journeys come in two groups. `group: today` (the default) is checked step by step. `group: future` is
-# a card above the line on the board: not built yet, with a stage instead of a status.
+# a card below the line on the board: not built yet, with a stage instead of a status.
 GROUPS = ("today", "future")
 FUTURE_STAGES = {"idea": "Idea", "prototype": "Prototype", "proposed": "Proposed upstream", "shipped": "Shipped"}
 LINK_KINDS = {"prototype": "Prototype", "film": "Film", "issue": "Issue", "pr": "PR", "decision": "Decision"}
@@ -95,7 +101,7 @@ def today(cfg):
 
 
 def future(cfg):
-    """The cards above the line: not built yet (group: future)."""
+    """The cards below the line: not built yet (group: future)."""
     return [j for j in cfg["journeys"] if j.get("group") == "future"]
 
 
@@ -105,26 +111,98 @@ def platforms(cfg):
     return PLATFORM_DEFAULT + extra
 
 
-def on_os(s, o):
-    """The step as seen on one OS: the OS's own fields, falling back to the step's own."""
-    if not o: return s
-    v = {k: x for k, x in s.items() if k != "os"}
-    v.update((s.get("os") or {}).get(o) or {})
-    return v
+# ---- platforms: where a step's checks were run, and where a journey's apps exist -------------------
+# platforms.json (platforms.py, from the official catalog) says per app and system: yes, none (no build)
+# or needs (its package has a build, a module it depends on doesn't). A desktop system maps to the
+# catalog platform its checks run on.
+PKG_PLATFORM = {"linux": "linux-amd64", "macos": "darwin-arm64", "windows": "windows-x86_64"}
+_PF = HERE / "platforms.json"
+PACKAGES = {p["name"]: p for p in (json.loads(_PF.read_text()).get("packages") or [])} if _PF.exists() else {}
+NOT_RUN = {"checks": {c: "unchecked" for c in CHECKS}, "checked": None, "version": None, "evidence": [],
+           "asks": [], "reasons": {}}  # a step as seen where nobody ran its checks
 
 
-def journey_oses(j):
-    """The OSes a journey is checked on: every OS one of its steps names. Empty when it doesn't vary."""
+def checked_on(j, s):
+    """The systems a step's own checks were run on: its `checked_on`, else its journey's, else all three."""
+    on = s.get("checked_on") or j.get("checked_on") or list(OSES)
+    return [o for o in OSES if o in on]
+
+
+def os_named(j):
+    """The OSes a journey's steps have their own os blocks for. history.json keys carry the OS only for these."""
     named = {o for s in j["steps"] for o in (s.get("os") or {})}
     return [o for o in OSES if o in named]
 
 
+def unavailable(j, o):
+    """The journey's apps that can't be installed on o: [{app, name, status: none|needs, missing}]."""
+    out = []
+    for a in j.get("apps") or []:
+        p = PACKAGES.get(a) or {}
+        c = (p.get("platforms") or {}).get(PKG_PLATFORM.get(o, ""))
+        if c and c.get("status") != "yes":
+            out.append({"app": a, "name": p.get("display") or a, "status": c["status"], "missing": c.get("missing") or []})
+    return out
+
+
+def na_note(j, o):
+    """Not available on Windows: Chat needs modules that have no Windows build there: delivery_module, ..."""
+    parts = []
+    for x in unavailable(j, o):
+        if x["status"] == "needs":
+            parts.append(f"{x['name']} ({x['app']}) has a {OSES[o]} build, but these modules it needs don't: "
+                         + ", ".join(x["missing"]))
+        else:
+            parts.append(f"{x['name']} ({x['app']}) has no {OSES[o]} build")
+    return f"Not available on {OSES[o]}: " + "; ".join(parts) + ". From the official catalog (Apps by system)." if parts else ""
+
+
+def journey_oses(j):
+    """The desktop systems a journey is shown per: all three when a step has its own os block, a step's checks
+    were run on only some systems, or an app has no build on one. Empty when one record stands for all three."""
+    if os_named(j) or any(len(checked_on(j, s)) < len(OSES) for s in j["steps"]) or any(unavailable(j, o) for o in OSES):
+        return list(OSES)
+    return []
+
+
+def on_os(s, o, j=None):
+    """The step as seen on one OS: the OS's own fields, falling back to the step's own. Given its journey,
+    also Not available where an app has no build (na) and Not checked where its checks weren't run."""
+    if not o: return s
+    v = {k: x for k, x in s.items() if k != "os"}
+    blk = (s.get("os") or {}).get(o)
+    if j is not None:
+        if unavailable(j, o):
+            return dict(v, **NOT_RUN, notes=na_note(j, o), na=unavailable(j, o))
+        if blk is None and o not in checked_on(j, s):
+            ran = ", ".join(OSES[x] for x in checked_on(j, s))
+            return dict(v, **NOT_RUN, not_run=True,
+                        notes=f"Not checked on {OSES[o]} yet. This step's checks were run on {ran}.")
+    v.update(blk or {})
+    return v
+
+
 def views(j):
-    """(os, step, step-as-seen-on-that-os, history key) for every step; os is None for a journey
-    that doesn't vary by OS, so those keep their old keys."""
+    """(os, step, step-as-seen-on-that-os, history key) for every step on every system the journey is shown
+    per (os is None for a journey that doesn't vary). Includes Not checked and Not available views: use
+    records() for the runs themselves."""
+    named = os_named(j)
     for o in journey_oses(j) or [None]:
         for s in j["steps"]:
+            yield o, s, on_os(s, o, j), f'{j["id"]}/{s["id"]}' + (f"/{o}" if o in named else "")
+
+
+def records(j):
+    """(os, step, its record, history key): the check runs that happened, one per step, or one per OS for a
+    step's journey with os blocks. history.json, the lint and the log read these."""
+    for o in os_named(j) or [None]:
+        for s in j["steps"]:
             yield o, s, on_os(s, o), f'{j["id"]}/{s["id"]}' + (f"/{o}" if o else "")
+
+
+def view_status(v):
+    """A step's status as seen on one system: na where its journey's app isn't available, else from its checks."""
+    return "na" if v.get("na") else step_status(v["checks"])
 
 
 def step_status(checks):
@@ -147,7 +225,7 @@ def update_history(cfg, hist, day):
     observed, not when the page was rebuilt."""
     changed = False
     for j in today(cfg):  # future cards have no status, so no history
-        for _, _, s, key in views(j):
+        for _, _, s, key in records(j):
             st = step_status(s["checks"])
             rows = hist.setdefault(key, [])
             if not rows or rows[-1]["status"] != st:
@@ -177,7 +255,7 @@ def refresh_states(cfg, cache):
     for j in today(cfg):
         for n in j.get("upstream", []):
             urls.add(f"{JOURNEYS_SITE}{n}")
-        for _, _, s, _ in views(j):
+        for _, _, s, _ in records(j):
             urls.update(a["url"] for a in s.get("asks") or [])
     for j in future(cfg):  # a future card's issue and PR links show their state too
         urls.update(x["url"] for x in (j.get("links") or []) + (j.get("help") or []))
@@ -255,6 +333,7 @@ h3{font-size:17px;margin:0}
 .red{background:var(--red-bg);color:var(--red)} .yellow{background:var(--yel-bg);color:var(--yel)}
 .green{background:var(--grn-bg);color:var(--grn)} .unknown{background:var(--gry-bg);color:var(--gry)}
 .partial{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}
+.na{background:repeating-linear-gradient(135deg,var(--gry-bg) 0 6px,transparent 6px 12px);color:var(--gry);box-shadow:inset 0 0 0 1px var(--line)}
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .branch{margin:-4px 0 10px 18px;padding-left:10px;border-left:2px solid var(--line)}
 .branch .strip{margin:6px 0}
@@ -401,23 +480,23 @@ def flow(j, href=""):
 def worst(j, o=None, branch=None):
     """A journey is as good as its worst step on the main path: on one OS, or across all of them when
     o is None. A branch is judged on its own (branch=<name>) and shown next to the main path."""
-    return min((step_status(v["checks"]) for x, s, v, _ in views(j)
+    return min((view_status(v) for x, s, v, _ in views(j)
                 if (not o or x == o) and s.get("branch") == branch), key=RANK.get)
 
 
 def strip(j, href="", o=None):
     """The main path, then each branch as its own indented strip with its own status."""
-    out = [_strip([s for s in j["steps"] if not s.get("branch")], href, o)]
+    out = [_strip(j, [s for s in j["steps"] if not s.get("branch")], href, o)]
     for name, steps in branches(j).items():
         out.append(f'<div class="branch"><span class="branch-tag">↳ {e(name)}</span>{chip(worst(j, o, name))}'
-                   f'{_strip(steps, href, o)}</div>')
+                   f'{_strip(j, steps, href, o)}</div>')
     return "".join(out)
 
 
-def _strip(steps, href="", o=None):
+def _strip(j, steps, href="", o=None):
     out = []
     for s in steps:
-        st = step_status(on_os(s, o)["checks"])
+        st = view_status(on_os(s, o, j))
         out.append(f'<a class="{st}" href="{href}#{e(s["id"])}" title="{LABEL[st]}">{e(s["name"])}</a>')
     return f'<div class="strip">{"".join(out)}</div>'
 
@@ -451,20 +530,27 @@ LEGEND = """<table class="small"><tr><th>Status</th><th>Meaning</th></tr>
 <tr><td><span class="chip yellow">Friction</span></td><td>Works, but costs the user: a wait, a workaround, a confusing state</td></tr>
 <tr><td><span class="chip green">Works</span></td><td>All six checks pass</td></tr>
 <tr><td><span class="chip partial">Partly checked</span></td><td>What was checked passes; the rest isn't checked yet</td></tr>
-<tr><td><span class="chip unknown">Not checked</span></td><td>Nothing checked yet</td></tr></table>
+<tr><td><span class="chip unknown">Not checked</span></td><td>Nothing checked yet (on that system)</td></tr>
+<tr><td><span class="chip na">Not available</span></td><td>An app it needs has no build for that system in the official catalog</td></tr></table>
 <table class="small" style="margin-top:10px"><tr><th>Check</th><th>Passes when</th></tr>""" + "".join(
     f"<tr><td><b>{c}</b></td><td>{e(h)}</td></tr>" for c, h in CHECK_HELP.items()) + "</table>"
 
 
-def render_step(s, cfg, cache, wstate, hist=None, jid="", oses=()):
+def render_step(s, cfg, cache, wstate, hist=None, j=None, oses=()):
     hist = hist or {}
-    key = f"{jid}/{s['id']}"
+    key = f"{j['id']}/{s['id']}"
+    named = os_named(j)
+
+    def rows(o, v):  # the history of the record this pane shows: none where nothing was run
+        if v.get("na") or v.get("not_run"):
+            return None
+        return hist.get(f"{key}/{o}" if o in named else key)
     if oses:  # one pane per OS under the shared title; the switcher shows one at a time
-        vs = [(o, on_os(s, o)) for o in oses]
+        vs = [(o, on_os(s, o, j)) for o in oses]
         badge = '<span class="oss">' + "".join(f'<span class="osp os-{o}"><span class="os-tag">{OSES[o]}</span>'
-                                               f'{chip(step_status(v["checks"]))}</span>' for o, v in vs) + "</span>"
+                                               f'{chip(view_status(v))}</span>' for o, v in vs) + "</span>"
         detail = "".join(f'<div class="osp os-{o}"><div class="os-tag">{OSES[o]}</div>'
-                         f'{step_detail(v, cfg, cache, wstate, hist.get(key + "/" + o))}</div>' for o, v in vs)
+                         f'{step_detail(v, cfg, cache, wstate, rows(o, v))}</div>' for o, v in vs)
     else:
         badge = chip(step_status(s["checks"]))
         detail = step_detail(s, cfg, cache, wstate, hist.get(key))
@@ -492,7 +578,7 @@ def notes_html(notes):
 
 def step_detail(s, cfg, cache, wstate, rows):
     """Everything under a step's title: meta, checks, notes, asks, evidence, history."""
-    st = step_status(s["checks"])
+    st = view_status(s)
     rows = rows or []
     stage = {x["id"]: x["name"] for x in cfg["stages"]}.get(s.get("stage"), s.get("stage"))
     checks = "".join(
@@ -514,6 +600,8 @@ def step_detail(s, cfg, cache, wstate, rows):
             for a in asks) + "</ul>"
     elif st in ("red", "yellow"):
         ask_html = '<div class="small none">No issue filed yet.</div>'
+    elif st == "na" or s.get("not_run"):
+        ask_html = '<div class="small muted">Nothing checked here.</div>'
     else:
         ask_html = '<div class="small muted">Nothing open.</div>'
     ev = s.get("evidence") or []
@@ -565,7 +653,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
         if cur and not b:
             parts.append('<h3 class="branch-h">Main path continues</h3>')
         cur = b
-        parts.append(render_step(s, cfg, cache, wstate, hist, j["id"], oses))
+        parts.append(render_step(s, cfg, cache, wstate, hist, j, oses))
     steps = "".join(parts)
     crit = '<span class="chip red" style="margin-left:6px">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
     if oses:  # per-OS status up top; the switcher drives the strip and every step below it
@@ -622,7 +710,7 @@ def render_index(cfg, cache, built):
         w = worst(j)
         oses = journey_oses(j)
         any_os = any_os or bool(oses)
-        reds = len({s["id"] for _, s, v, _ in views(j) if step_status(v["checks"]) == "red"})  # on any OS
+        reds = len({s["id"] for _, s, v, _ in views(j) if view_status(v) == "red"})  # on any OS
         crit = ' <span class="chip red">launch-critical (proposed)</span>' if j.get("launch_critical") else ""
         href = e(j['id']) + '.html'
         if oses:
@@ -841,7 +929,20 @@ def lint(cfg):
                 for k in set(v or {}) - OS_FIELDS:
                     errors.append(f"{j['id']}#{s['id']}: {o}.{k} can't vary by OS (only {', '.join(sorted(OS_FIELDS))})")
                 lint_explained(f"{j['id']}#{s['id']} on {o}", v or {}, errors, warns)
-        for o, _, s, _ in views(j):
+        for k, on in [("journey", j.get("checked_on"))] + [(s["id"], s.get("checked_on")) for s in j["steps"]]:
+            if on is not None and not (isinstance(on, list) and on and all(o in OSES for o in on)):
+                errors.append(f"{j['id']}{'' if k == 'journey' else '#' + k}: checked_on must list systems from {', '.join(OSES)} (got {on!r})")
+        apps = j.get("apps")
+        if apps is not None and not (isinstance(apps, list) and all(isinstance(a, str) for a in apps)):
+            errors.append(f"{j['id']}: apps must be a list of catalog package names (got {apps!r})")
+        elif apps and not PACKAGES:
+            warns.append(f"{j['id']}: apps can't be checked: no platforms.json (run platforms.py)")
+        for a in apps or []:
+            if PACKAGES and a not in PACKAGES:
+                errors.append(f"{j['id']}: apps: {a!r} is not a package in the official catalog (platforms.json)")
+            elif PACKAGES and PACKAGES[a].get("type") != "ui_qml":
+                warns.append(f"{j['id']}: apps: {a} is a module, not an app ({PACKAGES[a].get('type')})")
+        for o, _, s, _ in records(j):
             where = f"{j['id']}#{s['id']}" + (f" on {o}" if o else "")
             for a in s.get("asks") or []:
                 if "://" not in a["url"] and a["url"] not in journeys:
@@ -878,9 +979,12 @@ def status(cfg, wstate):
     for j in today(cfg):
         crit = " [launch-critical]" if j.get("launch_critical") else ""
         for o in journey_oses(j) or [None]:  # one line per OS for a journey that varies by OS
-            sts = [(s, step_status(s["checks"])) for x, _, s, _ in views(j) if x == o]
-            w = min((x for _, x in sts), key=RANK.get)
             name = j["id"] + (f" on {o}" if o else "")
+            if unavailable(j, o):
+                lines.append(f"{name} (Not available){crit}: {na_note(j, o)}")
+                continue
+            sts = [(s, view_status(s)) for x, _, s, _ in views(j) if x == o]
+            w = min((x for _, x in sts), key=RANK.get)
             lines.append(f"{name} ({LABEL[w]}){crit}: " + ", ".join(f"{s['id']}={LABEL[x]}" for s, x in sts))
             flags = []
             for s, x in sts:
@@ -889,22 +993,26 @@ def status(cfg, wstate):
                 if rc: why.append("recheck: " + ", ".join(rc[:2]) + " shipped since")
                 if s.get("checked") and (now - date.fromisoformat(str(s["checked"])[:10])).days > STALE_DAYS:
                     why.append("stale")
-                if x == "unknown": why.append("never checked")
+                if x == "unknown": why.append("not run on this system" if s.get("not_run") else "never checked")
                 if x == "red" and not s.get("asks"): why.append("red, no issue filed")
                 if why: flags.append((s["id"], why))
-            if len(flags) > 1 and all(why == ["never checked"] for _, why in flags) and len(flags) == len(sts):
-                flags = [("all steps", ["never checked"])]
+            for only in ("never checked", "not run on this system"):
+                if len(flags) > 1 and all(why == [only] for _, why in flags) and len(flags) == len(sts):
+                    flags = [("all steps", [only])]
+            nr = [sid for sid, why in flags if why == ["not run on this system"]]
+            if len(nr) > 1:  # checks run on another system only: one line, not one per step
+                flags = [f for f in flags if f[1] != ["not run on this system"]] + [(f"{len(nr)} steps", ["not run on this system"])]
             lines += [f"  - {sid}: " + "; ".join(why) for sid, why in flags]
     # Every friction or block check needs an ask mapped to it or a reason (README: Why a check isn't green).
     miss = [(f"{j['id']}#{s['id']}" + (f" on {o}" if o else ""), unexplained(v))
-            for j in today(cfg) for o, s, v, _ in views(j)]
+            for j in today(cfg) for o, s, v, _ in records(j)]
     miss = [(w, m) for w, m in miss if m]
     n = sum(len(m) for _, m in miss)
     lines.append(f"No issue or reason: {n} friction/block check(s) on {len(miss)} step(s)" if n
                  else "No issue or reason: none (every friction/block check has one)")
     lines += [f"  - {w}: " + ", ".join(f"{c} ({v})" for c, v in m) for w, m in miss]
     fit = [(f"{j['id']}#{s['id']}" + (f" on {o}" if o else ""), ask_fit(v, ISSUE_CACHE))
-           for j in today(cfg) for o, s, v, _ in views(j)]
+           for j in today(cfg) for o, s, v, _ in records(j)]
     fit = [(w, m) for w, m in fit if m]
     if fit:
         lines.append(f"Links that don't fit their step: {sum(len(m) for _, m in fit)}")

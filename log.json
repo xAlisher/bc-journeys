@@ -1828,7 +1828,9 @@
   ],
   "media": [],
   "source": "decisions",
-  "public_ok": true
+  "public_ok": true,
+  "open": true,
+  "question": "Sending to a never-used LEZ account: fixes landing; check again 12-11."
  },
  {
   "id": "decision-join-through-a-friend",
@@ -1859,7 +1861,38 @@
   ],
   "media": [],
   "source": "decisions",
-  "public_ok": true
+  "public_ok": true,
+  "open": true,
+  "question": "Mainnet path to a first message: join through a friend who pays for the newcomer's membership?"
+ },
+ {
+  "id": "decision-intents-always-for-this-app",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "decision",
+  "title": "Open: 'Always for this app' before caller identity",
+  "body": "A remembered choice keys on the asking app's name, and an app picks its own name. Until the new core's caller identity (testnet 0.5), another app could take that name and inherit 'Always for this app'. Ship it now, or only 'any app' and 'only this time'?",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/630",
+    "label": "logos-basecamp#630"
+   },
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/612",
+    "label": "logos-basecamp#612"
+   }
+  ],
+  "media": [],
+  "source": "decisions",
+  "public_ok": true,
+  "open": true,
+  "question": "Ship 'Always for this app' before caller identity (core 0.5)?"
  },
  {
   "id": "issue-logos-rln-module-9-filed",
@@ -2159,7 +2192,9 @@
   ],
   "media": [],
   "source": "decisions",
-  "public_ok": true
+  "public_ok": true,
+  "open": true,
+  "question": "How do Chat, the membership and node settings fit together? A membership app for when the free one fails waits on it."
  },
  {
   "id": "proposal-onboarding-experiments",
