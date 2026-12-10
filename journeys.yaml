@@ -818,6 +818,7 @@ journeys:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a timed-out allocator request counts as a refusal and still uses the free credential", checks: [works, leads-on]}
           - {url: "https://github.com/logos-co/logos-membership-allocation-module/issues/3", label: "Allocator: a sequencer rejection is answered as a final refusal", checks: [works, leads-on]}
           - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "rln_module: a membership registered by someone else (or granted late) is never picked up", checks: [works, leads-on]}
+          - {url: "https://github.com/logos-messaging/logos-chat/pull/398", label: "Chat: keep a group's MLS state in the store, so groups survive a restart", checks: [leads-on]}
       - id: rln-fail-fund
         branch: "If the free membership fails"
         stage: network
@@ -931,6 +932,7 @@ journeys:
         evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a22-alice-group-message-sent.png, evidence/2026-12-09/j1-first-chat/j1-lin-b15-bob-receives-group-message.png, evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png, evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png, evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png]
         asks:
           - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; nothing re-sends it", checks: [works, understandable]}
+          - {url: "https://github.com/logos-messaging/logos-chat/pull/398", label: "Chat: keep a group's MLS state in the store, so groups survive a restart", checks: [works]}
         os:
           macos:
             version: "0.4.1"

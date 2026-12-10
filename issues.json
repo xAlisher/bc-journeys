@@ -198,7 +198,7 @@
  "logos-blockchain/logos-execution-zone-wallet-ui#71": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "LEZ app: wallet and Explorer in one app, bridge with the Blockchain app"
  },
  "logos-co/journeys.logos.co#15": {
@@ -488,6 +488,18 @@
   "state": "open",
   "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
  },
+ "logos-co/logos-docs#698": {
+  "kind": "pr",
+  "labels": [],
+  "state": "merged",
+  "title": "docs(basecamp): remove the atomic swaps PoC page"
+ },
+ "logos-co/logos-keycard-module#20": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)"
+ },
  "logos-co/logos-membership-allocation-module#3": {
   "kind": "issue",
   "labels": [],
@@ -553,6 +565,12 @@
   "labels": [],
   "state": "open",
   "title": "Prometheus and Grafana are downloaded and run without a checksum"
+ },
+ "logos-messaging/logos-chat#398": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "feat(storage): keep MLS state in the store"
  },
  "xAlisher/logos-blockchain-ui#1": {
   "kind": "pr",
