@@ -2886,7 +2886,7 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "The 'CUSTODIAN' badge and the derivation paths in the account picker are jargon to a newcomer."
-        notes: "Keystore 0.2.0, four steps: the phrase stays hidden until 'Show recovery phrase', then words 4, 7 and 10 are confirmed; pick accounts (Ethereum or Bitcoin, index 0 to 4); name; password, with 'Keep an encrypted recovery source' offered. Account Ethereum 0 is 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. The phrase is kept outside the repository. Scenario j10.eth-keystore@1 (draft)."
+        notes: "Keystore 0.2.0, four steps: the phrase stays hidden until 'Show recovery phrase', then words 4, 7 and 10 are confirmed; pick accounts (Ethereum or Bitcoin, index 0 to 4); name; password, with 'Keep an encrypted recovery source' offered. Account Ethereum 0 is 0xc3316F0fB14FE7aD44f2a074622502a0eAe32FB5. The phrase is kept outside the repository. Scenario j10.eth-keystore@1 (draft). Rotated 2026-12-10 after exposure: the lane F test account is now 0x2089db5329315fe3eF0A2A86B912ECb6dbFd49A3."
         evidence: [evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-21-create-wallet.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-22-confirm-backup.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-23-step2.png, evidence/2026-12-09/j10-send-ethereum/j10-lin-eth-27-wallet-created.png]
         os:
           macos:
@@ -4049,7 +4049,7 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-09T16:37+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "Receive shows a QR, tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw as 'Receive address #0', New address (1 of 20 unused), and a payment request with an optional amount. Scenario j15.btc-receive@1 (draft)."
+        notes: "Receive shows a QR, tb1qv3hchl8lluwdmygyvzxqvrxthzpns0z85fltpw as 'Receive address #0', New address (1 of 20 unused), and a payment request with an optional amount. Scenario j15.btc-receive@1 (draft). Rotated 2026-12-10 after exposure: the lane F signet test address is now tb1q72x9567kj8gkvglwgw7t8xgjcc8j8xcxsz4dvf."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-btc-22-receive.png]
       - id: btc-send
         stage: value

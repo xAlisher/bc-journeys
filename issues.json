@@ -177,6 +177,12 @@
   "state": "open",
   "title": "feat(core_ffi): support public transfers to recipients identified by initial keys"
  },
+ "logos-blockchain/logos-execution-zone-wallet-ui#37": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "feat(wallet): create and restore through the core-owned default profile"
+ },
  "logos-blockchain/logos-execution-zone-wallet-ui#62": {
   "kind": "issue",
   "labels": [],
