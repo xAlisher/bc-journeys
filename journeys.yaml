@@ -3554,7 +3554,8 @@ journeys:
               understandable: "A fresh profile's LEZ Wallet offers to unlock another profile's wallet, showing that file's path."
             notes: "LEZ Wallet 1.4.0 from the catalog (with lez_core 0.8.0) in about 90 s. On a fresh second profile with its own home folder, its first screen offered to unlock the wallet file under the Mac's main Basecamp profile: the wallet's location is kept in the system preferences (com.logos.ExecutionZoneWalletUI), not in the profile. Stopped there; nothing was unlocked or written. The 2026-12-09 macOS run's pause on the main profile (account sqYKFS…DaJ) still stands."
             evidence: [evidence/2026-12-10/j13-lez-tokens/j13-mac-m-01-unlock-offers-main-profile-wallet.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/37", checks: [works, understandable]}
       - id: pv-keys
         branch: "Send privately"
         stage: value
