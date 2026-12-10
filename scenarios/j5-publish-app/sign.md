@@ -26,7 +26,7 @@ Stop rule (effort clock, waits excluded): 10 minutes or 3 dead ends. Expected wa
 Postcondition: the package carries the builder's signature; a person installing it is asked once to trust the signer.
 
 ## Extensions
-1a. The LGX reference says `lgx` has no release binaries and to build it with Nix; logos-package has a 0.1.0 release (2026-12-09). -> rejoin 2
+1a. `lgx` has no release binaries (logos-package 0.1.0 has no assets), so it is built with Nix, as the LGX reference says. -> rejoin 2
 4a. The repository's `trustedSigners` lists the key, and Basecamp still says "signed by a publisher you don't trust yet" (by design: the reference says trust comes only from the installer's own keyring). -> rejoin postcondition
 
 ## Variants

@@ -1568,7 +1568,7 @@ journeys:
             checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
             reasons:
               findable: "docs.logos.co has no signing procedure; lgx keygen and lgx sign are only in the logos-package README on GitHub."
-              documented: "The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps."
+              documented: "docs.logos.co has no signing procedure: keygen, sign and verify are only in the logos-package README."
             notes: "Built lgx with nix build github:logos-co/logos-package#lgx, then lgx keygen, lgx sign and lgx verify (Signature is valid) with a throwaway key. On a fresh 0.4.1 the install dialog named the signer and its key and offered Trust & install, although the repository lists that key under trustedSigners: by design, trust comes only from the installer's own keyring (LGX reference). Scenario j5.sign@1 (draft)."
             evidence: [https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference#signing-and-verification, https://github.com/logos-co/logos-package#command-reference, evidence/2026-12-09/j5-publish-app/j5-lin-04-signed-trust-and-install.png]
           macos:
@@ -1577,7 +1577,7 @@ journeys:
             checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
             reasons:
               findable: "docs.logos.co has no signing procedure; lgx keygen and lgx sign are only in the logos-package README on GitHub."
-              documented: "The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps."
+              documented: "docs.logos.co has no signing procedure: keygen, sign and verify are only in the logos-package README."
             notes: "nix build github:logos-co/logos-package#lgx gave lgx 0.1.0 on the Mac at once (binary cache); lgx add, lgx sign with the repository's throwaway key, then lgx verify printed Signature is valid. On the Mac the install dialog named the signer and its key and offered Install or Trust & install, as on Linux. Scenario j5.sign@1 (draft)."
             evidence: ["https://github.com/logos-co/logos-package#command-reference", "evidence/2026-12-09/j5-publish-app/j5-mac-12-signed-dialog.png"]
           windows:
@@ -1586,7 +1586,7 @@ journeys:
             checks: {findable: friction, installs: pass, works: pass, understandable: unchecked, documented: friction, leads-on: unchecked}
             reasons:
               findable: "docs.logos.co has no signing procedure; lgx keygen and lgx sign are only in the logos-package README on GitHub."
-              documented: "The LGX reference says lgx has no release binaries, but logos-package has a 0.1.0 release; no signing steps."
+              documented: "docs.logos.co has no signing procedure: keygen, sign and verify are only in the logos-package README."
             notes: "In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: 'Signature is valid' with a throwaway key. The signed package wasn't installed in Windows Basecamp (time). Scenario j5.sign@1 (draft)."
             evidence: ["evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png"]
       - id: share-link
