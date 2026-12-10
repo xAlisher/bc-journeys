@@ -69,6 +69,144 @@
   "public_ok": true
  },
  {
+  "id": "status-j5-publish-app-share-link-macos-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Share one link that installs it (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on findable, understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#share-link",
+    "label": "Share one link that installs it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-add-repo-macos-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Add the repository, with one confirmation (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-add-repo",
+    "label": "Add the repository, with one confirmation"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-confirm-macos-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Check it and confirm (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-confirm",
+    "label": "Check it and confirm"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-install-macos-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Download and install Basecamp (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-install",
+    "label": "Download and install Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-prefilled-macos-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "The app opens with the request filled in (a donation, say) (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable, leads-on. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-prefilled",
+    "label": "The app opens with the request filled in (a donation, say)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-trust-macos-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "See who runs the repository and what is signed (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-trust"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-trust",
+    "label": "See who runs the repository and what is signed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j11-keycard-signer-kc-add-linux-0",
   "date": "2026-12-10",
   "time": null,
@@ -687,6 +825,107 @@
   ],
   "media": [],
   "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j5-publish-app-share-link-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Share one link that installs it (macOS)",
+  "body": "Same as on Linux: basecamp://app/swap_ui (the ETH to LEZ Atomic Swaps app, published in its own repository) sent to a running 0.4.1 profile that hasn't added that repository, the way macOS hands a link to the app.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#share-link",
+    "label": "Share one link that installs it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j5-publish-app/j5-mac-m-01-swap-link-couldnt-load.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-trust-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See who runs the repository and what is signed (macOS)",
+  "body": "Same as on Linux.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-trust"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-trust",
+    "label": "See who runs the repository and what is signed"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j7-open-link/j7-mac-m-01-repo-link-add-field-empty.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-add-repo-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add the repository, with one confirmation (macOS)",
+  "body": "The repositories link opens Settings > Package Repositories at once (findable); the add parameter is ignored, as on Linux..",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-add-repo",
+    "label": "Add the repository, with one confirmation"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j7-open-link/j7-mac-m-01-repo-link-add-field-empty.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-prefilled-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The app opens with the request filled in (a donation, say) (macOS)",
+  "body": "A Sepolia donation link (0.001 ETH with a purpose) sent to a running 0.4.1 profile: the log says the link waits for the catalog, is dispatched, then 'failed: not_declared'; the screen doesn't change.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-prefilled",
+    "label": "The app opens with the request filled in (a donation, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j7-open-link/j7-mac-m-02-donation-link-nothing-shown.png",
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-08-app-intent-link-nothing-shown.png"
+  ],
+  "source": "yaml",
   "public_ok": true
  },
  {

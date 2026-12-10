@@ -2952,6 +2952,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j5-publish-app/share-link/windows": [
@@ -3159,6 +3164,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-add-repo/windows": [
@@ -3258,6 +3268,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-confirm/windows": [
@@ -3352,6 +3367,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-install/windows": [
@@ -3484,6 +3504,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-prefilled/windows": [
@@ -3593,6 +3618,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-trust/windows": [

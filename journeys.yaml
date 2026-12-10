@@ -1622,6 +1622,20 @@ journeys:
             evidence: [evidence/2026-12-09/j5-publish-app/j5-lin-l-01-app-link-without-repo.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [installs, works, leads-on]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:52+01:00"
+            checks: {findable: friction, installs: block, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              findable: "The link's form (basecamp://app/<package>) shows only in the links on logos.co/basecamp; no guide gives it."
+              installs: "A link can't add the builder's repository, so a person who hasn't added it can't install the app from the link."
+              works: "For an app outside the official repository the link ends in 'Couldn't Load App ... The shared library was not found.'"
+              understandable: "The error a person gets names no repository and no way to get the app, so the builder can't tell them what to do."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "The builder has to tell people to add the repository URL by hand first, then click the link."
+            notes: "Same as on Linux: basecamp://app/swap_ui (the ETH to LEZ Atomic Swaps app, published in its own repository) sent to a running 0.4.1 profile that hasn't added that repository, the way macOS hands a link to the app. The log dispatches basecamp.apps.launch, then the dialog 'Couldn't Load App: swap_ui failed to load. The shared library was not found.' with OK only."
+            evidence: [evidence/2026-12-10/j5-publish-app/j5-mac-m-01-swap-link-couldnt-load.png]
+            asks: []
 
   - id: j6-find-community-apps
     name: "Find apps beyond the default catalog"
@@ -1933,6 +1947,17 @@ journeys:
             evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-03-install-release-page.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux: the downloaded AppImage must be made executable by hand", checks: [installs]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:55+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: friction}
+            reasons:
+              findable: "Install Basecamp opens GitHub's 0.4.1 release page: the Mac file is named in the notes and listed among five files."
+              installs: "The download is unsigned: it opens only after Terminal commands (chmod, xattr) that the release notes give."
+              understandable: "Nothing on the release page or in the download says that the link clicked earlier needs Basecamp opened once, then a second click."
+              leads-on: "After the install nothing leads back to the link: the person has to remember the page and click Load app again."
+            notes: "Release 0.4.1 for Apple silicon (logos-basecamp-aarch64-unsigned.app.tar.gz, sha256 matches SHA256SUMS.txt), unpacked and opened after the release notes' Terminal line. The notes explain the 'is damaged' message and the checksum check. The install itself is the Install Basecamp journey (macOS run 2026-12-09)."
+            asks: []
       - id: ol-keep
         branch: "No Basecamp yet"
         stage: orientation
@@ -2041,6 +2066,19 @@ journeys:
             evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [findable, works, understandable, leads-on]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:53+01:00"
+            checks: {findable: block, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              findable: "A link can't name a repository today, so there is nothing to see about who runs one before adding it."
+              works: "The closest link, basecamp://intent/basecamp.repositories.manage, opens Package Repositories and drops the repository it carried."
+              understandable: "The page doesn't say a link sent the person there, or which repository it meant."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "The person has to find the repository's URL somewhere else and paste it in by hand."
+            notes: "Same as on Linux. basecamp://intent/basecamp.repositories.manage?p=<{add: <url>}> sent to a running 0.4.1 profile brought up Settings > Package Repositories with the Add field empty (its placeholder showing); only Logos Official is listed, with its URL and description."
+            evidence: [evidence/2026-12-10/j7-open-link/j7-mac-m-01-repo-link-add-field-empty.png]
+            asks: []
       - id: ol-add-repo
         branch: "No repository yet"
         stage: explore
@@ -2065,6 +2103,18 @@ journeys:
             evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-02-repo-link-empty-field.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, understandable, leads-on]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:53+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              works: "No link can add a repository: the repositories link opens Settings with the Add field empty, whatever it carries."
+              understandable: "Nothing on the page says a link asked to add a repository, or which one."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "After adding a repository by hand, nothing goes on to the app the link was for."
+            notes: "The repositories link opens Settings > Package Repositories at once (findable); the add parameter is ignored, as on Linux."
+            evidence: [evidence/2026-12-10/j7-open-link/j7-mac-m-01-repo-link-add-field-empty.png]
+            asks: []
       - id: ol-find
         stage: explore
         name: Basecamp finds the app that answers the link
@@ -2276,6 +2326,19 @@ journeys:
             evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
             asks:
               - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [findable, works]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:56+01:00"
+            checks: {findable: block, installs: pass, works: block, understandable: block, documented: friction, leads-on: block}
+            reasons:
+              findable: "No app in the official catalog accepts a request from a link: none marks an intent as reachable from the web."
+              works: "A donation link (basecamp://intent/evm.transactions.send) is refused: the log says 'not_declared' and no app opens."
+              understandable: "Basecamp comes to the front and shows nothing: no message that the link was refused or why."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "Nothing offers a way on; the person is left where Basecamp was."
+            notes: "A Sepolia donation link (0.001 ETH with a purpose) sent to a running 0.4.1 profile: the log says the link waits for the catalog, is dispatched, then 'failed: not_declared'; the screen doesn't change. Same refusal as the app-requests link on this Mac with the Ethereum Wallet installed (2026-12-10), and as on Linux."
+            evidence: [evidence/2026-12-10/j7-open-link/j7-mac-m-02-donation-link-nothing-shown.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-08-app-intent-link-nothing-shown.png]
+            asks: []
       - id: ol-confirm
         stage: value
         name: Check it and confirm
@@ -2298,6 +2361,18 @@ journeys:
             evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
             asks:
               - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [findable, works]}
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:56+01:00"
+            checks: {findable: block, installs: pass, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
+            reasons:
+              findable: "No link-started request reaches an app on 0.4.1, so there is no request to check and confirm."
+              works: "The donation link is refused before any app opens (see the step before)."
+              understandable: "Can't be checked: no request reaches an app."
+              documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
+              leads-on: "Can't be checked: no request reaches an app."
+            notes: "Behind 'The app opens with the request filled in', which is blocked on macOS 0.4.1 too."
+            asks: []
 
   # ---- Builder track: Build for Basecamp → Build your first app → Get your app to people -----------
   - id: j8-build-for-basecamp
