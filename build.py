@@ -222,6 +222,134 @@ def step_status(checks):
     return "unknown"
 
 
+# ---- release candidates: the RC view (index.html?v=<version>, coverage.html?v=<version>) ----------------
+# A release-candidate pass writes run records runs/<date>/rc-<journey>-<os>.yaml whose build.basecamp.version
+# is the candidate (0.4.2-rc.2). They never change journeys.yaml: the RC view lays them over the released
+# grades, step by step and system by system. Their steps say in words what changed (result_rc<n>, against
+# status_<release>), not six checks, so a step gets an RC grade only where the record's own words give one.
+# The rules, in order (rc_read):
+#   status: not_run                                  -> not run; its note says why
+#   no result                                        -> ran, no grade recorded
+#   result "same..."                                 -> the released checks, unchanged
+#   result "pass" while status_<release> says "pass" -> unchanged
+#   "<check> fixed" (one of the six check names)     -> the released checks with that check now pass
+#   "still blocked" on a Blocked step                -> unchanged
+#   catalogue signing, unsigned or not published     -> couldn't be checked on the RC, for that reason (not Blocked)
+#   anything else                                    -> ran, no grade recorded: the record's words, the released colour
+RC_GLOB = "runs/*/rc-*.yaml"
+RC_ORDER = {"red": 0, "yellow": 1, "partial": 2, "green": 3}  # the grades a fixed / regressed mark compares
+RC_HELD = re.compile(r"catalogue signing|unsigned|not signed|hasn't signed|aren't signed|not published", re.I)
+RC_FIXED = re.compile(r"\b(" + "|".join(map(re.escape, CHECKS)) + r") fixed\b")
+
+
+def rc_label(v):
+    """0.4.2-rc.2 -> rc.2: the short name in the summary line."""
+    return v.split("-", 1)[1] if "-" in v else v
+
+
+def rc_records():
+    """{version: [(path, record)]}: the release-candidate run records, oldest first."""
+    out = {}
+    for p in sorted(HERE.glob(RC_GLOB)):
+        r = yaml.safe_load(p.read_text()) or {}
+        v = str(((r.get("build") or {}).get("basecamp") or {}).get("version") or "")
+        if v and r.get("journey") and (r.get("environment") or {}).get("os") in OSES:
+            out.setdefault(v, []).append((p.relative_to(HERE).as_posix(), r))
+    return out
+
+
+def _field(st, prefix):
+    """The step's result_rc<n> / status_<release> text, whatever the candidate's number."""
+    for k, x in st.items():
+        if k.startswith(prefix) and isinstance(x, str):
+            return x.strip()
+    return ""
+
+
+def rc_read(st, rel_checks):
+    """One run-record step, read by the rules above: (kind, checks or None). kind: ran | held | ungraded | not_run."""
+    if str(st.get("status") or "") == "not_run":
+        return "not_run", None
+    res, was = _field(st, "result_"), _field(st, "status_0")
+    r = res.lower()
+    if not res:
+        return "ungraded", None
+    if r.startswith("same") or (r == "pass" and was.lower().startswith("pass")):
+        return "ran", dict(rel_checks)
+    fixed = RC_FIXED.findall(res)
+    if fixed:
+        return "ran", dict(rel_checks, **{c: "pass" for c in fixed})
+    if r.startswith("still blocked") and step_status(rel_checks) == "red":
+        return "ran", dict(rel_checks)
+    held = res + " " + str(st.get("note") or "") + (" " + str(st.get("actual") or "") if r.startswith("block") else "")
+    if RC_HELD.search(held):
+        return "held", None
+    return "ungraded", None
+
+
+def rc_views(cfg):
+    """Per release candidate: every recorded step on every system, read by rc_read, with the released grade
+    beside it, the journeys' RC status per system, and the summary line's counts (per step x system)."""
+    released = str(cfg.get("target") or "")
+    out = []
+    for v, recs in sorted(rc_records().items()):
+        jm = {j["id"]: j for j in today(cfg)}
+        cells, files = {}, {}
+        for path, rec in recs:
+            j, o = jm.get(rec["journey"]), rec["environment"]["os"]
+            if not j:
+                continue
+            for sid, st in (rec.get("steps") or {}).items():
+                s = next((x for x in j["steps"] if x["id"] == sid), None)
+                if s is None or not isinstance(st, dict):
+                    continue  # notes on something that isn't one of the journey's steps
+                rv = on_os(s, o, j) if journey_oses(j) else s
+                rel = view_status(rv)
+                kind, checks = rc_read(st, rv.get("checks") or {})
+                c = {"k": kind, "rel": rel, "result": _field(st, "result_"), "note": str(st.get("note") or ""),
+                     "actual": str(st.get("actual") or ""), "checked": str(st.get("checked") or ""),
+                     "evidence": st.get("evidence") or [], "record": path}
+                if kind == "ran":
+                    c["checks"], c["st"] = checks, step_status(checks)
+                    a, b = RC_ORDER.get(rel), RC_ORDER.get(c["st"])
+                    if a is not None and b is not None and a != b:
+                        c["mark"] = "up" if b > a else "down"
+                cells[f'{j["id"]}/{sid}/{o}'] = c
+                files.setdefault(f'{j["id"]}/{o}', path)
+        n = {"fixed": 0, "regressed": 0, "not_run": 0, "same": 0, "ungraded": 0, "steps": 0}
+        jst, jran = {}, {}
+        for j in today(cfg):
+            for o in OSES:
+                worst_ = None
+                for s in j["steps"]:
+                    rv = on_os(s, o, j) if journey_oses(j) else s
+                    c = cells.get(f'{j["id"]}/{s["id"]}/{o}')
+                    st = c["st"] if c and c["k"] == "ran" else view_status(rv)
+                    if not s.get("branch") and (worst_ is None or RANK[st] < RANK[worst_]):
+                        worst_ = st
+                    if st == "na" and not c:
+                        continue  # no build there, and nothing ran: not a step the candidate could miss
+                    n["steps"] += 1
+                    if not c or c["k"] in ("not_run", "held"):
+                        n["not_run"] += 1
+                    elif c["k"] == "ungraded":
+                        n["ungraded"] += 1
+                    elif c.get("mark") == "up":
+                        n["fixed"] += 1
+                    elif c.get("mark") == "down":
+                        n["regressed"] += 1
+                    else:
+                        n["same"] += 1
+                    if c and c["k"] == "ran":
+                        jran.setdefault(j["id"], [])
+                        if o not in jran[j["id"]]:
+                            jran[j["id"]].append(o)
+                jst.setdefault(j["id"], {})[o] = worst_ or "unknown"
+        out.append({"v": v, "label": rc_label(v), "released": released, "cells": cells, "records": files,
+                    "jstatus": jst, "jran": jran, "count": n})
+    return out
+
+
 def load_history():
     f = HERE / "history.json"
     return json.loads(f.read_text()) if f.exists() else {}

@@ -5,6 +5,10 @@ One row per journey, one square per step on Linux, macOS and Windows, coloured b
 that step on the board with the system selected. A step last checked on an older Basecamp than the target
 is drawn faded. Side-path steps sit after a small gap.
 
+A release candidate found in run records (build.py rc_views) gets its own matrix, coverage.html?v=<version>:
+a step run on it shows its result there, any other keeps the released colour, faded; a changed grade is
+marked (up: fixed, down: regressed). Both matrices are in the page; a small script shows the one in the URL.
+
   python3 coverage.py
 """
 import datetime, html, json
@@ -37,12 +41,33 @@ def cells(j, o, target):
     return out
 
 
+def rc_cells(j, o, target, rc):
+    """cells() on a release candidate: the step's result where it ran there, else the released one, faded."""
+    out = []
+    for c in cells(j, o, target):
+        r = rc["cells"].get(f'{j["id"]}/{c["id"]}/{o}')
+        c = dict(c, stale=False, rcv=rc["v"])
+        if r and r["k"] == "ran":
+            c.update(st=r["st"], ran=True, mark=r.get("mark"), checked=r["checked"][:16].replace("T", " "), ver=rc["v"], behind=None)
+            if r.get("mark"):
+                c["was"] = WORD[r["rel"]]
+        else:
+            c.update(ran=False, why={"held": "couldn't be checked there", "ungraded": "ran there, no grade recorded"}.get(r["k"] if r else "", "not run there"))
+        out.append(c)
+    return out
+
+
 def square(j, o, c):
     tip = f'{c["name"]}: {WORD[c["st"]]}' + (f' (an earlier step is Blocked: {c["behind"]})' if c.get("behind") else "")
-    if c["checked"]:
+    if c.get("rcv") and not c.get("ran"):
+        tip = f'{c["name"]}: {c["why"]} on {c["rcv"]}; {WORD[c["st"]]} on the release'
+    elif c["checked"]:
         tip += f' · checked {c["checked"]}' + (f' on {c["ver"]}' if c["ver"] else "")
-    href = f'index.html?os={o}#{j["id"]}/{c["id"]}'
-    cls = f'sq s-{c["st"]}' + (" stale" if c["stale"] else "") + (" br" if c["branch"] else "")
+    if c.get("mark"):
+        tip += f' · {"fixed" if c["mark"] == "up" else "regressed"}: {c["was"]} on the release'
+    href = f'index.html?os={o}' + (f'&v={c["rcv"]}' if c.get("rcv") else "") + f'#{j["id"]}/{c["id"]}'
+    cls = (f'sq s-{c["st"]}' + (" stale" if c["stale"] else "") + (" br" if c["branch"] else "")
+           + (" rcf" if c.get("rcv") and not c.get("ran") else "") + (f' m-{c["mark"]}' if c.get("mark") else ""))
     return f'<a class="{cls}" href="{e(href)}" title="{e(tip)}" aria-label="{e(tip)}"></a>'
 
 
@@ -153,13 +178,9 @@ b.forEach(function(x){x.onclick=function(){set(x.dataset.f);history.replaceState
 if(location.hash==='#issues-critical'){set('critical');document.getElementById('issues').scrollIntoView()}})();</script>""")
 
 
-def main():
-    cfg = yaml.safe_load(open(HERE / "journeys.yaml"))
-    target = str(cfg.get("target") or "")
-    rows, tot = [], {o: {"all": 0, "checked": 0, "on": 0, "works": 0, "behind": 0} for o, _ in DESK}
-    groups = {}
-    for j in B.today(cfg):
-        groups.setdefault(j.get("track") or "user", []).append(j)
+def matrix(groups, target, rc=None):
+    """The matrix's header cells, body rows and totals: on the release, or on one release candidate (rc)."""
+    tot = {o: {"all": 0, "checked": 0, "on": 0, "works": 0, "behind": 0, "ran": 0, "up": 0, "down": 0} for o, _ in DESK}
     body = []
     for track, title in (("user", "Using Basecamp"), ("builder", "Building for Basecamp")):
         js = groups.get(track) or []
@@ -169,11 +190,12 @@ def main():
         for j in js:
             tds = []
             for o, _ in DESK:
-                cs = cells(j, o, target)
+                cs = rc_cells(j, o, target, rc) if rc else cells(j, o, target)
                 for c in cs:
                     if c["st"] == "na":
                         continue
                     t = tot[o]; t["all"] += 1
+                    t["ran"] += bool(c.get("ran")); t["up"] += c.get("mark") == "up"; t["down"] += c.get("mark") == "down"
                     t["behind"] += c["st"] == "behind"
                     if c["st"] not in ("unknown", "behind"):
                         t["checked"] += 1; t["on"] += not c["stale"]; t["works"] += c["st"] == "green"
@@ -184,15 +206,54 @@ def main():
                 side = "".join(square(j, o, c) for c in cs if c["branch"])
                 tds.append(f'<td class="sqs">{main_}{"<i class=gap></i>" + side if side else ""}</td>')
             lc = ' <span class="lc" title="Launch-critical (proposed)">⚑</span>' if j.get("launch_critical") else ""
-            body.append(f'<tr><th scope="row"><a href="index.html#{e(j["id"])}">{e(j["name"])}</a>{lc}</th>{"".join(tds)}</tr>')
-    head = "".join(
-        f'<th scope="col">{n}<span class="sum">{tot[o]["checked"]} of {tot[o]["all"]} checked · {tot[o]["behind"]} after a block · {tot[o]["works"]} work'
-        f'<span class="bar"><span style="width:{(100 * tot[o]["checked"] // max(tot[o]["all"], 1))}%"></span></span></span></th>'
-        for o, n in DESK)
+            vq = f'?v={e(rc["v"])}' if rc else ""
+            body.append(f'<tr><th scope="row"><a href="index.html{vq}#{e(j["id"])}">{e(j["name"])}</a>{lc}</th>{"".join(tds)}</tr>')
+    if rc:
+        head = "".join(
+            f'<th scope="col">{n}<span class="sum">{tot[o]["ran"]} of {tot[o]["all"]} graded on {e(rc["label"])} · {tot[o]["up"]} fixed · {tot[o]["down"]} regressed'
+            f'<span class="bar"><span style="width:{(100 * tot[o]["ran"] // max(tot[o]["all"], 1))}%"></span></span></span></th>'
+            for o, n in DESK)
+    else:
+        head = "".join(
+            f'<th scope="col">{n}<span class="sum">{tot[o]["checked"]} of {tot[o]["all"]} checked · {tot[o]["behind"]} after a block · {tot[o]["works"]} work'
+            f'<span class="bar"><span style="width:{(100 * tot[o]["checked"] // max(tot[o]["all"], 1))}%"></span></span></span></th>'
+            for o, n in DESK)
+    return head, "".join(body), tot
+
+
+def main():
+    cfg = yaml.safe_load(open(HERE / "journeys.yaml"))
+    target = str(cfg.get("target") or "")
+    groups = {}
+    for j in B.today(cfg):
+        groups.setdefault(j.get("track") or "user", []).append(j)
+    head, body, tot = matrix(groups, target)
+    rcs = B.rc_views(cfg)
+    rcm = [(rc, *matrix(groups, target, rc)) for rc in rcs]
     allc = sum(t["checked"] for t in tot.values()); alln = sum(t["all"] for t in tot.values())
     allb = sum(t["behind"] for t in tot.values())
     today = datetime.date.today().isoformat()
     legend = "".join(f'<span><i class="sq s-{k}"></i>{w}</span>' for k, w in WORD.items() if k != "na")
+    # one matrix per release candidate, hidden until ?v=<version> asks for it (as the issue filters below)
+    vsw = rcblocks = ""
+    if rcm:
+        vsw = (f'<select class="vsw" id="vsel" aria-label="Basecamp version shown"><option value="">{e(target)}</option>'
+               + "".join(f'<option value="{e(rc["v"])}">{e(rc["v"])}</option>' for rc, *_ in rcm) + '</select>')
+        for rc, h, b, _t in rcm:
+            n = rc["count"]
+            ung = f', {n["ungraded"]} ran without a grade' if n["ungraded"] else ""
+            rcblocks += (f'<div data-rv="{e(rc["v"])}" hidden><p class="sub"><b>{e(rc["label"])} vs {e(target)}: {n["fixed"]} fixed, {n["regressed"]} regressed, '
+                         f'{n["not_run"]} not run</b> · {n["same"]} unchanged{ung}. '
+                         f'Per step and system, from the release candidate\'s run records (runs/). A step not run on {e(rc["v"])} keeps its {e(target)} colour, faded; '
+                         f'one whose grade changed is marked &#9650; fixed or &#9660; regressed. journeys.yaml is unchanged.</p>'
+                         f'<div class="legend">{legend}<span><i class="sq s-yellow rcf"></i>Not run on {e(rc["label"])}: colour from {e(target)}</span>'
+                         f'<span><i class="sq s-yellow m-up"></i>Fixed</span><span><i class="sq s-red m-down"></i>Regressed</span></div>'
+                         f'<div class="wrap"><table><thead><tr><th scope="col">Journey</th>{h}</tr></thead><tbody>{b}</tbody></table></div></div>')
+        rcblocks += """<script>(function(){var s=document.getElementById('vsel');function set(v){
+var ok=false;document.querySelectorAll('[data-rv]').forEach(function(x){x.hidden=x.dataset.rv!==v;ok=ok||x.dataset.rv===v});
+if(!ok){v='';document.querySelector('[data-rv=""]').hidden=false}s.value=v;}
+var v0=new URLSearchParams(location.search).get('v')||'';set(v0);
+s.onchange=function(){set(s.value);var u=new URL(location.href);if(s.value)u.searchParams.set('v',s.value);else u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)};})();</script>"""
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>Coverage: Basecamp Journeys</title>
@@ -225,12 +286,17 @@ h2{{font-size:18px;margin:28px 0 4px}} .flt{{display:flex;flex-wrap:wrap;gap:8px
 .t-core{{color:var(--st-red)}} .t-ui{{color:var(--link)}} .t-docs{{color:var(--st-yellow)}} .ist{{font-size:11px;color:var(--ink-3);margin-left:4px}}
 details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{margin:4px 0 6px 18px;padding:0}} details li{{font-size:12px}} .os{{color:var(--ink-3)}}
 .legend span{{display:inline-flex;align-items:center;gap:5px}} .legend .sq{{margin:0}}
+.sq.rcf{{opacity:.3}} .sq{{position:relative}} .sq.m-up::after,.sq.m-down::after{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:14px;color:#fff}}
+.sq.m-up::after{{content:"\\25B2"}} .sq.m-down::after{{content:"\\25BC"}}
+.vsw{{font:inherit;font-size:15px;margin-left:6px;padding:2px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}}
 </style></head><body><main>
 <p><a href="index.html">← Basecamp Journeys</a> · <a href="about.html">How this works</a></p>
-<h1>Coverage</h1>
+<h1>Coverage{vsw}</h1>
+<div data-rv="">
 <p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked, and {allb} more not checked sit after a Blocked step on the same system ({allc + allb} of {alln} checked or behind a block). Most of those can't be reached until the block is fixed; some side paths still can. Each square links to its step. As of {today}.</p>
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
-<div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>
+<div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
+</div>{rcblocks}
 <p class="sub"><a href="#issues">Issues by the steps they unlock ↓</a></p>
 {issues_table(issue_rows(cfg, target), issue_rows(cfg, target, critical=True))}
 </main></body></html>'''

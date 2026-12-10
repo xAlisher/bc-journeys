@@ -9,6 +9,8 @@ platforms.py (platforms.json). It reads only this repo: journeys.yaml through bu
 platforms.json. board/template.html is the page; the data goes into it as JSON. Journeys checked today go
 in `journeys`; future cards (group: future) in `future`, with their links' issue states; `systems` lists
 the platform switcher (desktop systems, then systems with no Basecamp build yet).
+`rc` lists the release candidates found in run records (runs/<date>/rc-<journey>-<os>.yaml), read by
+build.py's rc_views: the board's RC view (index.html?v=<version>) shows them; journeys.yaml is untouched.
 
 The Brief (index.html#brief, and brief.html for a clean link) is one screen for leadership, worked out
 here as `brief` in the data: launch readiness per platform, the weekly share of launch-critical steps that
@@ -96,6 +98,9 @@ def data(cfg, cache, hist, plat):
             ss["history"] = hist.get(f'{j["id"]}/{s["id"]}')
             jj["steps"].append(ss)
         out["journeys"].append(jj)
+    # Release candidates: their run records laid over the released grades (build.py rc_views), for the
+    # title's version switch (?v=<version>). The released grades above stay as they are.
+    out["rc"] = B.rc_views(cfg)
     return out
 
 

@@ -154,9 +154,23 @@ a.tbtn{color:var(--ink);text-decoration:none}
 .c-pass{color:var(--st-green)} .c-friction{color:var(--st-yellow)} .c-block{color:var(--st-red)} .c-unchecked{color:var(--st-unknown)}
 .node{overflow:visible}.node .nst{border-radius:12px 12px 0 0}
 /* version tags, by exception: a step last checked on another Basecamp than the target */
-#brand .bt .tgt{color:var(--ink-3)}
+#brand .tgt{color:var(--ink-3);font-weight:800;font-size:18px;line-height:1.2;white-space:nowrap;margin-left:-6px}
+#brand .tgt select{field-sizing:content;font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:8px;padding:0 2px;cursor:pointer}
+#brand .tgt select:hover,#brand .tgt select:focus-visible{border-color:var(--line);background:var(--surface-2)}
+#brand .tgt.rc select{color:var(--link)}
+/* the RC view (?v=<candidate>): steps not run on it keep the released colour, faded; a changed grade gets a mark */
+.node.rcf,.card.rcf{opacity:.42} .node.rcf:hover,.card.rcf:hover,.node.rcf:focus-visible,.card.rcf:focus-visible{opacity:.85}
+.pd.rcf{opacity:.35}
+.node .rcm{position:absolute;left:10px;top:-25px;color:var(--surface);font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px 8px 0 0;line-height:1.3}
+.rcm.rc-up{background:var(--st-green,#2b7a37)} .rcm.rc-down{background:var(--st-red,#bf3328)}
+.rcmi{font-weight:700;white-space:nowrap} .rcmi.rc-up{color:var(--st-green,#2b7a37)} .rcmi.rc-down{color:var(--st-red,#bf3328)}
+#motto .rcs{color:var(--ink)} #motto .rcx{color:var(--ink-3)}
+.rcb{border-left:3px solid var(--link);background:var(--surface-2);border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0}
+.rcb p{margin:4px 0} .rcb .rca{color:var(--ink-2);font-size:14px} .rcb .rcl{font-size:13px;color:var(--ink-3)}
+.rcb .pm{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0} .rcb .pm a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.rcb .pm img{display:block;max-height:120px;width:auto} .rcb .pm .broken img{display:none}
 .node .nver{position:absolute;right:12px;bottom:-24px;background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line);border-top:none;font-size:13px;font-weight:650;padding:2px 8px;border-radius:0 0 8px 8px;line-height:1.3}
-@media (max-width: 520px){#brand .bt .tgt{display:none}}
+@media (max-width: 520px){#brand .tgt:not(.rc){display:none}}
 #world.far .node .nver{display:none}
 .card .ctop{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
 .card .cver{display:inline-block;font-size:16px;line-height:1.4;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-3);white-space:nowrap}
@@ -650,7 +664,7 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
 </svg>
 
 <header id="bar">
-  <div id="brand"><a class="bt" href="#"><span aria-hidden="true">⛺</span> Basecamp Journeys<span class="tgt" id="tgt" hidden></span></a><span class="mtag">maintained by Alisher</span></div>
+  <div id="brand"><a class="bt" href="#"><span aria-hidden="true">⛺</span> Basecamp Journeys</a><span class="tgt" id="tgt" hidden></span><span class="mtag">maintained by Alisher</span></div>
   <div id="sub"><span id="motto">Where Basecamp works today, where it breaks, and ideas for what comes next.</span><nav id="crumbs" aria-label="Where you are"></nav></div>
   <div class="tools">
     <div id="searchwrap">
@@ -775,6 +789,7 @@ const worstOf = sts => sts.slice().sort((a, b) => RANK[a] - RANK[b])[0] || "unkn
 /* A journey's status on a platform: "na" where Basecamp has no build; on All, the worst of the desktop systems. */
 function jStatusOn(j, o) {
   if (!avail(o)) return "na";
+  if (RCV) { const t = RCV.jstatus[j.id] || {}; return o === "all" ? worstOf(DESK.map(x => t[x] || "unknown")) : t[o] || "unknown"; }
   if (typeof j.status === "string") return j.status;
   if (o === "all") return worstOf(DESK.map(x => j.status[x] || "unknown"));
   return j.status[o] || "unknown";
@@ -784,11 +799,12 @@ const jStatus = j => jStatusOn(j, S.os);
 function detailOS(j, s) {
   if (!hasOS(j)) return null;
   if (D.oses[S.os]) return S.os;
+  if (RCV) return rcWorstOS(j, s);
   let best = null;
   for (const o of DESK) { const st = ((s.os || {})[o] || {}).status || s.status; if (!best || RANK[st] < RANK[best.st]) best = {o, st}; }
   return best ? best.o : DESK[0];
 }
-function view(j, s, os) {
+function view0(j, s, os) {
   const base = {status: s.status, checks: s.checks, notes: s.notes, evidence: s.evidence || [], checked: s.checked, version: s.version, asks: s.asks || [], reasons: s.reasons || {}, na: false, notRun: false};
   if (!hasOS(j)) return base;
   const o = (s.os || {})[os === undefined ? detailOS(j, s) : os];
@@ -803,7 +819,62 @@ function view(j, s, os) {
 /* The Basecamp release the board is checked against (`target:` in journeys.yaml), and which version each step's
    last check ran on. Shown by exception: only where a step's version isn't the target. */
 const TARGET = D.target || null;
-{ const t = document.getElementById("tgt"); if (t && TARGET) { t.textContent = " · " + TARGET; t.title = `Checked against Basecamp ${TARGET}`; t.hidden = false; } }
+
+/* Release candidates (board.py: D.rc, read by build.py's rc_views from runs/<date>/rc-<journey>-<os>.yaml). The
+   title's version switch, kept in the URL (?v=0.4.2-rc.2), lays one candidate's pass over the released grades:
+   a step run on it shows its result there; any other keeps the released colour, faded, and its sheet says so.
+   journeys.yaml is never changed by a candidate. */
+const RCS = D.rc || [], RCM = Object.fromEntries(RCS.map(r => [r.v, r]));
+let RCV = null;
+try { const v0 = new URLSearchParams(location.search).get("v"); if (v0 && RCM[v0]) RCV = RCM[v0]; } catch (e) {}
+const rcCell = (j, s, o) => RCV ? RCV.cells[`${j.id}/${s.id}/${o}`] || null : null;
+const relOn = (j, s, o) => !avail(o) ? "na" : hasOS(j) ? view0(j, s, o).status : s.status;   // the released grade
+function rcOn(j, s, o) {
+  const c = rcCell(j, s, o);
+  return c && c.k === "ran" ? {st: c.st, ran: true, c, mark: c.mark || null} : {st: relOn(j, s, o), ran: false, c, mark: null};
+}
+function rcWorstOS(j, s) {
+  let best = null;
+  for (const o of DESK) { const st = rcOn(j, s, o).st; if (!best || RANK[st] < RANK[best.st]) best = {o, st}; }
+  return best ? best.o : DESK[0];
+}
+function view(j, s, os) {
+  const v = view0(j, s, os);
+  if (!RCV) return v;
+  const all = os === undefined && !D.oses[S.os];          // on All: the worst system, marked if any system changed
+  const o = os !== undefined && os !== null ? os : (detailOS(j, s) || (D.oses[S.os] ? S.os : rcWorstOS(j, s)));
+  const r = rcOn(j, s, o), marks = all ? DESK.map(x => rcOn(j, s, x).mark) : [r.mark];
+  const rc = {o, c: r.c, ran: r.ran, faded: all ? !DESK.some(x => rcOn(j, s, x).ran) : !r.ran,
+    mark: marks.includes("down") ? "down" : marks.includes("up") ? "up" : null};
+  if (!r.ran) return {...v, rc};
+  return {...v, status: r.st, checks: r.c.checks, checked: r.c.checked, version: RCV.v, evidence: r.c.evidence || [], notRun: false, rc};
+}
+const jRanOn = j => !RCV || (RCV.jran[j.id] || []).some(o => S.os === "all" || o === S.os);
+const MOTTO = (document.getElementById("motto") || {}).textContent || "";
+function rcSummaryHTML() {
+  const n = RCV.count;
+  const tip = `Per step and system: ${n.steps} steps on Linux, macOS and Windows (side paths included; Not available steps count only where the candidate ran them). ` +
+    `Fixed or regressed: the grade the candidate's run record gives, against ${RCV.released}. Not run: no result on ${RCV.v}, or it couldn't be checked there for a recorded reason.`;
+  return `<span class="rcs" title="${esc(tip)}">${esc(RCV.label)} vs ${esc(RCV.released)}: ${n.fixed} fixed, ${n.regressed} regressed, ${n.not_run} not run</span>` +
+    (n.ungraded ? `<span class="rcx" title="${esc(`Run on ${RCV.v}, but the run record gives no grade for them; their colour is from ${RCV.released}. ${n.same} more ran with the same grade as on ${RCV.released}.`)}"> · ${n.ungraded} ran, not graded</span>` : "");
+}
+function tgtHTML() {
+  const t = document.getElementById("tgt"); if (!t || !TARGET) return;
+  t.hidden = false; t.classList.toggle("rc", !!RCV);
+  if (!RCS.length) { t.textContent = " · " + TARGET; t.title = `Checked against Basecamp ${TARGET}`; return; }
+  t.title = "";
+  t.innerHTML = ` · <select id="vsel" aria-label="Basecamp version shown" title="Basecamp ${esc(TARGET)} is the release the board checks against; the others are release candidates, from their run records">${
+    [TARGET, ...RCS.map(r => r.v)].map(v => `<option value="${esc(v)}"${(RCV ? RCV.v : TARGET) === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+  const m = document.getElementById("motto"); if (m) { if (RCV) m.innerHTML = rcSummaryHTML(); else m.textContent = MOTTO; }
+}
+function setV(v) {
+  RCV = RCM[v] || null;
+  try { const u = new URL(location.href); if (RCV) u.searchParams.set("v", RCV.v); else u.searchParams.delete("v"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (_) {}
+  tgtHTML(); legend(); lastSig = ""; route();
+  if (dlg.open && S.level >= 2 && S.sid) openStep();
+}
+tgtHTML();
+document.addEventListener("change", e => { if (e.target && e.target.id === "vsel") setV(e.target.value); });
 function vcmp(a, b) {
   const p = x => String(x).split(".").map(n => parseInt(n, 10) || 0), x = p(a), y = p(b);
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
@@ -822,7 +893,7 @@ function verOn(j, s, o) {
   return v.notRun || !v.checked ? null : (v.version || null);
 }
 /* A step's version where it isn't the target (the "on 0.4.0" tag), else null. */
-const offTarget = (j, s, o = S.os) => { const v = TARGET && verOn(j, s, o); return v && vcmp(v, TARGET) !== 0 ? v : null; };
+const offTarget = (j, s, o = S.os) => { const v = !RCV && TARGET && verOn(j, s, o); return v && vcmp(v, TARGET) !== 0 ? v : null; };
 /* Steps (main and side paths) that can be checked on o, and how many of them were last checked on the target. */
 function coverage(o) {
   let n = 0, m = 0;
@@ -835,7 +906,7 @@ function coverage(o) {
   return {n, m};
 }
 function coverageHTML(o, steps) {
-  if (!TARGET || !avail(o)) return "";
+  if (!TARGET || !avail(o) || RCV) return "";
   const {n, m} = coverage(o);
   const tip = o === "all"
     ? `${n} of ${m} steps were last checked on Basecamp ${TARGET} on any desktop (${DESK.map(platName).join(", ")}). Main and side paths; steps Not available anywhere don't count.`
@@ -853,15 +924,15 @@ function cardVerTag(j) {
   return `<span class="cver" title="${esc(`Steps last checked on another Basecamp than the ${TARGET} the board checks against`)}">${esc(txt)}</span>`;
 }
 const stOf = (j, s) => avail(S.os) ? view(j, s).status : "na";            // a step's status as shown
-const stepOn = (j, s, o) => !avail(o) ? "na" : hasOS(j) ? view(j, s, o).status : s.status;
+const stepOn = (j, s, o) => !avail(o) ? "na" : hasOS(j) || RCV ? view(j, s, o).status : s.status;
 /* Small per-platform dots: worst-of colour, hollow where nobody checked, crossed where there's no Basecamp build.
    A record not split by system is one wide dot for the three desktop systems. */
-function pdot(o, st, joined) {
+function pdot(o, st, joined, faded) {
   const nm = joined ? DESK.map(platName).join(", ") : platName(o);
-  return `<span class="pd s-${st}${st === "unknown" ? " ho" : ""}${joined ? " pj" : ""}" title="${esc(nm)}: ${esc(WORD[st] || st)}${joined ? " (checked once, not split by system)" : ""}"></span>`;
+  return `<span class="pd s-${st}${st === "unknown" ? " ho" : ""}${joined ? " pj" : ""}${faded ? " rcf" : ""}" title="${esc(nm)}: ${esc(WORD[st] || st)}${joined ? " (checked once, not split by system)" : ""}"></span>`;
 }
 function dotsHTML(j, s) {
-  const desk = hasOS(j) ? DESK.map(o => pdot(o, stepOn(j, s, o))).join("") : pdot(DESK[0], s.status, true);
+  const desk = hasOS(j) || RCV ? DESK.map(o => pdot(o, stepOn(j, s, o), false, RCV && !rcOn(j, s, o).ran)).join("") : pdot(DESK[0], s.status, true);
   return `<span class="pdots" aria-hidden="true">${desk}${MOBILE.map(o => pdot(o, "na")).join("")}</span>`;
 }
 function cardPlats(j) {
@@ -1072,7 +1143,7 @@ const world = $("#world"), bgs = $("#bgs"), content = $("#content"), eg = $("#eg
 const nextOf = j => { const s = j.steps.find(x => x.continues_in && JM[x.continues_in]); return s ? JM[s.continues_in] : null; };
 function cardHTML(j) {
   const st = jStatus(j), lab = platLabel(j), vt = avail(S.os) ? cardVerTag(j) : "";
-  return `<button class="card s-${st}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${lab ? " on " + esc(lab) : ""}. ${esc(l0Line(j))} Open the journey.">
+  return `<button class="card s-${st}${jRanOn(j) ? "" : " rcf"}" data-j="${j.id}" aria-label="${esc(j.name)}: ${esc(WORD[st])}${lab ? " on " + esc(lab) : ""}. ${esc(l0Line(j))} Open the journey.">
     <span class="cst" title="${esc(WORD[st])}">${lab ? `<small>${esc(lab)}</small>` : ""}</span>
     <span class="cbody">${j.launch_critical || vt ? `<span class="ctop">${j.launch_critical ? `<span class="lc" title="Proposed as launch-critical: should work at launch">${icon("flag")}Launch-critical</span>` : ""}${vt}</span>` : ""}<span class="ct">${esc(j.name)}</span><span class="cl">${esc(l0Line(j))}</span><span class="lr">Last run: ${jLastRun(j) ? esc(lastRun(jLastRun(j))) : "never"}${S.os === "all" ? cardPlats(j) : ""}</span></span></button>`;
 }
@@ -1105,16 +1176,18 @@ function groupsHTML(part) {
   return h;
 }
 function nodeHTML(j, s, x, y) {
-  const v = view(j, s), st = stOf(j, s), ch = v.notRun || v.na ? null : recentChange(j.id, s.id);   // no change badge where nothing ran
+  const v = view(j, s), st = stOf(j, s), ch = v.notRun || v.na || RCV ? null : recentChange(j.id, s.id);   // no change badge where nothing ran
+  const rc = RCV && avail(S.os) ? v.rc : null, rel = rc && rc.mark ? relOn(j, s, rc.o) : null;
   const n = v.asks.filter(a => arank(a) < 9).length, off = avail(S.os) ? offTarget(j, s) : null;
   const pips = D.checks.map(c => { const val = (v.checks || {})[c] || "unchecked"; return `<span class="pip p-${val}" title="${esc(c)}: ${CHECKV[val]}"></span>`; }).join("");
-  return `<button class="node s-${st}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
+  return `<button class="node s-${st}${rc && rc.faded ? " rcf" : ""}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
      aria-label="${esc(s.name)}: ${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[st])}">
     <span class="nt">${esc(s.name)}</span>
     <span class="nf"><span class="pips" aria-hidden="true">${pips}</span></span>
     <span class="nlr" title="Last run: ${v.checked ? esc(lastRun(v.checked)) : "never"}"><span class="lrt">Last run: ${v.checked ? esc(lastRun(v.checked, true)) : "never"}</span>${S.os === "all" ? dotsHTML(j, s) : ""}</span>
     ${n ? `<span class="cnt" aria-hidden="true">${n}</span>` : ""}
     ${ch ? `<span class="chg" title="Status changed on ${ch.date}">Changed ${sd(ch.date)}</span>` : ""}
+    ${rc && rc.mark ? `<span class="rcm rc-${rc.mark}" title="${esc(`${rc.mark === "up" ? "Fixed" : "Regressed"} on ${RCV.v}${D.oses[S.os] ? "" : " (" + platName(rc.o) + ")"}: ${WORD[rel]} on ${RCV.released}`)}">${rc.mark === "up" ? "&#9650;" : "&#9660;"}</span>` : ""}
     ${off ? `<span class="nver" title="Last checked on Basecamp ${esc(off)}${S.os === "all" && hasOS(j) ? ", on " + esc(DESK.filter(o => verOn(j, s, o) === off).map(platName).join(", ")) : ""}; the board checks against ${esc(TARGET)}">on ${esc(off)}</span>` : ""}
     </button>`;
 }
@@ -1570,7 +1643,8 @@ function openStep() {
    <div class="meta s-${st}"><span class="badge">${icon(st === "na" ? "na" : st)}${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}</span>
      ${since && !hasOS(j) && st !== "na" ? `<span>since ${sd(since)}</span>` : ""}
      <span>${v.checked ? `Checked ${esc(v.checked)}${v.version ? ` on Basecamp ${esc(v.version)}` : ""}` : "Not checked yet"}${(() => { const off = st !== "na" && !v.notRun && v.checked && v.version && TARGET && vcmp(v.version, TARGET) !== 0;
-       return off ? ` <span class="vtag" title="${esc(`The board checks against Basecamp ${TARGET}; this check ran on ${v.version}`)}">target ${esc(TARGET)}</span>` : ""; })()}${hasOS(j) && dos && !D.oses[S.os] ? ` (showing ${esc(platName(dos))}, the worst of ${DESK.length})` : ""}</span></div>
+       return off && !RCV ? ` <span class="vtag" title="${esc(`The board checks against Basecamp ${TARGET}; this check ran on ${v.version}`)}">target ${esc(TARGET)}</span>` : ""; })()}${hasOS(j) && dos && !D.oses[S.os] ? ` (showing ${esc(platName(dos))}, the worst of ${DESK.length})` : ""}</span></div>
+   ${rcBlock(j, s, v)}
    ${st === "na" ? `<p class="nab">${avail(S.os) ? esc(jNaNote(j, S.os)) : esc(naNote()) + " What follows is the step on desktop."}</p>` : ""}
    <div class="plrow" role="group" aria-label="This step on each platform">${hasOS(j)
       ? DESK.map(o => { const so = stepOn(j, s, o); return `<button data-os="${o}" aria-pressed="${o === S.os}" title="Show ${esc(platName(o))}">${pdot(o, so)}${esc(platName(o))}: ${esc(WORD[so])}</button>`; }).join("")
@@ -1589,6 +1663,25 @@ function openStep() {
   }
   body += `</div><div class="df"><button ${prev ? `data-step="${j.id}/${prev.id}"` : "disabled"}>&larr; ${prev ? esc(prev.name) : "First step"}</button><button ${next ? `data-step="${j.id}/${next.id}"` : "disabled"}>${next ? esc(next.name) : "Last step"} &rarr;</button></div>`;
   $("#dbody").innerHTML = body; showDlg();
+}
+/* The step on the release candidate shown: its result there, or why there is none. No guesses: a step the
+   candidate didn't grade keeps the released colour and says where it is from. */
+function rcBlock(j, s, v) {
+  if (!RCV || !v.rc || !avail(S.os)) return "";
+  const r = v.rc, c = r.c, on = platName(r.o), rel = RCV.released, relSt = relOn(j, s, r.o);
+  const old = view0(j, s, r.o), from = `Colour from ${esc(rel)}${!r.ran && old.version && vcmp(old.version, rel) !== 0 ? ` (last checked on ${esc(old.version)})` : ""}.`;
+  const sent = x => esc(String(x || "").replace(/[.\s]+$/, ""));
+  let h;
+  if (r.ran) h = `<p><b>On ${esc(RCV.v)}</b>, ${esc(on)}: ${sent(c.result)}.${r.mark ? ` <span class="rcmi rc-${r.mark}">${r.mark === "up" ? "&#9650; Fixed" : "&#9660; Regressed"}</span>: ${esc(WORD[relSt])} on ${esc(rel)}.` : ""}</p>`;
+  else if (c && c.k === "held") h = `<p><b>Couldn't be checked on ${esc(RCV.v)}</b>, ${esc(on)}: ${sent(c.result)}.${c.note ? " " + sent(c.note) + "." : ""} ${from}</p>`;
+  else if (c && c.k === "ungraded") h = `<p><b>Ran on ${esc(RCV.v)}</b>, ${esc(on)}, with no grade recorded${c.result ? ": " + sent(c.result) : ""}. ${from}</p>`;
+  else h = `<p><b>Not run on ${esc(RCV.v)}</b>, ${esc(on)}${c && c.note ? ": " + sent(c.note) : ""}. ${from}</p>`;
+  if (c && c.actual) h += `<p class="rca">${md(c.actual)}</p>`;
+  const ev = (c && c.evidence) || [];
+  if (ev.length) h += `<div class="pm">${ev.map(u => `<a href="${esc(u)}" data-lb="${esc(u)}" data-cap="${esc(s.name + " on " + RCV.v)}"><img src="${esc(u)}" alt="Screenshot: ${esc(s.name)} on ${esc(RCV.v)}" loading="lazy" onerror="this.parentNode.classList.add('broken')"></a>`).join("")}</div>`;
+  const rec = c ? c.record : RCV.records[`${j.id}/${r.o}`];
+  if (rec) h += `<p class="rcl">${c && c.checked ? `Checked ${esc(c.checked)} · ` : ""}<a href="${esc(rec)}">Run record</a></p>`;
+  return `<div class="rcb">${h}</div>`;
 }
 /* which check(s) an issue would turn green: the ask's `checks:` in journeys.yaml */
 function askLI(a) {
@@ -1701,7 +1794,8 @@ function legend() {
     `<span><span class="swl" style="border:2.5px dashed var(--edge);background:transparent"></span>Not built yet</span>
      ${S.os === "all" ? `<span>${dotsHTML(JM[ROOT], JM[ROOT].steps[0])}Per platform</span>` : ""}
      <span>${icon("flag")}Launch-critical (proposed)</span>
-     <span><span class="legend-pips"><span class="pip p-pass"></span><span class="pip p-friction"></span><span class="pip p-block"></span></span>Six checks</span><span><span class="cnt lg">3</span>Open issues</span>`;
+     <span><span class="legend-pips"><span class="pip p-pass"></span><span class="pip p-friction"></span><span class="pip p-block"></span></span>Six checks</span><span><span class="cnt lg">3</span>Open issues</span>
+     ${RCV && avail(S.os) ? `<span class="s-yellow"><span class="swl" style="opacity:.42"></span>Not run on ${esc(RCV.label)}: colour from ${esc(RCV.released)}</span><span><span class="rcmi rc-up">&#9650;</span>&nbsp;<span class="rcmi rc-down">&#9660;</span>&nbsp;Fixed or regressed on ${esc(RCV.label)}</span>` : ""}`;
 }
 /* one line from platforms.json: how many official apps ship a build for each system */
 function platformLine() {
