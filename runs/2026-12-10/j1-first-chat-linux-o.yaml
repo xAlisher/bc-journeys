@@ -1,0 +1,46 @@
+# Run record: j1-first-chat on linux, branch "If the free membership fails", 2026-12-10 (Basecamp 0.4.1), wave 4 lane O.
+run: "2026-12-10-j1-first-chat-linux-o"
+journey: "j1-first-chat"
+backfilled: false
+scenario: "j1@1 (draft)"
+started: "2026-12-10T15:38+01:00"
+tester: {kind: "agent", id: "wave 4 lane O", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profile with its own HOME; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Stopped with SIGTERM."
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:43+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:38:27"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      chat_module: {version: "0.4.0", type: "core", name: "Chat Module", root_hash: "c22d43a989e7c686d62b280c852fd79bba6f4f05408fb2d23a1b8b69fffc2ce1", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx"}
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+    apps:
+      chat_ui: {version: "0.4.0", type: "ui_qml", name: "Chat", root_hash: "e63d6cf0acd52b303483e86cfb681dcff826a958ff50898bac1dee597186edc2", source: "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 15:38:48"  # time of the last timestamped log line before it
+steps:
+  rln-fail-register:
+    status: not_run
+    note: "Not reachable again: on a fresh profile Chat opened at 15:40:16 and the free membership was confirmed at 15:43:03 (about 3 min), with no fall back to a funded registration, so there was nothing to fund. The failure can't be provoked from Basecamp."
+session: "none"

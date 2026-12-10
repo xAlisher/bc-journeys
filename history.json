@@ -1650,6 +1650,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-account/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-account/macos": [
   {
    "date": "2026-12-09",
@@ -1663,6 +1670,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-approve/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1688,6 +1702,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-done/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-done/macos": [
   {
    "date": "2026-12-09",
@@ -1707,6 +1728,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-history/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-history/macos": [
   {
    "date": "2026-12-09",
@@ -1720,6 +1748,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-install/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1754,6 +1789,13 @@
    "version": ""
   }
  ],
+ "j15-send-bitcoin/btc-node-pick/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-node-pick/macos": [
   {
    "date": "2026-12-09",
@@ -1769,6 +1811,13 @@
  "j15-send-bitcoin/btc-node-pick/windows": [
   {
    "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-node/linux": [
+  {
+   "date": "2026-12-10",
    "status": "yellow",
    "version": "0.4.1"
   }
@@ -1804,6 +1853,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-receive/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-receive/macos": [
   {
    "date": "2026-12-09",
@@ -1823,6 +1879,13 @@
    "version": "0.4.1"
   }
  ],
+ "j15-send-bitcoin/btc-send/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j15-send-bitcoin/btc-send/macos": [
   {
    "date": "2026-12-09",
@@ -1836,6 +1899,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j15-send-bitcoin/btc-sources/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",

@@ -506,6 +506,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-node-pick-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-node-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Bitcoin Node and let it sync (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node",
+    "label": "Install the Bitcoin Node and let it sync"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-node-pick-linux-0",
   "date": "2026-12-10",
   "time": null,
@@ -1364,6 +1410,65 @@
   ],
   "media": [
    "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-09-get-test-eth.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-node-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Bitcoin Node and let it sync (Linux)",
+  "body": "Linux, 12-10: Bitcoin Node is in Applications (Logos Official); installed in about 40 s with its optional package left ticked.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node",
+    "label": "Install the Bitcoin Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o01-bitcoin-node-details.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o02-install-unsigned.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o03-node-first-blocks.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o04-node-19pct-8min.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o05-node-synchronized-45min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j15-send-bitcoin-btc-node-pick-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (Linux)",
+  "body": "Linux, 12-10: same dialog as on the Mac: Customise > signet > Your own node (MOST PRIVATE) > In Logos, showing the node's percentage.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o06-wallet-own-node-in-logos.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o07-wallet-says-node-syncing.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o08-wallet-headers-electrum-error.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o09-wallet-syncing-100-from-your-node.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o10-activity-empty-after-sync.png",
+   "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o11-activity-after-refresh.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -6474,6 +6579,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-account-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open an account from the Keystore or a Keycard, approved in the Signer (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-account"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-account",
+    "label": "Open an account from the Keystore or a Keycard, approved in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-account-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6490,6 +6618,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-account",
     "label": "Open an account from the Keystore or a Keycard, approved in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-approve-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review it, then approve it in the Signer (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-approve",
+    "label": "Review it, then approve it in the Signer"
    }
   ],
   "media": [],
@@ -6520,6 +6671,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-done-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it confirmed in activity (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-done",
+    "label": "See it confirmed in activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-done-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6543,6 +6717,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-history-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Say whether the account is new or already has payments (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-history"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-history",
+    "label": "Say whether the account is new or already has payments"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-history-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6559,6 +6756,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-history",
     "label": "Say whether the account is new or already has payments"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Bitcoin Wallet (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-install",
+    "label": "Install the Bitcoin Wallet"
    }
   ],
   "media": [],
@@ -6658,6 +6878,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-receive-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Receive bitcoin to a fresh address or its QR code (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-receive",
+    "label": "Receive bitcoin to a fresh address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-receive-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6681,6 +6924,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j15-send-bitcoin-btc-send-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send: address, amount and fee (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-send",
+    "label": "Fill in Send: address, amount and fee"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j15-send-bitcoin-btc-send-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6697,6 +6963,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-send",
     "label": "Fill in Send: address, amount and fee"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j15-send-bitcoin-btc-sources-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose where the wallet reads the chain (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-sources"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j15-send-bitcoin.html#btc-sources",
+    "label": "Choose where the wallet reads the chain"
    }
   ],
   "media": [],

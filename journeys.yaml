@@ -3957,6 +3957,16 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: Public sources used."
         os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T14:58+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              understandable: "'On disk' says 207 MB at the tip while the node's folder holds about 5.2 GB: the UTXO database isn't counted."
+            notes: "Linux, 12-10: Bitcoin Node is in Applications (Logos Official); installed in about 40 s with its optional package left ticked. It opens stopped on signet with prune 550 MiB. Start at 14:58: block 0 and 4 peers within 22 s, 19% (block 218,607) at 8 min, 97% at 32 min, 'Synchronized' at block 334,597 after 45 min. The status line shows block x of y, a percentage, peers and uptime throughout. At the tip it said 'On disk 207 MB'; the data folder held 4.6 GB of chainstate, 253 MB of blocks and 389 MB of indexes. Scenario j15.btc-node@2 (draft)."
+            evidence: ["evidence/2026-12-10/j15-send-bitcoin/j15-lin-o01-bitcoin-node-details.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o02-install-unsigned.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o03-node-first-blocks.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o04-node-19pct-8min.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o05-node-synchronized-45min.png"]
+            asks:
           macos:
             version: "0.4.1"
             checked: "2026-12-09T21:04+01:00"
@@ -3984,6 +3994,17 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: Public sources used."
         os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:07+01:00"
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "Your own node is only under Customise in a dialog titled 'Connect to mainnet'."
+              works: "After the node synced, Activity stayed empty until Refresh was pressed."
+              understandable: "After the node synced it said 'Payments found through your node' while Activity showed no transactions."
+            notes: "Linux, 12-10: same dialog as on the Mac: Customise > signet > Your own node (MOST PRIVATE) > In Logos, showing the node's percentage. With the restored account open (birthday 2026-11-25), Balance said 'Your node is syncing. Block 230,864 of 334,594 (34%). The balance catches up once it is synced.' After the node reached the tip (15:43) the wallet read headers ('Last sync error: no Electrum server is usable for the chain', though none was chosen), then 'Syncing 100% ... from your node · Payments found through your node' (15:47) and 'Synced' (15:50), with Activity 'No transactions yet'. Refresh at 15:51: all four transactions within 60 s. The account had been emptied on purpose at 15:43 (test key rotation), so 0 BTC was right and the balance half could not be judged. Scenario j15.btc-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-10/j15-send-bitcoin/j15-lin-o06-wallet-own-node-in-logos.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o07-wallet-says-node-syncing.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o08-wallet-headers-electrum-error.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o09-wallet-syncing-100-from-your-node.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o10-activity-empty-after-sync.png", "evidence/2026-12-10/j15-send-bitcoin/j15-lin-o11-activity-after-refresh.png"]
+            asks:
           macos:
             version: "0.4.1"
             checked: "2026-12-09T21:04+01:00"

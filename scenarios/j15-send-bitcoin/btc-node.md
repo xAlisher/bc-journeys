@@ -54,7 +54,9 @@ Postcondition: the node runs, synced to the network tip, and stays running.
 ## Walkthrough
 - 2026-12-09 macOS (m1): Applications › Bitcoin Node (Details: "Run and manage a local Bitcoin node (Bitcoin Core)") › Install › "Install anyway" (unsigned): installed in under a minute. The app opens STOPPED on signet with prune 550 MiB. Start: 4 peers and block 2,231 within 30 s; 61.5% at 14.5 min; 98.3% at 35 min. Status line "Block x of y", "Syncing n%", peers, uptime, pruned-below, on-disk.
 - 2026-12-09 Windows (VM, 4 vCPU): same path; block 1,107 within 38 s, then about 1.7k blocks a minute (0.7% at 24 min) with the Monero node syncing alongside.
+- 2026-12-10 Linux: same path; installed in about 40 s; Start: 4 peers within 22 s, 19% at 8 min, 'Synchronized' at block 334,597 after 45 min. At the tip 'On disk 207 MB', while the data folder held about 5.2 GB (chainstate 4.6 GB): the Given's 5 GB is about the real need.
 
 ## Change log
 - v1 2026-12-09: stub from the 2026-12-09 Linux run (wave 1, lane F); the step was not run.
 - v2 2026-12-09: drafted from the own-node runs on macOS and Windows (wave 3, lane N).
+- v2 2026-12-10: Linux walkthrough added (wave 4, lane O).

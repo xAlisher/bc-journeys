@@ -52,7 +52,9 @@ Stop rule (effort clock, waits excluded): 5 minutes or 2 dead ends without the g
 ## Walkthrough
 - 2026-12-09 macOS: Wallet opens on MAINNET; badge › "Connect to mainnet" › Customise › signet › Your own node (MOST PRIVATE) › In Logos, showing "Open Bitcoin Node… 50%". Saved. With the account opened, Balance said "Your node is syncing. Block 265,871 of 334,492 (84%). The balance catches up once it is synced." and the badge "SIGNET · 84%".
 - 2026-12-09 Windows: same dialog and choice; saved while the node was at about 0.7%.
+- 2026-12-10 Linux: same dialog and wording ('Your node is syncing. Block 230,864 of 334,594 (34%)'). After the node synced: headers, then 'Syncing 100% ... from your node', then 'Synced', Activity empty until Refresh, then all transactions within 60 s.
 
 ## Change log
 - v1 2026-12-09: stub from the 2026-12-09 Linux run (wave 1, lane F); the step was not run.
 - v2 2026-12-09: drafted from the own-node runs (wave 3, lane N).
+- v2 2026-12-10: Linux walkthrough added (wave 4, lane O).
