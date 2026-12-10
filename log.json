@@ -51,7 +51,7 @@
   "time": null,
   "kind": "status",
   "title": "Sign a first request, checked in the Signer, then approved with the PIN (Linux): Partly checked → Blocked",
-  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable.",
   "scope": [
    {
     "journey": "j11-keycard-signer",
@@ -1249,8 +1249,10 @@
    }
   ],
   "media": [
-   "evidence/2026-12-10/j11-keycard-signer/j11-lin-39-rpc-sepolia-ok.png",
-   "evidence/2026-12-10/j11-keycard-signer/j11-lin-40-eth-wallet-card-account.png"
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-41-review-send.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-42-signer-card-request.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-43-sent.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-44-confirmed.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1276,9 +1278,11 @@
   ],
   "media": [
    "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png",
-   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-04-use-this-app-unlock.png",
    "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png",
-   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-06-uniswap-card-account.png"
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-07-quote.png",
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-08-signer-card.png",
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-09-activity-confirmed.png",
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-10-balance-after.png"
   ],
   "source": "yaml",
   "public_ok": true

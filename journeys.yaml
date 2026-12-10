@@ -3313,21 +3313,19 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-10T15:13+01:00"
-            checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            checked: "2026-12-10T15:51+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: pass}
             reasons:
               works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so nothing can be signed with the card (#20)."
-              findable: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
-              installs: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
-              understandable: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
-              documented: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
-              leads-on: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
+              understandable: "Before the Signer, a 'Use this app?' prompt names a permission (evm.signing.approve) and raw app ids, not the send."
             asks:
               - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
-            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Ethereum Wallet and Ethereum RPC installed, Sepolia endpoint changed (this network's DNS blocks the default), and the wallet lists the card account with 0 ETH; a 0.01 transfer to it from a test account was mined with status 0 and moved nothing, so signing waits for funds. Alisher also signed with the card by hand on Linux, on Basecamp 0.4.0 (Works only). Scenario j11.kc-sign@1 (draft)."
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Ethereum Wallet Send of 0.001 Sepolia ETH from the card account, reviewed, then the Signer showed the full transaction and 'Keycard · reader connected'; approved with the card PIN. Transaction 0x76a878e384e04bed991b8ef958958dcd37ebb78ad493ea25584b810342b36ca4, status 1 on-chain, shown as confirmed in Activity. Send defaulted to Hoodi, where the account has 0. Alisher also signed with the card by hand on Linux, on Basecamp 0.4.0 (Works only). Scenario j11.kc-sign@1 (draft)."
             evidence:
-              - evidence/2026-12-10/j11-keycard-signer/j11-lin-39-rpc-sepolia-ok.png
-              - evidence/2026-12-10/j11-keycard-signer/j11-lin-40-eth-wallet-card-account.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-41-review-send.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-42-signer-card-request.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-43-sent.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-44-confirmed.png
 
   - id: j12-swap-ethereum
     name: "Swap on Ethereum"
@@ -3387,19 +3385,21 @@ journeys:
         os:
           linux:
             version: "0.4.1"
-            checked: "2026-12-10T15:17+01:00"
+            checked: "2026-12-10T15:52+01:00"
             checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: pass}
             reasons:
               works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so Uniswap has no card account (#20)."
               understandable: "The banner says to unlock 'in the Keycard app'; Unlock opens a 'Use this app?' prompt with raw ids, then the Signer."
             asks:
               - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
-            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Uniswap showed '1 Keycard wallet is locked' with Unlock; after the PIN in the Signer it used the card account 'KC linux test'. No swap signed yet: the account has 0 Sepolia ETH. Scenario j12.sw-keycard@1 (draft)."
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Uniswap showed '1 Keycard wallet is locked'; after the PIN in the Signer it used the card account. Swap 0.001 ETH for UNI (Uniswap V2 quote), approved in the Signer with the card PIN. Transaction 0x1932cb1721cb3575a6d18d9d9753ae8221db10d91174517053debf0be7d39e98, status 1 on-chain, CONFIRMED in Activity. Afterwards the UNI balance still shows a dash. Scenario j12.sw-keycard@1 (draft)."
             evidence:
               - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png
-              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-04-use-this-app-unlock.png
               - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png
-              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-06-uniswap-card-account.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-07-quote.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-08-signer-card.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-09-activity-confirmed.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-10-balance-after.png
       - id: sw-keystore
         stage: keys
         name: Use a Keystore account, unlocked in the Signer

@@ -185,12 +185,17 @@ steps:
     evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-33-unblock-enter-puk.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-34-unblock-new-pin.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-35-unblock-done.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-36-admin-after-unblock.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-38-details-pin-3-puk-5.png]
   kc-sign:
     scenario: "j11.kc-sign@1 (draft)"
-    status: waiting
-    resume_after: "2026-12-11T09:00+01:00"
-    resume_check: "Sepolia balance above 0 at 0x5646563e20c800f36e21f763058a16fac4fd66b4; then send a small amount from the Ethereum Wallet and approve in the Signer with the card."
-    readiness: {preconditions_met: false, why: "The card's account holds 0 Sepolia ETH. A 0.01 transfer to it from our own test account (tx 0x96025bfc9f62c5a0fbb390e93419f830ba374b5b6646c01923d6fc46d6c56b7c) was mined with status 0 and moved nothing; funds asked from Alisher."}
-    seen_before_pausing: "Ethereum Wallet and Ethereum RPC installed (Verified Proxy unticked); scope Testnets; Sepolia endpoint changed to https://ethereum-sepolia.publicnode.com because this network's DNS blocks the default, Test answered for chain 11155111. The wallet lists the card account 'KC linux test' with 0 ETH on Hoodi and Sepolia. For a person on stock Ubuntu it is blocked earlier, at kc-connect (#20)."
-    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-39-rpc-sepolia-ok.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-40-eth-wallet-card-account.png]
+    checked: "2026-12-10T15:51+01:00"
+    task: {result: completed_with_workaround}
+    resumed_from: "Paused 2026-12-10 for funds; card account funded with 0.04 Sepolia ETH from our own test accounts. The earlier 0.01 transfer (tx 0x96025bfc9f62c5a0fbb390e93419f830ba374b5b6646c01923d6fc46d6c56b7c) failed on its 21000 gas limit, not on the app."
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader (#20). With the workaround: 0.001 Sepolia ETH sent from the card account to 0x2089db5329315fe3eF0A2A86B912ECb6dbFd49A3, approved with the card PIN; tx 0x76a878e384e04bed991b8ef958958dcd37ebb78ad493ea25584b810342b36ca4 status 1, block 12309608, gas 21000."}
+      understandable: {value: friction, actual: "'Use this app?' (evm.signing.approve, raw app ids) before the Signer; the Signer itself showed the full transaction, chain 11155111, and 'Keycard · reader connected'."}
+      findable: {value: pass, actual: "Ethereum Wallet Send tab; network picker defaulted to Hoodi (0 balance), Sepolia one click away."}
+      installs: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass, actual: "Sent dialog with hash and View transaction; Activity turned confirmed within 20 s."}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-41-review-send.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-42-signer-card-request.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-43-sent.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-44-confirmed.png]
 side_paths:
   restart:
     checked: "2026-12-10T15:15+01:00"

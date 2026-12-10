@@ -13,17 +13,16 @@ build:
 steps:
   sw-keycard:
     scenario: "j12.sw-keycard@1 (draft)"
-    checked: "2026-12-10T15:17+01:00"
+    checked: "2026-12-10T15:52+01:00"
     task: {result: completed_with_workaround}
     checks:
-      works: {value: block, actual: "Stock Ubuntu: no reader (#20). With the workaround: Uniswap used the card account 'KC linux test' after Unlock; 0 ETH, so no swap was signed."}
+      works: {value: block, actual: "Stock Ubuntu: no reader (#20). With the workaround: swap 0.001 ETH for UNI on Sepolia from the card account, approved with the card PIN; tx 0x1932cb1721cb3575a6d18d9d9753ae8221db10d91174517053debf0be7d39e98 status 1, block 12309617, gas 253379."}
       understandable: {value: friction, actual: "The banner says to unlock 'in the Keycard app'; Unlock opens a 'Use this app?' prompt with raw ids, then the Signer."}
       findable: {value: pass, actual: "Uniswap opens with a locked-wallet banner and an Unlock button."}
       installs: {value: pass}
       documented: {value: unchecked}
-      leads-on: {value: pass}
-    evidence: [evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-04-use-this-app-unlock.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-06-uniswap-card-account.png]
-    pending: "Signing a swap with the card waits for Sepolia ETH at 0x5646563e20c800f36e21f763058a16fac4fd66b4 (see j11 kc-sign)."
+      leads-on: {value: pass, actual: "Activity shows 'Swap 0.001 ETH for 0.00006 UNI' CONFIRMED. The UNI balance still shows a dash (as seen on macOS at sw-done)."}
+    evidence: [evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-07-quote.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-08-signer-card.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-09-activity-confirmed.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-10-balance-after.png]
 side_paths:
   question_tiles:
     checked: "2026-12-10T15:15+01:00"
