@@ -1,5 +1,213 @@
 [
  {
+  "id": "issue-logos-docs-702-filed",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "kind": "issue",
+  "title": "logos-docs#702 filed",
+  "body": "Filed: \"[Journey] Publish your app in your own repository\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   },
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/702",
+    "label": "logos-docs#702"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-package-manager-ui-126-filed",
+  "date": "2026-12-10",
+  "time": "14:55",
+  "kind": "issue",
+  "title": "logos-package-manager-ui#126 filed",
+  "body": "Filed: \"Install Local Package doesn't install the dependencies the package declares\". Still open.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-api"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-load"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-package-manager-ui/issues/126",
+    "label": "logos-package-manager-ui#126"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-701-opened",
+  "date": "2026-12-10",
+  "time": "14:52",
+  "kind": "issue",
+  "title": "logos-docs#701 opened",
+  "body": "PR opened: \"docs(messaging): package Chat and Delivery modules with lgx-portable\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "package"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-api"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/701",
+    "label": "logos-docs#701"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-package-manager-ui-125-filed",
+  "date": "2026-12-10",
+  "time": "14:42",
+  "kind": "issue",
+  "title": "logos-package-manager-ui#125 filed",
+  "body": "Filed: \"Apps with no build for this system still offer Install, then Retry\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-package-manager-ui/issues/125",
+    "label": "logos-package-manager-ui#125"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-71-merged",
+  "date": "2026-12-10",
+  "time": "14:19",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#71 merged",
+  "body": "Merged: \"LEZ app: wallet and Explorer in one app, bridge with the Blockchain app\". Opened on 2026-12-04.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/71",
+    "label": "logos-execution-zone-wallet-ui#71"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-package-manager-ui-124-filed",
+  "date": "2026-12-10",
+  "time": "14:11",
+  "kind": "issue",
+  "title": "logos-package-manager-ui#124 filed",
+  "body": "Filed: \"Install dialog: say which installed app a downgrade breaks\". Still open.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-package-manager-ui/issues/124",
+    "label": "logos-package-manager-ui#124"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-698-merged",
+  "date": "2026-12-10",
+  "time": "14:02",
+  "kind": "issue",
+  "title": "logos-docs#698 merged",
+  "body": "Merged: \"docs(basecamp): remove the atomic swaps PoC page\". Opened on 2026-12-10.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/698",
+    "label": "logos-docs#698"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-docs-698-opened",
+  "date": "2026-12-10",
+  "time": "01:35",
+  "kind": "issue",
+  "title": "logos-docs#698 opened",
+  "body": "PR opened: \"docs(basecamp): remove the atomic swaps PoC page\". Merged.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/698",
+    "label": "logos-docs#698"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
   "id": "status-j10-send-ethereum-eth-kc-add-linux-1",
   "date": "2026-12-10",
   "time": null,
@@ -2593,6 +2801,34 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/pull/630",
     "label": "logos-basecamp#630"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-chat-398-opened",
+  "date": "2026-12-09",
+  "time": "00:34",
+  "kind": "issue",
+  "title": "logos-chat#398 opened",
+  "body": "PR opened: \"feat(storage): keep MLS state in the store\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-retry"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-messaging/logos-chat/pull/398",
+    "label": "logos-chat#398"
    }
   ],
   "media": [],
@@ -18678,7 +18914,7 @@
   "time": "11:44",
   "kind": "issue",
   "title": "logos-execution-zone-wallet-ui#71 opened",
-  "body": "PR opened: \"LEZ app: wallet and Explorer in one app, bridge with the Blockchain app\". Still open.",
+  "body": "PR opened: \"LEZ app: wallet and Explorer in one app, bridge with the Blockchain app\". Merged.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -18694,7 +18930,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "proposal-after-download-modal",
@@ -19124,6 +19360,66 @@
   "media": [],
   "source": "github",
   "public_ok": true
+ },
+ {
+  "id": "issue-logos-keycard-module-20-filed",
+  "date": "2026-12-02",
+  "time": "16:58",
+  "kind": "issue",
+  "title": "logos-keycard-module#20 filed",
+  "body": "Filed: \"Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)\". Still open.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-add"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-unlock"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-connect"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-ready"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-add"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-unlock"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-tries"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-puk"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keycard"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-keycard-module/issues/20",
+    "label": "logos-keycard-module#20"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
  },
  {
   "id": "issue-logos-basecamp-613-filed",
@@ -20734,6 +21030,30 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/issues/319",
     "label": "logos-basecamp#319"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-37-filed",
+  "date": "2026-08-04",
+  "time": "11:28",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#37 filed",
+  "body": "Filed: \"feat(wallet): create and restore through the core-owned default profile\". Still open.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/37",
+    "label": "logos-execution-zone-wallet-ui#37"
    }
   ],
   "media": [],
