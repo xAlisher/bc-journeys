@@ -11,7 +11,8 @@ rules: [UX-FLOW-01, UX-WORD-01]
 ---
 
 ## Status
-Not run on 2026-12-09: deferred: Alisher tries the Zcash send himself first.
+Not run on 2026-12-10 (Linux): test funds arrived shielded; no transparent funds to shield.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).
+- v1 2026-12-10: status from the Linux run (wave 4, lane O).

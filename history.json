@@ -2155,11 +2155,25 @@
    "version": ""
   }
  ],
+ "j17-send-zcash/zec-approve/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j17-send-zcash/zec-done": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j17-send-zcash/zec-done/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j17-send-zcash/zec-install": [
@@ -2168,6 +2182,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-install/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2202,6 +2223,20 @@
    "version": ""
   }
  ],
+ "j17-send-zcash/zec-node-pick/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-node/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j17-send-zcash/zec-node/macos": [
   {
    "date": "2026-12-10",
@@ -2215,6 +2250,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-receive/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2235,9 +2277,23 @@
    "version": ""
   }
  ],
+ "j17-send-zcash/zec-send/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j17-send-zcash/zec-shield": [
   {
    "date": "2026-12-09",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j17-send-zcash/zec-shield/linux": [
+  {
+   "date": "2026-12-10",
    "status": "unknown",
    "version": ""
   }
@@ -2248,6 +2304,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-source/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -2267,6 +2330,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-wallet/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",

@@ -598,6 +598,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j17-send-zcash-zec-approve-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Approve it with the wallet password (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-approve",
+    "label": "Approve it with the wallet password"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-done-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "See it in history (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-done",
+    "label": "See it in history"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j17-send-zcash-zec-install-macos-0",
   "date": "2026-12-10",
   "time": null,
@@ -614,6 +660,52 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
     "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-node-pick-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-node-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Zcash Zebra Node and let it sync (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-node",
+    "label": "Install the Zcash Zebra Node and let it sync"
    }
   ],
   "media": [],
@@ -660,6 +752,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-receive",
     "label": "Receive Zcash to a shielded address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-send-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send and review the fee and anything made public (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-send",
+    "label": "Fill in Send and review the fee and anything made public"
    }
   ],
   "media": [],
@@ -1584,6 +1699,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j17-send-zcash-zec-node-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Zcash Zebra Node and let it sync (Linux)",
+  "body": "Linux, 12-10: Zcash Zebra Node is in Applications > Wallet, on the last row (scroll); installed in about 30 s.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-node",
+    "label": "Install the Zcash Zebra Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o01-zebra-node-details.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o02-zebra-opens-stopped-testnet.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o03-zebra-first-blocks.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o04-zebra-tip-3626026.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o05-zebra-9pct-33min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j17-send-zcash-zec-node-macos-2026-12-10",
   "date": "2026-12-10",
   "time": null,
@@ -1606,6 +1750,33 @@
    "evidence/2026-12-10/j17-send-zcash/j17-mac-m-10-zebra-install.png",
    "evidence/2026-12-10/j17-send-zcash/j17-mac-m-11-zebra-syncing.png",
    "evidence/2026-12-10/j17-send-zcash/j17-mac-m-13-zebra-height-estimate.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-node-pick-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (Linux)",
+  "body": "Linux, 12-10: Zcash Wallet > testnet > Open Node > Your own node (MOST PRIVATE) > In Logos: 'Running · height 26,000 of 3,639,574 · 40 peers.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o06-wallet-own-node-in-logos.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o07-wallet-node-behind-4687521.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o08-settings-two-tip-figures.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1657,6 +1828,85 @@
   ],
   "media": [
    "evidence/2026-12-10/j17-send-zcash/j17-mac-m-09-receive.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-send-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fill in Send and review the fee and anything made public",
+  "body": "Linux, 12-10, public sources, wallet scanned to the tip (1 ZEC spendable).",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-send",
+    "label": "Fill in Send and review the fee and anything made public"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o10-scan-done-1-zec.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o11-send-form.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o12-review.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-approve-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Approve it with the wallet password",
+  "body": "Linux, 12-10: Approve opens 'Approve with your password: Send 0.001 ZEC, plus a 0.0001 ZEC fee.' with one password field.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-approve",
+    "label": "Approve it with the wallet password"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o13-approve-password.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o14-accepted.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-done-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it in history",
+  "body": "Linux, 12-10: Activity listed it at once as 'pending, expires in 117 blocks', then '2 conf' at 16:03 (about 2 min).",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-done",
+    "label": "See it in history"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o15-activity-2-conf.png",
+   "evidence/2026-12-10/j17-send-zcash/j17-lin-o16-home-after.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -4288,7 +4538,7 @@
   "time": null,
   "kind": "status",
   "title": "Receive Zcash to a shielded address or its QR code: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
   "scope": [
    {
     "journey": "j17-send-zcash",
@@ -7365,6 +7615,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j17-send-zcash-zec-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Zcash Wallet (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
+    "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j17-send-zcash-zec-install-windows-0",
   "date": "2026-12-09",
   "time": null,
@@ -7381,6 +7654,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-install",
     "label": "Install the Zcash Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-receive-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Receive Zcash to a shielded address or its QR code (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-receive",
+    "label": "Receive Zcash to a shielded address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-source-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Choose where the wallet reads the chain (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-source"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-source",
+    "label": "Choose where the wallet reads the chain"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-wallet-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create or restore a wallet and keep its recovery phrase (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-wallet",
+    "label": "Create or restore a wallet and keep its recovery phrase"
    }
   ],
   "media": [],
@@ -17693,7 +18035,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 152, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 156, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -18237,7 +18579,23 @@
    },
    {
     "journey": "j17-send-zcash",
+    "step": "zec-send"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-approve"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-done"
+   },
+   {
+    "journey": "j17-send-zcash",
     "step": "zec-node"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node-pick"
    },
    {
     "journey": "j18-app-requests",

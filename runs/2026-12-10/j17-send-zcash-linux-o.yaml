@@ -1,0 +1,112 @@
+# Run record: j17-send-zcash on linux, own-node branch and shielded send, 2026-12-10 (Basecamp 0.4.1), wave 4 lane O.
+run: "2026-12-10-j17-send-zcash-linux-o"
+journey: "j17-send-zcash"
+backfilled: false
+scenario: "j17@2 (draft)"
+started: "2026-12-10T15:08+01:00"
+tester: {kind: "agent", id: "wave 4 lane O", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profile with its own HOME, all node data inside it on the data disk; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+  disk_free: "about 60 GB free on the data disk when the node started (stop limit 25 GB); the node used 1.6 GB by 9%"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Wallet restored from the 12-09 Linux test wallet, funded with 1 TAZ from a testnet faucet. The node was stopped at 9% for machine load; the send ran on public sources. Send fields were set through the inspector, as typed keys did not reach them."
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:44+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:09:25"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      tor_module: {version: "0.2.0", type: "core", name: "Tor", root_hash: "e0d7f444004a8ed63bff89f7139fd22be67c5f755313278e1cb8fbb90ef0ddac", source: "https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.0/tor_module-0.2.0.lgx"}
+      zcash_node_module: {version: "0.2.0", type: "core", name: "Zcash Node Servers", root_hash: "d7366e408947c072783457b38646afbade715ac1b44b58e7f86bf02d710f4218", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.0/zcash_node_module-0.2.0.lgx"}
+      zcash_wallet_backend: {version: "0.2.0", type: "core", name: "Zcash Wallet Backend", root_hash: "edaa9018d97a6c7086be6d57ff19610f149b319d07debd22cc25350c7e3caeaa", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_backend-v0.2.0/zcash_wallet_backend-0.2.0.lgx"}
+      zcash_wallet_core_module: {version: "0.2.0", type: "core", name: "Zcash Wallet Core", root_hash: "ba29883dc19bbf0702a9b456e75f9908313792324484bfc7e8c4a950d55356a3", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_core_module-v0.2.0/zcash_wallet_core_module-0.2.0.lgx"}
+      zebrad_module: {version: "0.2.0", type: "core", name: "Zcash Zebra Node (local)", root_hash: "7c463c902aedde344e089d578d9b745c68690c3ad60434dfa01b38960b7e98c5", source: "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_module-v0.2.0/zebrad_module-0.2.0.lgx"}
+    apps:
+      zcash_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Zcash Wallet", root_hash: "7ce216c2af967660caae39d732f59cdd44466ce74108bc6c2248b8179da25f38", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.0/zcash_wallet_ui-0.2.0.lgx"}
+      zebrad_ui: {version: "0.2.0", type: "ui_qml", name: "Zcash Zebra Node", root_hash: "e3eab863408ff23358595e50bf1fded64e616e86d009cbc95d5ae2dfd9e760bd", source: "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_ui-v0.2.0/zebrad_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 15:10:03"  # time of the last timestamped log line before it
+steps:
+  zec-node:
+    scenario: "j17.zec-node@2"
+    checked: "2026-12-10T15:11+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway'."}
+      works: {value: unchecked, actual: "Not judged: 9% (height 313,200) after 33 min, so a full testnet sync takes days; stopped for machine load."}
+      understandable: {value: friction, actual: "The node's network height read 3.67M falling to 3.46M while the chain was past 4,721,871, so its % and 'blocks behind' are off."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o01-zebra-node-details.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o02-zebra-opens-stopped-testnet.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o03-zebra-first-blocks.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o04-zebra-tip-3626026.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o05-zebra-9pct-33min.png"]
+    asks: []
+  zec-node-pick:
+    scenario: "j17.zec-node-pick@2"
+    checked: "2026-12-10T15:13+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: unchecked, actual: "Not judged: the own node was millions of blocks from the tip; a full testnet sync takes days."}
+      understandable: {value: friction, actual: "Two tips on one screen, 'height 47,200 of 3,618,346' and '4,687,521 blocks behind'; the scan says 'under a minute left'."}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o06-wallet-own-node-in-logos.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o07-wallet-node-behind-4687521.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o08-settings-two-tip-figures.png"]
+    asks: []
+  zec-shield:
+    status: not_run
+    reason: "test funds arrived shielded; no transparent funds to shield"
+  zec-send:
+    scenario: "j17.zec-send@1"
+    checked: "2026-12-10T16:00+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o10-scan-done-1-zec.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o11-send-form.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o12-review.png"]
+    asks: []
+  zec-approve:
+    scenario: "j17.zec-approve@1"
+    checked: "2026-12-10T16:00+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o13-approve-password.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o14-accepted.png"]
+    asks: []
+  zec-done:
+    scenario: "j17.zec-done@1"
+    checked: "2026-12-10T16:03+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "A send of 0.001 to your own address shows in Activity as 'Sent -0.0001 ZEC' with no 'to yourself' label."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o15-activity-2-conf.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o16-home-after.png"]
+    asks: []
+session: "none"

@@ -4428,6 +4428,17 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: public servers used."
         os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:11+01:00"
+            checks: {findable: pass, installs: friction, works: unchecked, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              works: "Not judged: 9% (height 313,200) after 33 min, so a full testnet sync takes days; stopped for machine load."
+              understandable: "The node's network height read 3.67M falling to 3.46M while the chain was past 4,721,871, so its % and 'blocks behind' are off."
+            notes: "Linux, 12-10: Zcash Zebra Node is in Applications > Wallet, on the last row (scroll); installed in about 30 s. It opens stopped on testnet with 25 initial peers and nothing opened to other programs; no prune setting. Start at 15:11: 39 peers and height 7,200 within 46 s, about 9k blocks a minute at first, height 313,200 (9%) at 33 min with 1.6 GB on disk. Its status line read 'Height 7,200 / 3,671,828 · 3,664,628 blocks behind'; the second figure is an estimate that fell to 3,464,586, while the Zcash Wallet on the same node said '4,687,521 blocks behind'. Node stopped from the app at 15:44. Scenario j17.zec-node@2 (draft)."
+            evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o01-zebra-node-details.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o02-zebra-opens-stopped-testnet.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o03-zebra-first-blocks.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o04-zebra-tip-3626026.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o05-zebra-9pct-33min.png"]
+            asks:
           macos:
             version: "0.4.1"
             checked: "2026-12-10T15:34+01:00"
@@ -4446,6 +4457,17 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: public servers used."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:13+01:00"
+            checks: {findable: pass, installs: pass, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Not judged: the own node was millions of blocks from the tip; a full testnet sync takes days."
+              understandable: "Two tips on one screen, 'height 47,200 of 3,618,346' and '4,687,521 blocks behind'; the scan says 'under a minute left'."
+            notes: "Linux, 12-10: Zcash Wallet > testnet > Open Node > Your own node (MOST PRIVATE) > In Logos: 'Running · height 26,000 of 3,639,574 · 40 peers. Still syncing: the wallet sees the chain only as far as your node has it.' Saved and restored the test wallet. Home said 'Your node is still syncing, 4,687,521 blocks behind. Until it catches up, the wallet can't see newer blocks', next to 'Scanning · block — of 34,400 (0%) · under a minute left' and a 'Servers degraded' badge. Settings shows the node line and 'On the same chain as zec.rocks testnet, 4,687,521 blocks behind it'; changing the source needs Close wallet first. Scenario j17.zec-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o06-wallet-own-node-in-logos.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o07-wallet-node-behind-4687521.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o08-settings-two-tip-figures.png"]
+            asks:
       - id: zec-wallet
         stage: keys
         name: Create or restore a wallet and keep its recovery phrase
@@ -4473,11 +4495,13 @@ journeys:
         components: [zcash]
         version: "0.4.1"
         checked: "2026-12-09T16:42+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: friction}
         reasons:
           understandable: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."
-        notes: "Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, 'must be shielded before they can be spent'. Scenario j17.zec-receive@1 (draft)."
-        evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png]
+          leads-on: "The testnet faucet refuses the Transparent address ('We cannot send to that kind of address yet'); only the shielded one got funds."
+        notes: "Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, 'must be shielded before they can be spent'. 12-10: 1 TAZ from a testnet faucet to the unified address arrived shielded (block 4,721,871, tx 34591831da...4e7f9); the faucet refused the transparent address. Scenario j17.zec-receive@1 (draft)."
+        evidence: ["evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png", "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png"]
+        asks:
         os:
           macos:
             version: "0.4.1"
@@ -4494,29 +4518,40 @@ journeys:
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
+        notes: "Not run on 12-10 (Linux): test funds arrived shielded; no transparent funds to shield."
       - id: zec-send
         stage: value
         name: Fill in Send and review the fee and anything made public
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
+        version: "0.4.1"
+        checked: "2026-12-10T16:00+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Linux, 12-10, public sources, wallet scanned to the tip (1 ZEC spendable). Send says 'Send spends your shielded balance only: 1 ZEC is available'; the recipient field marks a unified address SHIELDED. Sent 0.001 ZEC to the wallet's own unified address. Review send: a Prepare, Review, Sign and send, Sent strip; IRONWOOD recipient, fee 0.0001 ZEC, spent from Ironwood 1 ZEC, change 0.9989 ZEC to Ironwood, expiry block, 'Approve within 116 s, or review it again.' Fields were filled through the inspector, as typed keys did not reach them. Scenario j17.zec-send@1 (draft)."
+        evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o10-scan-done-1-zec.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o11-send-form.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o12-review.png"]
+        asks:
       - id: zec-approve
         stage: keys
         name: Approve it with the wallet password
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
+        version: "0.4.1"
+        checked: "2026-12-10T16:00+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        notes: "Linux, 12-10: Approve opens 'Approve with your password: Send 0.001 ZEC, plus a 0.0001 ZEC fee.' with one password field. Approved 16:00:55; the strip showed 'Signing...' for about 45 s, then 'Accepted', the short tx id with a copy button and the server it went to (16:01:43), and a 'Sent. It shows in Activity once mined.' toast. Tx c6c44980b6f673652a28867f88af8f6b5c3185662a967a581bce1e605c92349f. Scenario j17.zec-approve@1 (draft)."
+        evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o13-approve-password.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o14-accepted.png"]
+        asks:
       - id: zec-done
         stage: value
         name: See it in history
         components: [zcash]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on 12-09 (Linux): deferred: Alisher tries the Zcash send himself first."
 
+        version: "0.4.1"
+        checked: "2026-12-10T16:03+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          understandable: "A send of 0.001 to your own address shows in Activity as 'Sent -0.0001 ZEC' with no 'to yourself' label."
+        notes: "Linux, 12-10: Activity listed it at once as 'pending, expires in 117 blocks', then '2 conf' at 16:03 (about 2 min). Home went from '0 ZEC + 0.9999 ZEC pending' to '0.9989 ZEC + 0.001 ZEC pending'. The receive shows under a Migration 'Orchard to Ironwood' group. A raw 'Last sync error' line from one server stayed on Home while the badge said SERVERS OK. Scenario j17.zec-done@1 (draft)."
+        evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o15-activity-2-conf.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o16-home-after.png"]
+        asks:
   # ---- Requests between apps, and the operator's view --------------------------------------------
   - id: j18-app-requests
     name: "Answer a request from another app"
