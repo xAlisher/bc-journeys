@@ -52,7 +52,7 @@ def rc_cells(j, o, target, rc):
             if r.get("mark"):
                 c["was"] = WORD[r["rel"]]
         else:
-            c.update(ran=False, why={"held": "couldn't be checked there", "ungraded": "ran there, no grade recorded"}.get(r["k"] if r else "", "not run there"))
+            c.update(ran=False, why={"ungraded": "ran there, no grade recorded"}.get(r["k"] if r else "", "not run there"))
         out.append(c)
     return out
 

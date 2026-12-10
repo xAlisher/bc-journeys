@@ -70,6 +70,7 @@ build:
       logged_after: "2026-12-10 21:53:08"  # time of the last timestamped log line before it
 steps:
   storage-start:
+    rc_checks: {findable: pass, installs: block, works: block, understandable: friction, documented: friction, leads-on: pass}  # installs: refused on a fresh profile, the package's latest version (or a dependency's) isn't signed by Logos; works stays block: the cross-device case was not rerun
     checked: "2026-12-10T21:48+01:00"
     result_rc2: "works after upgrade; fresh install blocked (catalogue signing)"
     actual: "Storage 3.1.0, installed under 0.4.1, opened on rc.2 with its 185 MB of data, and the node started. On a fresh profile Storage can't be installed (storage_ui and storage_module 3.1.0 unsigned). The 'Open the download folder' button (#639) is hidden in storage_ui 3.1.0 (visible: false), so its refusal can't be seen with published packages; the file picker (Click to browse) still opens."

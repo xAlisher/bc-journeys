@@ -72,11 +72,13 @@ build:
     catalog: "not recorded"
 steps:
   kc-install:
+    rc_checks: {findable: friction, installs: block, works: pass, understandable: friction, documented: friction, leads-on: pass}  # installs: refused on a fresh profile, the package's latest version (or a dependency's) isn't signed by Logos (Keycard and its four modules)
     checked: "2026-12-10T21:35+01:00"
     result_rc2: "block on a fresh profile (catalogue signing)"
     actual: "Keycard and its four modules aren't signed by Logos, so a fresh rc.2 profile can't install it. Keycard 0.2.0 installed under 0.4.1 opens on rc.2."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-13-fresh-keycard-install-refused.png]
   kc-connect:
+    rc_checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}  # as on 0.4.1
     checked: "2026-12-10T21:31+01:00"
     result_rc2: "same as 0.4.1"
     actual: "'Get a Keycard' (Wallets) and 'Get a reader' (Administration) open no browser when clicked; the click copies the address to the clipboard (confirmed by hand by Alisher), with no message saying so. rc.2 logs 'Blocked Qt.openUrlExternally'. 0.4.1 did nothing either (its sandbox already blocked the https address). The copy icon next to each link puts the address on the clipboard (https://keycard.tech/ and the reader page), with no 'copied' feedback."

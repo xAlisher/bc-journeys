@@ -92,12 +92,13 @@ A release-candidate pass writes run records `runs/<date>/rc-<journey>-<os>.yaml`
 is the candidate, e.g. `0.4.2-rc.2`). They never change journeys.yaml. The version after the title becomes a
 switch, kept in the URL (`index.html?v=0.4.2-rc.2`, also `coverage.html?v=...` and `<journey>.html?v=...`):
 a step run on the candidate shows its result there; any other keeps the released colour, faded, and its sheet
-says why ("Not run on ...", "Couldn't be checked on ...: <reason>", or "Ran ..., with no grade recorded").
-Only a changed grade is marked: ▲ fixed, ▼ regressed. One line under the title counts them per step and system.
-The records say in words what changed, so `build.py` (`rc_read`) grades a step only where the words give a grade:
-"same..." keeps the released checks, "<check> fixed" turns that check to pass, "still blocked" keeps a Blocked
-step; catalogue signing, unsigned or not-published blocks are shown as the reason, not as Blocked; anything
-else ran without a grade.
+says why ("Not run on ...: <note>" or "Ran ..., with no grade recorded").
+Only a changed grade is marked: ▲ fixed (the step is better and no check is worse), ▼ regressed (any check is
+worse). One line under the title counts them per step and system. A step is graded on the candidate only by its
+explicit `rc_checks:` in the run record (the six checks); the record's words are shown, never read for a grade.
+Steps that couldn't run because modules were held out of the candidate, or for lack of hardware, stay
+`status: not_run` with the reason as `note`. Packages refused because their latest version isn't signed are the
+candidate as a person gets it: their install checks are graded `block`.
 
 Every check records when it ran and the Basecamp version it ran against. Since 2026-12-09 a run records the time too, as local time with its offset, quoted: `checked: "2026-12-09T12:00+01:00"` (a bare date still works for older entries). The board shows it as "Last run: today 12:00", "yesterday" or a date, in the viewer's own time zone, and "Last run: never" for steps nobody has checked.
 

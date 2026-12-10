@@ -854,7 +854,7 @@ const MOTTO = (document.getElementById("motto") || {}).textContent || "";
 function rcSummaryHTML() {
   const n = RCV.count;
   const tip = `Per step and system: ${n.steps} steps on Linux, macOS and Windows (side paths included; Not available steps count only where the candidate ran them). ` +
-    `Fixed or regressed: the grade the candidate's run record gives, against ${RCV.released}. Not run: no result on ${RCV.v}, or it couldn't be checked there for a recorded reason.`;
+    `Fixed or regressed: the six checks the candidate's run record gives (rc_checks), against ${RCV.released}: regressed when any check is worse, fixed when the step is better and none is worse. Not run: no graded result on ${RCV.v}; the step's sheet says why (modules held out of the candidate, no hardware, out of the pass's scope).`;
   return `<span class="rcs" title="${esc(tip)}">${esc(RCV.label)} vs ${esc(RCV.released)}: ${n.fixed} fixed, ${n.regressed} regressed, ${n.not_run} not run</span>` +
     (n.ungraded ? `<span class="rcx" title="${esc(`Run on ${RCV.v}, but the run record gives no grade for them; their colour is from ${RCV.released}. ${n.same} more ran with the same grade as on ${RCV.released}.`)}"> · ${n.ungraded} ran, not graded</span>` : "");
 }
@@ -864,7 +864,8 @@ function tgtHTML() {
   if (!RCS.length) { t.textContent = " · " + TARGET; t.title = `Checked against Basecamp ${TARGET}`; return; }
   t.title = "";
   t.innerHTML = ` · <select id="vsel" aria-label="Basecamp version shown" title="Basecamp ${esc(TARGET)} is the release the board checks against; the others are release candidates, from their run records">${
-    [TARGET, ...RCS.map(r => r.v)].map(v => `<option value="${esc(v)}"${(RCV ? RCV.v : TARGET) === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+    [{v: TARGET, label: TARGET}, ...RCS.map(r => ({v: r.v, label: r.label}))]   // a candidate as "rc.2": short enough to keep the title on one line
+      .map(x => `<option value="${esc(x.v)}" title="Basecamp ${esc(x.v)}"${(RCV ? RCV.v : TARGET) === x.v ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</select>`;
   const m = document.getElementById("motto"); if (m) { if (RCV) m.innerHTML = rcSummaryHTML(); else m.textContent = MOTTO; }
 }
 function setV(v) {
@@ -1672,8 +1673,10 @@ function rcBlock(j, s, v) {
   const old = view0(j, s, r.o), from = `Colour from ${esc(rel)}${!r.ran && old.version && vcmp(old.version, rel) !== 0 ? ` (last checked on ${esc(old.version)})` : ""}.`;
   const sent = x => esc(String(x || "").replace(/[.\s]+$/, ""));
   let h;
-  if (r.ran) h = `<p><b>On ${esc(RCV.v)}</b>, ${esc(on)}: ${sent(c.result)}.${r.mark ? ` <span class="rcmi rc-${r.mark}">${r.mark === "up" ? "&#9650; Fixed" : "&#9660; Regressed"}</span>: ${esc(WORD[relSt])} on ${esc(rel)}.` : ""}</p>`;
-  else if (c && c.k === "held") h = `<p><b>Couldn't be checked on ${esc(RCV.v)}</b>, ${esc(on)}: ${sent(c.result)}.${c.note ? " " + sent(c.note) + "." : ""} ${from}</p>`;
+  const CO = {block: 0, friction: 1, pass: 2}, rch = old.checks || {};
+  const worse = r.ran ? D.checks.filter(k => (CO[c.checks[k]] ?? 9) < (CO[rch[k]] ?? -1)) : [];
+  if (r.ran) h = `<p><b>On ${esc(RCV.v)}</b>, ${esc(on)}: ${esc(WORD[c.st])}.${c.result ? ` The run notes: &ldquo;${sent(c.result)}&rdquo;.` : ""}${r.mark ? ` <span class="rcmi rc-${r.mark}">${r.mark === "up" ? "&#9650; Fixed" : "&#9660; Regressed"}</span>: ${
+    worse.length ? worse.map(k => `${esc(k)} ${esc(CHECKV[c.checks[k]])}, ${esc(CHECKV[rch[k]])} on ${esc(rel)}`).join("; ") : `${esc(WORD[relSt])} on ${esc(rel)}`}.` : ""}</p>`;
   else if (c && c.k === "ungraded") h = `<p><b>Ran on ${esc(RCV.v)}</b>, ${esc(on)}, with no grade recorded${c.result ? ": " + sent(c.result) : ""}. ${from}</p>`;
   else h = `<p><b>Not run on ${esc(RCV.v)}</b>, ${esc(on)}${c && c.note ? ": " + sent(c.note) : ""}. ${from}</p>`;
   if (c && c.actual) h += `<p class="rca">${md(c.actual)}</p>`;

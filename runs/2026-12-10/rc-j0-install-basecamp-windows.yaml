@@ -77,6 +77,7 @@ build:
       logged_after: "2026-12-10 21:45:09"  # time of the last timestamped log line before it
 steps:
   install-app:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}  # as on 0.4.1
     scenario: "j0.install-app@1"
     checked: "2026-12-10T21:42+01:00"
     status_041: "pass"
@@ -84,6 +85,7 @@ steps:
     actual: "The rc.2 installer, copied in with the Mark of the Web, matched the release-body SHA-256. SmartScreen said 'Windows protected your PC', Unknown publisher, Run anyway (the build isn't signed yet, as the notes say). Same NSIS pages as 0.4.1: Install (recommended) for the current user, same folder, desktop shortcut ticked; it took under a minute."
     evidence: [evidence/2026-12-10/rc042/rc2-win-03-smartscreen-unknown-publisher.png, evidence/2026-12-10/rc042/rc2-win-05-installer-finish-run.png]
   first-launch:
+    rc_checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}  # as on 0.4.1
     scenario: "j0.first-launch@1"
     checked: "2026-12-10T21:44+01:00"
     status_041: "works, understandable and documented friction"
@@ -92,6 +94,7 @@ steps:
     evidence: [evidence/2026-12-10/rc042/rc2-win-06-upgrade-home-apps-kept.png, evidence/2026-12-10/rc042/rc2-win-21-fresh-welcome.png]
     asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/634", checks: [works, understandable]}]
   welcome:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}  # as on 0.4.1
     scenario: "j0.welcome@1"
     checked: "2026-12-10T21:52+01:00"
     status_041: "understandable friction"
@@ -99,6 +102,7 @@ steps:
     actual: "Fresh profile: the same 'Welcome to Basecamp,' screen with Let's go and Advanced setup; neither says what it does."
     evidence: [evidence/2026-12-10/rc042/rc2-win-21-fresh-welcome.png]
   home-screen:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: block}  # leads-on stays block: the catalogue now loads, but no app in it can be installed
     scenario: "j0.home-screen@1"
     checked: "2026-12-10T21:52+01:00"
     status_041: "understandable friction, leads-on block (#61)"
@@ -107,6 +111,7 @@ steps:
     evidence: [evidence/2026-12-10/rc042/rc2-win-22-fresh-home.png, evidence/2026-12-10/rc042/rc2-win-23-fresh-applications-load.png]
     asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [leads-on]}]
   app-menu:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}  # as on 0.4.1
     scenario: "j0.app-menu@1"
     checked: "2026-12-10T21:49+01:00"
     status_041: "pass"
@@ -114,6 +119,7 @@ steps:
     actual: "Searching 'basecamp' in Start finds Logos Basecamp with its λ icon; Enter starts rc.2."
     evidence: [evidence/2026-12-10/rc042/rc2-win-20-start-menu-entry.png]
   upgrade-notice:
+    rc_checks: {findable: block, installs: block, works: block, understandable: friction, documented: friction, leads-on: block}  # as on 0.4.1
     scenario: "j0.upgrade-notice@1"
     checked: "2026-12-10T21:31+01:00"
     status_041: "block"
@@ -122,6 +128,7 @@ steps:
     evidence: [evidence/2026-12-10/rc042/rc2-win-13-dashboard-version-no-update-check.png]
     asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/319", checks: [findable, installs, works, leads-on]}]
   upgrade:
+    rc_checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}  # as on 0.4.1
     scenario: "j0.upgrade@1"
     checked: "2026-12-10T21:42+01:00"
     status_041: "findable, installs, understandable, documented friction"
@@ -129,6 +136,7 @@ steps:
     actual: "Run over 0.4.1 with 0.4.1 quit from the tray first. The installer looks like a fresh install: same folder, no word that 0.4.1 is there or will be replaced. Add or remove programs then lists Logos Basecamp 0.4.2-rc.2 only."
     evidence: [evidence/2026-12-10/rc042/rc2-win-04-installer-same-folder-no-upgrade-word.png, evidence/2026-12-10/rc042/rc2-win-05-installer-finish-run.png]
   upgrade-data:
+    rc_checks: {findable: pass, installs: block, works: block, understandable: pass, documented: friction, leads-on: pass}  # works: the upgraded profile's Trusted Publishers is empty, Logos-signed Chat shows as an untrusted publisher; leads-on: Package Manager now offers the updates
     scenario: "j0.upgrade-data@1"
     checked: "2026-12-10T21:45+01:00"
     status_041: "installs block, leads-on block (#61), documented friction"
@@ -136,6 +144,7 @@ steps:
     actual: "rc.2 opened the 0.4.1 profile straight to home with Storage and Token Lists in the sidebar; their manifests and hashes are unchanged (versions.py before and after) and both open and work (Storage 3.0.2 ran a node and uploaded a file). New: the profile's trusted-publisher list stays empty, so Logos-signed Chat shows 'Signed by a publisher you don't trust yet' here while a fresh profile shows 'Signed by Logos'. The 0.4.1 profile already had an empty keyring folder; rc.2 never put the built-in Logos key in it (a fresh profile gets keyring/logos.json). Still empty after a restart."
     evidence: [evidence/2026-12-10/rc042/rc2-win-06-upgrade-home-apps-kept.png, evidence/2026-12-10/rc042/rc2-win-11-storage-302-runs-after-upgrade.png, evidence/2026-12-10/rc042/rc2-win-36-storage-302-upload-works.png, evidence/2026-12-10/rc042/rc2-win-14-upgraded-trusted-publishers-empty.png, evidence/2026-12-10/rc042/rc2-win-15-upgraded-trusted-publishers-empty-relaunch.png, evidence/2026-12-10/rc042/rc2-win-16-keyring-upgraded-empty-fresh-has-logos.png, evidence/2026-12-10/rc042/rc2-win-17-upgraded-chat-signed-publisher-not-trusted.png, evidence/2026-12-10/rc042/rc2-win-24-fresh-chat-signed-by-logos-refused-rln.png]
   upgrade-apps:
+    rc_checks: {findable: pass, installs: block, works: block, understandable: friction, documented: friction, leads-on: pass}  # findable: the Installed tab offers UPGRADE; installs and works stay block (each update is refused: unsigned)
     scenario: "j0.upgrade-apps@1"
     checked: "2026-12-10T21:45+01:00"
     status_041: "findable, installs, works block (#61)"
@@ -148,6 +157,7 @@ steps:
   find-download: {status: "not_run", note: "Pre-release: the file came from the GitHub pre-release, not logos.co."}
   download-file: {status: "not_run", note: "Pre-release: the file came from the GitHub pre-release, not logos.co."}
   verify-file:
+    rc_checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}  # as on 0.4.1
     checked: "2026-12-10T21:40+01:00"
     actual: "The installer matched the SHA-256 in the release body (no checksums file for rc.2), on this computer and again inside the VM with Get-FileHash."
 session: "none"

@@ -64,6 +64,15 @@ session:                            # the journey charter's session sheet; "none
   `scenario: none (ad-hoc run before scenarios existed)`, and copy results from journeys.yaml as it
   stood after the run.
 
+## Release-candidate records
+
+`runs/<date>/rc-<journey>-<os>.yaml` hold a release candidate's pass (`build.basecamp.version`, e.g. `0.4.2-rc.2`)
+and never change journeys.yaml. Each step that ran gets `rc_checks:` (the six checks on the candidate, written by
+the reviewer from the record's `actual` text); the board's RC view grades a step from `rc_checks` only, never from
+its words. A step the candidate couldn't run (modules held out of it, no hardware, out of scope) stays
+`status: not_run` with the reason in `note`. A package refused because its latest version isn't signed is the
+candidate as a person gets it: grade `installs: block`.
+
 ## Paused runs (calendar waits)
 
 A step that waits hours or days records `status: waiting` with `resume_after` (date-time) and `resume_check`

@@ -225,21 +225,17 @@ def step_status(checks):
 # ---- release candidates: the RC view (index.html?v=<version>, coverage.html?v=<version>) ----------------
 # A release-candidate pass writes run records runs/<date>/rc-<journey>-<os>.yaml whose build.basecamp.version
 # is the candidate (0.4.2-rc.2). They never change journeys.yaml: the RC view lays them over the released
-# grades, step by step and system by system. Their steps say in words what changed (result_rc<n>, against
-# status_<release>), not six checks, so a step gets an RC grade only where the record's own words give one.
-# The rules, in order (rc_read):
-#   status: not_run                                  -> not run; its note says why
-#   no result                                        -> ran, no grade recorded
-#   result "same..."                                 -> the released checks, unchanged
-#   result "pass" while status_<release> says "pass" -> unchanged
-#   "<check> fixed" (one of the six check names)     -> the released checks with that check now pass
-#   "still blocked" on a Blocked step                -> unchanged
-#   catalogue signing, unsigned or not published     -> couldn't be checked on the RC, for that reason (not Blocked)
-#   anything else                                    -> ran, no grade recorded: the record's words, the released colour
+# grades, step by step and system by system. A step is graded on the candidate only by its explicit
+# `rc_checks:` (the six checks, as in journeys.yaml); its words (result_rc<n>, actual, note) are shown, never read
+# for a grade (rc_read):
+#   status: not_run    -> not run; its note says why (held-out modules, no hardware, out of scope)
+#   rc_checks: {...}   -> graded on the candidate
+#   neither            -> ran, no grade recorded: the record's words, the released colour
+# A graded step is marked regressed when any check is worse than on the release, fixed when its status is
+# better and no check is worse (rc_mark).
 RC_GLOB = "runs/*/rc-*.yaml"
-RC_ORDER = {"red": 0, "yellow": 1, "partial": 2, "green": 3}  # the grades a fixed / regressed mark compares
-RC_HELD = re.compile(r"catalogue signing|unsigned|not signed|hasn't signed|aren't signed|not published", re.I)
-RC_FIXED = re.compile(r"\b(" + "|".join(map(re.escape, CHECKS)) + r") fixed\b")
+RC_ORDER = {"red": 0, "yellow": 1, "partial": 2, "green": 3}  # the step grades a fixed mark compares
+CHECK_ORDER = {"block": 0, "friction": 1, "pass": 2}           # unchecked compares with nothing
 
 
 def rc_label(v):
@@ -259,32 +255,30 @@ def rc_records():
 
 
 def _field(st, prefix):
-    """The step's result_rc<n> / status_<release> text, whatever the candidate's number."""
+    """The step's result_rc<n> text, whatever the candidate's number."""
     for k, x in st.items():
         if k.startswith(prefix) and isinstance(x, str):
             return x.strip()
     return ""
 
 
-def rc_read(st, rel_checks):
-    """One run-record step, read by the rules above: (kind, checks or None). kind: ran | held | ungraded | not_run."""
+def rc_read(st):
+    """One run-record step: (kind, checks or None). kind: ran | ungraded | not_run."""
     if str(st.get("status") or "") == "not_run":
         return "not_run", None
-    res, was = _field(st, "result_"), _field(st, "status_0")
-    r = res.lower()
-    if not res:
-        return "ungraded", None
-    if r.startswith("same") or (r == "pass" and was.lower().startswith("pass")):
-        return "ran", dict(rel_checks)
-    fixed = RC_FIXED.findall(res)
-    if fixed:
-        return "ran", dict(rel_checks, **{c: "pass" for c in fixed})
-    if r.startswith("still blocked") and step_status(rel_checks) == "red":
-        return "ran", dict(rel_checks)
-    held = res + " " + str(st.get("note") or "") + (" " + str(st.get("actual") or "") if r.startswith("block") else "")
-    if RC_HELD.search(held):
-        return "held", None
+    rc = st.get("rc_checks")
+    if isinstance(rc, dict):
+        return "ran", {c: str(rc.get(c, "unchecked")) for c in CHECKS}
     return "ungraded", None
+
+
+def rc_mark(rel_checks, rel, checks):
+    """down: a check is worse than on the release; up: the status is better and no check is worse."""
+    worse = any(CHECK_ORDER.get(checks[c], 9) < CHECK_ORDER.get(rel_checks.get(c), -1) for c in CHECKS)
+    if worse:
+        return "down"
+    a, b = RC_ORDER.get(rel), RC_ORDER.get(step_status(checks))
+    return "up" if a is not None and b is not None and b > a else None
 
 
 def rc_views(cfg):
@@ -305,15 +299,15 @@ def rc_views(cfg):
                     continue  # notes on something that isn't one of the journey's steps
                 rv = on_os(s, o, j) if journey_oses(j) else s
                 rel = view_status(rv)
-                kind, checks = rc_read(st, rv.get("checks") or {})
+                kind, checks = rc_read(st)
                 c = {"k": kind, "rel": rel, "result": _field(st, "result_"), "note": str(st.get("note") or ""),
                      "actual": str(st.get("actual") or ""), "checked": str(st.get("checked") or ""),
                      "evidence": st.get("evidence") or [], "record": path}
                 if kind == "ran":
                     c["checks"], c["st"] = checks, step_status(checks)
-                    a, b = RC_ORDER.get(rel), RC_ORDER.get(c["st"])
-                    if a is not None and b is not None and a != b:
-                        c["mark"] = "up" if b > a else "down"
+                    m = rc_mark(rv.get("checks") or {}, rel, checks)
+                    if m:
+                        c["mark"] = m
                 cells[f'{j["id"]}/{sid}/{o}'] = c
                 files.setdefault(f'{j["id"]}/{o}', path)
         n = {"fixed": 0, "regressed": 0, "not_run": 0, "same": 0, "ungraded": 0, "steps": 0}
@@ -330,7 +324,7 @@ def rc_views(cfg):
                     if st == "na" and not c:
                         continue  # no build there, and nothing ran: not a step the candidate could miss
                     n["steps"] += 1
-                    if not c or c["k"] in ("not_run", "held"):
+                    if not c or c["k"] == "not_run":
                         n["not_run"] += 1
                     elif c["k"] == "ungraded":
                         n["ungraded"] += 1

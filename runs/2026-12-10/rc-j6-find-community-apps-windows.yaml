@@ -77,6 +77,7 @@ build:
       logged_after: "2026-12-10 21:45:09"  # time of the last timestamped log line before it
 steps:
   trust-repo:
+    rc_checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}  # works: the default catalogue loads and a repository is added; findable and understandable stay friction
     scenario: "j6.trust-repo@1 (draft)"
     checked: "2026-12-10T22:03+01:00"
     status_041: "works block (#61), findable and understandable friction"
@@ -85,6 +86,7 @@ steps:
     evidence: [evidence/2026-12-10/rc042/rc2-win-23-fresh-applications-load.png, evidence/2026-12-10/rc042/rc2-win-27-add-unreachable-repo-curl-error.png, evidence/2026-12-10/rc042/rc2-win-33-pm-offline-couldnt-reach-try-again.png, evidence/2026-12-10/rc042/rc2-win-34-pm-try-again-recovers.png, evidence/2026-12-10/rc042/rc2-win-01-baseline-041-pm-nothing-for-windows.png]
     asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [works]}]
   add-install:
+    rc_checks: {findable: unchecked, installs: block, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}  # installs stays block: no Windows build is shown and the catalogue is unsigned
     scenario: "j6.add-install@1 (draft)"
     checked: "2026-12-10T22:05+01:00"
     status_041: "installs block (#61)"

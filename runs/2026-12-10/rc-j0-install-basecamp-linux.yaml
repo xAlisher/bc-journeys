@@ -72,6 +72,7 @@ build:
     catalog: "not recorded"
 steps:
   first-launch:
+    rc_checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}  # as on 0.4.1
     scenario: "j0.first-launch@1"
     checked: "2026-12-10T21:37+01:00"
     status_041: "friction"
@@ -79,6 +80,7 @@ steps:
     actual: "A fresh profile's window appeared 1.5 s after the AppImage was started, as with 0.4.1. The file is now named with the version (LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19-x86_64.AppImage), so a second download no longer collides with the old file name."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-08-fresh-welcome.png]
   welcome:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}  # as on 0.4.1
     scenario: "j0.welcome@1"
     checked: "2026-12-10T21:34+01:00"
     status_041: "understandable friction"
@@ -86,6 +88,7 @@ steps:
     actual: "Same screen ('Welcome to Basecamp,' with Let's go and Advanced setup); Let's go saved the download source 'any' and started a storage node without saying so."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-08-fresh-welcome.png]
   home-screen:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: block}  # leads-on: no catalogue app can be installed from a fresh profile, the reason Windows was Blocked here on 0.4.1
     scenario: "j0.home-screen@1"
     checked: "2026-12-10T21:34+01:00"
     status_041: "see journeys.yaml"
@@ -93,6 +96,7 @@ steps:
     actual: "Same home: Discover Applications and Manage Packages, sidebar shows 0.4.2-rc.2 · Portable."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-09-fresh-home.png]
   app-menu:
+    rc_checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}  # as on 0.4.1
     scenario: "j0.app-menu@1"
     checked: "2026-12-10T21:34+01:00"
     status_041: "friction (#632)"
@@ -100,6 +104,7 @@ steps:
     actual: "The first launch writes a menu entry pointing at the rc.2 file, with Icon=logos-basecamp but no icon file installed, as in 0.4.1."
     asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/632", checks: [installs]}]
   upgrade-notice:
+    rc_checks: {findable: block, installs: block, works: block, understandable: friction, documented: friction, leads-on: block}  # as on 0.4.1
     scenario: "j0.upgrade-notice@1"
     checked: "2026-12-10T21:29+01:00"
     status_041: "block"
@@ -108,6 +113,7 @@ steps:
     evidence: [evidence/2026-12-10/rc042/rc2-lin-03-settings-version-no-update-check.png]
     asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/319", checks: [findable, installs, works, understandable, leads-on]}]
   upgrade:
+    rc_checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}  # as on 0.4.1
     scenario: "j0.upgrade@1"
     checked: "2026-12-10T21:28+01:00"
     status_041: "friction"
@@ -115,6 +121,7 @@ steps:
     actual: "Started over a 0.4.1 profile, rc.2 went straight to the home screen with Chat and Keycard in the sidebar. The menu entry was rewritten to the new file; the old 0.4.1 file stays. New: the versioned file name means no '(1)' suffix on a second download."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-01-upgrade-041-profile-home.png]
   upgrade-data:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}  # as on 0.4.1
     scenario: "j0.upgrade-data@1"
     checked: "2026-12-10T21:48+01:00"
     status_041: "pass (documented friction)"
@@ -122,6 +129,7 @@ steps:
     actual: "Two 0.4.1 profiles kept everything: the same installed modules and apps with the same hashes (versions.py before and after), Chat's identity (b48272b2, 13be1e6d), Storage's 185 MB data folder, and the settings file. rc.2 runs its bundled storage_module, not the unsigned 3.1.0 copy installed under 0.4.1, on the same data folder."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-02-upgrade-chat-identity-kept.png, evidence/2026-12-10/rc042/rc2-lin-19-upgrade-storage-runs.png]
   upgrade-apps:
+    rc_checks: {findable: friction, installs: block, works: friction, understandable: friction, documented: friction, leads-on: pass}  # installs: refused on a fresh profile, the package's latest version (or a dependency's) isn't signed by Logos; nothing newer was offered here, the same build refused every update on Windows
     scenario: "j0.upgrade-apps@1"
     checked: "2026-12-10T21:30+01:00"
     status_041: "see journeys.yaml"
@@ -132,6 +140,7 @@ steps:
   find-download: {status: "not_run", note: "Pre-release: downloaded from the GitHub pre-release page, not logos.co."}
   download-file: {status: "not_run", note: "Pre-release: downloaded from the GitHub pre-release page, not logos.co."}
   verify-file:
+    rc_checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}  # as on 0.4.1
     checked: "2026-12-10T21:22+01:00"
     actual: "The AppImage matched the SHA-256 in the release body (there is no checksums file for rc.2)."
   install-app: {status: "not_run", note: "Not in this pass's scope."}

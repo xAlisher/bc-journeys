@@ -57,18 +57,21 @@ build:
       logged_after: "2026-12-10 21:33:41"  # time of the last timestamped log line before it
 steps:
   add-install:
+    rc_checks: {findable: friction, installs: block, works: pass, understandable: pass, documented: friction, leads-on: pass}  # installs: refused on a fresh profile, the package's latest version (or a dependency's) isn't signed by Logos; community apps with Logos-named dependencies are refused the same way
     checked: "2026-12-10T21:36+01:00"
     status_041: "see journeys.yaml"
     result_rc2: "block today (catalogue signing); wording and dialogs improved"
     actual: "On a fresh profile no app can be installed: Chat, Delivery Demo, Keycard and Blockchain each end on 'This can't be installed. In Logos's catalogue, but Logos hasn't signed this release yet: <packages>', with Install greyed out. The wording names every package. The details panel says it before Install (Keycard: 'in Logos's catalogue, but Logos hasn't signed this release yet'). Dialogs open centred and scroll in a 480 px tall window, with Cancel and Install always visible (#624 fixed)."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-10-fresh-chat-install-refused-unsigned-deps.png, evidence/2026-12-10/rc042/rc2-lin-13-fresh-keycard-install-refused.png, evidence/2026-12-10/rc042/rc2-lin-14-fresh-blockchain-install-refused.png, evidence/2026-12-10/rc042/rc2-lin-12-short-window-dialog-centred.png, evidence/2026-12-10/rc042/rc2-lin-11-short-window-dialog-scrolls.png]
   trust-repo:
+    rc_checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}  # understandable stays friction: raw curl text when adding an unreachable repository
     checked: "2026-12-10T21:36+01:00"
     status_041: "see journeys.yaml"
     result_rc2: "new trust page; unreachable repo shown well in lists, raw on Add"
     actual: "Settings has a Trusted Publishers page: Logos, Built in, with a key fingerprint and the line 'A publisher's name is its own claim: what you trust is its key'. With no network, Applications and Package Manager both say 'Couldn't reach the repositories. Couldn't read logos-co/logos-modules-release. Check your connection, then try again.' with Try again, instead of 'Nothing available for this platform' (fixed). Adding an unreachable https repository shows raw text: 'fetch failed: ... Could not connect to server (curl error 7)'; an http URL shows 'unsupported URL scheme (https required in v1)'."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-04-trusted-publishers.png, evidence/2026-12-10/rc042/rc2-lin-17-pm-couldnt-reach-repositories.png, evidence/2026-12-10/rc042/rc2-lin-18-apps-couldnt-reach-repositories.png, evidence/2026-12-10/rc042/rc2-lin-16-add-repo-unreachable-curl-error.png, evidence/2026-12-10/rc042/rc2-lin-15-add-repo-http-refused.png]
   repo-updates:
+    rc_checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}  # understandable stays friction: the row stays on DOWNGRADE after Cancel
     checked: "2026-12-10T21:53+01:00"
     result_rc2: "downgrade refused clearly; uninstall dialog unchanged"
     actual: "Choosing Chat 0.4.0 offers Downgrade; its dialog says 'Requested by Package Manager, which ships with Logos.' then 'which is in Logos's catalogue, but Logos hasn't signed this release yet' and 'This can't be installed'. After Cancel the row still says DOWNGRADE. The uninstall dialog for libp2p lists only that package and says nothing about Chat, which uses it."

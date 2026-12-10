@@ -71,6 +71,7 @@ build:
   other_profile: "a second profile (upg) also upgraded from 0.4.1, Chat installed under 0.4.1"
 steps:
   orientation:
+    rc_checks: {findable: pass, installs: block, works: pass, understandable: pass, documented: pass, leads-on: pass}  # installs: refused on a fresh profile, the package's latest version (or a dependency's) isn't signed by Logos (rln_module, membership_allocation_client_module, libp2p_module, rln_lez_module)
     scenario: "j1.orientation@1"
     checked: "2026-12-10T21:33+01:00"
     status_041: "pass"
@@ -79,17 +80,20 @@ steps:
     evidence: [evidence/2026-12-10/rc042/rc2-lin-10-fresh-chat-install-refused-unsigned-deps.png, evidence/2026-12-10/rc042/rc2-lin-02-upgrade-chat-identity-kept.png]
     note: "Not a Chat regression: the RLN modules aren't signed or published for rc.2 yet (rln_lez_module 6.3.1 is held)."
   rln-membership:
+    rc_checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}  # as on 0.4.1
     checked: "2026-12-10T21:50+01:00"
     status_041: "friction"
     result_rc2: "same (on an upgraded profile)"
     actual: "On upg2 the free membership was confirmed Active about 3.5 min after rc.2 started, with nothing shown in Chat; the modules were the 0.4.1-installed rln_lez_module 6.3.0 and rln_module 0.20.0."
   rln-fail-notice:
+    rc_checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}  # as on 0.4.1
     checked: "2026-12-10T21:50+01:00"
     status_041: "friction"
     result_rc2: "same"
     actual: "On upg the earlier free registration had failed (confirmation window elapsed) under 0.4.1; rc.2 showed no notice, and the header still says Online."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-21-chat-failed-send-looks-sent.png]
   first-message:
+    rc_checks: {findable: pass, installs: friction, works: friction, understandable: block, documented: friction, leads-on: friction}  # as on 0.4.1
     checked: "2026-12-10T21:52+01:00"
     status_041: "block (understandable)"
     result_rc2: "same"
