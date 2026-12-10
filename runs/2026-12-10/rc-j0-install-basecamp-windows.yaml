@@ -1,0 +1,153 @@
+# Run record: j0-install-basecamp on windows, Basecamp 0.4.2-rc.2 release-candidate pass (lane RC-W). RC rule: this record does not change any step status in journeys.yaml.
+run: "2026-12-10-rc-j0-install-basecamp-windows"
+journey: "j0-install-basecamp"
+backfilled: false
+scenario: "j0@1 (draft)"
+started: "2026-12-10T21:30+01:00"
+tester: {kind: "agent", id: "RC lane W", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro (image 10.0.26300)"
+  arch: "x86_64"
+  machine: "a clone of the Windows test virtual machine on miner (QEMU/KVM, user-mode NAT), local user, en-GB; cloned from a snapshot with 0.4.1 installed"
+  display: "1280x800"
+  start_method: "installer Finish page (Run Logos Basecamp), then the Start menu"
+  driver: "QMP clicks, keys and screenshots"
+  trust_store_at_start: "16 roots in LocalMachine Root, no ISRG Root X1 and no USERTrust ECC (0.4.1 never adds them); 18 after rc.2 read the catalogue"
+build:
+  basecamp: {version: "0.4.2-rc.2", file: "logos-basecamp-0.4.2-rc.2-x86_64-setup.exe", sha256: "704e9820f26e8daa629282961be631914d45d43dfd0062582be992f9e0d35c8f", commit: "d6ca198", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2"}
+  previous: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe", note: "installed in the snapshot on 2026-12-09"}
+  catalog: {index: "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json", generated: "2026-12-10T18:27:40Z", packages: 75, signed_by_logos: "8 packages signed at their latest version (chat_ui, chat_module, delivery_module, delivery_demo, blockchain_ui, openmetrics_ui, membership_allocation_module, oracle_module); no app has every dependency signed"}
+  versions: |
+    # tools/versions.py on the upgraded profile (copied out of the VM) after the run
+    # Read by tools/versions.py at 2026-12-10T22:22+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2-rc.2"
+      build: "portable build"
+      started: "2026-12-10 21:42:50"
+      log: "logs/basecamp_20261210_214250.log"
+      commits:
+        logos-basecamp: "d6ca198c9b40c8cd3f349d245c6759e74ddc7b5d"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "64c518a5e320b14eb6c0f5fb8255f17df5dc743b"
+        logos-app-manager-ui: "6b041404ae764ead2e6f54cabfc5fd1be66d7c68"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "13d2596d83d9f59fdfb11361bf73b5892e3064b8"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_095648.log", version: "0.4.1", started: "2026-12-09 09:56:48"}
+        - {log: "logs/basecamp_20261209_100115.log", version: "0.4.1", started: "2026-12-09 10:01:15"}
+        - {log: "logs/basecamp_20261210_213104.log", version: "0.4.1", started: "2026-12-10 21:31:07"}
+        - {log: "logs/basecamp_20261210_214250.log", version: "0.4.2-rc.2", started: "2026-12-10 21:42:50"}
+    modules:
+      token_list_module: {version: "0.1.0", type: "core", root_hash: "86ad5b268d82f2bbee51aeac46a405176ab3d10ddf69e567e54e1a116339329b", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+    apps:
+      storage_ui: {version: "3.0.2", type: "ui_qml", name: "Storage", root_hash: "80eadfeb05fea8de56d31ca4a807c9ca5b19c0c8814f6755039ddb9672e9ae7d", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+      token_list_ui: {version: "0.1.0", type: "ui_qml", name: "Token Lists", root_hash: "6550574b0e76c5486edfca27ab46820188cce5f1c7a2ebb75397a99b7da89df2", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "a51605f8beedd410ae3da3d9264f44720f817ffe439c4c7250a740326711e612"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "a1d857380be58503a357a33a680a734a94bac33c6f0eebab526621b66cf845ba"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "76c144fb793f8c8e2c70195206f9d22d366454fba366b03abd355e4b3def7e1c"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "0f3c405f536f05ad3f845778307c4c7066b47f270cfe1e6233f7a4cea929bf28"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 21:45:09"  # time of the last timestamped log line before it
+steps:
+  install-app:
+    scenario: "j0.install-app@1"
+    checked: "2026-12-10T21:42+01:00"
+    status_041: "pass"
+    result_rc2: "same"
+    actual: "The rc.2 installer, copied in with the Mark of the Web, matched the release-body SHA-256. SmartScreen said 'Windows protected your PC', Unknown publisher, Run anyway (the build isn't signed yet, as the notes say). Same NSIS pages as 0.4.1: Install (recommended) for the current user, same folder, desktop shortcut ticked; it took under a minute."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-03-smartscreen-unknown-publisher.png, evidence/2026-12-10/rc042/rc2-win-05-installer-finish-run.png]
+  first-launch:
+    scenario: "j0.first-launch@1"
+    checked: "2026-12-10T21:44+01:00"
+    status_041: "works, understandable and documented friction"
+    result_rc2: "same, shorter wait"
+    actual: "From Finish (Run Logos Basecamp ticked) the window took about 1 min 50 s, with nothing on screen and no taskbar entry until it appeared (0.4.1: about 4 min on its first start). Later starts took under 10 s (Start menu, fresh profile)."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-06-upgrade-home-apps-kept.png, evidence/2026-12-10/rc042/rc2-win-21-fresh-welcome.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/634", checks: [works, understandable]}]
+  welcome:
+    scenario: "j0.welcome@1"
+    checked: "2026-12-10T21:52+01:00"
+    status_041: "understandable friction"
+    result_rc2: "same"
+    actual: "Fresh profile: the same 'Welcome to Basecamp,' screen with Let's go and Advanced setup; neither says what it does."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-21-fresh-welcome.png]
+  home-screen:
+    scenario: "j0.home-screen@1"
+    checked: "2026-12-10T21:52+01:00"
+    status_041: "understandable friction, leads-on block (#61)"
+    result_rc2: "leads-on fixed: the catalogue loads; understandable unchanged"
+    actual: "Same home with Discover Applications and Manage Packages. Discover Applications now lists 19 apps under Logos Official within 5 s of a click on a fresh profile; on 0.4.1 it said 'Couldn't reach the repositories'. But none of them can be installed today (see the j6 record: catalogue signing)."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-22-fresh-home.png, evidence/2026-12-10/rc042/rc2-win-23-fresh-applications-load.png]
+    asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [leads-on]}]
+  app-menu:
+    scenario: "j0.app-menu@1"
+    checked: "2026-12-10T21:49+01:00"
+    status_041: "pass"
+    result_rc2: "same"
+    actual: "Searching 'basecamp' in Start finds Logos Basecamp with its λ icon; Enter starts rc.2."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-20-start-menu-entry.png]
+  upgrade-notice:
+    scenario: "j0.upgrade-notice@1"
+    checked: "2026-12-10T21:31+01:00"
+    status_041: "block"
+    result_rc2: "same"
+    actual: "0.4.1 said nothing about a newer build, and rc.2's Settings > Dashboard shows only Version 0.4.2-rc.2, Portable build, with no update check."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-13-dashboard-version-no-update-check.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/319", checks: [findable, installs, works, leads-on]}]
+  upgrade:
+    scenario: "j0.upgrade@1"
+    checked: "2026-12-10T21:42+01:00"
+    status_041: "findable, installs, understandable, documented friction"
+    result_rc2: "same"
+    actual: "Run over 0.4.1 with 0.4.1 quit from the tray first. The installer looks like a fresh install: same folder, no word that 0.4.1 is there or will be replaced. Add or remove programs then lists Logos Basecamp 0.4.2-rc.2 only."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-04-installer-same-folder-no-upgrade-word.png, evidence/2026-12-10/rc042/rc2-win-05-installer-finish-run.png]
+  upgrade-data:
+    scenario: "j0.upgrade-data@1"
+    checked: "2026-12-10T21:45+01:00"
+    status_041: "installs block, leads-on block (#61), documented friction"
+    result_rc2: "data kept; one new problem"
+    actual: "rc.2 opened the 0.4.1 profile straight to home with Storage and Token Lists in the sidebar; their manifests and hashes are unchanged (versions.py before and after) and both open and work (Storage 3.0.2 ran a node and uploaded a file). New: the profile's trusted-publisher list stays empty, so Logos-signed Chat shows 'Signed by a publisher you don't trust yet' here while a fresh profile shows 'Signed by Logos'. The 0.4.1 profile already had an empty keyring folder; rc.2 never put the built-in Logos key in it (a fresh profile gets keyring/logos.json). Still empty after a restart."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-06-upgrade-home-apps-kept.png, evidence/2026-12-10/rc042/rc2-win-11-storage-302-runs-after-upgrade.png, evidence/2026-12-10/rc042/rc2-win-36-storage-302-upload-works.png, evidence/2026-12-10/rc042/rc2-win-14-upgraded-trusted-publishers-empty.png, evidence/2026-12-10/rc042/rc2-win-15-upgraded-trusted-publishers-empty-relaunch.png, evidence/2026-12-10/rc042/rc2-win-16-keyring-upgraded-empty-fresh-has-logos.png, evidence/2026-12-10/rc042/rc2-win-17-upgraded-chat-signed-publisher-not-trusted.png, evidence/2026-12-10/rc042/rc2-win-24-fresh-chat-signed-by-logos-refused-rln.png]
+  upgrade-apps:
+    scenario: "j0.upgrade-apps@1"
+    checked: "2026-12-10T21:45+01:00"
+    status_041: "findable, installs, works block (#61)"
+    result_rc2: "findable fixed; installs still blocked, now by catalogue signing"
+    preconditions: "0.4.1 can't read the catalogue on Windows, so three older Logos packages were installed on 0.4.1 from .lgx files with Install Local Package: storage_ui 3.0.2, token_list_module 0.1.0, token_list_ui 0.1.0 (0.4.1 warned they aren't signed)."
+    actual: "Package Manager's Installed tab now reads the catalogue and offers UPGRADE for Storage 3.0.2 to 3.1.0, token_list_module and Token Lists 0.1.0 to 0.2.0. Each Upgrade dialog then says 'This can't be installed. In Logos's catalogue, but Logos hasn't signed this release yet' with the button disabled. The bundled Storage Module (3.1.1 in rc.2) shows DOWNGRADE to the catalogue's 3.1.0, refused the same way. The old apps keep working."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-02-baseline-041-three-apps-from-files.png, evidence/2026-12-10/rc042/rc2-win-07-upgraded-pm-catalogue-loads.png, evidence/2026-12-10/rc042/rc2-win-08-installed-upgrades-offered-bundled-downgrade.png, evidence/2026-12-10/rc042/rc2-win-09-upgrade-storage-refused-unsigned.png, evidence/2026-12-10/rc042/rc2-win-10-downgrade-bundled-storage-module-refused.png, evidence/2026-12-10/rc042/rc2-win-12-token-lists-010-runs-after-upgrade.png]
+    asks: [{url: "https://github.com/logos-co/logos-package-downloader/issues/61", checks: [findable, works]}]
+  welcome-advanced: {status: "not_run", note: "Not in this pass's scope."}
+  find-download: {status: "not_run", note: "Pre-release: the file came from the GitHub pre-release, not logos.co."}
+  download-file: {status: "not_run", note: "Pre-release: the file came from the GitHub pre-release, not logos.co."}
+  verify-file:
+    checked: "2026-12-10T21:40+01:00"
+    actual: "The installer matched the SHA-256 in the release body (no checksums file for rc.2), on this computer and again inside the VM with Get-FileHash."
+session: "none"

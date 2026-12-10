@@ -1,0 +1,88 @@
+# Run record: j1-first-chat on windows, Basecamp 0.4.2-rc.2 release-candidate pass (lane RC-W). RC rule: this record does not change any step status in journeys.yaml.
+run: "2026-12-10-rc-j1-first-chat-windows"
+journey: "j1-first-chat"
+backfilled: false
+scenario: "j1 (no Windows scenario)"
+started: "2026-12-10T21:47+01:00"
+tester: {kind: "agent", id: "RC lane W", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 Pro (image 10.0.26300)"
+  arch: "x86_64"
+  machine: "a clone of the Windows test virtual machine on miner (QEMU/KVM, user-mode NAT), local user, en-GB; cloned from a snapshot with 0.4.1 installed"
+  display: "1280x800"
+  start_method: "installer Finish page (Run Logos Basecamp), then the Start menu"
+  driver: "QMP clicks, keys and screenshots"
+  trust_store_at_start: "16 roots in LocalMachine Root, no ISRG Root X1 and no USERTrust ECC (0.4.1 never adds them); 18 after rc.2 read the catalogue"
+build:
+  basecamp: {version: "0.4.2-rc.2", file: "logos-basecamp-0.4.2-rc.2-x86_64-setup.exe", sha256: "704e9820f26e8daa629282961be631914d45d43dfd0062582be992f9e0d35c8f", commit: "d6ca198", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2"}
+  previous: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe", note: "installed in the snapshot on 2026-12-09"}
+  catalog: {index: "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json", generated: "2026-12-10T18:27:40Z", packages: 75, signed_by_logos: "8 packages signed at their latest version (chat_ui, chat_module, delivery_module, delivery_demo, blockchain_ui, openmetrics_ui, membership_allocation_module, oracle_module); no app has every dependency signed"}
+  versions: |
+    # tools/versions.py on the upgraded profile (copied out of the VM) after the run
+    # Read by tools/versions.py at 2026-12-10T22:22+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2-rc.2"
+      build: "portable build"
+      started: "2026-12-10 21:42:50"
+      log: "logs/basecamp_20261210_214250.log"
+      commits:
+        logos-basecamp: "d6ca198c9b40c8cd3f349d245c6759e74ddc7b5d"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "64c518a5e320b14eb6c0f5fb8255f17df5dc743b"
+        logos-app-manager-ui: "6b041404ae764ead2e6f54cabfc5fd1be66d7c68"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "13d2596d83d9f59fdfb11361bf73b5892e3064b8"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_095648.log", version: "0.4.1", started: "2026-12-09 09:56:48"}
+        - {log: "logs/basecamp_20261209_100115.log", version: "0.4.1", started: "2026-12-09 10:01:15"}
+        - {log: "logs/basecamp_20261210_213104.log", version: "0.4.1", started: "2026-12-10 21:31:07"}
+        - {log: "logs/basecamp_20261210_214250.log", version: "0.4.2-rc.2", started: "2026-12-10 21:42:50"}
+    modules:
+      token_list_module: {version: "0.1.0", type: "core", root_hash: "86ad5b268d82f2bbee51aeac46a405176ab3d10ddf69e567e54e1a116339329b", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+    apps:
+      storage_ui: {version: "3.0.2", type: "ui_qml", name: "Storage", root_hash: "80eadfeb05fea8de56d31ca4a807c9ca5b19c0c8814f6755039ddb9672e9ae7d", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+      token_list_ui: {version: "0.1.0", type: "ui_qml", name: "Token Lists", root_hash: "6550574b0e76c5486edfca27ab46820188cce5f1c7a2ebb75397a99b7da89df2", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "a51605f8beedd410ae3da3d9264f44720f817ffe439c4c7250a740326711e612"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "a1d857380be58503a357a33a680a734a94bac33c6f0eebab526621b66cf845ba"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "76c144fb793f8c8e2c70195206f9d22d366454fba366b03abd355e4b3def7e1c"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "0f3c405f536f05ad3f845778307c4c7066b47f270cfe1e6233f7a4cea929bf28"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 21:45:09"  # time of the last timestamped log line before it
+steps:
+  orientation:
+    checked: "2026-12-10T22:02+01:00"
+    status_041: "not graded on Windows (the catalogue never loaded)"
+    result_rc2: "blocked: Chat can't be installed"
+    actual: "Chat is listed and its own packages are signed by Logos (chat_ui, chat_module, delivery_module 0.4.1), but the install dialog refuses it: 'In Logos's catalogue, but Logos hasn't signed this release yet: rln_lez_module, membership_allocation_client_module, rln_module'. rln_lez_module 6.3.1 is one of the modules not published for rc.2, and the catalogue's 6.3.0 is unsigned. This is the RLN modules' release state, not a Chat regression. On the profile upgraded from 0.4.1 the same dialog also says 'signed by a publisher you don't trust yet' (see j0 upgrade-data)."
+    evidence: [evidence/2026-12-10/rc042/rc2-win-24-fresh-chat-signed-by-logos-refused-rln.png, evidence/2026-12-10/rc042/rc2-win-18-upgraded-chat-install-refused-unsigned-rln.png]
+  rln-membership: {status: "not_run", note: "Chat can't be installed (unsigned RLN modules; rln_lez_module not published for rc.2)."}
+  find-someone: {status: "not_run", note: "Chat can't be installed."}
+  first-message: {status: "not_run", note: "Chat can't be installed."}
+session: "none"
