@@ -23,6 +23,98 @@
   "public_ok": true
  },
  {
+  "id": "status-j14-atomic-swap-as-add-repo-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Add the swap app's catalogue (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on documented. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-add-repo",
+    "label": "Add the swap app's catalogue"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-fund-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Send test ETH to the address it shows (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on documented.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-fund",
+    "label": "Send test ETH to the address it shows"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-install-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Install the atomic swap app (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on documented. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-install",
+    "label": "Install the atomic swap app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j14-atomic-swap-as-setup-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Set up its accounts: an Ethereum key and a LEZ account, activated (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, documented, leads-on. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-setup",
+    "label": "Set up its accounts: an Ethereum key and a LEZ account, activated"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j18-app-requests-ir-answer-macos-0",
   "date": "2026-12-10",
   "time": null,
@@ -181,6 +273,112 @@
   ],
   "media": [],
   "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-add-repo-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add the swap app's catalogue (macOS)",
+  "body": "Package Manager › Manage Repositories opens Settings › Package Repositories.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-add-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-add-repo",
+    "label": "Add the swap app's catalogue"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-01-repositories.png",
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-02-repo-added.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-install-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the atomic swap app (macOS)",
+  "body": "Searching Applications for 'swap' shows Uniswap and 'ETH ↔ LEZ Atomic Swap' (tile 'SW', details icon 'ET').",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-install",
+    "label": "Install the atomic swap app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-03-search-swap.png",
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-04-install-dialog.png",
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-05-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-setup-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set up its accounts: an Ethereum key and a LEZ account, activated (macOS)",
+  "body": "Opens on Setup.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-setup",
+    "label": "Set up its accounts: an Ethereum key and a LEZ account, activated"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-06-swap-open-subscribe-failed.png",
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-07-key-and-account.png",
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-08-activate-fails.png",
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-key-field-redacted.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j14-atomic-swap-as-fund-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send test ETH to the address it shows (macOS)",
+  "body": "Step 4 'Get test ETH' shows the address to send to, with Copy, and a faucet link.",
+  "scope": [
+   {
+    "journey": "j14-atomic-swap",
+    "step": "as-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j14-atomic-swap.html#as-fund",
+    "label": "Send test ETH to the address it shows"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-09-get-test-eth.png"
+  ],
+  "source": "yaml",
   "public_ok": true
  },
  {

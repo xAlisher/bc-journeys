@@ -1412,6 +1412,13 @@
    "version": "0.4.1"
   }
  ],
+ "j14-atomic-swap/as-add-repo/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j14-atomic-swap/as-add-repo/windows": [
   {
    "date": "2026-12-09",
@@ -1431,6 +1438,13 @@
    "version": "0.4.1"
   }
  ],
+ "j14-atomic-swap/as-fund/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j14-atomic-swap/as-install": [
   {
    "date": "2026-12-09",
@@ -1440,6 +1454,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j14-atomic-swap/as-install/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -1479,6 +1500,13 @@
   },
   {
    "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j14-atomic-swap/as-setup/macos": [
+  {
+   "date": "2026-12-10",
    "status": "red",
    "version": "0.4.1"
   }

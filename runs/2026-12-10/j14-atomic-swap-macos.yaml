@@ -1,0 +1,139 @@
+# Run record: Swap ETH and LEZ tokens on macOS, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane M. The atomic swap guide was removed from docs.logos.co during this run (logos-docs#698).
+run: "2026-12-10-j14-macos"
+journey: "j14-atomic-swap"
+backfilled: false
+scenario: "j14@1 (draft)"
+started: "2026-12-10T15:06+01:00"
+tester: {kind: "agent", id: "wave 4 lane M", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1600x900 window points on the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 release copy in its own folder, started directly with its own fresh profile and HOME"
+  start_method: "terminal (isolated), links sent to that process as the system open-URL event"
+  driver: "in-process clicks and keys (AppKit events), window capture"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:17+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:14:47"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261210_150746.log", version: "0.4.1", started: "2026-12-10 15:07:46"}
+        - {log: "logs/basecamp_20261210_151358.log", version: "0.4.1", started: "2026-12-10 15:13:58"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-10 15:14:47"}
+    modules:
+      delivery_module: {version: "0.4.0", type: "core", name: "Delivery Module", root_hash: "9063e67c94dd862e7a13fa22fc778f1dedc079c7592c5cb64dc2a5a6b3e28571", source: "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      swap: {version: "0.5.0", type: "core", name: "ETH ↔ LEZ Atomic Swap", root_hash: "ce31e6f5ce850b38199a83c6cf6ac18e9e14e54de0768f3c2fc5bee40ffc171d", source: "https://github.com/logos-co/atomic-swaps-poc/releases/download/swap-v0.5.0/swap-0.5.0.lgx"}
+    apps:
+      swap_ui: {version: "0.5.0", type: "ui_qml", name: "ETH ↔ LEZ Atomic Swap", root_hash: "6d24d38213072ee8a05ab1eefa914d7d15a9185c4db97e3493444d28dd411638", source: "https://github.com/logos-co/atomic-swaps-poc/releases/download/swap_ui-v0.5.0/swap_ui-0.5.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "e45e3d62615e35eb26de52072bf72ea66874cc48ff10f050aad5a666fd817c52"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8bc9bc31513aabde71f87c04f484b77c0db151a3e87daca6edfcf613169f8096"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
+    catalog: "not recorded"
+steps:
+  as-add-repo:
+    scenario: "j14.as-add-repo@1"
+    checked: "2026-12-10T15:08+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: friction, actual: "The catalogue URL is now only in the app's GitHub README; no docs page gives it."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: block, actual: "The atomic swap guide was removed from docs.logos.co on 12-10; its link now opens Install Logos Basecamp."}
+      leads-on: {value: pass}
+    notes: "Package Manager › Manage Repositories opens Settings › Package Repositories. The catalogue URL (from the app repository's README), then Add, lists 'ETH ↔ LEZ Atomic Swaps' at once with no restart; unlike Linux the field is cleared after adding. The guide page this step followed was removed on 2026-12-10 (logos-docs#698) and redirects to Install Logos Basecamp; the README still links the removed page. Scenario j14.as-add-repo@1 (draft)."
+    evidence: [evidence/2026-12-10/j14-atomic-swap/j14-mac-m-01-repositories.png, evidence/2026-12-10/j14-atomic-swap/j14-mac-m-02-repo-added.png]
+    asks: [{url: "https://github.com/logos-co/logos-docs/pull/698", checks: []}]
+  as-install:
+    scenario: "j14.as-install@1"
+    checked: "2026-12-10T15:11+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The dialog shows four 'its repository doesn't provide' notices and raw module ids, with no plain summary."}
+      documented: {value: block, actual: "The atomic swap guide was removed from docs.logos.co on 12-10; its link now opens Install Logos Basecamp."}
+      leads-on: {value: pass}
+    notes: "Searching Applications for 'swap' shows Uniswap and 'ETH ↔ LEZ Atomic Swap' (tile 'SW', details icon 'ET'). Install, then 'Install anyway' (unsigned): swap 0.5.0 with rln_lez_module 6.3.0, membership_allocation_client_module 0.3.3, rln_module 0.20.0, delivery_module 0.4.0 and libp2p_module 1.1.1, in about 2 minutes; the SW tile appears without a restart. Scenario j14.as-install@1 (draft)."
+    evidence: [evidence/2026-12-10/j14-atomic-swap/j14-mac-m-03-search-swap.png, evidence/2026-12-10/j14-atomic-swap/j14-mac-m-04-install-dialog.png, evidence/2026-12-10/j14-atomic-swap/j14-mac-m-05-installed.png]
+    asks: []
+  as-setup:
+    scenario: "j14.as-setup@1"
+    checked: "2026-12-10T15:15+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: block, actual: "'Activate account' fails: 'get_account failed: Parse error: invalid type: null, expected struct Account' (after 3 attempts)."}
+      understandable: {value: friction, actual: "First open shows red 'subscribe failed: node is not started' next to a green 'Connected · 9 peers'."}
+      documented: {value: block, actual: "The atomic swap guide was removed from docs.logos.co on 12-10; its link now opens Install Logos Basecamp."}
+      leads-on: {value: block, actual: "With the LEZ account not activated, the swap can't go on to trading."}
+    notes: "Opens on Setup. 'Generate a key' gave the app's own Ethereum key (address 0x11856833B0B69BD96C06e27b9445A54247AF52C9) and 'Create an account' a LEZ account, both at once. Activate account failed the same way as on Linux. Advanced settings › Private Key is a masked field on macOS (the key is not readable on screen, unlike the Linux run). The red subscribe banner was gone after a restart. Scenario j14.as-setup@1 (draft)."
+    evidence: [evidence/2026-12-10/j14-atomic-swap/j14-mac-m-06-swap-open-subscribe-failed.png, evidence/2026-12-10/j14-atomic-swap/j14-mac-m-07-key-and-account.png, evidence/2026-12-10/j14-atomic-swap/j14-mac-m-08-activate-fails.png, evidence/2026-12-10/j14-atomic-swap/j14-mac-key-field-redacted.png]
+    asks: []
+  as-fund:
+    scenario: "j14.as-fund@1"
+    status: waiting
+    resume_after: "2026-12-11T10:00+01:00"
+    resume_check: "Send about 0.01 Sepolia ETH from a test wallet to 0x11856833B0B69BD96C06e27b9445A54247AF52C9 (the test profile on m1 is kept), set a reachable wss Sepolia endpoint if this network still filters publicnode, and check the header balance."
+    checked: "2026-12-10T15:20+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: unchecked, actual: "Can't be checked yet: no Sepolia ETH was sent to this key (no test funds on hand, no faucet)."}
+      understandable: {value: pass}
+      documented: {value: block, actual: "The atomic swap guide was removed from docs.logos.co on 12-10; its link now opens Install Logos Basecamp."}
+      leads-on: {value: unchecked}
+    notes: "Step 4 'Get test ETH' shows the address to send to, with Copy, and a faucet link. On this network the default Sepolia endpoint's name resolves to 0.0.0.0 (local DNS filter), and the app says 'Can't reach Ethereum right now, so the ETH balance may be out of date. The app keeps trying.' Waiting for test funds (run record: status waiting). Scenario j14.as-fund@1 (draft)."
+    evidence: [evidence/2026-12-10/j14-atomic-swap/j14-mac-m-09-get-test-eth.png]
+    asks: []
+not_run:
+  as-offer: "Behind as-setup: the LEZ account can't be activated."
+  as-watch: "Behind as-setup: the LEZ account can't be activated."
+  as-refund: "Only if a swap stops halfway."
+  as-receipt: "Behind as-setup: the LEZ account can't be activated."
+session: "none (no charter session)"
