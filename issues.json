@@ -500,6 +500,18 @@
   "state": "merged",
   "title": "docs(basecamp): remove the atomic swaps PoC page"
  },
+ "logos-co/logos-docs#701": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "docs(messaging): package Chat and Delivery modules with lgx-portable"
+ },
+ "logos-co/logos-docs#702": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "[Journey] Publish your app in your own repository"
+ },
  "logos-co/logos-keycard-module#20": {
   "kind": "issue",
   "labels": [],
@@ -529,6 +541,18 @@
   "labels": [],
   "state": "open",
   "title": "Install dialog: say which installed app a downgrade breaks"
+ },
+ "logos-co/logos-package-manager-ui#125": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Apps with no build for this system still offer Install, then Retry"
+ },
+ "logos-co/logos-package-manager-ui#126": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Install Local Package doesn't install the dependencies the package declares"
  },
  "logos-co/logos-rln-module#7": {
   "kind": "issue",

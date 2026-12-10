@@ -1478,6 +1478,8 @@ journeys:
         docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/pull/701", label: "Docs: package Chat and Delivery modules with lgx-portable", checks: [documented]}
         os:
           linux:
             version: "0.4.1"
@@ -1516,6 +1518,8 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/500", label: "Custom catalog: the rough edges of shipping a community app", checks: [documented, installs]}
+          - {url: "https://github.com/logos-co/logos-docs/issues/702", label: "Docs: a page on publishing your app in your own repository", checks: [findable, documented]}
+          - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/125", label: "Apps with no build for this system still offer Install, then Retry", checks: [understandable]}
         os:
           linux:
             version: "0.4.1"
@@ -1561,6 +1565,8 @@ journeys:
         notes: "docs.logos.co has no step-by-step procedure for signing yet; the LGX reference describes the lgx tool that signs packages."
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/issues/702", label: "Docs: a page on publishing your app in your own repository", checks: [findable, documented]}
         os:
           linux:
             version: "0.4.1"
@@ -1693,6 +1699,7 @@ journeys:
         notes: "The repository card shows the name, URL and the repository's own description. The signer's name and key appear first in an app's install dialog. Scenario j6.trust-repo@1 (draft)."
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
+          - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/125", label: "Apps with no build for this system still offer Install, then Retry", checks: [installs, understandable]}
         os:
           macos:
             version: "0.4.1"
@@ -2659,6 +2666,9 @@ journeys:
           - "https://docs.logos.co/messaging/delivery/use-delivery-module-api-in-app"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/pull/701", label: "Docs: package Chat and Delivery modules with lgx-portable", checks: [documented]}
+          - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/126", label: "Install Local Package does not install the declared dependencies", checks: [installs]}
         os:
           linux:
             version: "0.4.1"
@@ -2696,6 +2706,8 @@ journeys:
         docs: "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        asks:
+          - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/126", label: "Install Local Package does not install the declared dependencies", checks: [understandable]}
         os:
           linux:
             version: "0.4.1"
