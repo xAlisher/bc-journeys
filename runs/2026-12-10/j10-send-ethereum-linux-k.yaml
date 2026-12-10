@@ -1,0 +1,38 @@
+# Run record: j10 Send on Ethereum on Linux, Keycard branch only, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane K.
+# Same session and profile as runs/2026-12-10/j11-keycard-signer-linux.yaml (build, versions, card and the #20 workaround are recorded there).
+run: "2026-12-10-j10-send-ethereum-linux-k"
+journey: "j10-send-ethereum"
+backfilled: false
+scenario: "j10@1 (draft)"
+started: "2026-12-10T15:01+01:00"
+tester: {kind: "agent", id: "wave 4 lane K", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment: {os: "linux", version: "Ubuntu 24.04, machine wild", arch: "x86_64", see: "runs/2026-12-10/j11-keycard-signer-linux.yaml"}
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256: "5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  deviation: "keycard_module 0.2.0 finds no reader on stock Ubuntu (logos-keycard-module#20); the rest ran with its LIBPCSCLITE_DELEGATE workaround and is graded for a stock user (works: block)."
+steps:
+  eth-kc-add:
+    scenario: "j10.eth-kc-add@1 (draft)"
+    checked: "2026-12-10T15:13+01:00"
+    task: {result: completed_with_workaround}
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: Keycard says NO READER (#20). With the workaround the card's Ethereum 0 was added in Keycard and the Ethereum Wallet listed it at once."}
+      findable: {value: friction, actual: "The empty wallet points to the Keycard app, which has to be installed and opened separately."}
+      understandable: {value: friction, actual: "'First index' and the derivation path are shown with no explanation."}
+      documented: {value: friction, actual: "No guide."}
+      installs: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-10/j10-send-ethereum/j10-lin-k-01-keycard-no-reader.png, evidence/2026-12-10/j10-send-ethereum/j10-lin-k-02-kc-add-select.png, evidence/2026-12-10/j10-send-ethereum/j10-lin-k-03-kc-wallet-added.png, evidence/2026-12-10/j10-send-ethereum/j10-lin-k-04-eth-wallet-card-account.png]
+  eth-kc-unlock:
+    scenario: "j10.eth-kc-unlock@1 (draft)"
+    checked: "2026-12-10T15:09+01:00"
+    task: {result: completed_with_workaround}
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader (#20). With the workaround: Unlock in the Signer asks for the card PIN and shows the accounts."}
+      understandable: {value: friction, actual: "The same wallet is 'Keycard 605d6e5a' in the Signer and 'Keycard wallet b71855b2' in Keycard."}
+      documented: {value: friction, actual: "No guide."}
+      findable: {value: pass}
+      installs: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-10/j10-send-ethereum/j10-lin-k-05-signer-unlock-dialog.png, evidence/2026-12-10/j10-send-ethereum/j10-lin-k-06-signer-unlocked.png]
+session: "none"

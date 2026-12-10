@@ -787,6 +787,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j10-send-ethereum/eth-kc-add/macos": [
@@ -808,6 +813,11 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j10-send-ethereum/eth-kc-unlock/macos": [
@@ -980,6 +990,13 @@
    "version": "0.4.1"
   }
  ],
+ "j11-keycard-signer/kc-add/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j11-keycard-signer/kc-connect": [
   {
    "date": "2026-12-09",
@@ -989,6 +1006,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j11-keycard-signer/kc-connect/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -1004,11 +1028,25 @@
    "version": "0.4.1"
   }
  ],
+ "j11-keycard-signer/kc-install/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j11-keycard-signer/kc-puk": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j11-keycard-signer/kc-puk/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j11-keycard-signer/kc-ready": [
@@ -1020,6 +1058,13 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j11-keycard-signer/kc-ready/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
    "version": "0.4.1"
   }
  ],
@@ -1035,6 +1080,11 @@
    "date": "2026-12-10",
    "status": "partial",
    "version": "0.4.0"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j11-keycard-signer/kc-tries": [
@@ -1042,6 +1092,13 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j11-keycard-signer/kc-tries/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
   }
  ],
  "j11-keycard-signer/kc-unlock": [
@@ -1056,12 +1113,26 @@
    "version": "0.4.1"
   }
  ],
+ "j11-keycard-signer/kc-unlock/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-approve": [
   {
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-approve/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1087,6 +1158,13 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-done/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-done/macos": [
   {
    "date": "2026-12-09",
@@ -1100,6 +1178,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-install/linux": [
   {
    "date": "2026-12-09",
    "status": "yellow",
@@ -1127,6 +1212,13 @@
    "version": ""
   }
  ],
+ "j12-swap-ethereum/sw-keycard/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-keycard/macos": [
   {
    "date": "2026-12-09",
@@ -1140,6 +1232,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-keystore/linux": [
   {
    "date": "2026-12-09",
    "status": "partial",
@@ -1165,6 +1264,13 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-quote/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-quote/macos": [
   {
    "date": "2026-12-09",
@@ -1184,6 +1290,13 @@
    "version": "0.4.1"
   }
  ],
+ "j12-swap-ethereum/sw-review/linux": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
  "j12-swap-ethereum/sw-review/macos": [
   {
    "date": "2026-12-09",
@@ -1197,6 +1310,13 @@
    "status": "unknown",
    "version": ""
   },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j12-swap-ethereum/sw-tokens/linux": [
   {
    "date": "2026-12-09",
    "status": "partial",

@@ -1,5 +1,189 @@
 [
  {
+  "id": "status-j10-send-ethereum-eth-kc-add-linux-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Add accounts from your Keycard (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-add"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-kc-add",
+    "label": "Add accounts from your Keycard"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j10-send-ethereum-eth-kc-unlock-linux-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Unlock the card's wallet in the Signer (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-kc-unlock",
+    "label": "Unlock the card's wallet in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-sign-linux-1",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Sign a first request, checked in the Signer, then approved with the PIN (Linux): Partly checked → Blocked",
+  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-sign",
+    "label": "Sign a first request, checked in the Signer, then approved with the PIN"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-add-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Add accounts from it, entering the PIN once (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-add"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-add",
+    "label": "Add accounts from it, entering the PIN once"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-connect-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Connect the card, in a reader or as a Keycard Shell over USB (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-connect",
+    "label": "Connect the card, in a reader or as a Keycard Shell over USB"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-install-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Install Keycard and the Signer (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-install",
+    "label": "Install Keycard and the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-puk-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Unblock it with the PUK and set a new PIN (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-puk"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-puk",
+    "label": "Unblock it with the PUK and set a new PIN"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-ready-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Get a new card ready: PIN, PUK and recovery phrase (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-ready"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-ready",
+    "label": "Get a new card ready: PIN, PUK and recovery phrase"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j11-keycard-signer-kc-sign-linux-0",
   "date": "2026-12-10",
   "time": null,
@@ -16,6 +200,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-sign",
     "label": "Sign a first request, checked in the Signer, then approved with the PIN"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-tries-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "See that the PIN is blocked and how many PUK tries are left (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-tries"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-tries",
+    "label": "See that the PIN is blocked and how many PUK tries are left"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j11-keycard-signer-kc-unlock-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Unlock the card's wallet in the Signer (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-unlock",
+    "label": "Unlock the card's wallet in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-keycard-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Use a Keycard account, unlocked in the Signer (Linux): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keycard"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-keycard",
+    "label": "Use a Keycard account, unlocked in the Signer"
    }
   ],
   "media": [],
@@ -273,6 +526,315 @@
   ],
   "media": [],
   "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-kc-add-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add accounts from your Keycard (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-add"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-kc-add",
+    "label": "Add accounts from your Keycard"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j10-send-ethereum/j10-lin-k-01-keycard-no-reader.png",
+   "evidence/2026-12-10/j10-send-ethereum/j10-lin-k-02-kc-add-select.png",
+   "evidence/2026-12-10/j10-send-ethereum/j10-lin-k-03-kc-wallet-added.png",
+   "evidence/2026-12-10/j10-send-ethereum/j10-lin-k-04-eth-wallet-card-account.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j10-send-ethereum-eth-kc-unlock-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Unlock the card's wallet in the Signer (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j10-send-ethereum.html#eth-kc-unlock",
+    "label": "Unlock the card's wallet in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j10-send-ethereum/j10-lin-k-05-signer-unlock-dialog.png",
+   "evidence/2026-12-10/j10-send-ethereum/j10-lin-k-06-signer-unlocked.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-install-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Keycard and the Signer (Linux)",
+  "body": "Linux, release AppImage, fresh profile.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-install",
+    "label": "Install Keycard and the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-01-keycard-detail-0-of-5.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-02-install-unsigned.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-03-keycard-installed-5-of-5.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-04-search-signer.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-06-signer-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-connect-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Connect the card, in a reader or as a Keycard Shell over USB (Linux)",
+  "body": "Linux, Ubuntu 24.04 (pcscd 2.0.3), ACS ACR39U, release AppImage.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-connect",
+    "label": "Connect the card, in a reader or as a Keycard Shell over USB"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-07-no-reader.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-08-card-via-reader-workaround.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-09-admin-new-card-name-is-empty.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-ready-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Get a new card ready: PIN, PUK and recovery phrase (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-ready"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-ready",
+    "label": "Get a new card ready: PIN, PUK and recovery phrase"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-10-setup-choose-pin.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-12-setup-done-pair-if-needed.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-13-pair-this-app-asks-again.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-15-import-phrase.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-16-import-phrase-filled-blanked.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-17-import-confirm-backup.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-18-keys-loaded.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-add-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Add accounts from it, entering the PIN once (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-add"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-add",
+    "label": "Add accounts from it, entering the PIN once"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-19-unknown-wallet.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-21-add-accounts-select.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-22-add-accounts-done.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-23-keycard-wallet-b71855b2.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-unlock-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Unlock the card's wallet in the Signer (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-unlock"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-unlock",
+    "label": "Unlock the card's wallet in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-24-signer-keycard-605d6e5a.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-25-signer-locked.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-26-signer-unlock-dialog.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-37-signer-unlocked.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-tries-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See that the PIN is blocked and how many PUK tries are left (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-tries"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-tries",
+    "label": "See that the PIN is blocked and how many PUK tries are left"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-27-wrong-pin-2-left.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-28-wrong-pin-1-tries-left.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-29-pin-blocked.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-30-keycard-wallets-locked-not-blocked.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-31-admin-card-blocked-unblock.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-32-details-pin-0-puk-5.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-puk-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Unblock it with the PUK and set a new PIN (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-puk"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-puk",
+    "label": "Unblock it with the PUK and set a new PIN"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-33-unblock-enter-puk.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-34-unblock-new-pin.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-35-unblock-done.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-38-details-pin-3-puk-5.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j11-keycard-signer-kc-sign-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Sign a first request, checked in the Signer, then approved with the PIN (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-sign",
+    "label": "Sign a first request, checked in the Signer, then approved with the PIN"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-39-rpc-sepolia-ok.png",
+   "evidence/2026-12-10/j11-keycard-signer/j11-lin-40-eth-wallet-card-account.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j12-swap-ethereum-sw-keycard-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Use a Keycard account, unlocked in the Signer (Linux)",
+  "body": "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0).",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keycard"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-keycard",
+    "label": "Use a Keycard account, unlocked in the Signer"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png",
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-04-use-this-app-unlock.png",
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png",
+   "evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-06-uniswap-card-account.png"
+  ],
+  "source": "yaml",
   "public_ok": true
  },
  {
@@ -4774,6 +5336,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j12-swap-ethereum-sw-approve-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Approve it in the Signer, as one decision (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-approve",
+    "label": "Approve it in the Signer, as one decision"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j12-swap-ethereum-sw-approve-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4797,6 +5382,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j12-swap-ethereum-sw-done-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See the new balance (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-done",
+    "label": "See the new balance"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j12-swap-ethereum-sw-done-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4813,6 +5421,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-done",
     "label": "See the new balance"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Uniswap and Token Lists (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-install",
+    "label": "Install Uniswap and Token Lists"
    }
   ],
   "media": [],
@@ -4866,6 +5497,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j12-swap-ethereum-sw-keystore-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Use a Keystore account, unlocked in the Signer (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keystore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-keystore",
+    "label": "Use a Keystore account, unlocked in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j12-swap-ethereum-sw-keystore-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4882,6 +5536,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-keystore",
     "label": "Use a Keystore account, unlocked in the Signer"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-quote-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Enter an amount and read the quote: rate, minimum received, price impact (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-quote"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-quote",
+    "label": "Enter an amount and read the quote: rate, minimum received, price impact"
    }
   ],
   "media": [],
@@ -4912,6 +5589,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j12-swap-ethereum-sw-review-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review the swap (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-review",
+    "label": "Review the swap"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j12-swap-ethereum-sw-review-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -4928,6 +5628,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-review",
     "label": "Review the swap"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j12-swap-ethereum-sw-tokens-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Pick the two tokens, from the built-in list or one you add (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-tokens"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j12-swap-ethereum.html#sw-tokens",
+    "label": "Pick the two tokens, from the built-in list or one you add"
    }
   ],
   "media": [],
@@ -15904,7 +16627,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 145, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 151, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -16232,6 +16955,14 @@
    },
    {
     "journey": "j10-send-ethereum",
+    "step": "eth-kc-add"
+   },
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-kc-unlock"
+   },
+   {
+    "journey": "j10-send-ethereum",
     "step": "eth-rpc-verified"
    },
    {
@@ -16253,6 +16984,18 @@
    {
     "journey": "j11-keycard-signer",
     "step": "kc-unlock"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-tries"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-puk"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
    },
    {
     "journey": "j12-swap-ethereum",
@@ -16281,6 +17024,10 @@
    {
     "journey": "j12-swap-ethereum",
     "step": "sw-done"
+   },
+   {
+    "journey": "j12-swap-ethereum",
+    "step": "sw-keycard"
    },
    {
     "journey": "j13-lez-tokens",

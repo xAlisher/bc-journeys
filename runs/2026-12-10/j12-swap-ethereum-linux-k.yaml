@@ -1,0 +1,32 @@
+# Run record: j12 Swap on Ethereum on Linux, Keycard branch only, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane K.
+# Same session and profile as runs/2026-12-10/j11-keycard-signer-linux.yaml.
+run: "2026-12-10-j12-swap-ethereum-linux-k"
+journey: "j12-swap-ethereum"
+backfilled: false
+scenario: "j12@1 (draft)"
+started: "2026-12-10T15:14+01:00"
+tester: {kind: "agent", id: "wave 4 lane K", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment: {os: "linux", version: "Ubuntu 24.04, machine wild", arch: "x86_64", see: "runs/2026-12-10/j11-keycard-signer-linux.yaml"}
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256: "5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  deviation: "keycard_module 0.2.0 finds no reader on stock Ubuntu (logos-keycard-module#20); this step ran with its LIBPCSCLITE_DELEGATE workaround and is graded for a stock user (works: block)."
+steps:
+  sw-keycard:
+    scenario: "j12.sw-keycard@1 (draft)"
+    checked: "2026-12-10T15:17+01:00"
+    task: {result: completed_with_workaround}
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader (#20). With the workaround: Uniswap used the card account 'KC linux test' after Unlock; 0 ETH, so no swap was signed."}
+      understandable: {value: friction, actual: "The banner says to unlock 'in the Keycard app'; Unlock opens a 'Use this app?' prompt with raw ids, then the Signer."}
+      findable: {value: pass, actual: "Uniswap opens with a locked-wallet banner and an Unlock button."}
+      installs: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-04-use-this-app-unlock.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-06-uniswap-card-account.png]
+    pending: "Signing a swap with the card waits for Sepolia ETH at 0x5646563e20c800f36e21f763058a16fac4fd66b4 (see j11 kc-sign)."
+side_paths:
+  question_tiles:
+    checked: "2026-12-10T15:15+01:00"
+    actual: "After four installs in one session, Uniswap and three other not-installed Wallet apps showed as nameless '?' tiles that did nothing when clicked, also after Reload; a restart fixed them."
+    evidence: [evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-01-question-tiles.png, evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-02-tiles-after-restart.png]
+session: "none"

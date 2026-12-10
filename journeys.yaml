@@ -2712,6 +2712,24 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Keycard branch not run: no card on this lane."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:13+01:00"
+            checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so no card accounts reach the wallet (#20)."
+              findable: "The empty wallet points to the Keycard app, which is a separate install."
+              understandable: "'First index' and the derivation path m/44'/60'/0'/0 are shown with no explanation."
+              documented: "No guide on docs.logos.co covers the Ethereum wallet with a Keycard."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: the card's Ethereum 0 added in Keycard showed in the Ethereum Wallet at once as 'KC linux test'. Scenario j10.eth-kc-add@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j10-send-ethereum/j10-lin-k-01-keycard-no-reader.png
+              - evidence/2026-12-10/j10-send-ethereum/j10-lin-k-02-kc-add-select.png
+              - evidence/2026-12-10/j10-send-ethereum/j10-lin-k-03-kc-wallet-added.png
+              - evidence/2026-12-10/j10-send-ethereum/j10-lin-k-04-eth-wallet-card-account.png
       - id: eth-kc-unlock
         branch: "Sign with Keycard"
         stage: keys
@@ -2720,6 +2738,21 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Keycard branch not run: no card on this lane."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:09+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so there is no card wallet to unlock (#20)."
+              understandable: "One wallet, two names: 'Keycard wallet b71855b2' in Keycard, 'Keycard 605d6e5a' in the Signer."
+              documented: "No guide on docs.logos.co covers the Signer."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Unlock in the Signer asks for the card PIN and shows the account. Scenario j10.eth-kc-unlock@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j10-send-ethereum/j10-lin-k-05-signer-unlock-dialog.png
+              - evidence/2026-12-10/j10-send-ethereum/j10-lin-k-06-signer-unlocked.png
       - id: eth-keystore
         stage: keys
         name: "Create or import an account in the Keystore"
@@ -2900,7 +2933,7 @@ journeys:
     name: "Set up Keycard as your signer"
     persona: non-technical
     launch_critical: false
-    checked_on: [macos]
+    checked_on: [linux, macos]
     apps: [keycard_ui, evm_signer_ui]
     value: "Your keys on a card you hold: apps can ask, but nothing is signed until you approve and enter the card's PIN."
     why: >-
@@ -2931,6 +2964,23 @@ journeys:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-04-reinstall-unsigned-warning.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-07-signer-detail.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-08-signer-installed.png
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:00+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              findable: "Nothing in Keycard's details names the Signer app; the person has to find it in Applications alone."
+              installs: "Keycard and the Signer are two separate installs; installing Keycard does not bring the Signer."
+              understandable: "Keycard's details count 'Required Packages 0 / 5', and the size shown drops from 130.7 MB to 14.8 MB after install."
+              documented: "No guide on docs.logos.co covers Keycard or the Signer."
+            notes: "Linux, release AppImage, fresh profile. Keycard 0.2.0 with keycard_module, keycard_shell_module, keystore_module and signer_manager_module in about 55 s; the Signer 0.2.1, found by searching, in under 45 s. Every package is unsigned. Scenario j11.kc-install@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-01-keycard-detail-0-of-5.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-02-install-unsigned.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-03-keycard-installed-5-of-5.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-04-search-signer.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-06-signer-installed.png
       - id: kc-connect
         stage: keys
         name: Connect the card, in a reader or as a Keycard Shell over USB
@@ -2947,6 +2997,23 @@ journeys:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-09-reused-card-unknown-wallet.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-12-factory-reset-type-reset.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-15-wallets-says-connect-reader-with-card-in.png
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:03+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}
+            reasons:
+              works: "Keycard says NO READER with an ACR39U plugged in and listed by pcsc_scan: the bundled pcsc-lite can't talk to Ubuntu's pcscd."
+              understandable: "It says to connect a Keycard reader while one is connected, and nothing points at the reader service."
+              documented: "No guide on docs.logos.co covers readers, the Keycard Shell or card states."
+              leads-on: "A dead end: there is nothing in the app to try next."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works, understandable]}
+            notes: "Linux, Ubuntu 24.04 (pcscd 2.0.3), ACS ACR39U, release AppImage. pcscd logs 'Communication protocol mismatch' (client 4:5, server 4:4). Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: the card shows as CARD VIA READER within seconds, and an empty card is described on Wallets as 'Connect a Keycard reader', with setup only under Administration, as on macOS. Scenario j11.kc-connect@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-07-no-reader.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-08-card-via-reader-workaround.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-09-admin-new-card-name-is-empty.png
       - id: kc-ready
         stage: keys
         name: "Get a new card ready: PIN, PUK and recovery phrase"
@@ -2967,6 +3034,27 @@ journeys:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-23-phrase-reveal-warning.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-24-phrase-shown-blanked.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-26-keys-loaded.png
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:06+01:00"
+            checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu 24.04: Keycard 0.2.0 shows NO READER with the reader plugged in, so this step can't be reached (#20)."
+              findable: "Set up card is only under Administration; Wallets, where Keycard opens, says to connect a reader."
+              understandable: "A new card's heading reads 'Name is empty', and the pairing password isn't explained."
+              documented: "No guide on docs.logos.co explains PIN, PUK, pairing password and recovery phrase for Keycard."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Set up card (PIN, PUK, pairing password, about 14 s); then Pair this app asks for the same pairing password again; then Import recovery phrase (12 fields, optional passphrase, a backup checkbox, the PIN) brought back the macOS run's keys. Scenario j11.kc-ready@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-10-setup-choose-pin.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-12-setup-done-pair-if-needed.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-13-pair-this-app-asks-again.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-15-import-phrase.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-16-import-phrase-filled-blanked.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-17-import-confirm-backup.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-18-keys-loaded.png
       - id: kc-add
         stage: keys
         name: Add accounts from it, entering the PIN once
@@ -2986,6 +3074,23 @@ journeys:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-32-keycard-wallet-b71855b2.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-42-forget-wallet-dialog.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-44-signer-after-forget-no-wallets.png
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:07+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so no accounts can be added (#20)."
+              understandable: "Before accounts it is an 'Unknown wallet'; then 'First index' and m/44'/60'/0'/0 are shown with no explanation."
+              documented: "No guide on docs.logos.co covers adding accounts from a Keycard."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: four steps (type and first index, PIN, pick accounts, name); 'KC linux test' 0x5646563e20c800f36e21f763058a16fac4fd66b4 added, the same address as on macOS, and enrolled with the Signer. Scenario j11.kc-add@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-19-unknown-wallet.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-21-add-accounts-select.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-22-add-accounts-done.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-23-keycard-wallet-b71855b2.png
       - id: kc-unlock
         stage: keys
         name: Unlock the card's wallet in the Signer
@@ -3002,6 +3107,23 @@ journeys:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-35-signer-unlock-dialog.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-36-signer-wrong-pin-2-left.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-37-signer-unlocked.png
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:09+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so the card's wallet never reaches the Signer (#20)."
+              understandable: "One wallet, two names: 'Keycard wallet b71855b2' in Keycard, 'Keycard 605d6e5a' (its key id) in the Signer."
+              documented: "No guide on docs.logos.co covers the Signer."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Lock, then Unlock asks for the card PIN and shows the account; after a restart the wallet comes back locked. Scenario j11.kc-unlock@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-24-signer-keycard-605d6e5a.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-25-signer-locked.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-26-signer-unlock-dialog.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-37-signer-unlocked.png
       - id: kc-tries
         branch: "Card locked: PIN blocked"
         stage: keys
@@ -3010,6 +3132,26 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: 'Not run on 12-09 (macOS): the run stopped one wrong PIN in, on purpose, so the card was never blocked.'
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:08+01:00"
+            checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so this can't be reached (#20)."
+              findable: "PUK tries left are only under Administration, More details; the Signer's message doesn't give them."
+              understandable: "Nothing warns that the next wrong PIN blocks the card ('1 tries left'); Keycard's Wallets tab still shows Unlock."
+              documented: "No guide on docs.logos.co explains a blocked PIN or the PUK."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: the PIN blocked on purpose with three wrong PINs in the Signer's Unlock: 'Wrong PIN: 2 tries left', 'Wrong PIN: 1 tries left', then 'The PIN is blocked: unblock it with the PUK in the Keycard app'. Administration then says 'This card is blocked' with Unblock PIN; More details: PIN attempts 0, PUK attempts 5. Scenario j11.kc-tries@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-27-wrong-pin-2-left.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-28-wrong-pin-1-tries-left.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-29-pin-blocked.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-30-keycard-wallets-locked-not-blocked.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-31-admin-card-blocked-unblock.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-32-details-pin-0-puk-5.png
       - id: kc-puk
         branch: "Card locked: PIN blocked"
         stage: keys
@@ -3018,6 +3160,22 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: 'Not run on 12-09 (macOS): needs a blocked PIN; the run stopped before blocking the card.'
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:09+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so the PIN can't be unblocked here (#20)."
+              documented: "No guide on docs.logos.co explains a blocked PIN or the PUK."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Unblock PIN in three steps (PUK, new PIN, confirm), 'Your PIN is unblocked and set'; the PIN was set back to the original and the Signer unlocked with it (PIN attempts 3, PUK attempts 5). Scenario j11.kc-puk@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-33-unblock-enter-puk.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-34-unblock-new-pin.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-35-unblock-done.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-38-details-pin-3-puk-5.png
       - id: kc-sign
         stage: keys
         name: Sign a first request, checked in the Signer, then approved with the PIN
@@ -3030,10 +3188,22 @@ journeys:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png
         os:
           linux:
-            version: "0.4.0"
-            checked: 2026-12-10
-            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-            notes: "Tested by hand by Alisher on Linux, on his own Basecamp 0.4.0 with an ACS ACR39U reader: a request was checked in the Signer and approved with the card's PIN, and it signed. Only Works is recorded; the other checks wait for a scripted run. Not yet repeated on 0.4.1."
+            version: "0.4.1"
+            checked: "2026-12-10T15:13+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so nothing can be signed with the card (#20)."
+              findable: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
+              installs: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
+              understandable: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
+              documented: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
+              leads-on: "Can't be checked yet: the card's account has no Sepolia ETH (funds asked); paused 2026-12-10."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Ethereum Wallet and Ethereum RPC installed, Sepolia endpoint changed (this network's DNS blocks the default), and the wallet lists the card account with 0 ETH; a 0.01 transfer to it from a test account was mined with status 0 and moved nothing, so signing waits for funds. Alisher also signed with the card by hand on Linux, on Basecamp 0.4.0 (Works only). Scenario j11.kc-sign@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-39-rpc-sepolia-ok.png
+              - evidence/2026-12-10/j11-keycard-signer/j11-lin-40-eth-wallet-card-account.png
 
   - id: j12-swap-ethereum
     name: "Swap on Ethereum"
@@ -3090,6 +3260,22 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Keycard branch not run: no card on this lane."
+        os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:17+01:00"
+            checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              works: "Stock Ubuntu: Keycard shows NO READER with the reader plugged in, so Uniswap has no card account (#20)."
+              understandable: "The banner says to unlock 'in the Keycard app'; Unlock opens a 'Use this app?' prompt with raw ids, then the Signer."
+            asks:
+              - {url: "https://github.com/logos-co/logos-keycard-module/issues/20", label: "Linux: no card readers found because the bundled pcsc-lite 2.3.0 client can't talk to the distro's pcscd (Ubuntu 24.04 ships 2.0.3)", checks: [works]}
+            notes: "Fixed in logos-keycard-module#21 (merged 12-03), not in the catalog yet (still 0.2.0). Run with the #20 workaround (LIBPCSCLITE_DELEGATE set to the system pcsc-lite) to see the rest: Uniswap showed '1 Keycard wallet is locked' with Unlock; after the PIN in the Signer it used the card account 'KC linux test'. No swap signed yet: the account has 0 Sepolia ETH. Scenario j12.sw-keycard@1 (draft)."
+            evidence:
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-03-uniswap-keycard-locked.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-04-use-this-app-unlock.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-05-signer-unlock.png
+              - evidence/2026-12-10/j12-swap-ethereum/j12-lin-k-06-uniswap-card-account.png
       - id: sw-keystore
         stage: keys
         name: Use a Keystore account, unlocked in the Signer

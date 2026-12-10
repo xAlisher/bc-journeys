@@ -1,0 +1,199 @@
+# Run record: j11 Set up Keycard as your signer on Linux, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane K.
+# Scenarios: the j11 drafts from the macOS run (status: draft, not reviewed), so verdicts are provisional until review.
+run: "2026-12-10-j11-keycard-signer-linux"
+journey: "j11-keycard-signer"
+backfilled: false
+scenario: "j11@1 (draft)"
+started: "2026-12-10T14:55+01:00"
+tester: {kind: "agent", id: "wave 4 lane K", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild (pcscd 2.0.3 from Ubuntu)"
+  arch: "x86_64"
+  display: "Xvfb 1280x800, private display; Basecamp driven with xdotool"
+  isolation: "a fresh home folder and XDG folders for this run; the computer's own Basecamp untouched"
+  start_method: "the AppImage started from a terminal"
+  reader: "ACS ACR39U ICC Reader, USB"
+  card: "Keycard, applet 3.1; the same card as the macOS run of 2026-12-09, which left it factory reset"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", sha256: "5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6", sha256_source: "the release's SHA256SUMS.txt, which the file matched", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  deviation: "Keycard 0.2.0 from the catalog found no reader on this Ubuntu (logos-keycard-module#20). From kc-connect on, Basecamp was started with LIBPCSCLITE_DELEGATE pointing at the system pcsc-lite, the workaround in #20, so the rest of the journey could be seen. A person on stock Ubuntu stops at kc-connect; the steps after it are graded for that person (works: block) and the notes say what the workaround run showed."
+  note: "The PIN, PUK, pairing password, a wrong PIN and the recovery phrase of the macOS run were typed from 600 files outside the repository; the phrase grid is blanked in evidence. Testnet only."
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:18+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:15:27"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261210_145506.log", version: "0.4.1", started: "2026-12-10 14:55:06"}
+        - {log: "logs/basecamp_20261210_150221.log", version: "0.4.1", started: "2026-12-10 15:02:21"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-10 15:15:27"}
+    modules:
+      beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
+      eth_rpc_module: {version: "0.2.0", type: "core", root_hash: "c862b7a48b73ccf51302a79a28726da3ce52db0dc46c9fb9ed837fa01d1d5a3b", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx"}
+      eth_wallet_backend: {version: "0.2.0", type: "core", name: "Ethereum Wallet Backend", root_hash: "f86aaffa4221bc357c6a6a0eeadf27bc25200b304b85b040b248a6411a55b888", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx"}
+      evm_assets_module: {version: "0.2.0", type: "core", name: "EVM Assets", root_hash: "d072e3a3f799e4f6552fd3b9ed62d7e3956bade8d78abd9224c42d0933ba852f", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.0/evm_assets_module-0.2.0.lgx"}
+      fee_module: {version: "0.2.0", type: "core", name: "EVM Fee Estimator", root_hash: "c3e1be7c27878c7ad1b2c0ccbbf1e97c40131bb27ff4d6760448355030f23208", source: "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx"}
+      keycard_module: {version: "0.2.0", type: "core", root_hash: "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+      keycard_shell_module: {version: "0.2.0", type: "core", root_hash: "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+      keystore_module: {version: "0.2.1", type: "core", root_hash: "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", source: "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+      signer_manager_module: {version: "0.2.1", type: "core", root_hash: "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", source: "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+      token_list_module: {version: "0.2.0", type: "core", root_hash: "391028398d7b35a040d2c7716223cc86aceb882d1949ac6fbd256fef1fb7e140", source: "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx"}
+      tx_sender_module: {version: "0.2.0", type: "core", name: "EVM Transaction Sender", root_hash: "c6b89f226685a73bd09da33ae556e60eb01875356ec255205c10ed70d32e20ff", source: "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx"}
+      uniswap_backend: {version: "0.2.0", type: "core", name: "Uniswap Backend", root_hash: "23461c0c0e1691148ff4a87c8d4964c5817d6c30703cad7f25bfb06d049ae9f8", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_backend-v0.2.0/uniswap_backend-0.2.0.lgx"}
+      uniswap_module: {version: "0.2.0", type: "core", root_hash: "cb85b61e0ae47db40caf3a44c0abee66a41a7fcce2d76d8fdc7a2a7f6b57d8e3", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_module-v0.2.0/uniswap_module-0.2.0.lgx"}
+    apps:
+      eth_rpc_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum RPC", root_hash: "eb2292ec0a807a18adbe3699fabfd89918c8195470ec5780f8ce8a4a6ec11987", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.0/eth_rpc_ui-0.2.0.lgx"}
+      eth_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum Wallet", root_hash: "f6001ab2eb7357bcafa1d0931191aa2464f13af27f160aeb81bb3320cd4fa8f9", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx"}
+      evm_signer_ui: {version: "0.2.1", type: "ui_qml", name: "Signer", root_hash: "f6c56c08fea831edbd9b962ed27b72436981d00dae9fd0c5664afaa37e194a00", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx"}
+      keycard_ui: {version: "0.2.0", type: "ui_qml", name: "Keycard", root_hash: "069a7c5932d5cc719f2b34c4358e14f1f85df9702e25a483605067fc941e7ac1", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx"}
+      uniswap_ui: {version: "0.2.0", type: "ui_qml", name: "Uniswap", root_hash: "cadeb3622121100beb8256280c58da67d0957a2c51557b6278bc353402d0c4e4", source: "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 15:16:17"  # time of the last timestamped log line before it
+card_before:
+  note: "Read without a PIN in Keycard, Administration."
+  state: "Not set up (factory reset at the end of the macOS run), no keys."
+card_after:
+  checked: "2026-12-10T15:09+01:00"
+  state: "Set up with the macOS run's PIN, PUK and pairing password; keys imported from its recovery phrase (Ethereum 0 = 0x5646563e20c800f36e21f763058a16fac4fd66b4); PIN attempts left 3, PUK attempts left 5; unlocked in the Signer with the original PIN."
+  evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-38-details-pin-3-puk-5.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-37-signer-unlocked.png]
+steps:
+  kc-install:
+    scenario: "j11.kc-install@1 (draft)"
+    checked: "2026-12-10T15:00+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: completed, minutes: 5, dead_ends: 0}
+    wait: "Keycard with 4 dependencies about 55 s; Signer under 45 s; progress shown on the tile."
+    checks:
+      findable: {value: friction, actual: "Keycard is on the first screen of Applications; nothing in its details names the Signer, found by searching."}
+      installs: {value: friction, actual: "Two separate installs; Keycard pulled signer_manager_module and keystore_module but not the Signer app."}
+      works: {value: pass, actual: "Both open from the sidebar right after install."}
+      understandable: {value: friction, actual: "Keycard's details say Required Packages 0 / 5 before install; the listed size changes from 130.7 MB to 14.8 MB after it."}
+      documented: {value: friction, actual: "No docs.logos.co page covers Keycard or the Signer."}
+      leads-on: {value: pass, actual: "Keycard opens on its Wallets tab."}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-01-keycard-detail-0-of-5.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-02-install-unsigned.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-03-keycard-installed-5-of-5.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-04-search-signer.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-05-signer-install.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-06-signer-installed.png]
+  kc-connect:
+    scenario: "j11.kc-connect@1 (draft)"
+    checked: "2026-12-10T15:03+01:00"
+    readiness: {preconditions_met: true}
+    variants: [V1]
+    task: {result: blocked, minutes: 2, dead_ends: 1}
+    checks:
+      findable: {value: pass, actual: "Keycard shows the reader state on open."}
+      installs: {value: pass, actual: "pcscd was already installed and running."}
+      works: {value: block, actual: "NO READER with the ACR39U plugged in and pcsc_scan listing it; pcscd logs a protocol mismatch (client 4:5, server 4:4)."}
+      understandable: {value: friction, actual: "It says to connect a Keycard reader while one is connected; nothing points at the reader service."}
+      documented: {value: friction, actual: "No guide."}
+      leads-on: {value: friction, actual: "Dead end for a person: nothing to try."}
+    workaround: "Restarted with LIBPCSCLITE_DELEGATE set to the system library (#20): CARD VIA READER within seconds; the empty card showed 'No Keycard wallets added. Connect a Keycard reader' on Wallets and setup under Administration, as on macOS."
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-07-no-reader.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-08-card-via-reader-workaround.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-09-admin-new-card-name-is-empty.png]
+  kc-ready:
+    scenario: "j11.kc-ready@1 (draft)"
+    checked: "2026-12-10T15:06+01:00"
+    readiness: {preconditions_met: false, why: "Only reachable with the #20 workaround."}
+    variants: [V2]
+    task: {result: completed_with_workaround, minutes: 4, dead_ends: 0}
+    wait: "Setup about 14 s; pairing and import a few seconds each."
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader (#20). With the workaround: setup, then Pair this app asks for the same pairing password again, then import."}
+      findable: {value: friction, actual: "Set up card only under Administration."}
+      understandable: {value: friction, actual: "'Name is empty' heading; pairing password unexplained; the setup dialog kept the old fingerprint after setup."}
+      documented: {value: friction, actual: "No guide."}
+      leads-on: {value: pass, actual: "Done: 'Recovery keys loaded. Add accounts from the wallet to use them in apps.'"}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-10-setup-choose-pin.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-11-setup-pairing-password.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-12-setup-done-pair-if-needed.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-13-pair-this-app-asks-again.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-14-paired-admin-actions.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-15-import-phrase.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-16-import-phrase-filled-blanked.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-17-import-confirm-backup.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-18-keys-loaded.png]
+    deviations: "V2 (import an existing phrase) instead of V1, to get the macOS address back."
+  kc-add:
+    scenario: "j11.kc-add@1 (draft)"
+    checked: "2026-12-10T15:07+01:00"
+    readiness: {preconditions_met: false, why: "Only reachable with the #20 workaround."}
+    variants: [V1]
+    task: {result: completed_with_workaround, minutes: 1, dead_ends: 0}
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader. With the workaround: 'KC linux test' 0x5646...66b4 added and enrolled with the Signer."}
+      understandable: {value: friction, actual: "'Unknown wallet' before accounts; First index and m/44'/60'/0'/0 unexplained."}
+      documented: {value: friction, actual: "No guide."}
+      findable: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-19-unknown-wallet.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-20-add-accounts-type-index.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-21-add-accounts-select.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-22-add-accounts-done.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-23-keycard-wallet-b71855b2.png]
+  kc-unlock:
+    scenario: "j11.kc-unlock@1 (draft)"
+    checked: "2026-12-10T15:09+01:00"
+    readiness: {preconditions_met: false, why: "Only reachable with the #20 workaround."}
+    variants: [V1, V2]
+    task: {result: completed_with_workaround, minutes: 1, dead_ends: 0}
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader. With the workaround: Lock, then Unlock with the card PIN."}
+      understandable: {value: friction, actual: "'Keycard 605d6e5a' in the Signer, 'Keycard wallet b71855b2' in Keycard (same Wallet ID)."}
+      documented: {value: friction, actual: "No guide."}
+      findable: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-24-signer-keycard-605d6e5a.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-25-signer-locked.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-26-signer-unlock-dialog.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-37-signer-unlocked.png]
+  kc-tries:
+    scenario: "j11.kc-tries@1 (draft)"
+    checked: "2026-12-10T15:08+01:00"
+    readiness: {preconditions_met: false, why: "Only reachable with the #20 workaround."}
+    task: {result: completed_with_workaround, minutes: 2, dead_ends: 0}
+    note: "Blocked on purpose (approved by Alisher): three wrong PINs in the Signer's Unlock."
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader. With the workaround: '2 tries left', '1 tries left', then 'The PIN is blocked: unblock it with the PUK in the Keycard app'."}
+      understandable: {value: friction, actual: "No warning that the next wrong PIN blocks the card; Keycard's Wallets tab still shows a normal Locked wallet."}
+      findable: {value: friction, actual: "PUK tries left only under Administration, More details (PIN 0, PUK 5)."}
+      documented: {value: friction, actual: "No guide."}
+      leads-on: {value: pass, actual: "The blocked message names the PUK and the Keycard app; Administration offers Unblock PIN."}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-27-wrong-pin-2-left.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-28-wrong-pin-1-tries-left.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-29-pin-blocked.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-30-keycard-wallets-locked-not-blocked.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-31-admin-card-blocked-unblock.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-32-details-pin-0-puk-5.png]
+  kc-puk:
+    scenario: "j11.kc-puk@1 (draft)"
+    checked: "2026-12-10T15:09+01:00"
+    readiness: {preconditions_met: false, why: "Only reachable with the #20 workaround."}
+    task: {result: completed_with_workaround, minutes: 1, dead_ends: 0}
+    checks:
+      works: {value: block, actual: "Stock Ubuntu: no reader. With the workaround: Unblock PIN, 3 steps (PUK, new PIN, confirm), 'Your PIN is unblocked and set'; the PIN set back to the original."}
+      understandable: {value: pass}
+      findable: {value: pass, actual: "Unblock PIN is the first action under Administration once the card shows as blocked."}
+      documented: {value: friction, actual: "No guide."}
+      leads-on: {value: pass, actual: "The Signer unlocked with the PIN after it; PIN tries 3, PUK tries 5."}
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-33-unblock-enter-puk.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-34-unblock-new-pin.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-35-unblock-done.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-36-admin-after-unblock.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-38-details-pin-3-puk-5.png]
+  kc-sign:
+    scenario: "j11.kc-sign@1 (draft)"
+    status: waiting
+    resume_after: "2026-12-11T09:00+01:00"
+    resume_check: "Sepolia balance above 0 at 0x5646563e20c800f36e21f763058a16fac4fd66b4; then send a small amount from the Ethereum Wallet and approve in the Signer with the card."
+    readiness: {preconditions_met: false, why: "The card's account holds 0 Sepolia ETH. A 0.01 transfer to it from our own test account (tx 0x96025bfc9f62c5a0fbb390e93419f830ba374b5b6646c01923d6fc46d6c56b7c) was mined with status 0 and moved nothing; funds asked from Alisher."}
+    seen_before_pausing: "Ethereum Wallet and Ethereum RPC installed (Verified Proxy unticked); scope Testnets; Sepolia endpoint changed to https://ethereum-sepolia.publicnode.com because this network's DNS blocks the default, Test answered for chain 11155111. The wallet lists the card account 'KC linux test' with 0 ETH on Hoodi and Sepolia. For a person on stock Ubuntu it is blocked earlier, at kc-connect (#20)."
+    evidence: [evidence/2026-12-10/j11-keycard-signer/j11-lin-39-rpc-sepolia-ok.png, evidence/2026-12-10/j11-keycard-signer/j11-lin-40-eth-wallet-card-account.png]
+side_paths:
+  restart:
+    checked: "2026-12-10T15:15+01:00"
+    actual: "After a Basecamp restart (SIGTERM) the card's wallet came back locked; Uniswap's Unlock led to the Signer's PIN prompt."
+left_after_run: "Isolated run stopped. Card left in the reader, set up and holding the recovery phrase's keys (see card_after)."
+session: "none"
