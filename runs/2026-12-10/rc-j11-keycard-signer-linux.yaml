@@ -79,7 +79,7 @@ steps:
   kc-connect:
     checked: "2026-12-10T21:31+01:00"
     result_rc2: "same as 0.4.1"
-    actual: "'Get a Keycard' (Wallets) and 'Get a reader' (Administration) do nothing when clicked: no browser, no message. rc.2 logs 'Blocked Qt.openUrlExternally'. 0.4.1 did nothing either (its sandbox already blocked the https address). The copy icon next to each link puts the address on the clipboard (https://keycard.tech/ and the reader page), with no 'copied' feedback."
+    actual: "'Get a Keycard' (Wallets) and 'Get a reader' (Administration) open no browser when clicked; the click copies the address to the clipboard (confirmed by hand by Alisher), with no message saying so. rc.2 logs 'Blocked Qt.openUrlExternally'. 0.4.1 did nothing either (its sandbox already blocked the https address). The copy icon next to each link puts the address on the clipboard (https://keycard.tech/ and the reader page), with no 'copied' feedback."
     evidence: [evidence/2026-12-10/rc042/rc2-lin-06-keycard-get-a-keycard-click-nothing.png, evidence/2026-12-10/rc042/rc2-lin-07-keycard-get-a-reader-click-nothing.png, evidence/2026-12-10/rc042/rc2-lin-26-baseline-041-get-a-keycard-click-nothing.png]
     asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/314", checks: [leads-on]}]
   kc-ready: {status: "not_run", note: "No card reader in this headless pass."}
