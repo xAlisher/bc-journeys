@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T12:33:10Z",
+ "generatedAt": "2026-12-10T18:27:40Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -148,7 +148,7 @@
    "name": "chat_ui",
    "display": "Chat",
    "type": "ui_qml",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -165,7 +165,6 @@
     "windows-x86_64": {
      "status": "needs",
      "missing": [
-      "delivery_module",
       "rln_lez_module",
       "membership_allocation_client_module"
      ]
@@ -179,7 +178,7 @@
    "name": "delivery_demo",
    "display": "Delivery Demo",
    "type": "ui_qml",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -196,7 +195,6 @@
     "windows-x86_64": {
      "status": "needs",
      "missing": [
-      "delivery_module",
       "rln_lez_module",
       "membership_allocation_client_module"
      ]
@@ -396,7 +394,7 @@
    "name": "openmetrics_ui",
    "display": "Metrics",
    "type": "ui_qml",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -890,7 +888,7 @@
    "name": "chat_module",
    "display": "Chat Module",
    "type": "core",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -907,7 +905,6 @@
     "windows-x86_64": {
      "status": "needs",
      "missing": [
-      "delivery_module",
       "rln_lez_module",
       "membership_allocation_client_module"
      ]
@@ -919,7 +916,7 @@
    "name": "delivery_module",
    "display": "Delivery Module",
    "type": "core",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -934,8 +931,11 @@
      "missing": []
     },
     "windows-x86_64": {
-     "status": "none",
-     "missing": []
+     "status": "needs",
+     "missing": [
+      "rln_lez_module",
+      "membership_allocation_client_module"
+     ]
     }
    },
    "journeys": []

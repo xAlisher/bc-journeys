@@ -1,5 +1,81 @@
 [
  {
+  "id": "issue-logos-docs-695-closed",
+  "date": "2026-12-10",
+  "time": "16:27",
+  "kind": "issue",
+  "title": "logos-docs#695 closed",
+  "body": "Closed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Filed on 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   },
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/695",
+    "label": "logos-docs#695"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-701-merged",
+  "date": "2026-12-10",
+  "time": "16:06",
+  "kind": "issue",
+  "title": "logos-docs#701 merged",
+  "body": "Merged: \"docs(messaging): package Chat and Delivery modules with lgx-portable\". Opened on 2026-12-10.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "package"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-api"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/701",
+    "label": "logos-docs#701"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
   "id": "issue-logos-docs-702-filed",
   "date": "2026-12-10",
   "time": "15:00",
@@ -61,7 +137,7 @@
   "time": "14:52",
   "kind": "issue",
   "title": "logos-docs#701 opened",
-  "body": "PR opened: \"docs(messaging): package Chat and Delivery modules with lgx-portable\". Still open.",
+  "body": "PR opened: \"docs(messaging): package Chat and Delivery modules with lgx-portable\". Merged.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -81,7 +157,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "issue-logos-package-manager-ui-125-filed",
@@ -2702,7 +2778,7 @@
   "time": "06:56",
   "kind": "issue",
   "title": "logos-docs#695 filed",
-  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Still open.",
+  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Closed.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -2742,7 +2818,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-632-filed",

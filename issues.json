@@ -491,7 +491,7 @@
  "logos-co/logos-docs#695": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
  },
  "logos-co/logos-docs#698": {
@@ -503,12 +503,14 @@
  "logos-co/logos-docs#701": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "docs(messaging): package Chat and Delivery modules with lgx-portable"
  },
  "logos-co/logos-docs#702": {
   "kind": "issue",
-  "labels": [],
+  "labels": [
+   "type:journey"
+  ],
   "state": "open",
   "title": "[Journey] Publish your app in your own repository"
  },
