@@ -1978,6 +1978,13 @@
    "version": ""
   }
  ],
+ "j18-app-requests/ir-answer/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j18-app-requests/ir-answer/windows": [
   {
    "date": "2026-12-09",
@@ -1997,6 +2004,13 @@
    "date": "2026-12-09",
    "status": "unknown",
    "version": ""
+  }
+ ],
+ "j18-app-requests/ir-choose/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j18-app-requests/ir-choose/windows": [
@@ -2025,10 +2039,24 @@
    "version": ""
   }
  ],
+ "j18-app-requests/ir-link-pick/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j18-app-requests/ir-link-pick/windows": [
   {
    "date": "2026-12-09",
    "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j18-app-requests/ir-link/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],
@@ -2046,6 +2074,13 @@
    "version": ""
   }
  ],
+ "j18-app-requests/ir-remember/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j18-app-requests/ir-remember/windows": [
   {
    "date": "2026-12-09",
@@ -2060,6 +2095,13 @@
    "version": ""
   }
  ],
+ "j18-app-requests/ir-settings/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
  "j18-app-requests/ir-start": [
   {
    "date": "2026-12-09",
@@ -2069,6 +2111,13 @@
   {
    "date": "2026-12-09",
    "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j18-app-requests/ir-start/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
    "version": "0.4.1"
   }
  ],

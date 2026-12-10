@@ -23,6 +23,344 @@
   "public_ok": true
  },
  {
+  "id": "status-j18-app-requests-ir-answer-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "The app answers, and you're back where you were (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-answer"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-answer",
+    "label": "The app answers, and you're back where you were"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-choose-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Pick which app answers (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-choose",
+    "label": "Pick which app answers"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-link-pick-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Pick the app that answers it, this time only (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link-pick",
+    "label": "Pick the app that answers it, this time only"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-link-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link that asks an app for something (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link",
+    "label": "Click a link that asks an app for something"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-remember-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Choose: only this time, or always (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-remember",
+    "label": "Choose: only this time, or always"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-settings-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "See and change remembered choices in Settings › Intents (macOS): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-settings"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-settings",
+    "label": "See and change remembered choices in Settings › Intents"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j18-app-requests-ir-start-macos-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Do something that needs another app (bridging to LEZ, say) (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-start-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Do something that needs another app (bridging to LEZ, say) (macOS)",
+  "body": "Ethereum Wallet variant, as on Windows: Ethereum Wallet 0.2.0 asks for evm.accounts.manage, which Keystore 0.2.0 and Keycard 0.2.0 both provide.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-01-eth-wallet-installed.png",
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-02-eth-wallet-no-accounts.png",
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-03-chooser-two-apps.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-link-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link that asks an app for something (macOS)",
+  "body": "basecamp://intent/basecamp.settings.open, sent to the running test Basecamp as the system's open-URL event (the way a browser hands a link over; the browser's own 'Allow' prompt was not part of this run).",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link",
+    "label": "Click a link that asks an app for something"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-07-settings-link-opens-settings.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-link-pick-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick the app that answers it, this time only (macOS)",
+  "body": "basecamp://intent/evm.accounts.manage sent the same way, with Keystore and Keycard installed: the log says the link waits for the catalog, is dispatched, then 'failed: not_declared'; nothing in Basecamp changes.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-link-pick",
+    "label": "Pick the app that answers it, this time only"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-08-app-intent-link-nothing-shown.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-choose-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick which app answers (macOS)",
+  "body": "'Choose an app' listed Keystore (evm_keystore_ui) and keycard_ui, each with Details, and Cancel; the requester line says 'Not signed: nobody vouches for it'.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-choose",
+    "label": "Pick which app answers"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-03-chooser-two-apps.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-remember-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose: only this time, or always (macOS)",
+  "body": "Picking Keystore answered at once with no remember option; the next request from Ethereum Wallet showed the same chooser.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-remember",
+    "label": "Choose: only this time, or always"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-05-chooser-asks-again.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-answer-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The app answers, and you're back where you were (macOS)",
+  "body": "Keystore opened in its own tab within 3 s of the pick (it was already loaded), on 'No wallets yet' with Create wallet and Import, which is the answer to 'manage accounts'.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-answer"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-answer",
+    "label": "The app answers, and you're back where you were"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-04-keystore-answers.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-settings-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See and change remembered choices in Settings › Intents (macOS)",
+  "body": "Settings in 0.4.1 has no Intents page.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-settings"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-settings",
+    "label": "See and change remembered choices in Settings › Intents"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j18-app-requests/j18-mac-m-06-settings-no-intents-page.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-docs-688-closed",
   "date": "2026-12-09",
   "time": "22:06",
@@ -15368,7 +15706,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 144, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 145, in 20 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; Find apps beyond the default catalog; and 13 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -15909,6 +16247,10 @@
    {
     "journey": "j18-app-requests",
     "step": "ir-answer"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-settings"
    },
    {
     "journey": "j19-node-health",
