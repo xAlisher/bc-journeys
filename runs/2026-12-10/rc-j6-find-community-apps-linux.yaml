@@ -1,0 +1,78 @@
+# Run record: j6-find-community-apps on linux, Basecamp 0.4.2-rc.2 release-candidate pass (lane RC-L). RC rule: this record does not change any step status in journeys.yaml.
+run: "2026-12-10-rc-j6-find-community-apps-linux"
+journey: "j6-find-community-apps"
+backfilled: false
+scenario: "j6 (no scenario yet)"
+started: "2026-12-10T21:33+01:00"
+tester: {kind: "agent", id: "RC lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04"
+  arch: "x86_64"
+  display: "Xvfb 1280x800 (private)"
+  isolation: "each profile with its own HOME; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "xdotool clicks and screenshots"
+build:
+  basecamp: {version: "0.4.2-rc.2", file: "LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19-x86_64.AppImage", sha256: "e9fec0526c3ea8396c924bd3d9b4b24d02d193efe25dd0dca89b0ac83ea052d1", commit: "d6ca198", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2"}
+  catalog: {index: "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json", generated: "2026-12-10T18:27:40Z", fetched: "2026-12-10T21:35+01:00", signed_by_logos: "14 of 75 packages have any signed version; no app has every dependency signed at its latest version"}
+  versions: |
+    # tools/versions.py on the test profile "fresh" after the run
+    # Read by tools/versions.py at 2026-12-10T21:55+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2-rc.2"
+      build: "portable build"
+      started: "2026-12-10 21:31:55"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "d6ca198c9b40c8cd3f349d245c6759e74ddc7b5d"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "64c518a5e320b14eb6c0f5fb8255f17df5dc743b"
+        logos-app-manager-ui: "6b041404ae764ead2e6f54cabfc5fd1be66d7c68"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "13d2596d83d9f59fdfb11361bf73b5892e3064b8"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules: {}  # none installed
+    apps: {}  # none installed
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 21:33:41"  # time of the last timestamped log line before it
+steps:
+  add-install:
+    checked: "2026-12-10T21:36+01:00"
+    status_041: "see journeys.yaml"
+    result_rc2: "block today (catalogue signing); wording and dialogs improved"
+    actual: "On a fresh profile no app can be installed: Chat, Delivery Demo, Keycard and Blockchain each end on 'This can't be installed. In Logos's catalogue, but Logos hasn't signed this release yet: <packages>', with Install greyed out. The wording names every package. The details panel says it before Install (Keycard: 'in Logos's catalogue, but Logos hasn't signed this release yet'). Dialogs open centred and scroll in a 480 px tall window, with Cancel and Install always visible (#624 fixed)."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-10-fresh-chat-install-refused-unsigned-deps.png, evidence/2026-12-10/rc042/rc2-lin-13-fresh-keycard-install-refused.png, evidence/2026-12-10/rc042/rc2-lin-14-fresh-blockchain-install-refused.png, evidence/2026-12-10/rc042/rc2-lin-12-short-window-dialog-centred.png, evidence/2026-12-10/rc042/rc2-lin-11-short-window-dialog-scrolls.png]
+  trust-repo:
+    checked: "2026-12-10T21:36+01:00"
+    status_041: "see journeys.yaml"
+    result_rc2: "new trust page; unreachable repo shown well in lists, raw on Add"
+    actual: "Settings has a Trusted Publishers page: Logos, Built in, with a key fingerprint and the line 'A publisher's name is its own claim: what you trust is its key'. With no network, Applications and Package Manager both say 'Couldn't reach the repositories. Couldn't read logos-co/logos-modules-release. Check your connection, then try again.' with Try again, instead of 'Nothing available for this platform' (fixed). Adding an unreachable https repository shows raw text: 'fetch failed: ... Could not connect to server (curl error 7)'; an http URL shows 'unsupported URL scheme (https required in v1)'."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-04-trusted-publishers.png, evidence/2026-12-10/rc042/rc2-lin-17-pm-couldnt-reach-repositories.png, evidence/2026-12-10/rc042/rc2-lin-18-apps-couldnt-reach-repositories.png, evidence/2026-12-10/rc042/rc2-lin-16-add-repo-unreachable-curl-error.png, evidence/2026-12-10/rc042/rc2-lin-15-add-repo-http-refused.png]
+  repo-updates:
+    checked: "2026-12-10T21:53+01:00"
+    result_rc2: "downgrade refused clearly; uninstall dialog unchanged"
+    actual: "Choosing Chat 0.4.0 offers Downgrade; its dialog says 'Requested by Package Manager, which ships with Logos.' then 'which is in Logos's catalogue, but Logos hasn't signed this release yet' and 'This can't be installed'. After Cancel the row still says DOWNGRADE. The uninstall dialog for libp2p lists only that package and says nothing about Chat, which uses it."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-24-pm-downgrade-refused.png, evidence/2026-12-10/rc042/rc2-lin-25-pm-uninstall-dialog.png]
+  find-directory: {status: "not_run", note: "Not in this pass's scope."}
+  remove-repo: {status: "not_run", note: "Not in this pass's scope."}
+session: "none"

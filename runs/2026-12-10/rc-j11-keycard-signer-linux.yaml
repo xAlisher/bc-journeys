@@ -1,0 +1,91 @@
+# Run record: j11-keycard-signer on linux, Basecamp 0.4.2-rc.2 release-candidate pass (lane RC-L). RC rule: this record does not change any step status in journeys.yaml.
+run: "2026-12-10-rc-j11-keycard-signer-linux"
+journey: "j11-keycard-signer"
+backfilled: false
+scenario: "j11 (no scenario yet)"
+started: "2026-12-10T21:30+01:00"
+tester: {kind: "agent", id: "RC lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04"
+  arch: "x86_64"
+  display: "Xvfb 1280x800 (private)"
+  isolation: "each profile with its own HOME; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "xdotool clicks and screenshots"
+build:
+  basecamp: {version: "0.4.2-rc.2", file: "LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19-x86_64.AppImage", sha256: "e9fec0526c3ea8396c924bd3d9b4b24d02d193efe25dd0dca89b0ac83ea052d1", commit: "d6ca198", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2"}
+  previous: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", commit: "eb28eda"}
+  catalog: {index: "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json", generated: "2026-12-10T18:27:40Z", fetched: "2026-12-10T21:35+01:00", signed_by_logos: "14 of 75 packages have any signed version; no app has every dependency signed at its latest version"}
+  versions: |
+    # tools/versions.py on the test profile "upg" after the run
+    # Read by tools/versions.py at 2026-12-10T21:55+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2-rc.2"
+      build: "portable build"
+      started: "2026-12-10 21:48:50"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "d6ca198c9b40c8cd3f349d245c6759e74ddc7b5d"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "64c518a5e320b14eb6c0f5fb8255f17df5dc743b"
+        logos-app-manager-ui: "6b041404ae764ead2e6f54cabfc5fd1be66d7c68"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "13d2596d83d9f59fdfb11361bf73b5892e3064b8"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261210_172243.log", version: "0.4.1", started: "2026-12-10 17:22:43"}
+        - {log: "logs/basecamp_20261210_212420.log", version: "0.4.1", started: "2026-12-10 21:24:20"}
+        - {log: "logs/basecamp_20261210_212816.log", version: "0.4.2-rc.2", started: "2026-12-10 21:28:16"}
+        - {log: "logs/basecamp.log", version: "0.4.2-rc.2", started: "2026-12-10 21:48:50"}
+    modules:
+      chat_module: {version: "0.4.1", type: "core", name: "Chat Module", root_hash: "05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879", source: "logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui"}
+      delivery_module: {version: "0.4.1", type: "core", name: "Delivery Module", root_hash: "b87ed10a76421c338a782543c6d03873c58c1b952ca7aaf702fd91512c5ac3d8", source: "logos:logos.test:zDvZRwzm3YFHtAS26pG516NdTYSEAMHABhafXAbzoTinHgzxRQ2i"}
+      keycard_module: {version: "0.2.0", type: "core", root_hash: "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+      keycard_shell_module: {version: "0.2.0", type: "core", root_hash: "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+      keystore_module: {version: "0.2.1", type: "core", root_hash: "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", source: "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      signer_manager_module: {version: "0.2.1", type: "core", root_hash: "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", source: "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+    apps:
+      chat_ui: {version: "0.4.1", type: "ui_qml", name: "Chat", root_hash: "a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468", source: "logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh"}
+      keycard_ui: {version: "0.2.0", type: "ui_qml", name: "Keycard", root_hash: "069a7c5932d5cc719f2b34c4358e14f1f85df9702e25a483605067fc941e7ac1", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog: "not recorded"
+steps:
+  kc-install:
+    checked: "2026-12-10T21:35+01:00"
+    result_rc2: "block on a fresh profile (catalogue signing)"
+    actual: "Keycard and its four modules aren't signed by Logos, so a fresh rc.2 profile can't install it. Keycard 0.2.0 installed under 0.4.1 opens on rc.2."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-13-fresh-keycard-install-refused.png]
+  kc-connect:
+    checked: "2026-12-10T21:31+01:00"
+    result_rc2: "same as 0.4.1"
+    actual: "'Get a Keycard' (Wallets) and 'Get a reader' (Administration) do nothing when clicked: no browser, no message. rc.2 logs 'Blocked Qt.openUrlExternally'. 0.4.1 did nothing either (its sandbox already blocked the https address). The copy icon next to each link puts the address on the clipboard (https://keycard.tech/ and the reader page), with no 'copied' feedback."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-06-keycard-get-a-keycard-click-nothing.png, evidence/2026-12-10/rc042/rc2-lin-07-keycard-get-a-reader-click-nothing.png, evidence/2026-12-10/rc042/rc2-lin-26-baseline-041-get-a-keycard-click-nothing.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/314", checks: [leads-on]}]
+  kc-ready: {status: "not_run", note: "No card reader in this headless pass."}
+  kc-add: {status: "not_run", note: "No card reader in this headless pass."}
+  kc-unlock: {status: "not_run", note: "No card reader in this headless pass."}
+  kc-tries: {status: "not_run", note: "No card reader in this headless pass."}
+  kc-puk: {status: "not_run", note: "No card reader in this headless pass."}
+  kc-sign: {status: "not_run", note: "No card reader in this headless pass."}
+session: "none"

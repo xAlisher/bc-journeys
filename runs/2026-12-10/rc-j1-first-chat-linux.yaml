@@ -1,0 +1,110 @@
+# Run record: j1-first-chat on linux, Basecamp 0.4.2-rc.2 release-candidate pass (lane RC-L). RC rule: this record does not change any step status in journeys.yaml.
+run: "2026-12-10-rc-j1-first-chat-linux"
+journey: "j1-first-chat"
+backfilled: false
+scenario: "j1@1 (draft)"
+started: "2026-12-10T21:33+01:00"
+tester: {kind: "agent", id: "RC lane L", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04"
+  arch: "x86_64"
+  display: "Xvfb 1280x800 (private)"
+  isolation: "each profile with its own HOME; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "xdotool clicks and screenshots"
+build:
+  basecamp: {version: "0.4.2-rc.2", file: "LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19-x86_64.AppImage", sha256: "e9fec0526c3ea8396c924bd3d9b4b24d02d193efe25dd0dca89b0ac83ea052d1", commit: "d6ca198", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2"}
+  previous: {version: "0.4.1", file: "logos-basecamp-x86_64.AppImage", commit: "eb28eda"}
+  catalog: {index: "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json", generated: "2026-12-10T18:27:40Z", fetched: "2026-12-10T21:35+01:00", signed_by_logos: "14 of 75 packages have any signed version; no app has every dependency signed at its latest version"}
+  versions: |
+    # tools/versions.py on the test profile "upg2" after the run
+    # Read by tools/versions.py at 2026-12-10T21:55+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2-rc.2"
+      build: "portable build"
+      started: "2026-12-10 21:47:07"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "d6ca198c9b40c8cd3f349d245c6759e74ddc7b5d"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "64c518a5e320b14eb6c0f5fb8255f17df5dc743b"
+        logos-app-manager-ui: "6b041404ae764ead2e6f54cabfc5fd1be66d7c68"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "13d2596d83d9f59fdfb11361bf73b5892e3064b8"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261210_213809.log", version: "0.4.1", started: "2026-12-10 21:38:09"}
+        - {log: "logs/basecamp.log", version: "0.4.2-rc.2", started: "2026-12-10 21:47:07"}
+    modules:
+      chat_module: {version: "0.4.1", type: "core", name: "Chat Module", root_hash: "05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879", source: "logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui"}
+      delivery_module: {version: "0.4.1", type: "core", name: "Delivery Module", root_hash: "b87ed10a76421c338a782543c6d03873c58c1b952ca7aaf702fd91512c5ac3d8", source: "logos:logos.test:zDvZRwzm3YFHtAS26pG516NdTYSEAMHABhafXAbzoTinHgzxRQ2i"}
+      libp2p_module: {version: "1.1.1", type: "core", name: "libp2p Networking", root_hash: "e4740be42fc237ba6cb4b3fcfac0fbc3f3ffe09fe21e401d794783e266915d72", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx"}
+    apps:
+      chat_ui: {version: "0.4.1", type: "ui_qml", name: "Chat", root_hash: "a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468", source: "logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh"}
+      storage_ui: {version: "3.1.0", type: "ui_qml", name: "Storage", root_hash: "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 21:53:08"  # time of the last timestamped log line before it
+  other_profile: "a second profile (upg) also upgraded from 0.4.1, Chat installed under 0.4.1"
+steps:
+  orientation:
+    scenario: "j1.orientation@1"
+    checked: "2026-12-10T21:33+01:00"
+    status_041: "pass"
+    result_rc2: "block on a fresh profile (catalogue signing, not Basecamp code)"
+    actual: "On a fresh rc.2 profile Chat can't be installed: 'This can't be installed. In Logos's catalogue, but Logos hasn't signed this release yet: rln_lez_module, membership_allocation_client_module, rln_module, libp2p_module'. 0.4.1 installs the same set after a warning. Chat installed under 0.4.1 opens on rc.2."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-10-fresh-chat-install-refused-unsigned-deps.png, evidence/2026-12-10/rc042/rc2-lin-02-upgrade-chat-identity-kept.png]
+    note: "Not a Chat regression: the RLN modules aren't signed or published for rc.2 yet (rln_lez_module 6.3.1 is held)."
+  rln-membership:
+    checked: "2026-12-10T21:50+01:00"
+    status_041: "friction"
+    result_rc2: "same (on an upgraded profile)"
+    actual: "On upg2 the free membership was confirmed Active about 3.5 min after rc.2 started, with nothing shown in Chat; the modules were the 0.4.1-installed rln_lez_module 6.3.0 and rln_module 0.20.0."
+  rln-fail-notice:
+    checked: "2026-12-10T21:50+01:00"
+    status_041: "friction"
+    result_rc2: "same"
+    actual: "On upg the earlier free registration had failed (confirmation window elapsed) under 0.4.1; rc.2 showed no notice, and the header still says Online."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-21-chat-failed-send-looks-sent.png]
+  first-message:
+    checked: "2026-12-10T21:52+01:00"
+    status_041: "block (understandable)"
+    result_rc2: "same"
+    actual: "From the profile with a membership the message arrived in about 25 s. From the one without, delivery gave up ('NotPropagated'), but the bubble looks sent, as in 0.4.1. The other side's reply opened a second conversation with the same peer, because the first invitation was lost."
+    evidence: [evidence/2026-12-10/rc042/rc2-lin-22-chat-member-sends.png, evidence/2026-12-10/rc042/rc2-lin-23-chat-received-second-thread.png, evidence/2026-12-10/rc042/rc2-lin-21-chat-failed-send-looks-sent.png]
+    asks: [{url: "https://github.com/logos-co/logos-chat-module/issues/124", checks: [works, understandable]}]
+  rln-fail-retry: {status: "not_run", note: "Not in this pass's scope."}
+  rln-fail-fund: {status: "not_run", note: "Needs LEZ funding; LEZ steps are not run on rc.2 (modules not published)."}
+  rln-fail-register: {status: "not_run", note: "Needs LEZ funding; LEZ steps are not run on rc.2 (modules not published)."}
+  find-someone: {status: "not_run", note: "Not in this pass's scope."}
+  grp-create: {status: "not_run", note: "Not in this pass's scope."}
+  grp-invite: {status: "not_run", note: "Not in this pass's scope."}
+  grp-send: {status: "not_run", note: "Not in this pass's scope."}
+  mix-start: {status: "not_run", note: "Not in this pass's scope."}
+  mix-pool: {status: "not_run", note: "Not in this pass's scope."}
+  mix-send: {status: "not_run", note: "Not in this pass's scope."}
+  keep-talking: {status: "not_run", note: "Not in this pass's scope."}
+session: "none"
