@@ -1,0 +1,87 @@
+# Run record: LEZ tokens on macOS, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane M. Stopped at the wallet screen: it pointed at the main profile's wallet.
+run: "2026-12-10-j13-macos"
+journey: "j13-lez-tokens"
+backfilled: false
+scenario: "j13@1 (draft)"
+started: "2026-12-10T15:19+01:00"
+tester: {kind: "agent", id: "wave 4 lane M", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1600x900 window points on the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 release copy in its own folder, started directly with its own fresh profile and HOME"
+  start_method: "terminal (isolated), links sent to that process as the system open-URL event"
+  driver: "in-process clicks and keys (AppKit events), window capture"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:36+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:20:50"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules:
+      lez_core: {version: "0.8.0", type: "core", name: "LEZ Core Module", root_hash: "52c320d772dfa7543c753f94ceb0d40018116a491e2d7bb95e493bf81af2f6a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx"}
+    apps:
+      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "e45e3d62615e35eb26de52072bf72ea66874cc48ff10f050aad5a666fd817c52"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8bc9bc31513aabde71f87c04f484b77c0db151a3e87daca6edfcf613169f8096"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 15:21:19"  # time of the last timestamped log line before it
+steps:
+  lt-start:
+    scenario: "j13.lt-start@1"
+    checked: "2026-12-10T15:23+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."}
+      works: {value: unchecked, actual: "Can't be checked in a second profile on this Mac: LEZ Wallet opens the main profile's wallet, which a test must not touch."}
+      understandable: {value: friction, actual: "A fresh profile's LEZ Wallet offers to unlock another profile's wallet, showing that file's path."}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    notes: "LEZ Wallet 1.4.0 from the catalog (with lez_core 0.8.0) in about 90 s. On a fresh second profile with its own home folder, its first screen offered to unlock the wallet file under the Mac's main Basecamp profile: the wallet's location is kept in the system preferences (com.logos.ExecutionZoneWalletUI), not in the profile. Stopped there; nothing was unlocked or written. The 2026-12-09 macOS run's pause on the main profile (account sqYKFS…DaJ) still stands."
+    evidence: [evidence/2026-12-10/j13-lez-tokens/j13-mac-m-01-unlock-offers-main-profile-wallet.png]
+    asks: []
+not_run:
+  pv-keys: "Not run on macOS: LEZ Wallet in a second profile opens the main profile's wallet (see lt-start)."
+  pv-send: "Not run on macOS: same reason."
+  pv-receive: "Not run on macOS: same reason."
+session: "none"

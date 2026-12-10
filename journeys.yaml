@@ -1371,6 +1371,21 @@ journeys:
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged 12-07, not in Blockchain app 0.4.2: Bridge to LEZ", checks: [findable, understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included", checks: [works]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:45+01:00"
+            checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: pass, leads-on: friction}
+            reasons:
+              findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form (same bridge as j4)."
+              installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
+              works: "Can't be checked on the Mac: no funded Blockchain node there, so no deposit was sent from macOS."
+              understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
+              leads-on: "The sequencer guide pays the stake from an LEZ CLI wallet account; getting it there from the LEZ Wallet app isn't described."
+            notes: "Same bridge as the mine-and-bridge journey on macOS (its bridge step, 2026-12-09, same releases: Blockchain 0.4.2, LEZ Wallet 1.4.0): Channel Deposit with typed-in metadata, and the LEZ Wallet's Bridge tab only withdraws. The bridge guide (v0.4.0) has no system-specific steps."
+            evidence: [evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png, evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png]
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", checks: [findable, understandable]}
       - id: seq-run
         stage: network
         name: Run a LEZ sequencer
@@ -1389,6 +1404,19 @@ journeys:
         docs: https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer
         asks:
           - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel", checks: [documented]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:45+01:00"
+            checks: {findable: friction, installs: friction, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+            reasons:
+              findable: "There's no Basecamp app for it; the way in is the guide 'Run a decentralised LEZ sequencer'."
+              installs: "The guide builds sequencer_service and submit_stake from source with cargo."
+              works: "Not run: the guide builds the v0.3.2 release, while testnet runs 0.4, so its result wouldn't apply."
+              documented: "Still for v0.3.2 on channel 0101…01, and the run-as-a-service step is Linux (systemd) only; nothing for macOS."
+            notes: "Rechecked 2026-12-10 for macOS: the guide lists Linux and macOS as supported, still says it is accurate for Testnet v0.3.2, checks out v0.3.2 and sets CHANNEL_ID 0101…01, and its Step 7 (run the node as a service) is for Linux with systemd only, so a Mac operator gets no way to keep the sequencer running."
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/issues/679", checks: [documented]}
       - id: seq-join
         stage: network
         name: Stake and join the committee
@@ -1402,6 +1430,17 @@ journeys:
         notes: "**Rechecked 2026-12-09:** logos-execution-zone#1183 is still open and the guide still says the joining config for the public testnet isn't published with the release and to ask the LEZ team. With it, submit_stake stakes the key and accreditation is automatic; invalid or misplaced blocks burn the whole stake, being offline doesn't."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config", checks: [works, documented]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:45+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
+            reasons:
+              works: "The public testnet's joining config isn't published, and every node must agree on it, so it can't be guessed."
+              documented: "The guide says the joining config isn't published yet and to ask the LEZ team for it."
+            notes: "Rechecked 2026-12-10: logos-execution-zone#1183 is still open and the guide still says to ask the LEZ team for the joining config. Nothing here differs on macOS."
+            asks:
+              - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", checks: [works, documented]}
       - id: seq-earn
         stage: value
         name: Earn producer rewards
@@ -1412,6 +1451,14 @@ journeys:
         reasons:
           documented: "The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned."
         notes: "**Rechecked 2026-12-09** (guide only; joining is blocked one step earlier). Rewards go to the stake's ownership account. The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned; a missed turn earns nothing. Leaving takes an unstake request and an exit delay before the stake returns."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:45+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+            reasons:
+              documented: "The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned."
+            notes: "Rechecked 2026-12-10 (guide only; joining is blocked one step earlier). Rewards go to the stake's ownership account; a turn can take up to one full rotation of the committee. Nothing here differs on macOS."
 
   - id: j5-publish-app
     name: "Get your app to people"
@@ -3421,6 +3468,18 @@ journeys:
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-048-lez-credited.png, evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png]
         asks:
           - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [leads-on]}
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:23+01:00"
+            checks: {findable: pass, installs: friction, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
+              works: "Can't be checked in a second profile on this Mac: LEZ Wallet opens the main profile's wallet, which a test must not touch."
+              understandable: "A fresh profile's LEZ Wallet offers to unlock another profile's wallet, showing that file's path."
+            notes: "LEZ Wallet 1.4.0 from the catalog (with lez_core 0.8.0) in about 90 s. On a fresh second profile with its own home folder, its first screen offered to unlock the wallet file under the Mac's main Basecamp profile: the wallet's location is kept in the system preferences (com.logos.ExecutionZoneWalletUI), not in the profile. Stopped there; nothing was unlocked or written. The 2026-12-09 macOS run's pause on the main profile (account sqYKFS…DaJ) still stands."
+            evidence: [evidence/2026-12-10/j13-lez-tokens/j13-mac-m-01-unlock-offers-main-profile-wallet.png]
+            asks: []
       - id: pv-keys
         branch: "Send privately"
         stage: value

@@ -1,0 +1,80 @@
+# Run record: Sequence the LEZ on macOS, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane M. Guide rechecks for macOS; the bridge facts come from the 2026-12-09 macOS mine-and-bridge run.
+run: "2026-12-10-j3-macos"
+journey: "j3-sequence-lez"
+backfilled: false
+scenario: "j3@1 (draft)"
+started: "2026-12-10T15:40+01:00"
+tester: {kind: "agent", id: "wave 4 lane M", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1600x900 window points on the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 release copy in its own folder, started directly with its own fresh profile and HOME"
+  start_method: "terminal (isolated), links sent to that process as the system open-URL event"
+  driver: "in-process clicks and keys (AppKit events), window capture"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: |
+    # docs-only checks: no Basecamp profile used
+    not recorded
+steps:
+  seq-bridge-stake:
+    scenario: "j3.seq-bridge-stake@1"
+    checked: "2026-12-10T15:45+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: friction, actual: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form (same bridge as j4)."}
+      installs: {value: friction, actual: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."}
+      works: {value: unchecked, actual: "Can't be checked on the Mac: no funded Blockchain node there, so no deposit was sent from macOS."}
+      understandable: {value: block, actual: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."}
+      documented: {value: pass}
+      leads-on: {value: friction, actual: "The sequencer guide pays the stake from an LEZ CLI wallet account; getting it there from the LEZ Wallet app isn't described."}
+    notes: "Same bridge as the mine-and-bridge journey on macOS (its bridge step, 2026-12-09, same releases: Blockchain 0.4.2, LEZ Wallet 1.4.0): Channel Deposit with typed-in metadata, and the LEZ Wallet's Bridge tab only withdraws. The bridge guide (v0.4.0) has no system-specific steps."
+    evidence: [evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png, evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", checks: [findable, understandable]}]
+  seq-run:
+    scenario: "j3.seq-run@1"
+    checked: "2026-12-10T15:45+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: friction, actual: "There's no Basecamp app for it; the way in is the guide 'Run a decentralised LEZ sequencer'."}
+      installs: {value: friction, actual: "The guide builds sequencer_service and submit_stake from source with cargo."}
+      works: {value: unchecked, actual: "Not run: the guide builds the v0.3.2 release, while testnet runs 0.4, so its result wouldn't apply."}
+      understandable: {value: unchecked}
+      documented: {value: friction, actual: "Still for v0.3.2 on channel 0101…01, and the run-as-a-service step is Linux (systemd) only; nothing for macOS."}
+      leads-on: {value: unchecked}
+    notes: "Rechecked 2026-12-10 for macOS: the guide lists Linux and macOS as supported, still says it is accurate for Testnet v0.3.2, checks out v0.3.2 and sets CHANNEL_ID 0101…01, and its Step 7 (run the node as a service) is for Linux with systemd only, so a Mac operator gets no way to keep the sequencer running."
+    evidence: []
+    asks: [{url: "https://github.com/logos-co/logos-docs/issues/679", checks: [documented]}]
+  seq-join:
+    scenario: "j3.seq-join@1"
+    checked: "2026-12-10T15:45+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: unchecked}
+      installs: {value: unchecked}
+      works: {value: block, actual: "The public testnet's joining config isn't published, and every node must agree on it, so it can't be guessed."}
+      understandable: {value: unchecked}
+      documented: {value: friction, actual: "The guide says the joining config isn't published yet and to ask the LEZ team for it."}
+      leads-on: {value: unchecked}
+    notes: "Rechecked 2026-12-10: logos-execution-zone#1183 is still open and the guide still says to ask the LEZ team for the joining config. Nothing here differs on macOS."
+    evidence: []
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", checks: [works, documented]}]
+  seq-earn:
+    scenario: "j3.seq-earn@1"
+    checked: "2026-12-10T15:45+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: unchecked}
+      installs: {value: unchecked}
+      works: {value: unchecked}
+      understandable: {value: unchecked}
+      documented: {value: friction, actual: "The guide doesn't say how much a turn earns, how often turns come round, or how to see what you've earned."}
+      leads-on: {value: unchecked}
+    notes: "Rechecked 2026-12-10 (guide only; joining is blocked one step earlier). Rewards go to the stake's ownership account; a turn can take up to one full rotation of the committee. Nothing here differs on macOS."
+    evidence: []
+    asks: []
+not_run:
+  seq-hold-stake: "Checked on macOS earlier (mine-and-bridge journey)."
+session: "none"

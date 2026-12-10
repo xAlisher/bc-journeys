@@ -953,6 +953,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j13-lez-tokens-lt-start-macos-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start with tokens in your LEZ account (macOS)",
+  "body": "LEZ Wallet 1.4.0 from the catalog (with lez_core 0.8.0) in about 90 s.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
+    "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j13-lez-tokens/j13-mac-m-01-unlock-offers-main-profile-wallet.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j14-atomic-swap-as-add-repo-macos-2026-12-10",
   "date": "2026-12-10",
   "time": null,
@@ -6001,7 +6026,7 @@
   "time": null,
   "kind": "status",
   "title": "Start with tokens in your LEZ account (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Blocked on leads-on. Friction on installs.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
   "scope": [
    {
     "journey": "j13-lez-tokens",
@@ -10877,6 +10902,32 @@
   "media": [
    "evidence/2026-12-09/j4-mine-bridge/c-024-step3.png",
    "evidence/2026-12-09/j4-mine-bridge/c-025-step4.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j3-sequence-lez-seq-bridge-stake-macos-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Move the stake to a LEZ public account (macOS)",
+  "body": "Same bridge as the mine-and-bridge journey on macOS (its bridge step, 2026-12-09, same releases: Blockchain 0.4.2, LEZ Wallet 1.4.0): Channel Deposit with typed-in metadata, and the LEZ Wallet's Bridge tab only withdraws.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-bridge-stake",
+    "label": "Move the stake to a LEZ public account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png",
+   "evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png"
   ],
   "source": "yaml",
   "public_ok": true
