@@ -1030,6 +1030,13 @@
    "version": ""
   }
  ],
+ "j11-keycard-signer/kc-sign/linux": [
+  {
+   "date": "2026-12-10",
+   "status": "partial",
+   "version": "0.4.0"
+  }
+ ],
  "j11-keycard-signer/kc-tries": [
   {
    "date": "2026-12-09",

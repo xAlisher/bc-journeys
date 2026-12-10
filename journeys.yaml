@@ -3028,6 +3028,12 @@ journeys:
         evidence:
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-38-eth-wallet-card-account.png
           - evidence/2026-12-09/j11-keycard-signer/j11-mac-41-send-insufficient-funds.png
+        os:
+          linux:
+            version: "0.4.0"
+            checked: 2026-12-10
+            checks: {findable: unchecked, installs: unchecked, works: pass, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+            notes: "Tested by hand by Alisher on Linux, on his own Basecamp 0.4.0 with an ACS ACR39U reader: a request was checked in the Signer and approved with the card's PIN, and it signed. Only Works is recorded; the other checks wait for a scripted run. Not yet repeated on 0.4.1."
 
   - id: j12-swap-ethereum
     name: "Swap on Ethereum"

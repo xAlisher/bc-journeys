@@ -1,5 +1,28 @@
 [
  {
+  "id": "status-j11-keycard-signer-kc-sign-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Sign a first request, checked in the Signer, then approved with the PIN (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.0.",
+  "scope": [
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j11-keycard-signer.html#kc-sign",
+    "label": "Sign a first request, checked in the Signer, then approved with the PIN"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-docs-688-closed",
   "date": "2026-12-09",
   "time": "22:06",
@@ -17217,7 +17240,7 @@
   "time": "00:16",
   "kind": "release",
   "title": "Basecamp 0.4.0 released",
-  "body": "Basecamp 0.4.0 released. Steps checked on it since: 18, in 5 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ.",
+  "body": "Basecamp 0.4.0 released. Steps checked on it since: 19, in 6 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Store and share a file; Earn by sequencing LEZ; Set up Keycard as your signer.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -17290,6 +17313,10 @@
    {
     "journey": "j3-sequence-lez",
     "step": "seq-earn"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-sign"
    }
   ],
   "links": [
