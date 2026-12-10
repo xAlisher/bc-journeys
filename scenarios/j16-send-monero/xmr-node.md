@@ -53,7 +53,9 @@ Postcondition: the node runs, synced to the stagenet tip.
 ## Walkthrough
 - 2026-12-09 macOS: Applications › Monero Node › Install › Install anyway, under a minute. Opens STOPPED on stagenet; settings show Peers out/in and Rate up/down as -1 and "Prune the blockchain" unticked. Start: height 1,461 within 45 s; 5.4% (height 123,230 of 2,268,326) at 15 min.
 - 2026-12-09 Windows: same; height 181 within 38 s, 3.3% at 21 min.
+- 2026-12-10 Linux: same app and defaults; installed in about 15 s. Start: 'Height 1 · Waiting for peers · 0 out · 0 in' for 15 minutes, Restart included; the node log showed every seed peer dropping the handshake (another stagenet node on the same connection was synced, so possibly the network). Not judged.
 
 ## Change log
 - v1 2026-12-09: stub from the 2026-12-09 Linux run (wave 1, lane F); the step was not run.
 - v2 2026-12-09: drafted from the own-node runs (wave 3, lane N).
+- v2 2026-12-10: Linux walkthrough added (wave 4, lane O); no change to the expectations.

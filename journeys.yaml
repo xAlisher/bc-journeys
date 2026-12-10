@@ -4102,6 +4102,17 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: a remote node used."
         os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:17+01:00"
+            checks: {findable: pass, installs: friction, works: unchecked, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              installs: "Unsigned, so it asks 'Install anyway'."
+              works: "Not judged here: 0 peers in 15 min on this network, every seed handshake dropped; cause unknown."
+              understandable: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."
+            notes: "Linux, 12-10: Monero Node is in Applications > Wallet; installed in about 15 s; opens stopped on stagenet, not pruned, with -1 in Peers and Rate. Start at 15:17: the status line said 'Height 1 · Waiting for peers · 0 out · 0 in' for 15 minutes, and a Restart didn't change it; the node log showed every seed peer dropping the handshake. Another stagenet node on the same internet connection (the m1 test Mac) was synced, so the cause may be this network; works is not judged. Scenario j16.xmr-node@2 (draft)."
+            evidence: ["evidence/2026-12-10/j16-send-monero/j16-lin-o01-monero-node-details.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o02-node-defaults-minus1.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o03-waiting-for-peers-11min.png"]
+            asks:
           macos:
             version: "0.4.1"
             checked: "2026-12-09T21:04+01:00"
@@ -4131,6 +4142,16 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: a remote node used."
         os:
+          linux:
+            version: "0.4.1"
+            checked: "2026-12-10T15:19+01:00"
+            checks: {findable: pass, installs: pass, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
+            reasons:
+              works: "Not judged: the own node never found peers on this network (see the node step)."
+              understandable: "With the node at height 1 and no peers, the wallet says 'Syncing 1 / 1 (100%)' and shows 0 XMR."
+            notes: "Linux, 12-10: 'Set up Node for stagenet' > Your own node (MOST PRIVATE) > In Logos shows 'Node on this device: running, Address http://127.0.0.1:38081'; saved. The restored test wallet (restore height 2267500) then showed 'Syncing 1 / 1 (100%) · local node 13ms' and 'syncing · 100%' with 0 XMR, while the node sat at height 1 with no peers. Nothing said the node itself had not synced. Scenario j16.xmr-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-10/j16-send-monero/j16-lin-o04-wallet-own-node-in-logos.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o05-wallet-100pct-node-at-height-1.png"]
+            asks:
           macos:
             version: "0.4.1"
             checked: "2026-12-09T21:04+01:00"

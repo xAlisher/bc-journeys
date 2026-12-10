@@ -368,6 +368,52 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-node-pick-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Pick your own node in the wallet (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-node-linux-0",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Monero Node and let it sync (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node",
+    "label": "Install the Monero Node and let it sync"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j17-send-zcash-zec-install-macos-0",
   "date": "2026-12-10",
   "time": null,
@@ -1079,6 +1125,59 @@
   ],
   "media": [
    "evidence/2026-12-10/j14-atomic-swap/j14-mac-m-09-get-test-eth.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-node-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Monero Node and let it sync (Linux)",
+  "body": "Linux, 12-10: Monero Node is in Applications > Wallet; installed in about 15 s; opens stopped on stagenet, not pruned, with -1 in Peers and Rate.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node",
+    "label": "Install the Monero Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j16-send-monero/j16-lin-o01-monero-node-details.png",
+   "evidence/2026-12-10/j16-send-monero/j16-lin-o02-node-defaults-minus1.png",
+   "evidence/2026-12-10/j16-send-monero/j16-lin-o03-waiting-for-peers-11min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-node-pick-linux-2026-12-10",
+  "date": "2026-12-10",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Pick your own node in the wallet (Linux)",
+  "body": "Linux, 12-10: 'Set up Node for stagenet' > Your own node (MOST PRIVATE) > In Logos shows 'Node on this device: running, Address http://127.0.0.1:38081'; saved.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-node-pick"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-node-pick",
+    "label": "Pick your own node in the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-10/j16-send-monero/j16-lin-o04-wallet-own-node-in-logos.png",
+   "evidence/2026-12-10/j16-send-monero/j16-lin-o05-wallet-100pct-node-at-height-1.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -6389,6 +6488,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-connect-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Connect to a node, the recommended one or one you choose (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-connect",
+    "label": "Connect to a node, the recommended one or one you choose"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-connect-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6412,6 +6534,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-done-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "See it in activity (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
+    "label": "See it in activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-done-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6428,6 +6573,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
     "label": "See it in activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-install-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install the Monero Wallet (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-install",
+    "label": "Install the Monero Wallet"
    }
   ],
   "media": [],
@@ -6527,6 +6695,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-receive-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Receive Monero to an address or its QR code (Linux): Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-receive",
+    "label": "Receive Monero to an address or its QR code"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-receive-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6550,6 +6741,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j16-send-monero-xmr-send-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send and review it (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
+    "label": "Fill in Send and review it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-send-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -6566,6 +6780,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
     "label": "Fill in Send and review it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-wallet-linux-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Create or restore a wallet, with a password, and write down its seed (Linux): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-wallet",
+    "label": "Create or restore a wallet, with a password, and write down its seed"
    }
   ],
   "media": [],

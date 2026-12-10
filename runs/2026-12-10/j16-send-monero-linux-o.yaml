@@ -1,0 +1,72 @@
+# Run record: j16-send-monero on linux, own-node branch, 2026-12-10 (Basecamp 0.4.1), wave 4 lane O.
+run: "2026-12-10-j16-send-monero-linux-o"
+journey: "j16-send-monero"
+backfilled: false
+scenario: "j16@2 (draft)"
+started: "2026-12-10T15:16+01:00"
+tester: {kind: "agent", id: "wave 4 lane O", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "linux"
+  version: "Ubuntu 24.04, machine wild"
+  arch: "x86_64"
+  display: "private headless Wayland compositor (sway), 1280x800"
+  isolation: "fresh profile with its own HOME, all node data inside it on the data disk; the computer's own Basecamp untouched"
+  start_method: "terminal"
+  driver: "QML inspector"
+  disk_free: "56 GB free on the data disk when the node started (stop limit 25 GB)"
+build:
+  basecamp: {version: "0.4.1", file: "portable build with the QML inspector, from the 0.4.1 source (tag eb28eda)", sha256: "not recorded", commit: "eb28eda"}
+  deviation: "Not the release AppImage: the inspector build is needed to drive the UI. Wallet restored from the 12-09 Linux test wallet (restore height 2267500). Node stopped from its app, Basecamp stopped with SIGTERM."
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:33+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:16:21"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+    modules:
+      monero_node_module: {version: "0.2.0", type: "core", name: "Monero Node RPC", root_hash: "d7cacf68e9842c580e98caade5d1febf8d2f25ae0dfb47344e3db9a003956183", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_node_module-v0.2.0/monero_node_module-0.2.0.lgx"}
+      monero_wallet_backend: {version: "0.2.0", type: "core", name: "Monero Wallet Backend", root_hash: "19764b141032aee6d19ad91dad98002ec4a4f8b0552786c0ace716ae1d013dae", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_backend-v0.2.0/monero_wallet_backend-0.2.0.lgx"}
+      monero_wallet_core_module: {version: "0.2.0", type: "core", name: "Monero Wallet Core", root_hash: "c3d90ded2675bdc0f5d5a292ba17daa582ac649c9fffc422a3c104c6e36fed38", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_core_module-v0.2.0/monero_wallet_core_module-0.2.0.lgx"}
+      monerod_module: {version: "0.2.0", type: "core", name: "Monero Node (local)", root_hash: "0ce5893affe220f47986e85aa8e5c744fb2f402256fe1f1ad7653b8672e337fb", source: "https://github.com/logos-co/logos-modules-release/releases/download/monerod_module-v0.2.0/monerod_module-0.2.0.lgx"}
+      tor_module: {version: "0.2.0", type: "core", name: "Tor", root_hash: "e0d7f444004a8ed63bff89f7139fd22be67c5f755313278e1cb8fbb90ef0ddac", source: "https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.0/tor_module-0.2.0.lgx"}
+    apps:
+      monero_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Monero Wallet", root_hash: "42783d9a87f577bb7c36c6fec250ec8ddd032c2f1e8c73cc5bd7d59996635e57", source: "https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.2.0/monero_wallet_ui-0.2.0.lgx"}
+      monerod_ui: {version: "0.2.0", type: "ui_qml", name: "Monero Node", root_hash: "d5e75cdbaf9acf79fb6b83f5bad6a46d476f8f2b4e23128389615d22013b812f", source: "https://github.com/logos-co/logos-modules-release/releases/download/monerod_ui-v0.2.0/monerod_ui-0.2.0.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 15:16:49"  # time of the last timestamped log line before it
+steps:
+  xmr-node:
+    scenario: "j16.xmr-node@2"
+    checked: "2026-12-10T15:17+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway'."}
+      works: {value: unchecked, actual: "Not judged here: 0 peers in 15 min on this network, every seed handshake dropped; cause unknown."}
+      understandable: {value: friction, actual: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    waits: {first_block: "none in 15 min (height 1, 0 peers), Restart at 15:28 no change"}
+    notes: "Installed in about 15 s. Start 15:17. Node log: COMMAND_HANDSHAKE invoke failed (LEVIN_ERROR_CONNECTION_DESTROYED) for every seed, then 'Failed to connect to any of seed peers'. A synced stagenet node on another computer behind the same public address was running at the time. Node stopped at 15:33."
+    evidence: ["evidence/2026-12-10/j16-send-monero/j16-lin-o01-monero-node-details.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o02-node-defaults-minus1.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o03-waiting-for-peers-11min.png"]
+    asks: []
+  xmr-node-pick:
+    scenario: "j16.xmr-node-pick@2"
+    checked: "2026-12-10T15:19+01:00"
+    readiness: {preconditions_met: false, note: "the node never synced"}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: unchecked, actual: "Not judged: the own node never found peers on this network."}
+      understandable: {value: friction, actual: "With the node at height 1 and no peers, the wallet says 'Syncing 1 / 1 (100%)' and shows 0 XMR."}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    evidence: ["evidence/2026-12-10/j16-send-monero/j16-lin-o04-wallet-own-node-in-logos.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o05-wallet-100pct-node-at-height-1.png"]
+    asks: []
+session: "none"

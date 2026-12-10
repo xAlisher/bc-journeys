@@ -52,7 +52,9 @@ Stop rule (effort clock, waits excluded): 5 minutes or 2 dead ends without the g
 ## Walkthrough
 - 2026-12-09 macOS: Monero Wallet › "Set up Node for stagenet" › Open Node › Your own node (MOST PRIVATE) › In Logos: "Node on this device: running, Address: http://127.0.0.1:38081". Save; header "local node 0ms". Restored wallet: "Syncing 1 / 130531 (0%)" for minutes; nothing said the node itself was at about 6%.
 - 2026-12-09 Windows: same choice and wording; saved; header "local node 351ms".
+- 2026-12-10 Linux: same dialog and wording; saved. With the node at height 1 and no peers, the restored wallet showed 'Syncing 1 / 1 (100%) · local node 13ms' and 0 XMR.
 
 ## Change log
 - v1 2026-12-09: stub from the 2026-12-09 Linux run (wave 1, lane F); the step was not run.
 - v2 2026-12-09: drafted from the own-node runs (wave 3, lane N).
+- v2 2026-12-10: Linux walkthrough added (wave 4, lane O).
