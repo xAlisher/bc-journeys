@@ -1,5 +1,33 @@
 [
  {
+  "id": "issue-logos-docs-688-closed",
+  "date": "2026-12-09",
+  "time": "22:06",
+  "kind": "issue",
+  "title": "logos-docs#688 closed",
+  "body": "Closed: \"Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't\". Filed on 2026-12-07.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-register"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/688",
+    "label": "logos-docs#688"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-web-417-closed",
   "date": "2026-12-09",
   "time": "16:34",
@@ -14944,7 +14972,7 @@
   "time": "08:34",
   "kind": "issue",
   "title": "logos-docs#688 filed",
-  "body": "Filed: \"Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't\". Still open.",
+  "body": "Filed: \"Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't\". Closed.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -14964,7 +14992,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "status-j1-first-chat-rln-fail-register-1",
@@ -16440,6 +16468,30 @@
    {
     "url": "https://github.com/logos-blockchain/logos-blockchain/issues/4344",
     "label": "logos-blockchain#4344"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-610-filed",
+  "date": "2026-12-02",
+  "time": "13:07",
+  "kind": "issue",
+  "title": "logos-basecamp#610 filed",
+  "body": "Filed: \"Intent chooser: show what an intent does, from its definition, not raw names or app-written labels\". Still open.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/610",
+    "label": "logos-basecamp#610"
    }
   ],
   "media": [],

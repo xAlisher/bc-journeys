@@ -336,6 +336,12 @@
   "state": "open",
   "title": "Package Manager: warn before updating an app that is open (Blockchain update stops the node)"
  },
+ "logos-co/logos-basecamp#610": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels"
+ },
  "logos-co/logos-basecamp#612": {
   "kind": "issue",
   "labels": [],
@@ -473,7 +479,7 @@
  "logos-co/logos-docs#688": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Register an RLN membership from Basecamp: Step 5 doesn't say how to send to the payer, and the LEZ wallet app can't"
  },
  "logos-co/logos-docs#695": {
