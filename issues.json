@@ -1,8 +1,8 @@
 {
  "https://docs.logos.co/basecamp/atomic-swaps-poc": {
   "kind": "docs",
-  "listed": true,
-  "title": "Swap ETH and LEZ tokens in Basecamp"
+  "listed": false,
+  "title": null
  },
  "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp": {
   "kind": "docs",
@@ -505,6 +505,12 @@
   "labels": [],
   "state": "open",
   "title": "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed"
+ },
+ "logos-co/logos-package-manager-ui#124": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Install dialog: say which installed app a downgrade breaks"
  },
  "logos-co/logos-rln-module#7": {
   "kind": "issue",

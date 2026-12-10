@@ -3291,6 +3291,9 @@ journeys:
           leads-on: "With LEZ Core at 0.4.3 the LEZ Wallet can't run beside the DEX and Token apps."
         notes: "Logos DEX App 0.3.1 (Amm category) and Token 0.1.1 (Token category) both install from the catalog, unsigned. The DEX App's dialog lists lez_core 0.8.0 → 0.4.3. After it, LEZ Wallet 1.4.0 shows 'Incompatible Dependencies … requires >=0.8.0, found 0.4.3'. Both new apps open. No issue found yet; draft filing kept with the run. Scenario j13.lt-install@1 (draft)."
         evidence: [evidence/2026-12-09/j13-lez-tokens/j13-lin-c37-dex-install-downgrades-lez-core.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c39-lez-wallet-incompatible.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c41-token-install-dialog.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c42-token-create-definition.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c43-dex-trade.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [installs, leads-on]}
+          - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/124", label: "Install dialog: say which installed app a downgrade breaks", checks: [understandable]}
         os:
           macos:
             version: "0.4.1"
@@ -3301,7 +3304,9 @@ journeys:
               understandable: "The dialog marks lez_core 'Downgrade v0.8.0 to v0.4.3' but doesn't say what it does to LEZ Wallet."
             notes: "Logos DEX App 0.3.1 is under Amm, Token 0.1.1 shows when searching Token; both unsigned. Each needs lez_core 0.4.3 and marks the installed 0.8.0 for a downgrade. Not installed on this profile, so LEZ Wallet keeps working; on Linux the same install left LEZ Wallet refusing to load."
             evidence: [evidence/2026-12-09/j13-macos/j13-mac-01-dex-app-downgrades-lez-core.png, evidence/2026-12-09/j13-macos/j13-mac-02-token-downgrades-lez-core.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [installs, leads-on]}
+              - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/124", label: "Install dialog: say which installed app a downgrade breaks", checks: [understandable]}
       - id: lt-connect
         stage: first-app
         name: Connect both apps to your LEZ wallet

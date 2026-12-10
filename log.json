@@ -18210,6 +18210,10 @@
    },
    {
     "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   },
+   {
+    "journey": "j13-lez-tokens",
     "step": "lt-create"
    },
    {
