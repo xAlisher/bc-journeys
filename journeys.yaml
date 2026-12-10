@@ -4190,6 +4190,15 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
             reasons:
               installs: "No catalog app installs on Windows 0.4.1: the catalog never loads and says to check the connection (#61)."
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:27+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The description is developer text ('Passwords and keys cross as SLOT arguments and return values only, never as properties')."
+            notes: "Zcash Wallet 0.2.0 is a tile in Applications; Install, then 'Install anyway' (unsigned), brings zcash_wallet_backend, zcash_wallet_core_module, zcash_node_module and two more packages, with zebrad_module ticked as optional; about 2 minutes, the Z tile appears without a restart. Scenario j17.zec-install@1 (draft)."
+            evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-01-zcash-wallet-detail.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-02-installed.png]
+            asks: []
         stage: first-app
         name: Install the Zcash Wallet
         components: [zcash]
@@ -4211,6 +4220,16 @@ journeys:
           findable: "The wallet opens on mainnet; testnet is in a small picker at the top right."
         notes: "Picker: mainnet, testnet. For testnet the Node dialog defaults to Public sources and servers picked for you, with the recommended privacy routing; saved. Scenario j17.zec-source@1 (draft)."
         evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:29+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            reasons:
+              findable: "The wallet opens on mainnet; testnet is in a small picker at the top right."
+            notes: "The wallet opens on mainnet with 'Set up Node for mainnet' and Create and Restore greyed out. The picker at the top right switches to testnet; Open Node shows 'Your own node' (most private) or 'Public sources', and Save enables Create and Restore. Own node chosen on this run: 'In Logos takes over once Zebra is running for testnet. Until then the wallet keeps using public sources.' Scenario j17.zec-source@1 (draft)."
+            evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-03-opens-on-mainnet.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-04-network-picker.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-06-node-dialog-own-node.png]
+            asks: []
       - id: zec-node
         branch: "Your own node"
         stage: network
@@ -4219,6 +4238,17 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on 12-09 (Linux): Own-node branch not run: public servers used."
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:34+01:00"
+            checks: {findable: pass, installs: pass, works: unchecked, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              works: "Syncing (waiting): about 1,200 testnet blocks a minute at the start, so a full sync takes days."
+              understandable: "The node's network height reads 3,673,047 while the chain is at 4,721,972, so its % and 'blocks behind' are off."
+            notes: "The wallet's Node dialog names the Zcash Zebra Node app; searching Applications for 'zebra' finds it. Install anyway (unsigned; zebrad_module already there), about 40 s. The app opens on Stopped for testnet with the cache in the profile; Start: Running, 5 peers, height 2,400 after 1 minute, 4,800 after 2. Left syncing (run record: waiting). Scenario j17.zec-node@1 (draft)."
+            evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-10-zebra-install.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-11-zebra-syncing.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-13-zebra-height-estimate.png]
+            asks: []
       - id: zec-node-pick
         branch: "Your own node"
         stage: network
@@ -4238,6 +4268,16 @@ journeys:
           understandable: "The phrase isn't shown at creation, and a 'SERVERS DEGRADED' badge appears with no explanation."
         notes: "Name and password twice; created in seconds from the current block (4,718,715). The 24-word phrase shows under Settings after the password, with Hide; kept outside the repository. Scenario j17.zec-wallet@1 (draft)."
         evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:30+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The phrase isn't shown at creation, and a 'SERVERS DEGRADED' badge appears with no explanation."
+            notes: "Create: name, password twice; 'On testnet. The wallet starts at the current block. Once it is open, write down its recovery phrase: Settings, Show recovery phrase.' Opened in about 10 s at 0 ZEC, synced to block 4,721,966, with SERVERS DEGRADED (SERVERS OK a few minutes later). Scenario j17.zec-wallet@1 (draft)."
+            evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-07-create-filled.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-08-created-servers-degraded.png]
+            asks: []
       - id: zec-receive
         stage: value
         name: Receive Zcash to a shielded address or its QR code
@@ -4249,6 +4289,16 @@ journeys:
           understandable: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."
         notes: "Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, 'must be shielded before they can be spent'. Scenario j17.zec-receive@1 (draft)."
         evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png]
+        os:
+          macos:
+            version: "0.4.1"
+            checked: "2026-12-10T15:31+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."
+            notes: "Receive, Shielded: a QR, 'utest1ejfk9mt0mwxlkm...hunjsjv3' with a copy button, and New address; a Transparent tab beside it. Scenario j17.zec-receive@1 (draft)."
+            evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-09-receive.png]
+            asks: []
       - id: zec-shield
         stage: value
         name: Shield any transparent funds

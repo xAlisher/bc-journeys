@@ -2048,6 +2048,13 @@
    "version": "0.4.1"
   }
  ],
+ "j17-send-zcash/zec-install/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j17-send-zcash/zec-install/windows": [
   {
    "date": "2026-12-09",
@@ -2069,6 +2076,13 @@
    "version": ""
   }
  ],
+ "j17-send-zcash/zec-node/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j17-send-zcash/zec-receive": [
   {
    "date": "2026-12-09",
@@ -2077,6 +2091,13 @@
   },
   {
    "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-receive/macos": [
+  {
+   "date": "2026-12-10",
    "status": "yellow",
    "version": "0.4.1"
   }
@@ -2107,6 +2128,13 @@
    "version": "0.4.1"
   }
  ],
+ "j17-send-zcash/zec-source/macos": [
+  {
+   "date": "2026-12-10",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
  "j17-send-zcash/zec-wallet": [
   {
    "date": "2026-12-09",
@@ -2115,6 +2143,13 @@
   },
   {
    "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j17-send-zcash/zec-wallet/macos": [
+  {
+   "date": "2026-12-10",
    "status": "yellow",
    "version": "0.4.1"
   }

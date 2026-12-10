@@ -1,0 +1,169 @@
+# Run record: Send Zcash on macOS, 2026-12-10 (Basecamp 0.4.1). Wave 4, lane M. Disk before the node: 742 GB free on m1. Zebra left syncing as a deliberate wait.
+run: "2026-12-10-j17-macos"
+journey: "j17-send-zcash"
+backfilled: false
+scenario: "j17@1 (draft)"
+started: "2026-12-10T15:24+01:00"
+tester: {kind: "agent", id: "wave 4 lane M", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1 on a Mac (Apple silicon), machine m1"
+  arch: "arm64"
+  display: "1600x900 window points on the real screen, driven over SSH"
+  isolation: "Basecamp 0.4.1 release copy in its own folder, started directly with its own fresh profile and HOME"
+  start_method: "terminal (isolated), links sent to that process as the system open-URL event"
+  driver: "in-process clicks and keys (AppKit events), window capture"
+build:
+  basecamp: {version: "0.4.1", file: "LogosBasecamp.app from logos-basecamp-aarch64-unsigned.app.tar.gz (0.4.1 release)", sha256: "0bf506fe839b30896356dbbe80aca3d5ab11141db2ec70bac6a05a04a7301656 (the .tar.gz)", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-10T15:34+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-10 15:24:50"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules:
+      tor_module: {version: "0.2.0", type: "core", name: "Tor", root_hash: "e0d7f444004a8ed63bff89f7139fd22be67c5f755313278e1cb8fbb90ef0ddac", source: "https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.0/tor_module-0.2.0.lgx"}
+      zcash_node_module: {version: "0.2.0", type: "core", name: "Zcash Node Servers", root_hash: "d7366e408947c072783457b38646afbade715ac1b44b58e7f86bf02d710f4218", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.0/zcash_node_module-0.2.0.lgx"}
+      zcash_wallet_backend: {version: "0.2.0", type: "core", name: "Zcash Wallet Backend", root_hash: "edaa9018d97a6c7086be6d57ff19610f149b319d07debd22cc25350c7e3caeaa", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_backend-v0.2.0/zcash_wallet_backend-0.2.0.lgx"}
+      zcash_wallet_core_module: {version: "0.2.0", type: "core", name: "Zcash Wallet Core", root_hash: "ba29883dc19bbf0702a9b456e75f9908313792324484bfc7e8c4a950d55356a3", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_core_module-v0.2.0/zcash_wallet_core_module-0.2.0.lgx"}
+      zebrad_module: {version: "0.2.0", type: "core", name: "Zcash Zebra Node (local)", root_hash: "7c463c902aedde344e089d578d9b745c68690c3ad60434dfa01b38960b7e98c5", source: "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_module-v0.2.0/zebrad_module-0.2.0.lgx"}
+    apps:
+      zcash_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Zcash Wallet", root_hash: "7ce216c2af967660caae39d732f59cdd44466ce74108bc6c2248b8179da25f38", source: "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.0/zcash_wallet_ui-0.2.0.lgx"}
+      zebrad_ui: {version: "0.2.0", type: "ui_qml", name: "Zcash Zebra Node", root_hash: "e3eab863408ff23358595e50bf1fded64e616e86d009cbc95d5ae2dfd9e760bd", source: "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_ui-v0.2.0/zebrad_ui-0.2.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "e45e3d62615e35eb26de52072bf72ea66874cc48ff10f050aad5a666fd817c52"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8bc9bc31513aabde71f87c04f484b77c0db151a3e87daca6edfcf613169f8096"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "e0402028b0cadee0cdba40db2218f2fe8fcadd5fabba186475cf2d772f7c21e1"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5537cf1b527924e91e3c550697d8660ed3c4d9547acfd2d0581e012e80589813"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 75
+      logged_after: "2026-12-10 15:25:27"  # time of the last timestamped log line before it
+steps:
+  zec-install:
+    scenario: "j17.zec-install@1"
+    checked: "2026-12-10T15:27+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The description is developer text ('Passwords and keys cross as SLOT arguments and return values only, never as properties')."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Zcash Wallet 0.2.0 is a tile in Applications; Install, then 'Install anyway' (unsigned), brings zcash_wallet_backend, zcash_wallet_core_module, zcash_node_module and two more packages, with zebrad_module ticked as optional; about 2 minutes, the Z tile appears without a restart. Scenario j17.zec-install@1 (draft)."
+    evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-01-zcash-wallet-detail.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-02-installed.png]
+    asks: []
+  zec-source:
+    scenario: "j17.zec-source@1"
+    checked: "2026-12-10T15:29+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: friction, actual: "The wallet opens on mainnet; testnet is in a small picker at the top right."}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "The wallet opens on mainnet with 'Set up Node for mainnet' and Create and Restore greyed out. The picker at the top right switches to testnet; Open Node shows 'Your own node' (most private) or 'Public sources', and Save enables Create and Restore. Own node chosen on this run: 'In Logos takes over once Zebra is running for testnet. Until then the wallet keeps using public sources.' Scenario j17.zec-source@1 (draft)."
+    evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-03-opens-on-mainnet.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-04-network-picker.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-06-node-dialog-own-node.png]
+    asks: []
+  zec-node:
+    scenario: "j17.zec-node@1"
+    status: waiting
+    resume_after: "2026-12-12T16:00+01:00"
+    resume_check: "Zcash Zebra Node on m1 (lane M test profile, left running): height near the public tip (about 4.72 million plus two days); then judge works, and whether the % and blocks behind were right."
+    checked: "2026-12-10T15:34+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: unchecked, actual: "Syncing (waiting): about 1,200 testnet blocks a minute at the start, so a full sync takes days."}
+      understandable: {value: friction, actual: "The node's network height reads 3,673,047 while the chain is at 4,721,972, so its % and 'blocks behind' are off."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "The wallet's Node dialog names the Zcash Zebra Node app; searching Applications for 'zebra' finds it. Install anyway (unsigned; zebrad_module already there), about 40 s. The app opens on Stopped for testnet with the cache in the profile; Start: Running, 5 peers, height 2,400 after 1 minute, 4,800 after 2. Left syncing (run record: waiting). Scenario j17.zec-node@1 (draft)."
+    evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-10-zebra-install.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-11-zebra-syncing.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-13-zebra-height-estimate.png]
+    asks: []
+  zec-wallet:
+    scenario: "j17.zec-wallet@1"
+    checked: "2026-12-10T15:30+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The phrase isn't shown at creation, and a 'SERVERS DEGRADED' badge appears with no explanation."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Create: name, password twice; 'On testnet. The wallet starts at the current block. Once it is open, write down its recovery phrase: Settings, Show recovery phrase.' Opened in about 10 s at 0 ZEC, synced to block 4,721,966, with SERVERS DEGRADED (SERVERS OK a few minutes later). Scenario j17.zec-wallet@1 (draft)."
+    evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-07-create-filled.png, evidence/2026-12-10/j17-send-zcash/j17-mac-m-08-created-servers-degraded.png]
+    asks: []
+  zec-receive:
+    scenario: "j17.zec-receive@1"
+    checked: "2026-12-10T15:31+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Receive, Shielded: a QR, 'utest1ejfk9mt0mwxlkm...hunjsjv3' with a copy button, and New address; a Transparent tab beside it. Scenario j17.zec-receive@1 (draft)."
+    evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-09-receive.png]
+    asks: []
+  zec-node-pick:
+    scenario: "j17.zec-node-pick@1"
+    status: waiting
+    resume_after: "2026-12-12T16:00+01:00"
+    resume_check: "Once Zebra is synced: does the wallet switch to the node by itself and say so? Header, Settings and Node dialog."
+    checked: "2026-12-10T15:32+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: unchecked}
+      installs: {value: unchecked}
+      works: {value: unchecked}
+      understandable: {value: unchecked}
+      documented: {value: unchecked}
+      leads-on: {value: unchecked}
+    notes: "'Your own node, In Logos' was saved before the node ran; while Zebra syncs the wallet stays on public servers (SERVERS OK) and says nothing about the node."
+    evidence: [evidence/2026-12-10/j17-send-zcash/j17-mac-m-12-wallet-while-node-syncs.png]
+    asks: []
+not_run:
+  zec-shield: "Waiting: no testnet ZEC on hand (no faucet); resume when test ZEC can be sent to the wallet's address."
+  zec-send: "Waiting: no testnet ZEC on hand."
+  zec-approve: "Waiting: no testnet ZEC on hand."
+  zec-done: "Waiting: no testnet ZEC on hand."
+session: "none (no charter session)"
