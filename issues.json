@@ -81,8 +81,8 @@
  },
  "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network": {
   "kind": "docs",
-  "listed": true,
-  "title": "Send anonymised messages over the mix network"
+  "listed": false,
+  "title": null
  },
  "https://docs.logos.co/run-a-node": {
   "kind": "docs",
