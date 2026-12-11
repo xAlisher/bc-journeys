@@ -369,7 +369,7 @@ def brief(cfg, cache, hist, log, today):
 
 BRIEF_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<title>Brief: Basecamp journeys</title>
+<title>Brief: Basecamp journeys</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%BA%3C/text%3E%3C/svg%3E">
 <script>location.replace("index.html" + location.search + "#brief");</script>
 <noscript><meta http-equiv="refresh" content="0; url=index.html#brief"></noscript>
 </head><body style="font:15px/1.5 system-ui,sans-serif;margin:24px 16px">
@@ -384,7 +384,7 @@ def redirect(j):
     to = f"index.html#{B.e(jid)}"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<title>{name}: Basecamp journeys</title>
+<title>{name}: Basecamp journeys</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%BA%3C/text%3E%3C/svg%3E">
 <script>(function () {{ var h = location.hash.slice(1);
   location.replace("index.html" + location.search + "#" + {json.dumps(jid)} + (h ? "/" + h : "")); }})();</script>
 <noscript><meta http-equiv="refresh" content="0; url={to}"></noscript>

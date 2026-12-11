@@ -542,7 +542,7 @@ div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 
 def page(title, body, desc="", css=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%BA%3C/text%3E%3C/svg%3E">
 <meta name="description" content="{e(desc)}"><style>{CSS}{css}</style></head><body><main>{body}</main></body></html>
 """
 
