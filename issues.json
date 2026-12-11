@@ -598,6 +598,12 @@
   "state": "open",
   "title": "Prometheus and Grafana are downloaded and run without a checksum"
  },
+ "logos-co/scaffold#348": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Basecamp pin is 0.3.0 while 0.4.1 is current, and setup/launch don't say so"
+ },
  "logos-messaging/logos-chat#398": {
   "kind": "pr",
   "labels": [],
