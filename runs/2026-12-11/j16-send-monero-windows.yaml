@@ -1,0 +1,108 @@
+# Run record: j16-send-monero on windows, own-node branch resumed, 2026-12-11 (Basecamp 0.4.1), lane N2.
+run: "2026-12-11-j16-send-monero-windows"
+journey: "j16-send-monero"
+backfilled: false
+scenario: "j16@1 (draft)"
+started: "2026-12-11T10:02+01:00"
+resumes: "2026-12-09-j16-send-monero-windows-n"
+tester: {kind: "agent", id: "lane N2", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "windows"
+  version: "Windows 11 in a VM (4 vCPU, 8 GiB) on machine miner"
+  arch: "x86_64"
+  display: "1280x800, driven by the VM's input and screen dumps"
+  isolation: "Same VM and profile as the 12-09 run; the catalog's two roots had been fetched first in PowerShell"
+  start_method: "desktop shortcut"
+  driver: "QEMU monitor input and screendump"
+  disk: "C: 10.8 GB free with the node at the tip (stagenet database 15.0 GB, not pruned)"
+build:
+  basecamp: {version: "0.4.1", file: "logos-basecamp-0.4.1-x86_64-setup.exe (0.4.1 release)", sha256: "not recorded", commit: "eb28eda096c3759eb34ab0d22556370bc8986360"}
+  versions: "not recorded (no Python in the VM); shown in the apps: Monero Node version 0.18.5.4-unknown"
+steps:
+  xmr-node:
+    scenario: "j16.xmr-node@2"
+    checked: "2026-12-11T10:09+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, actual: "Unsigned, so it asks 'Install anyway' (12-09)."}
+      works: {value: friction, actual: "Reached the stagenet tip about 13 h 20 min after Start, past a 6 h ceiling; progress was shown."}
+      understandable: {value: friction, actual: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Node log: Start 12-09 21:21, at the tip (2,268,751) 12-10 10:43. Windows restarted twice for updates on 12-10 (22:48 and 23:59), which closed Basecamp; nothing crashed. On reopening Basecamp the node was STOPPED and needed Start; it showed 'Synchronized' at 2,269,465 within 56 s, equal to public stagenet nodes."
+    evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-00a-windows-update-restarts.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-00b-node-log-at-tip.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-01-node-stopped-after-reopen.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-02-node-synced-in-56s.png"]
+    asks: []
+  xmr-node-pick:
+    scenario: "j16.xmr-node-pick@2"
+    checked: "2026-12-11T10:12+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Own-node choice kept across the restart; header said 'local node stopped' while the node was off. Restored wallet synced through the node in about 70 s: 0.00043922 XMR and full history."
+    evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-03-wallet-local-node-stopped.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-04-own-node-dialog-synced.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-06-balance-after-restore.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-07-history-after-restore.png"]
+    asks: []
+  xmr-wallet:
+    scenario: "j16.xmr-wallet@1"
+    checked: "2026-12-11T10:11+01:00"
+    readiness: {preconditions_met: true}
+    variants: ["restore from phrase"]
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: friction, actual: "Restore height is a raw block number; nothing helps find it from a date."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Lane F's stagenet test wallet, restore height 2267500. Seed and password typed from the test-wallet file; never shown or recorded. Restore stays greyed until all four fields are valid."
+    evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-05-restore-redacted.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-06-balance-after-restore.png"]
+    asks: []
+  xmr-receive:
+    scenario: "j16.xmr-receive@1"
+    checked: "2026-12-11T10:13+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-08-receive.png"]
+    asks: []
+  xmr-send:
+    scenario: "j16.xmr-send@1"
+    checked: "2026-12-11T10:22+01:00"
+    readiness: {preconditions_met: true}
+    task: {result: completed-with-workaround, minutes: 10, dead_ends: 1}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: friction, actual: "The recommended public-node sending route sat at 'committing' about 5 min, then failed; 'Through your node' sent in 30 s."}
+      understandable: {value: friction, actual: "The failure is raw text ('no connection to daemon') naming a public node, with no hint to send through your node."}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "0.0001 XMR to the wallet's own address. First try 10:13-10:19 failed on the default route. Closed the wallet, Node > Sending payments > Through your node, reopened: sent 10:22, txid 9b2751f30cf9d03d85b0e51a582f1e90e23c341a8dfbc97b1c4d44e822955f3b."
+    evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-09-review.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-10-committing-3min.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-11-send-failed-public-route.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-12-sending-through-your-node.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-13-sent-own-node.png"]
+    deviations: "The default route was tried once; not retried, so a short-lived fault is not ruled out."
+    asks: []
+  xmr-done:
+    scenario: "j16.xmr-done@1"
+    checked: "2026-12-11T10:24+01:00"
+    readiness: {preconditions_met: true}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: unchecked}
+      leads-on: {value: pass}
+    notes: "Pending at once, then 'to yourself · 1 conf (locked)' within 2 min; mined in block 2269476 per a public stagenet node."
+    evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-14-activity-pending.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-15-activity-1-conf.png"]
+    asks: []
+session: "none"

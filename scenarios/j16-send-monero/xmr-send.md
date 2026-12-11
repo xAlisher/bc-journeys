@@ -33,6 +33,8 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 
 ## Walkthrough
 - 2026-12-09 Linux: 0.0005 stagenet XMR showed, unlocked. Send: address, amount, fee level, Review: amount, fee 0.00003034 XMR, total. Sent 0.0002 to the wallet's own address; no password was asked for an open wallet.
+- 2026-12-11 Windows (own node): with the default 'Sending payments' route (through a public node, marked recommended) the send sat at 'Status: committing' for about 5 minutes, then failed with 'no connection to daemon'. Changing the route needs the wallet closed; 'Through your node' sent in about 30 s.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).
+- v1 2026-12-11: Windows walkthrough added (lane N2); no change to the expectations.

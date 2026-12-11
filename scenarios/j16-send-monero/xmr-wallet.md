@@ -32,6 +32,8 @@ Checks not listed follow the journey defaults (pass when it does what the card a
 
 ## Walkthrough
 - 2026-12-09 Linux: Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository.
+- 2026-12-11 Windows: Restore phrase with restore height 2267500; synced through the own node in about 70 s.
 
 ## Change log
 - v1 2026-12-09: first draft from the 2026-12-09 Linux run (wave 1, lane F).
+- v1 2026-12-11: Windows walkthrough added (lane N2); no change to the expectations.

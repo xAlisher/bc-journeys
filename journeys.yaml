@@ -4238,13 +4238,14 @@ journeys:
             asks:
           windows:
             version: "0.4.1"
-            checked: "2026-12-09T21:15+01:00"
-            checks: {findable: pass, installs: friction, works: unchecked, understandable: friction, documented: unchecked, leads-on: pass}
+            checked: "2026-12-11T10:09+01:00"
+            checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
             reasons:
               installs: "Unsigned, so it asks 'Install anyway'."
+              works: "Reached the stagenet tip about 13 h 20 min after Start, well past a 6 h ceiling; progress was shown all the way."
               understandable: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."
-            notes: "Paused on 12-09 (Windows): still syncing. Run with the roots fetched first. Same as on the Mac; Start at 21:21, height 181 within 38 s, 3.3% at 21 min, 5.5% (height 126,109) at 39 min. Works is checked when it reaches the tip. Scenario j16.xmr-node@2 (draft)."
-            evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n01-install-unsigned.png", "evidence/2026-12-09/j16-send-monero/j16-win-n02-node-first-blocks.png", "evidence/2026-12-09/j16-send-monero/j16-win-n03-node-3pct-21min.png", "evidence/2026-12-09/j16-send-monero/j16-win-n06-node-5p5pct-39min.png"]
+            notes: "Resumed on 12-11 (Windows). Run with the roots fetched first. Started 12-09 21:21; the node log shows it reached the tip, height 2,268,751, on 12-10 at 10:43. Windows then restarted twice for updates that night, closing Basecamp. Reopened on 12-11 the node showed STOPPED and needed Start; it then caught up about 700 blocks and showed 'Synchronized' at 2,269,465 within 56 s, the same height as public stagenet nodes. Database 15.0 GB. Scenario j16.xmr-node@2 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n01-install-unsigned.png", "evidence/2026-12-09/j16-send-monero/j16-win-n06-node-5p5pct-39min.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-00b-node-log-at-tip.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-01-node-stopped-after-reopen.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-02-node-synced-in-56s.png"]
             asks:
       - id: xmr-node-pick
         branch: "Your own node"
@@ -4276,10 +4277,10 @@ journeys:
             asks:
           windows:
             version: "0.4.1"
-            checked: "2026-12-09T21:15+01:00"
-            checks: {findable: pass, installs: pass, works: unchecked, understandable: pass, documented: unchecked, leads-on: unchecked}
-            notes: "Paused on 12-09 (Windows): the node is still syncing and no wallet is restored yet. Run with the roots fetched first. Same dialog as on the Mac, showing the node running at http://127.0.0.1:38081; saved, the header shows 'local node 351ms'. Scenario j16.xmr-node-pick@2 (draft)."
-            evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n04-wallet-own-node-in-logos.png", "evidence/2026-12-09/j16-send-monero/j16-win-n05-wallet-local-node.png"]
+            checked: "2026-12-11T10:12+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Resumed on 12-11 (Windows). The wallet kept the own-node choice; with the node stopped its header said 'local node stopped', and after Start the Node dialog read 'Node on this device: running' and 'Local node · height 2269466 · synced'. The restored test wallet (restore height 2267500) synced from the node in about 70 s and showed 0.00043922 XMR and the full history (a receive and two earlier sends to itself), matching the earlier runs. Scenario j16.xmr-node-pick@2 (draft)."
+            evidence: ["evidence/2026-12-09/j16-send-monero/j16-win-n04-wallet-own-node-in-logos.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-03-wallet-local-node-stopped.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-04-own-node-dialog-synced.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-06-balance-after-restore.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-07-history-after-restore.png"]
             asks:
       - id: xmr-wallet
         stage: keys
@@ -4293,6 +4294,14 @@ journeys:
         notes: "Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png]
         os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-11T10:11+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "Restore height is a raw block number; nothing helps find it from a date."
+            notes: "Restore phrase: name, the 25-word seed, restore height 2267500 and a new password; Restore stays greyed until all four are filled. Synced through the own node in about 70 s, with 'Syncing x / y (n%)' shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft)."
+            evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-05-restore-redacted.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-06-balance-after-restore.png"]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T20:12+01:00"
@@ -4311,6 +4320,12 @@ journeys:
         notes: "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses. Scenario j16.xmr-receive@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png]
         os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-11T10:13+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Receive shows the primary address, QR, optional amount, payment URL and copy buttons; Copy address pasted correctly into Send. Scenario j16.xmr-receive@1 (draft)."
+            evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-08-receive.png"]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T20:13+01:00"
@@ -4329,6 +4344,15 @@ journeys:
         notes: "0.0005 stagenet XMR showed, unlocked. Send: address, amount, fee level, Review: amount, fee 0.00003034 XMR, total. Sent 0.0002 to the wallet's own address; no password was asked for an open wallet. Scenario j16.xmr-send@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png]
         os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-11T10:22+01:00"
+            checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              works: "The recommended public-node sending route failed after 5 min; it only sent after switching to 'Through your node'."
+              understandable: "The failure is raw text ('no connection to daemon') naming a public node, with no hint to send through your node."
+            notes: "Own node branch. Sent 0.0001 XMR to the wallet's own address; Review took about 25 s and showed amount, fee 0.00004384 and total. With the default 'Sending payments' choice (through a public node, marked recommended) the send sat at 'Status: committing' for about 5 minutes, then 'Status: failed'. Changing it needs the wallet closed (Settings says so); with 'Through your node' the same send went out in about 30 s: txid 9b2751f30cf9d03d85b0e51a582f1e90e23c341a8dfbc97b1c4d44e822955f3b. Scenario j16.xmr-send@1 (draft)."
+            evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-09-review.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-10-committing-3min.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-11-send-failed-public-route.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-12-sending-through-your-node.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-13-sent-own-node.png"]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T20:14+01:00"
@@ -4347,6 +4371,12 @@ journeys:
         notes: "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min. Transaction 9f218199c9ef43166db1da6cd05f2051ac114614468049bef20f1b9539988a9d. Scenario j16.xmr-done@1 (draft)."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png]
         os:
+          windows:
+            version: "0.4.1"
+            checked: "2026-12-11T10:24+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+            notes: "Activity showed '-0.0001 XMR pending' at once, then 'to yourself · fee 0.00004384 XMR · 1 conf (locked)' within 2 minutes; a public stagenet node shows the transaction mined in block 2269476. Scenario j16.xmr-done@1 (draft)."
+            evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-14-activity-pending.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-15-activity-1-conf.png"]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T20:15+01:00"
