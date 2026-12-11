@@ -2479,6 +2479,7 @@ journeys:
               documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
             notes: "The guide's command (cargo install --locked --git https://github.com/logos-co/scaffold --rev d4b15ff logos-scaffold) built in 27 s and lgs --version printed logos-scaffold 0.4.0. Nix with flakes and Rust were already there. The guide pins Scaffold 0.4.0 at d4b15ff and says it supports Basecamp 0.3.0 only. Scaffold 0.5.0 (crates.io, 2026-11-15) and master still pin Basecamp 0.3.0. The test machine has the Logos binary cache configured, which the Scaffold guide doesn't ask for, so later waits are shorter than a newcomer's. Scenario j8.bfb-tools@1 (draft)."
             evidence: [https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-01-docs-scaffold-guide-basecamp-030.png]
+            asks: [{url: "https://github.com/logos-co/scaffold/issues/348", label: "scaffold#348: Basecamp pin is 0.3.0 and setup/launch don't say so", checks: [understandable]}]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T18:42+01:00"
@@ -2488,6 +2489,7 @@ journeys:
               documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
             notes: "On the Mac (Rust 1.97, Determinate Nix 2.34 with flakes, Logos binary cache configured) the guide's pinned cargo install built in 34 s and lgs --version printed logos-scaffold 0.4.0. Same versions and notes as on Linux. Scenario j8.bfb-tools@1 (draft)."
             evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
+            asks: [{url: "https://github.com/logos-co/scaffold/issues/348", label: "scaffold#348: Basecamp pin is 0.3.0 and setup/launch don't say so", checks: [understandable]}]
           windows:
             version: "0.4.1"
             checked: "2026-12-09T19:19+01:00"
@@ -2610,6 +2612,7 @@ journeys:
               documented: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."
             notes: "Followed Develop a Logos module with Logos Scaffold as written: the ui-qml template from logos-module-builder 0.3.0, lgs init, lgs basecamp setup (4 min 22 s with the Logos binary cache, 5.9 GB peak memory, progress shown), modules, install (1 s), doctor (Ready, 6 PASS) and launch alice. The module opened from the sidebar of the launched Basecamp, which says 0.3.0 Dev in its corner. Scaffold's master still pins Basecamp 0.3.0. Scenario j9.fa-scaffold@1 (draft)."
             evidence: [https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-03-scaffold-launch-alice-basecamp-030-dev.png, evidence/2026-12-09/j9-first-app/j9-lin-04-scaffold-alice-app-open.png]
+            asks: [{url: "https://github.com/logos-co/scaffold/issues/348", label: "scaffold#348: Basecamp pin is 0.3.0 and setup/launch don't say so", checks: [understandable]}]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T18:56+01:00"
@@ -2619,6 +2622,7 @@ journeys:
               documented: "The guide is marked for Scaffold 0.4.0, builder 0.3.0 and Basecamp 0.3.0; it works as written, on that older Basecamp."
             notes: "Followed the guide on the Mac: nix flake init with the 0.3.0 ui-qml template (21 s), lgs init, lgs basecamp setup (5 min 36 s with the Logos binary cache; Basecamp 4 min 29 s, progress shown), modules (captured the module), install (3 s), doctor (Ready, 6 PASS), launch alice. The launched Basecamp says 0.3.0 Dev in its corner and '.LogosBasecamp' in the menu bar; the module opened from the sidebar. Scenario j9.fa-scaffold@1 (draft)."
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-01-launch-alice.png", "evidence/2026-12-09/j9-first-app/j9-mac-02-alice-app-open.png"]
+            asks: [{url: "https://github.com/logos-co/scaffold/issues/348", label: "scaffold#348: Basecamp pin is 0.3.0 and setup/launch don't say so", checks: [understandable]}]
           windows:
             version: "0.4.1"
             checked: "2026-12-09T18:42+01:00"
