@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T06:36:10Z",
+ "generatedAt": "2026-12-11T15:08:32Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -68,7 +68,7 @@
    "name": "bitcoind_ui",
    "display": "Bitcoin Node",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -93,7 +93,7 @@
    "name": "bitcoin_wallet_ui",
    "display": "Bitcoin Wallet",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -120,7 +120,7 @@
    "name": "blockchain_ui",
    "display": "Blockchain",
    "type": "ui_qml",
-   "version": "0.4.2",
+   "version": "0.4.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -206,7 +206,7 @@
    "name": "eth_rpc_ui",
    "display": "Ethereum RPC",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -231,7 +231,7 @@
    "name": "eth_wallet_ui",
    "display": "Ethereum Wallet",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -258,7 +258,7 @@
    "name": "keycard_ui",
    "display": "Keycard",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -285,7 +285,7 @@
    "name": "evm_keystore_ui",
    "display": "Keystore",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -367,7 +367,7 @@
    "name": "amm_ui",
    "display": "Logos DEX App",
    "type": "ui_qml",
-   "version": "0.3.1",
+   "version": "0.3.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -473,7 +473,7 @@
    "name": "evm_signer_ui",
    "display": "Signer",
    "type": "ui_qml",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -688,7 +688,7 @@
    "name": "amm_module",
    "display": "Logos DEX Core",
    "type": "core",
-   "version": "0.3.1",
+   "version": "0.3.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -713,7 +713,7 @@
    "name": "beacon_api_module",
    "display": "beacon_api_module",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -738,7 +738,7 @@
    "name": "bitcoin_node_module",
    "display": "Bitcoin Sources",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -763,7 +763,7 @@
    "name": "bitcoin_wallet_backend",
    "display": "Bitcoin Wallet Backend",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -788,7 +788,7 @@
    "name": "bitcoin_wallet_cli",
    "display": "Bitcoin Wallet CLI",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -813,7 +813,7 @@
    "name": "bitcoin_wallet_core_module",
    "display": "Bitcoin Wallet Core",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -838,7 +838,7 @@
    "name": "bitcoind_module",
    "display": "Bitcoin Node (local)",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -863,7 +863,7 @@
    "name": "blockchain_module",
    "display": "Blockchain Module",
    "type": "core",
-   "version": "0.4.2",
+   "version": "0.4.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -944,7 +944,7 @@
    "name": "eth_rpc_module",
    "display": "eth_rpc_module",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -969,7 +969,7 @@
    "name": "eth_wallet_backend",
    "display": "Ethereum Wallet Backend",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -994,7 +994,7 @@
    "name": "evm_assets_module",
    "display": "EVM Assets",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1019,7 +1019,7 @@
    "name": "evm_keystore_cli",
    "display": "evm_keystore_cli",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1044,7 +1044,7 @@
    "name": "evm_signer_cli",
    "display": "evm_signer_cli",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1069,7 +1069,7 @@
    "name": "fee_module",
    "display": "EVM Fee Estimator",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1094,7 +1094,7 @@
    "name": "keycard_module",
    "display": "keycard_module",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1119,7 +1119,7 @@
    "name": "keycard_shell_module",
    "display": "keycard_shell_module",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1144,7 +1144,7 @@
    "name": "keystore_module",
    "display": "keystore_module",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1271,7 +1271,7 @@
    "name": "libp2p_module",
    "display": "libp2p Networking",
    "type": "core",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1652,7 +1652,7 @@
    "name": "token_list_module",
    "display": "token_list_module",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1702,7 +1702,7 @@
    "name": "tx_sender_module",
    "display": "EVM Transaction Sender",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1752,7 +1752,7 @@
    "name": "uniswap_module",
    "display": "uniswap_module",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",

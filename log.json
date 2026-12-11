@@ -19803,29 +19803,6 @@
   "state": "merged"
  },
  {
-  "id": "release-logos-modules-release-blockchain_ui-v0.4.1",
-  "date": "2026-12-02",
-  "time": "18:30",
-  "kind": "release",
-  "title": "Blockchain app 0.4.1 in the default catalog",
-  "body": "Blockchain app 0.4.1 reached the default catalog with the fix for the wrong PoW claim account (logos-basecamp#602). Earn test tokens was rechecked on it the next day.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "empowering"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-modules-release/releases/tag/blockchain_ui-v0.4.1",
-    "label": "blockchain_ui-v0.4.1"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true
- },
- {
   "id": "issue-logos-keycard-module-20-filed",
   "date": "2026-12-02",
   "time": "16:58",
@@ -20661,29 +20638,6 @@
   "source": "github",
   "public_ok": true,
   "state": "merged"
- },
- {
-  "id": "release-logos-modules-release-delivery_module-v0.4.0",
-  "date": "2026-12-01",
-  "time": "01:57",
-  "kind": "release",
-  "title": "Delivery 0.4.0 and the RLN modules in the default catalog",
-  "body": "Delivery 0.4.0 reached the default catalog with rln_module 0.20.0, so the messaging membership comes from the allocator with nothing funded. The membership step was rechecked on a clean profile the same day.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-membership"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-modules-release/releases/tag/delivery_module-v0.4.0",
-    "label": "delivery_module-v0.4.0"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true
  },
  {
   "id": "issue-logos-modules-release-action-34-filed",
