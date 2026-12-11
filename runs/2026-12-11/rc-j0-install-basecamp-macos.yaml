@@ -1,0 +1,188 @@
+# Run record: j0-install-basecamp on macos, Basecamp 0.4.2-rc.2 release-candidate pass (lane RC-M). RC rule: this record does not change any step status in journeys.yaml.
+run: "2026-12-11-rc-j0-install-basecamp-macos"
+journey: "j0-install-basecamp"
+backfilled: false
+scenario: "j0@1 (draft)"
+started: "2026-12-11T10:02+01:00"
+tester: {kind: "agent", id: "RC lane M", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: "macos"
+  version: "macOS 26.5.1"
+  arch: "arm64 (Apple silicon)"
+  display: "the Mac's own screen, 1680x1050 points, window 1600x900"
+  isolation: "fresh profile: rc.2 copy started directly with its own HOME and profile; upgrade: the Mac's own 0.4.1 Basecamp and profile, backed up first and restored to 0.4.1 afterwards"
+  start_method: "Finder (dmg drag to Applications, open from Applications) for the upgrade; terminal for the isolated fresh profile"
+  driver: "system clicks and keys (CGEvent), screencapture of the window"
+build:
+  basecamp: {version: "0.4.2-rc.2", file: "LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19-aarch64.dmg", sha256: "f5b3093016fc0c570ab5f0d370e8cad6bbf932bb45c825dfabebf2589ec1bce8 (matches the .sha256 asset, not the release body)", commit: "d6ca198", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2", signing: "Developer ID Application: Logos Collective Association (2N8RKYXBZ7), notarized, hardened runtime"}
+  previous: {version: "0.4.1", file: "logos-basecamp-aarch64-unsigned.app.tar.gz", commit: "eb28eda"}
+  catalog: {index: "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json", generated: "2026-12-11T06:36:10Z", fetched: "2026-12-11T10:02+01:00", signed_by_logos: "14 of 75 packages have any signed version; no app has every dependency signed at its latest version; rln_lez_module 6.3.1, lez_core 0.8.1, lez_explorer_ui 1.4.2, lez_wallet_ui 1.4.1, accounts_ui 0.4.2 still not published"}
+  versions: |
+    # tools/versions.py on the Mac's own profile after the rc.2 upgrade (its 0.4.1 state was restored afterwards)
+    # Read by tools/versions.py at 2026-12-11T10:30+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2-rc.2"
+      build: "portable build"
+      started: "2026-12-11 10:25:02"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "d6ca198c9b40c8cd3f349d245c6759e74ddc7b5d"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "64c518a5e320b14eb6c0f5fb8255f17df5dc743b"
+        logos-app-manager-ui: "6b041404ae764ead2e6f54cabfc5fd1be66d7c68"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "13d2596d83d9f59fdfb11361bf73b5892e3064b8"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261209_170515.log", version: "0.4.1", started: "2026-12-09 17:05:15"}
+        - {log: "logs/basecamp_20261209_174340.log", version: "0.4.1", started: "2026-12-09 17:43:40"}
+        - {log: "logs/basecamp_20261209_202614.log", version: "0.4.1", started: "2026-12-09 20:26:14"}
+        - {log: "logs/basecamp_20261211_101446.log", version: "0.4.2-rc.2", started: "2026-12-11 10:14:46"}
+        - {log: "logs/basecamp.log", version: "0.4.2-rc.2", started: "2026-12-11 10:25:02"}
+    modules:
+      beacon_api_module: {version: "0.2.0", type: "core", root_hash: "739da120cdf55bfaed53f287d78c0dc5c9adbaf807c0a4d3a26d54fb55d610df", source: "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx"}
+      beacon_core: {version: "0.2.0", type: "core", root_hash: "90992638a5c37c72f4a161b9ba33a1c957e15605a707e1a3df97f7adcf94640a", source: "a community repository"}
+      blockchain_module: {version: "0.4.2", type: "core", name: "Blockchain Module", root_hash: "47725aa0782f093cce4b6736aa630f1178e228d39af776efca4ed5b19ac91539", source: "logos:logos.test:zDvZRwzm54Z2AR8AUMCqYSrZTpbE54B2F9HdqmBAVsvQe1onmdzh"}
+      bubble_core: {version: "0.3.7", type: "core", name: "Bubble Core", root_hash: "25a9df7d3b7f1a6b9b83b4688bd79f6ccdb6abe9b4236392790de9aebc522873", source: "a community repository"}
+      chat_module: {version: "0.4.1", type: "core", name: "Chat Module", root_hash: "05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879", source: "logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui"}
+      delivery_module: {version: "0.4.1", type: "core", name: "Delivery Module", root_hash: "b87ed10a76421c338a782543c6d03873c58c1b952ca7aaf702fd91512c5ac3d8", source: "logos:logos.test:zDvZRwzm3YFHtAS26pG516NdTYSEAMHABhafXAbzoTinHgzxRQ2i"}
+      eth_rpc_module: {version: "0.2.0", type: "core", root_hash: "c862b7a48b73ccf51302a79a28726da3ce52db0dc46c9fb9ed837fa01d1d5a3b", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx"}
+      eth_wallet_backend: {version: "0.2.0", type: "core", name: "Ethereum Wallet Backend", root_hash: "f86aaffa4221bc357c6a6a0eeadf27bc25200b304b85b040b248a6411a55b888", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx"}
+      evm_assets_module: {version: "0.2.0", type: "core", name: "EVM Assets", root_hash: "d072e3a3f799e4f6552fd3b9ed62d7e3956bade8d78abd9224c42d0933ba852f", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.0/evm_assets_module-0.2.0.lgx"}
+      fee_module: {version: "0.2.0", type: "core", name: "EVM Fee Estimator", root_hash: "c3e1be7c27878c7ad1b2c0ccbbf1e97c40131bb27ff4d6760448355030f23208", source: "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx"}
+      feedback_core: {version: "0.1.0", type: "core", root_hash: "cb0af66d8e0c8e1c18ebee1fa77beae7b8e57ed2009584c583b6ee2c6b1d33a2", source: "a community repository"}
+      keycard_module: {version: "0.2.0", type: "core", root_hash: "0638509f116f775d9420efa6e06205d1421359d3d2a7fcfd26e7a437f9cccfbf", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx"}
+      keycard_shell_module: {version: "0.2.0", type: "core", root_hash: "d82f4689e76e3502a72b1a3f86697c40bf89d543e794d9d7e26cdd408ba9dc33", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx"}
+      keystore_module: {version: "0.2.1", type: "core", root_hash: "299d853c64d0152615c4bcb9ad86909e5393a8a2ce2b711dea35f311ffae7e87", source: "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx"}
+      lez_core: {version: "0.8.0", type: "core", name: "LEZ Core Module", root_hash: "52c320d772dfa7543c753f94ceb0d40018116a491e2d7bb95e493bf81af2f6a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx"}
+      liblogos_lez_rln_module: {version: "5.1.0", type: "core", name: "LEZ RLN Module", root_hash: "01f25d7a3b9c0efb5405b887b57e8f58f4fbf54123573798dca9db61065e4da6", source: "https://github.com/logos-co/logos-modules-release/releases/download/liblogos_lez_rln_module-v5.1.0/liblogos_lez_rln_module-5.1.0.lgx"}
+      liblogos_rln_module: {version: "0.12.0", type: "core", name: "RLN Module", root_hash: "926a52653af7b096a538d9b58f1dfa710cd11a7a09c4252b8d0cf6791fe50cf1", source: "https://github.com/logos-co/logos-modules-release/releases/download/liblogos_rln_module-v0.12.0/liblogos_rln_module-0.12.0.lgx"}
+      libp2p_module: {version: "1.1.0", type: "core", name: "libp2p Networking", root_hash: "1cb26d9cfef290a2c7cfe59ef6fa7996afed90b614fe2a166b35fbb347ca7798", source: "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.0/libp2p_module-1.1.0.lgx"}
+      membership_allocation_client_module: {version: "0.3.3", type: "core", root_hash: "cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764", source: "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx"}
+      node_remote: {version: "0.1.1", type: "core", name: "Node Remote", root_hash: "3b03dc38b318c03a8121426bc662f5f726c394e09a9e16b20f1b216c62faa7c0"}
+      radio_module: {version: "0.2.3", type: "core", root_hash: "e3ea6ba450ed27ea4bf5c679671baeff2f9a00dbf8319f568b664daad01bfcf5", source: "a local file"}
+      rln_gifter_module: {version: "0.4.0", type: "core", root_hash: "3af99351fa5327b111a93424e4a6a4248dc6411dc98a7d294021ceebcf28dbf4", source: "a community repository"}
+      rln_lez_module: {version: "6.3.0", type: "core", name: "RLN LEZ Module", root_hash: "4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx"}
+      rln_module: {version: "0.20.0", type: "core", name: "RLN Module", root_hash: "632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698", source: "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx"}
+      signer_manager_module: {version: "0.2.1", type: "core", root_hash: "0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3", source: "https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx"}
+      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx"}
+      token_list_module: {version: "0.2.0", type: "core", root_hash: "391028398d7b35a040d2c7716223cc86aceb882d1949ac6fbd256fef1fb7e140", source: "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx"}
+      tx_sender_module: {version: "0.2.0", type: "core", name: "EVM Transaction Sender", root_hash: "c6b89f226685a73bd09da33ae556e60eb01875356ec255205c10ed70d32e20ff", source: "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx"}
+    apps:
+      beacon: {version: "0.2.0", type: "ui_qml", root_hash: "0afbde095291d1ea7c0317aaf69999c29d02fe7cceb612eef02c53e6b0ef266b", source: "a community repository"}
+      blockchain_ui: {version: "0.4.2", type: "ui_qml", name: "Blockchain", root_hash: "e19806b5ce120cc1e6e2a70a00ccf75cc5b751728e6534129bac945d08799721", source: "logos:logos.test:zDvZRwzmBm42LnZLKUZrXSTneen1tfXgW9FCB5GtDFHNcYF2x9JF"}
+      bubble: {version: "0.3.7", type: "ui_qml", name: "Bubble", root_hash: "92ef03b3a15eccde997a3d5f356b5fc83d497d604e342b8a2dc3a45f5e8450ee", source: "a community repository"}
+      chat_ui: {version: "0.4.1", type: "ui_qml", name: "Chat", root_hash: "a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468", source: "logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh"}
+      docs_logos: {version: "0.1.0", type: "ui_qml", root_hash: "56f056889b4dfb5ac44724008b06e1153e3d47bc610284bcdcb74d1a167048bc"}
+      eth_rpc_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum RPC", root_hash: "eb2292ec0a807a18adbe3699fabfd89918c8195470ec5780f8ce8a4a6ec11987", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.0/eth_rpc_ui-0.2.0.lgx"}
+      eth_wallet_ui: {version: "0.2.0", type: "ui_qml", name: "Ethereum Wallet", root_hash: "f6001ab2eb7357bcafa1d0931191aa2464f13af27f160aeb81bb3320cd4fa8f9", source: "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx"}
+      evm_signer_ui: {version: "0.2.1", type: "ui_qml", name: "Signer", root_hash: "f6c56c08fea831edbd9b962ed27b72436981d00dae9fd0c5664afaa37e194a00", source: "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx"}
+      feedback_ui: {version: "0.2.4", type: "ui_qml", root_hash: "9d3e327f753b4e56b7db27e66afdb2e916b3079fe4e8a9d75d1fe0d314764026", source: "a local file"}
+      keycard_ui: {version: "0.2.0", type: "ui_qml", name: "Keycard", root_hash: "069a7c5932d5cc719f2b34c4358e14f1f85df9702e25a483605067fc941e7ac1", source: "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx"}
+      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
+      node_remote_ui: {version: "0.1.1", type: "ui_qml", name: "Node Remote", root_hash: "2fa9b18aa34cca7de0a73056c477d7a2c8f3a7cefd89696c25c6ab3913a6c160"}
+      radio_ui: {version: "0.3.3", type: "ui_qml", root_hash: "adc9844b664b4c16f16b857da61ed4f24c4a649dbe2ca5963b6d4966fc8653ad", source: "a local file"}
+      receiver_ui: {version: "0.5.0", type: "ui_qml", root_hash: "58e222b508cad12a32da920eb8cc30607f303490f59fca658df1caca11a06bff", source: "a local file"}
+      rln_ui: {version: "0.4.4", type: "ui_qml", name: "RLN Membership", root_hash: "5ad43210cfe340692d05514b8ef2de69d7e661ea93895939f241c35a692d42dd", source: "a local file"}
+      storage_ui: {version: "3.1.0", type: "ui_qml", name: "Storage", root_hash: "dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx"}
+      zk_guess_game: {version: "0.1.1", type: "ui_qml", root_hash: "4ff86bbd509c48c3effbaa6e6902cf60ed66526ea2adfc427c72dbd97d531d83"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "b62943887e19f826cc02ce3806d9b14dfbd9cf47649d3a467e8469e47fd6a633"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "d26a6d0bf836f29a1a8042d5c26e617d2c0383f024245d5595ac88c16ebbd168"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "0760c43d60d8471605743c5e57ef0beb12d1c8e86a6645e989d8591c7c6b05cc"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "5870d6a9bc3bba04336ec40160df5d976d24bc8ebbe1a600926cae30fe5e4852"}
+    catalog: "not recorded"
+steps:
+  find-download: {status: "not_run", note: "Pre-release: downloaded from the GitHub pre-release page, not logos.co."}
+  download-file: {status: "not_run", note: "Downloaded with curl on the Mac; the browser download was not walked for rc.2."}
+  verify-file:
+    rc_checks: {findable: friction, installs: pass, works: block, understandable: friction, documented: friction, leads-on: pass}  # works: the dmg checksum in the release notes doesn't match the dmg (re-uploaded after the notes were written)
+    checked: "2026-12-11T10:03+01:00"
+    status_041: "friction"
+    result_rc2: "worse: the listed checksum is wrong"
+    actual: "The dmg served on the release page hashes to f5b30930...ce8. The release body's Checksums block lists 81713beb...1d8a for the same name, so a person who checks it, as the notes invite, sees a mismatch. The new .sha256 asset and GitHub's own digest match the file: the dmg was re-uploaded at 04:29Z on 12-11 and the notes were not updated. The AppImage lines still match. Inside, the app is signed with Logos's Developer ID and notarized (spctl: accepted, Notarized Developer ID)."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-01-dmg-checksum-vs-release-body.txt]
+  install-app:
+    rc_checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: pass}  # installs: replacing a 0.4.1 copy asks for the password, its files are read-only; documented not rechecked
+    checked: "2026-12-11T10:13+01:00"
+    status_041: "friction (damaged dialog, Terminal commands)"
+    result_rc2: "fixed: a normal dmg install"
+    actual: "Opening the dmg (quarantined as a browser download) shows a Finder window with LogosBasecamp and an Applications shortcut, the usual Mac pattern, with no instruction text. Dragging the app onto Applications copied it. Over the existing 0.4.1 copy Finder asked Keep Both, Stop or Replace, and Replace then asked for the password because 0.4.1's files are read-only; the rc.2 copy itself is writable, so later upgrades shouldn't ask. No Terminal commands were needed."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-02-dmg-window.png]
+    note: "The password prompt was cancelled (no password on this pass); the 0.4.1 copy, already backed up, was made writable and removed, and the drag repeated into an empty slot."
+  first-launch:
+    rc_checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: pass}  # findable: notarized, macOS offers Open; installs: still Apple silicon only
+    checked: "2026-12-11T10:14+01:00"
+    status_041: "friction"
+    result_rc2: "fixed"
+    actual: "Opened from Applications, macOS showed its standard first-open question: 'LogosBasecamp is an app downloaded from the Internet. Are you sure you want to open it? Safari downloaded this file today at 10:12. Apple checked it for malicious software and none was detected.' with Cancel and Open. Open started it; the window appeared about 3 s later. A fresh profile started from the dmg copy showed the Welcome screen. The damaged dialog of 0.4.0 and 0.4.1 is gone."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-03-gatekeeper-notarized-open.png, evidence/2026-12-11/rc042/rc2-mac-04-fresh-welcome.png]
+  welcome:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}  # as on 0.4.1
+    checked: "2026-12-11T10:06+01:00"
+    status_041: "understandable friction"
+    result_rc2: "same"
+    actual: "Same screen: 'Welcome to Basecamp,' with Let's go and Advanced setup."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-04-fresh-welcome.png]
+  home-screen:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: block}  # leads-on: no catalogue app can be installed from a fresh profile (latest versions or dependencies unsigned)
+    checked: "2026-12-11T10:06+01:00"
+    status_041: "friction"
+    result_rc2: "same screen; nothing installable from it"
+    actual: "Same home (Discover Applications, Manage Packages); the sidebar reads 0.4.2-rc.2 · Portable. Applications lists the 25 official apps, but Chat, Blockchain and Keycard were refused at install ('This can't be installed. In Logos's catalogue, but Logos hasn't signed this release yet: ...'), as on Linux and Windows. Every app in the index has a macOS build."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-05-fresh-home.png, evidence/2026-12-11/rc042/rc2-mac-06-fresh-apps.png, evidence/2026-12-11/rc042/rc2-mac-07-fresh-chat-install-refused.png, evidence/2026-12-11/rc042/rc2-mac-08-fresh-blockchain-install-refused.png]
+  welcome-advanced: {status: "not_run", note: "Not in this pass's scope."}
+  app-menu: {status: "not_run", note: "Launchpad and Spotlight were not checked in this pass."}
+  upgrade-notice:
+    rc_checks: {findable: block, installs: block, works: block, understandable: friction, documented: friction, leads-on: block}  # as on 0.4.1
+    checked: "2026-12-11T10:07+01:00"
+    status_041: "block"
+    result_rc2: "same"
+    actual: "Nothing tells a 0.4.1 user that rc.2 exists, and rc.2 has no update check: Settings > Dashboard shows Version 0.4.2-rc.2, Portable build, and the commits."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-10-fresh-settings-version.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/319", checks: [findable, installs, works, understandable, leads-on]}]
+  upgrade:
+    rc_checks: {findable: friction, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: pass}  # understandable: no damaged dialog any more; installs: Replace over 0.4.1 asks for the password
+    checked: "2026-12-11T10:14+01:00"
+    status_041: "friction"
+    result_rc2: "better"
+    actual: "0.4.1 quit with Cmd+Q, rc.2 dragged from the dmg into Applications (Replace over 0.4.1 asks for the password, see install-app), opened through macOS's Open question, and went straight to the home screen of the 0.4.1 profile with every app in the sidebar and Recently Closed kept. No Terminal commands, no damaged dialog."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-14-upgrade-041-profile-home.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/319", checks: [findable]}]
+  upgrade-data:
+    rc_checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}  # as on 0.4.1
+    checked: "2026-12-11T10:30+01:00"
+    status_041: "pass (documented friction)"
+    result_rc2: "pass"
+    actual: "versions.py before and after: every module and app kept its version and hash, except the three upgraded in upgrade-apps. Chat kept its identity (e463ef26) and the 12-09 conversation, Storage opened with its 509 MB and the files shared on 12-09, Trusted Publishers lists Logos (built in) and the xAlisher key trusted on 0.4.1. rc.2 runs its bundled Storage Module 3.1.1 over the installed 3.1.0."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-15-upgrade-trusted-publishers.png, evidence/2026-12-11/rc042/rc2-mac-21-chat-identity-kept-initialising.png, evidence/2026-12-11/rc042/rc2-mac-25-upgrade-storage-runs-data-kept.png]
+  upgrade-apps:
+    rc_checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}  # understandable: Details says "Not signed" while a Logos-signed upgrade downloads; Storage asks to be downgraded
+    checked: "2026-12-11T10:19+01:00"
+    status_041: "friction"
+    result_rc2: "upgrade works; the trust label still flips"
+    actual: "Package Manager's Installed tab offered UPGRADE for Chat, Chat Module and Delivery Module (0.4.0 to 0.4.1, signed by Logos). From Applications, Chat's Upgrade dialog said 'Upgrade Chat to v0.4.1, signed by Logos' and kept the installed, unsigned RLN modules. While it downloaded over Logos Storage (Finding peers..., about 2.5 min in all), the Details panel read 'Not signed: nobody vouches for it' in every one of 25 captures; once installed it read 'Signed by Logos' again, but the main button said Install although all 6 packages were installed. Storage's tile says DOWNGRADE: the bundled Storage Module 3.1.1 is newer than the catalogue's 3.1.0, and Details tells the person '1 out of 1 required package dependencies have become outdated, please update your dependencies', with an orange Downgrade button."
+    evidence: [evidence/2026-12-11/rc042/rc2-mac-16-upgrade-pm-installed-upgrades.png, evidence/2026-12-11/rc042/rc2-mac-17-upgrade-chat-dialog-signed.png, evidence/2026-12-11/rc042/rc2-mac-18-upgrade-downloading-not-signed.png, evidence/2026-12-11/rc042/rc2-mac-19-upgrade-done-signed-install-button.png, evidence/2026-12-11/rc042/rc2-mac-20-storage-downgrade-outdated-text.png]
+session: "none"

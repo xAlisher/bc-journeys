@@ -1,0 +1,19 @@
+Basecamp 0.4.2-rc.2, macOS dmg checksum check, 2026-12-11 10:03 +01:00 (lane RC-M, on m1)
+
+Downloaded: https://github.com/logos-co/logos-basecamp/releases/download/0.4.2-rc.2/LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19-aarch64.dmg
+shasum -a 256 of the download:
+f5b3093016fc0c570ab5f0d370e8cad6bbf932bb45c825dfabebf2589ec1bce8
+
+Release body "Checksums" block lists for the same file name:
+81713beb40602b86e17539db70bd101acf66db59237ae72ca0edf83363d01d8a   (does NOT match)
+
+Asset LogosBasecamp-Desktop-v0.4.2-rc.2-d6ca19.sha256 (uploaded 2026-12-11T04:30:07Z) lists:
+f5b3093016fc0c570ab5f0d370e8cad6bbf932bb45c825dfabebf2589ec1bce8   (matches)
+GitHub asset digest: sha256:f5b3093016fc0c570ab5f0d370e8cad6bbf932bb45c825dfabebf2589ec1bce8 (asset created 2026-12-11T04:29:44Z)
+
+The two AppImage checksums in the body still match their assets; only the dmg line is stale.
+
+Signature of the app inside the dmg:
+  codesign: Developer ID Application: Logos Collective Association (2N8RKYXBZ7), hardened runtime, timestamp 2026-12-11 05:21:44
+  spctl -a -t exec: accepted, source=Notarized Developer ID
+  stapler validate (app): worked; the .dmg itself has no stapled ticket
