@@ -183,6 +183,11 @@
    "date": "2026-12-09",
    "status": "green",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j0-install-basecamp/upgrade-apps/linux": [

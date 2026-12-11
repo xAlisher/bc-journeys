@@ -1,5 +1,28 @@
 [
  {
+  "id": "status-j0-install-basecamp-install-app-windows-2",
+  "date": "2026-12-11",
+  "time": null,
+  "kind": "status",
+  "title": "Install it: executable, in a stable place (Windows): Works → Friction",
+  "body": "Status changed from Works to Friction, checked against version 0.4.1. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j16-send-monero-xmr-done-windows-0",
   "date": "2026-12-11",
   "time": null,
@@ -89,6 +112,69 @@
   ],
   "media": [],
   "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-download-file-windows-2026-12-11",
+  "date": "2026-12-11",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download the right file (Windows)",
+  "body": "On 2026-12-09 the Install button downloaded logos-basecamp-0.4.1-x86_64-setup.exe (64.2 MB) in Edge, which holds it at once: the file 'isn't commonly downloaded.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
+    "label": "Download the right file"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-11/j0-windows-repro/04-logos-install-link-hover.png",
+   "evidence/2026-12-11/j0-windows-repro/05-edge-held-not-commonly-downloaded.png",
+   "evidence/2026-12-11/j0-windows-repro/08-explorer-shows-unconfirmed-crdownload.png",
+   "evidence/2026-12-11/j0-windows-repro/09-crdownload-open-with-dialog.png",
+   "evidence/2026-12-11/j0-windows-repro/10-edge-downloads-held-keep-delete.png",
+   "evidence/2026-12-11/j0-windows-repro/11-edge-after-keep-proper-name.png",
+   "evidence/2026-12-11/j0-windows-repro/18-firefox-download-completed-no-hold.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-install-app-windows-2026-12-11",
+  "date": "2026-12-11",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it: executable, in a stable place (Windows)",
+  "body": "On 2026-12-09 (Windows 11 Pro, a new local user) the 0.4.1 installer opened about 25 s after a double-click on it in Downloads.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-11/j0-windows-repro/13-edge-file-properties-unblock-checkbox.png",
+   "evidence/2026-12-11/j0-windows-repro/14-edge-file-runs-no-smartscreen.png",
+   "evidence/2026-12-11/j0-windows-repro/20-firefox-file-smartscreen-windows-protected.png",
+   "evidence/2026-12-11/j0-windows-repro/21-firefox-file-smartscreen-more-info-run-anyway.png",
+   "evidence/2026-12-11/j0-windows-repro/22-firefox-file-properties-unblock.png",
+   "evidence/2026-12-11/j0-windows-repro/23-firefox-file-after-unblock-runs.png",
+   "evidence/2026-12-11/j0-windows-repro/15-reputation-protection-settings-on.png",
+   "evidence/2026-12-11/j0-windows-repro/17-smart-app-control-evaluation.png"
+  ],
+  "source": "yaml",
   "public_ok": true
  },
  {
@@ -21434,6 +21520,10 @@
    {
     "journey": "j0-install-basecamp",
     "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
    },
    {
     "journey": "j0-install-basecamp",
