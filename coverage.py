@@ -230,6 +230,20 @@ def main():
     for j in B.today(cfg):
         groups.setdefault(j.get("track") or "user", []).append(j)
     head, body, tot = matrix(groups, target)
+    side = {}  # j/s/o -> what the sidebar shows for one square
+    for j in B.today(cfg):
+        for o, _ in DESK:
+            for s in j["steps"]:
+                v = B.on_os(s, o, j) if B.journey_oses(j) else s
+                notes = v.get("notes") or ""
+                if isinstance(notes, list):
+                    notes = " ".join(str(x) for x in notes)
+                side[f'{j["id"]}/{s["id"]}/{o}'] = {
+                    "j": j["name"], "s": s.get("name") or s["id"], "lc": bool(j.get("launch_critical")), "st": B.view_status(v),
+                    "checks": v.get("checks") or {}, "reasons": v.get("reasons") or {}, "notes": str(notes)[:600],
+                    "checked": str(v.get("checked") or "")[:16].replace("T", " "), "ver": str(v.get("version") or ""),
+                    "asks": [{"url": a.get("url"), "label": a.get("label") or a.get("url"), "checks": a.get("checks") or []} for a in v.get("asks") or [] if a.get("url")]}
+    side_js = json.dumps(side, separators=(",", ":")).replace("<", "\\u003c")
     rcs = B.rc_views(cfg)
     rcm = [(rc, *matrix(groups, target, rc)) for rc in rcs]
     allc = sum(t["checked"] for t in tot.values()); alln = sum(t["all"] for t in tot.values())
@@ -292,7 +306,13 @@ details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{
 .sq.m-up::after{{content:"\\25B2"}} .sq.m-down::after{{content:"\\25BC"}}
 .ckf{{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0 12px;font-size:13px}} .ckf label{{display:inline-flex;gap:5px;align-items:center;cursor:pointer}}
 .ckf button{{font:inherit;font-size:12px;min-height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}}
-.sq.cdim{{opacity:.25;filter:grayscale(1)}}
+.sq.cdim{{opacity:.25;filter:grayscale(1)}} .sq.on{{outline:2px solid var(--ink);outline-offset:1px}}
+#side{{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);overflow:auto;padding:16px 18px 24px;z-index:20;box-sizing:border-box}}
+#side[hidden]{{display:none}} #side h3{{margin:0 0 2px;font-size:17px}} #side .x{{float:right;font:inherit;font-size:20px;border:none;background:none;color:var(--ink);cursor:pointer}}
+#side .meta{{color:var(--ink-3);font-size:12px;margin:0 0 10px}} #side ul{{list-style:none;margin:0 0 12px;padding:0}} #side li{{padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}}
+#side .v{{font-weight:700;float:right}} #side .v.pass{{color:var(--st-green)}} #side .v.friction{{color:var(--st-yellow)}} #side .v.block{{color:var(--st-red)}} #side .v.unchecked{{color:var(--ink-3)}}
+#side .why{{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}} #side .hid{{opacity:.45}} #side h4{{font-size:13px;margin:12px 0 4px}}
+#side .go{{display:inline-block;margin-top:8px;font-weight:600}} #side .stb{{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px;color:#fff;margin-right:6px}}
 .vsw{{font:inherit;font-size:15px;margin-left:6px;padding:2px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}}
 </style></head><body><main>
 <p><a href="index.html">← Basecamp Journeys</a> · <a href="about.html">How this works</a></p>
@@ -300,6 +320,7 @@ details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{
 <div data-rv="">
 <p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked, and {allb} more not checked sit after a Blocked step on the same system ({allc + allb} of {alln} checked or behind a block). Most of those can't be reached until the block is fixed; some side paths still can. Each square links to its step. As of {today}.</p>
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
+<aside id="side" hidden aria-label="Step details"></aside>
 <div class="ckf" id="ckf"><span class="lbl">Checks shown:</span>{"".join(f'<label><input type="checkbox" data-ck="{c}" checked>{c}</label>' for c in B.CHECKS)}<button data-ckp="all">All</button><button data-ckp="ux">UI/UX (no docs)</button><button data-ckp="documented">Docs only</button><span class="lbl" id="ckn"></span></div>
 <div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
 </div>{rcblocks}
@@ -314,8 +335,25 @@ var u=new URL(el.getAttribute('href'),location.href);if(all)u.searchParams.delet
 document.querySelectorAll('#ckf [data-ck]').forEach(function(i){{i.checked=S.has(i.dataset.ck)}});
 document.getElementById('ckn').textContent=all?'':n+' step checks fail on the chosen checks; the counts above use all six. Greyed: fails only on hidden checks.';
 try{{var u=new URL(location.href);if(all)u.searchParams.delete('checks');else u.searchParams.set('checks',C.filter(function(c){{return S.has(c)}}).join(','));history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(_){{}}}}
-document.getElementById('ckf').addEventListener('change',function(e){{var c=e.target.dataset.ck;if(!c)return;e.target.checked?S.add(c):S.delete(c);if(!S.size)S=new Set(C);apply()}});
-document.getElementById('ckf').addEventListener('click',function(e){{var p=e.target.dataset.ckp;if(!p)return;S=p==='all'?new Set(C):p==='ux'?new Set(C.filter(function(c){{return c!=='documented'}})):new Set([p]);apply()}});
+var SIDE={side_js},OSN={{linux:'Linux',macos:'macOS',windows:'Windows'}},WD={json.dumps(B.LABEL)},CV={{pass:'Pass',friction:'Friction',block:'Block',unchecked:'Not checked'}};
+function esc(x){{return String(x==null?'':x).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+var sd=document.getElementById('side'),cur=null;
+function openSide(el){{var h=el.getAttribute('href'),u=new URL(h,location.href),os=u.searchParams.get('os'),k=u.hash.slice(1)+'/'+os,d=SIDE[k];if(!d)return false;
+document.querySelectorAll('.sq.on').forEach(function(x){{x.classList.remove('on')}});el.classList.add('on');cur=el;
+var stc={{red:'var(--st-red)',yellow:'var(--st-yellow)',green:'var(--st-green)',partial:'var(--st-partial)'}}[d.st]||'var(--ink-3)';
+sd.innerHTML='<button class="x" aria-label="Close">&times;</button><h3>'+esc(d.s)+'</h3><p class="meta">'+esc(d.j)+(d.lc?' · ⚑ launch-critical':'')+' · '+esc(OSN[os]||os)+'</p>'+
+'<p><span class="stb" style="background:'+stc+'">'+esc(WD[d.st]||d.st)+'</span><span class="meta">'+(d.checked?'checked '+esc(d.checked)+(d.ver?' on Basecamp '+esc(d.ver):''):'never checked')+'</span></p>'+
+'<h4>Checks</h4><ul>'+C.map(function(c){{var v=d.checks[c]||'unchecked',r=d.reasons[c];return'<li class="'+(S.has(c)?'':'hid')+'">'+esc(c)+'<span class="v '+v+'">'+CV[v]+'</span>'+(r?'<span class="why">'+esc(r)+'</span>':'')+'</li>'}}).join('')+'</ul>'+
+(d.asks.length?'<h4>Issues and PRs</h4><ul>'+d.asks.map(function(a){{return'<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.label)+'</a>'+(a.checks.length?'<span class="why">fixes: '+esc(a.checks.join(', '))+'</span>':'')+'</li>'}}).join('')+'</ul>':'')+
+(d.notes?'<h4>Notes</h4><p class="meta">'+esc(d.notes)+'</p>':'')+
+'<a class="go" href="'+esc(el.getAttribute('href'))+'">See it in Journeys →</a>';
+sd.hidden=false;sd.querySelector('.x').onclick=closeSide;try{{history.replaceState(null,'',location.pathname+location.search+'#sq='+encodeURIComponent(k))}}catch(_){{}}return true}}
+function closeSide(){{sd.hidden=true;if(cur){{cur.classList.remove('on');cur.focus()}}cur=null;try{{history.replaceState(null,'',location.pathname+location.search)}}catch(_){{}}}}
+document.addEventListener('click',function(e){{var a=e.target.closest('.sq');if(!a||!a.closest('.wrap')||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;if(openSide(a))e.preventDefault()}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!sd.hidden)closeSide()}});
+try{{var m=decodeURIComponent(location.hash).match(/^#sq=(.+)[/]([a-z]+)$/);if(m){{var t=[].slice.call(document.querySelectorAll('.sq')).find(function(x){{var u=new URL(x.getAttribute('href'),location.href);return u.hash.slice(1)===m[1]&&u.searchParams.get('os')===m[2]}});if(t)openSide(t)}}}}catch(_){{}}
+document.getElementById('ckf').addEventListener('change',function(e){{var c=e.target.dataset.ck;if(!c)return;e.target.checked?S.add(c):S.delete(c);if(!S.size)S=new Set(C);apply();if(cur)openSide(cur)}});
+document.getElementById('ckf').addEventListener('click',function(e){{var p=e.target.dataset.ckp;if(!p)return;S=p==='all'?new Set(C):p==='ux'?new Set(C.filter(function(c){{return c!=='documented'}})):new Set([p]);apply();if(cur)openSide(cur)}});
 apply()}})();</script>
 <p class="sub"><a href="#issues">Issues by the steps they unlock ↓</a></p>
 {issues_table(issue_rows(cfg, target), issue_rows(cfg, target, critical=True))}
