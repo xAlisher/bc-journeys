@@ -37,7 +37,8 @@ def cells(j, o, target):
             blocked_by = s.get("name") or s["id"]
         out.append({"id": s["id"], "name": s.get("name") or s["id"], "branch": bool(s.get("branch")),
                     "st": "behind" if behind else st, "behind": behind, "ver": ver, "stale": bool(stale),
-                    "checked": str(v.get("checked") or "")[:16].replace("T", " ")})
+                    "checked": str(v.get("checked") or "")[:16].replace("T", " "),
+                    "ck": "".join({"pass": "p", "friction": "f", "block": "b"}.get((v.get("checks") or {}).get(c), "u") for c in B.CHECKS)})
     return out
 
 
@@ -68,7 +69,8 @@ def square(j, o, c):
     href = f'index.html?os={o}' + (f'&v={c["rcv"]}' if c.get("rcv") else "") + f'#{j["id"]}/{c["id"]}'
     cls = (f'sq s-{c["st"]}' + (" stale" if c["stale"] else "") + (" br" if c["branch"] else "")
            + (" rcf" if c.get("rcv") and not c.get("ran") else "") + (f' m-{c["mark"]}' if c.get("mark") else ""))
-    return f'<a class="{cls}" href="{e(href)}" title="{e(tip)}" aria-label="{e(tip)}"></a>'
+    ck = "" if c.get("rcv") or c["st"] == "na" else f' data-c="{c.get("ck", "")}" data-st="{c["st"]}"'
+    return f'<a class="{cls}" href="{e(href)}" title="{e(tip)}" aria-label="{e(tip)}"{ck}></a>'
 
 
 LC_WEIGHT = 3  # a launch-critical journey's steps count three times in the ranking
@@ -288,6 +290,9 @@ details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{
 .legend span{{display:inline-flex;align-items:center;gap:5px}} .legend .sq{{margin:0}}
 .sq.rcf{{opacity:.3}} .sq{{position:relative}} .sq.m-up::after,.sq.m-down::after{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:14px;color:#fff}}
 .sq.m-up::after{{content:"\\25B2"}} .sq.m-down::after{{content:"\\25BC"}}
+.ckf{{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0 12px;font-size:13px}} .ckf label{{display:inline-flex;gap:5px;align-items:center;cursor:pointer}}
+.ckf button{{font:inherit;font-size:12px;min-height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}}
+.sq.cdim{{opacity:.25;filter:grayscale(1)}}
 .vsw{{font:inherit;font-size:15px;margin-left:6px;padding:2px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}}
 </style></head><body><main>
 <p><a href="index.html">← Basecamp Journeys</a> · <a href="about.html">How this works</a></p>
@@ -295,8 +300,23 @@ details summary{{cursor:pointer;color:var(--ink-3);font-size:12px}} details ul{{
 <div data-rv="">
 <p class="sub">Every step of every journey on each desktop system, against Basecamp {e(target)}: {allc} of {alln} checked, and {allb} more not checked sit after a Blocked step on the same system ({allc + allb} of {alln} checked or behind a block). Most of those can't be reached until the block is fixed; some side paths still can. Each square links to its step. As of {today}.</p>
 <div class="legend">{legend}<span><i class="sq s-green stale"></i>Checked on an older version</span><span>Side-path steps follow a small gap</span><span>⚑ Launch-critical (proposed)</span></div>
+<div class="ckf" id="ckf"><span class="lbl">Checks shown:</span>{"".join(f'<label><input type="checkbox" data-ck="{c}" checked>{c}</label>' for c in B.CHECKS)}<button data-ckp="all">All</button><button data-ckp="ux">UI/UX (no docs)</button><button data-ckp="documented">Docs only</button><span class="lbl" id="ckn"></span></div>
 <div class="wrap"><table><thead><tr><th scope="col">Journey</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
 </div>{rcblocks}
+<script>(function(){{var C={json.dumps(B.CHECKS)},S=new Set(C);
+try{{var q=new URLSearchParams(location.search).get('checks');if(q){{var a=q.split(',').filter(function(c){{return C.indexOf(c)>=0}});if(a.length)S=new Set(a)}}}}catch(_){{}}
+function st(ck){{var v=C.map(function(c,i){{return S.has(c)?ck[i]:null}}).filter(function(x){{return x}});
+if(v.indexOf('b')>=0)return'red';if(v.indexOf('f')>=0)return'yellow';if(v.length&&v.every(function(x){{return x==='p'}}))return'green';if(v.indexOf('p')>=0)return'partial';return'unknown'}}
+function apply(){{var all=S.size===C.length,n=0;document.querySelectorAll('.sq[data-c]').forEach(function(el){{var ck=el.dataset.c,o=el.dataset.st;
+var s=all?o:(o==='behind'&&st(ck)==='unknown'?'behind':st(ck));var hid=!all&&s!=='red'&&s!=='yellow'&&C.some(function(c,i){{return!S.has(c)&&(ck[i]==='b'||ck[i]==='f')}});
+el.className=el.className.replace(/\\bs-[a-z]+\\b/,'s-'+s).replace(/ cdim/g,'')+(hid?' cdim':'');if(s==='red'||s==='yellow')n++;
+var u=new URL(el.getAttribute('href'),location.href);if(all)u.searchParams.delete('checks');else u.searchParams.set('checks',C.filter(function(c){{return S.has(c)}}).join(','));el.setAttribute('href',u.pathname.split('/').pop()+u.search+u.hash)}});
+document.querySelectorAll('#ckf [data-ck]').forEach(function(i){{i.checked=S.has(i.dataset.ck)}});
+document.getElementById('ckn').textContent=all?'':n+' step checks fail on the chosen checks; the counts above use all six. Greyed: fails only on hidden checks.';
+try{{var u=new URL(location.href);if(all)u.searchParams.delete('checks');else u.searchParams.set('checks',C.filter(function(c){{return S.has(c)}}).join(','));history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(_){{}}}}
+document.getElementById('ckf').addEventListener('change',function(e){{var c=e.target.dataset.ck;if(!c)return;e.target.checked?S.add(c):S.delete(c);if(!S.size)S=new Set(C);apply()}});
+document.getElementById('ckf').addEventListener('click',function(e){{var p=e.target.dataset.ckp;if(!p)return;S=p==='all'?new Set(C):p==='ux'?new Set(C.filter(function(c){{return c!=='documented'}})):new Set([p]);apply()}});
+apply()}})();</script>
 <p class="sub"><a href="#issues">Issues by the steps they unlock ↓</a></p>
 {issues_table(issue_rows(cfg, target), issue_rows(cfg, target, critical=True))}
 </main></body></html>'''
