@@ -76,6 +76,16 @@ a{color:var(--link)}
 #plat button[aria-checked="true"] .pc{background:transparent;color:inherit;border-color:currentColor}
 #platbtn{display:none}
 #mbtn,#more{display:none}
+#ckm{display:none}
+#ckm.open{display:flex;flex-direction:column;position:fixed;top:calc(var(--barh,90px) + 6px);right:12px;z-index:31;min-width:260px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);gap:2px}
+#ckm label{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 8px;border-radius:8px;cursor:pointer;font-size:14px}
+#ckm label:hover{background:var(--surface-2)} #ckm input{width:16px;height:16px;margin:0}
+#ckm .ckp{display:flex;gap:6px;flex-wrap:wrap;padding:6px 4px 2px;border-top:1px solid var(--line);margin-top:4px}
+#ckm .ckp button{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+#ckm .ckp button:hover{background:var(--surface-2)} #ckm p{margin:4px 6px 2px;font-size:12px;color:var(--ink-3);max-width:240px}
+#ckbtn .ckn{min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--surface)}
+.node.cdim{opacity:.38;filter:grayscale(1)} .node.cdim:hover,.node.cdim:focus-visible{opacity:.8}
+.pip.poff{opacity:.18}
 #brand .bt{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-width: 1100px){ .lbl{display:none} #q{width:180px} }
 .tbtn,.tsel{height:36px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
@@ -679,6 +689,7 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
     <a class="tbtn" id="pbtn" href="platforms.html" title="Official apps by system: which run on Linux, macOS and Windows" aria-label="Official apps by system"><svg class="ic"><use href="#i-apps"/></svg><span class="lbl wide-only">Apps by system</span></a>
     <a class="tbtn wide-tool" href="about.html" title="How this site works" aria-label="About: how this site works"><svg class="ic"><use href="#i-info"/></svg><span class="lbl wide-only">About</span></a>
     <a class="tbtn wide-tool" id="rbtn" href="https://roadmap.logos.co" target="_blank" rel="noopener" title="Public roadmap: what's committed (opens in a new tab)" aria-label="Public roadmap (opens in a new tab)"><span class="lbl wide-only">Public roadmap</span><svg class="ic"><use href="#i-ext"/></svg></a>
+    <button class="tbtn" id="ckbtn" aria-haspopup="true" aria-expanded="false" aria-controls="ckm" aria-label="Checks shown" title="Choose which of the six checks colour the board"><svg class="ic"><use href="#i-views"/></svg><span class="lbl">Checks</span><span class="ckn" hidden></span></button>
     <button class="tbtn" id="vbtn" aria-haspopup="dialog" aria-label="Views"><svg class="ic"><use href="#i-views"/></svg><span class="lbl wide-only">Views</span></button>
     <button class="tbtn wide-tool" id="tbtn" aria-label="Switch light or dark"><svg class="ic"><use href="#i-moon"/></svg></button>
     <button class="tbtn" id="mbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="more" aria-label="More"><svg class="ic"><use href="#i-more"/></svg></button>
@@ -691,6 +702,7 @@ body.brief #sub,body.brief #plat,body.brief #platbtn{display:none}
     <button role="menuitem" id="mtheme"><svg class="ic"><use href="#i-moon"/></svg>Light or dark</button>
   </div>
   <div id="plat" role="radiogroup" aria-label="Platform"></div>
+  <div id="ckm" role="group" aria-label="Checks that colour the board"></div>
 </header>
 
 <main id="vp" aria-label="Journeys whiteboard. Drag to pan, scroll or pinch to zoom.">
@@ -789,6 +801,10 @@ const worstOf = sts => sts.slice().sort((a, b) => RANK[a] - RANK[b])[0] || "unkn
 /* A journey's status on a platform: "na" where Basecamp has no build; on All, the worst of the desktop systems. */
 function jStatusOn(j, o) {
   if (!avail(o)) return "na";
+  if (!ckAll()) {
+    if (o === "all" && hasOS(j)) return worstOf(DESK.filter(avail).map(x => jStatusOn(j, x)));
+    return worstOf(j.steps.filter(x => !x.branch).map(x => view(j, x, hasOS(j) ? o : null).status));
+  }
   if (RCV) { const t = RCV.jstatus[j.id] || {}; return o === "all" ? worstOf(DESK.map(x => t[x] || "unknown")) : t[o] || "unknown"; }
   if (typeof j.status === "string") return j.status;
   if (o === "all") return worstOf(DESK.map(x => j.status[x] || "unknown"));
@@ -801,7 +817,7 @@ function detailOS(j, s) {
   if (D.oses[S.os]) return S.os;
   if (RCV) return rcWorstOS(j, s);
   let best = null;
-  for (const o of DESK) { const st = ((s.os || {})[o] || {}).status || s.status; if (!best || RANK[st] < RANK[best.st]) best = {o, st}; }
+  for (const o of DESK) { const b = (s.os || {})[o] || {}; const st = ckAll() ? b.status || s.status : (b.na ? "na" : ckStatus(b.checks || s.checks)); if (!best || RANK[st] < RANK[best.st]) best = {o, st}; }
   return best ? best.o : DESK[0];
 }
 function view0(j, s, os) {
@@ -838,7 +854,26 @@ function rcWorstOS(j, s) {
   for (const o of DESK) { const st = rcOn(j, s, o).st; if (!best || RANK[st] < RANK[best.st]) best = {o, st}; }
   return best ? best.o : DESK[0];
 }
-function view(j, s, os) {
+/* Checks filter (?checks=works,installs): only the chosen checks colour steps and journeys. A step that fails
+   only on hidden checks is greyed out, so one can focus on, say, documentation or on UI/UX alone. */
+let CKS = new Set(D.checks);
+try { const c0 = new URLSearchParams(location.search).get("checks"); if (c0) { const s0 = c0.split(",").filter(c => D.checks.includes(c)); if (s0.length) CKS = new Set(s0); } } catch (e) {}
+const ckAll = () => CKS.size === D.checks.length;
+function ckStatus(checks) {
+  const vals = D.checks.filter(c => CKS.has(c)).map(c => (checks || {})[c] || "unchecked");
+  if (vals.includes("block")) return "red";
+  if (vals.includes("friction")) return "yellow";
+  if (vals.length && vals.every(v => v === "pass")) return "green";
+  if (vals.includes("pass")) return "partial";
+  return "unknown";
+}
+function ckApply(v) {
+  if (ckAll() || !v || v.na || v.status === "na") return v;
+  const st = ckStatus(v.checks), hiddenFail = D.checks.some(c => !CKS.has(c) && ["block", "friction"].includes((v.checks || {})[c]));
+  return {...v, status: st, cdim: !["red", "yellow"].includes(st) && hiddenFail};
+}
+function view(j, s, os) { return ckApply(viewR(j, s, os)); }
+function viewR(j, s, os) {
   const v = view0(j, s, os);
   if (!RCV) return v;
   const all = os === undefined && !D.oses[S.os];          // on All: the worst system, marked if any system changed
@@ -1180,8 +1215,8 @@ function nodeHTML(j, s, x, y) {
   const v = view(j, s), st = stOf(j, s), ch = v.notRun || v.na || RCV ? null : recentChange(j.id, s.id);   // no change badge where nothing ran
   const rc = RCV && avail(S.os) ? v.rc : null, rel = rc && rc.mark ? relOn(j, s, rc.o) : null;
   const n = v.asks.filter(a => arank(a) < 9).length, off = avail(S.os) ? offTarget(j, s) : null;
-  const pips = D.checks.map(c => { const val = (v.checks || {})[c] || "unchecked"; return `<span class="pip p-${val}" title="${esc(c)}: ${CHECKV[val]}"></span>`; }).join("");
-  return `<button class="node s-${st}${rc && rc.faded ? " rcf" : ""}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
+  const pips = D.checks.map(c => { const val = (v.checks || {})[c] || "unchecked"; return `<span class="pip p-${val}${CKS.has(c) ? "" : " poff"}" title="${esc(c)}: ${CHECKV[val]}${CKS.has(c) ? "" : " (hidden by the Checks filter)"}"></span>`; }).join("");
+  return `<button class="node s-${st}${rc && rc.faded ? " rcf" : ""}${v.cdim ? " cdim" : ""}" id="n-${j.id}--${s.id}" data-j="${j.id}" data-s="${s.id}" style="left:${x}px;top:${y}px;width:${NW}px;height:${NH}px"
      aria-label="${esc(s.name)}: ${esc(WORD[st])}${st === "na" ? " on " + esc(platName(S.os)) : ""}${n ? `, ${n} open issue${n > 1 ? "s" : ""}` : ""}" title="${esc(WORD[st])}">
     <span class="nt">${esc(s.name)}</span>
     <span class="nf"><span class="pips" aria-hidden="true">${pips}</span></span>
@@ -1974,6 +2009,26 @@ $("#tbtn").onclick = () => {
 try { const t = localStorage.getItem("bcj-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
 
 /* ---------- compact overflow menu ---------- */
+function ckMenuHTML() {
+  const L = c => (D.check_help && D.check_help[c]) || c;
+  $("#ckm").innerHTML = D.checks.map(c => `<label title="${esc(L(c))}"><input type="checkbox" data-ck="${c}" ${CKS.has(c) ? "checked" : ""}>${esc(c)}</label>`).join("") +
+    `<div class="ckp"><button data-ckp="all">All checks</button><button data-ckp="ux">UI/UX (no docs)</button><button data-ckp="documented">Docs only</button></div>
+     <p>Steps are coloured by the chosen checks only. A step that fails only on hidden checks is greyed out.</p>`;
+  const n = $("#ckbtn .ckn"); n.hidden = ckAll(); n.textContent = CKS.size;
+}
+function setChecks(set) {
+  CKS = set.size ? set : new Set(D.checks);
+  try { const u = new URL(location.href); if (ckAll()) u.searchParams.delete("checks"); else u.searchParams.set("checks", D.checks.filter(c => CKS.has(c)).join(",")); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (_) {}
+  ckMenuHTML(); platRow(); legend(); lastSig = ""; route();
+}
+const ckMenu = open => { $("#ckm").classList.toggle("open", open); $("#ckbtn").setAttribute("aria-expanded", String(open)); if (open) { const f = $("#ckm input"); if (f) f.focus(); } };
+$("#ckbtn").onclick = e => { e.stopPropagation(); ckMenu(!$("#ckm").classList.contains("open")); };
+$("#ckm").addEventListener("change", e => { const i = e.target.closest("[data-ck]"); if (!i) return; const s = new Set(CKS); i.checked ? s.add(i.dataset.ck) : s.delete(i.dataset.ck); setChecks(s); });
+$("#ckm").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-ckp]"); if (!b) return;
+  const p = b.dataset.ckp; setChecks(p === "all" ? new Set(D.checks) : p === "ux" ? new Set(D.checks.filter(c => c !== "documented")) : new Set([p])); });
+$("#ckm").addEventListener("keydown", e => { if (e.key === "Escape") { ckMenu(false); $("#ckbtn").focus(); e.stopPropagation(); } });
+addEventListener("click", e => { if (!e.target.closest("#ckm,#ckbtn")) ckMenu(false); });
+ckMenuHTML();
 const moreMenu = open => { $("#more").classList.toggle("open", open); $("#mbtn").setAttribute("aria-expanded", String(open)); if (open) $("#more [role=menuitem]").focus(); };
 $("#mbtn").onclick = e => { e.stopPropagation(); moreMenu(!$("#more").classList.contains("open")); };
 $("#mtheme").onclick = () => { $("#tbtn").onclick(); moreMenu(false); };
