@@ -1,0 +1,532 @@
+# Run record: j0-install-basecamp on linux, Basecamp 0.4.2 final re-check (lane L). Changes no step status in journeys.yaml.
+run: 2026-12-12-j0-install-basecamp-linux
+journey: j0-install-basecamp
+backfilled: false
+scenario: j0
+started: 2026-12-12T10:55+01:00
+finished: 2026-12-12T11:35+01:00
+tester:
+  kind: agent
+  id: final 0.4.2 lane L
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+note: 'Re-check of Basecamp 0.4.2 final. The dashboard target is still 0.4.1: this record changes no step status; checks_042 are proposals.'
+environment:
+  os: linux
+  version: Omarchy (Arch-based, khidr)
+  arch: x86_64
+  display: private headless sway 1280x800
+  isolation: each profile with its own HOME and XDG folders; the computer's own Basecamp untouched
+  start_method: terminal (AppImage, extract-and-run)
+  driver: virtual pointer clicks, screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+    release: https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+  previous:
+    version: 0.4.1
+    file: logos-basecamp-x86_64.AppImage
+    sha256: 5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-12T06:33:30Z'
+    signed_by_logos: 'latest version signed for 37 of 75 packages (39 have any signed version); apps with every dependency signed at its latest version: blockchain_ui,
+      bitcoind_ui (Bitcoin Node), eth_rpc_ui (Ethereum RPC)'
+  versions_before_upgrade: "# Read by tools/versions.py at 2026-12-12T11:16+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last\
+    \ Basecamp that ran on this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.1\"\n  build: \"portable build\"\n  started:\
+    \ \"2026-12-12 11:01:44\"\n  log: \"logs/basecamp.log\"\n  commits:\n    logos-basecamp: \"eb28eda096c3759eb34ab0d22556370bc8986360\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\
+    \n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\
+    \n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n  \
+    \  logos-package-downloader-module: \"cd3a5049cdad60b15ce189ea4300661b083d639d\"\n    logos-storage-module: \"bded2b231ca5ad57ddb2dc68e0d085f078f3752b\"\n   \
+    \ logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\n    logos-package:\
+    \ \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"ce1e3c611c7f95dcaf30b9a63e75bfc811975d17\"\n    logos-app-manager-ui: \"84d5546c8b8f34ba37e1d4087e6373e81450154e\"\
+    \n    logos-design-system: \"3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a\"\n    basecamp-installer-common: \"2d471bfa94e1f4a82e48cb4f568c627563c8942e\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app:\
+    \ \"3cf5c5941a791c1935acecfb4761f42941115b90\"\nmodules:\n  blockchain_module: {version: \"0.4.3\", type: \"core\", name: \"Blockchain Module\", root_hash: \"\
+    e5f6c5a9181847cc4de806647e780f145e571f5d42df475d8fa0f371e4f08544\", source: \"logos:logos.test:zDvZRwzm2vjX651USnhQnLNZcmx7Q4G4ma4LkNHGbHyoBicUqUmU\"}\n  chat_module:\
+    \ {version: \"0.4.1\", type: \"core\", name: \"Chat Module\", root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\", source: \"logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"\
+    }\n  delivery_module: {version: \"0.4.1\", type: \"core\", name: \"Delivery Module\", root_hash: \"b87ed10a76421c338a782543c6d03873c58c1b952ca7aaf702fd91512c5ac3d8\"\
+    , source: \"logos:logos.test:zDvZRwzm3YFHtAS26pG516NdTYSEAMHABhafXAbzoTinHgzxRQ2i\"}\n  keycard_module: {version: \"0.2.1\", type: \"core\", root_hash: \"e680012e18c735f5d133b5db931b19f746e7b2cc66cda50af4c18b9f7aeae960\"\
+    , source: \"logos:logos.test:zDvZRwzmDgXDeQftMgtUKR1ZojCXhc4yMC5iUNiiTkT6o6FbUNXd\"}\n  keycard_shell_module: {version: \"0.2.1\", type: \"core\", root_hash:\
+    \ \"95119fa2127806fce1f73337a0744b9dfcd75478ccc1258f40a117c1f6456edb\", source: \"logos:logos.test:zDvZRwzm7HuHjLNmtrKNBmG8CG7Lp7jM57U4JVs3TrMxMLagJbme\"}\n \
+    \ keystore_module: {version: \"0.2.2\", type: \"core\", root_hash: \"d23448be0403dcf06e06b8e21ca973805e3cd411482acd7958381c5e07306d7c\", source: \"logos:logos.test:zDvZRwzkx8qUkd1vtFJ9uHcY8gKKQZgdEAmSBTcSRZckkrgJHh6W\"\
+    }\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash: \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\"\
+    , source: \"logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module: {version: \"0.3.3\", type: \"core\"\
+    , root_hash: \"cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764\", source: \"https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx\"\
+    }\n  rln_lez_module: {version: \"6.3.0\", type: \"core\", name: \"RLN LEZ Module\", root_hash: \"4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208\"\
+    , source: \"https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx\"}\n  rln_module: {version: \"\
+    0.20.0\", type: \"core\", name: \"RLN Module\", root_hash: \"632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698\", source: \"https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx\"\
+    }\n  signer_manager_module: {version: \"0.2.1\", type: \"core\", root_hash: \"0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3\", source: \"https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx\"\
+    }\n  storage_module: {version: \"3.1.0\", type: \"core\", name: \"Storage Module\", root_hash: \"8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab\"\
+    , source: \"https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx\"}\napps:\n  blockchain_ui: {version:\
+    \ \"0.4.3\", type: \"ui_qml\", name: \"Blockchain\", root_hash: \"39bb412ca473d36258106f9e0aba138ab288f2192c0b46c8c83763be5120aa82\", source: \"logos:logos.test:zDvZRwzmCAeA6eEETmymY8g5WPjgMFbeNQh2RNBxTB2mTkGwafgi\"\
+    }\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\", source:\
+    \ \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"}\n  keycard_ui: {version: \"0.2.1\", type: \"ui_qml\", name: \"Keycard\", root_hash:\
+    \ \"eab5ec4ccc64d460c262b23528e0fc3d2c3363d5bd930933fbd03e7ae4e1ffd1\", source: \"logos:logos.test:zDvZRwzm3iAyX9exo6bt7hNeNW2cVKW8xJ6CrdVXj217dkZSxMbS\"}\n \
+    \ storage_ui: {version: \"3.1.0\", type: \"ui_qml\", name: \"Storage\", root_hash: \"dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60\", source:\
+    \ \"https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx\"}\nbundled: \"not recorded (pass --app <install-dir>\
+    \ to read them)\"\ncatalog:  # the first catalog read logged in the newest log\n  url: \"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json\"\
+    \n  packages: 75\n  logged_after: \"2026-12-12 11:02:23\"  # time of the last timestamped log line before it"
+  versions_after_upgrade: "# Read by tools/versions.py at 2026-12-12T11:20+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last\
+    \ Basecamp that ran on this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started:\
+    \ \"2026-12-12 11:16:47\"\n  log: \"logs/basecamp.log\"\n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\
+    \n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\
+    \n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n  \
+    \  logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module: \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n   \
+    \ logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\n    logos-package:\
+    \ \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app:\
+    \ \"3cf5c5941a791c1935acecfb4761f42941115b90\"\n  opened_by:  # every log in the profile, oldest first: the versions that opened it\n    - {log: \"logs/basecamp_20261212_110144.log\"\
+    , version: \"0.4.1\", started: \"2026-12-12 11:01:44\"}\n    - {log: \"logs/basecamp.log\", version: \"0.4.2\", started: \"2026-12-12 11:16:47\"}\nmodules:\n\
+    \  blockchain_module: {version: \"0.4.3\", type: \"core\", name: \"Blockchain Module\", root_hash: \"e5f6c5a9181847cc4de806647e780f145e571f5d42df475d8fa0f371e4f08544\"\
+    , source: \"logos:logos.test:zDvZRwzm2vjX651USnhQnLNZcmx7Q4G4ma4LkNHGbHyoBicUqUmU\"}\n  chat_module: {version: \"0.4.1\", type: \"core\", name: \"Chat Module\"\
+    , root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\", source: \"logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"\
+    }\n  delivery_module: {version: \"0.4.1\", type: \"core\", name: \"Delivery Module\", root_hash: \"b87ed10a76421c338a782543c6d03873c58c1b952ca7aaf702fd91512c5ac3d8\"\
+    , source: \"logos:logos.test:zDvZRwzm3YFHtAS26pG516NdTYSEAMHABhafXAbzoTinHgzxRQ2i\"}\n  keycard_module: {version: \"0.2.1\", type: \"core\", root_hash: \"e680012e18c735f5d133b5db931b19f746e7b2cc66cda50af4c18b9f7aeae960\"\
+    , source: \"logos:logos.test:zDvZRwzmDgXDeQftMgtUKR1ZojCXhc4yMC5iUNiiTkT6o6FbUNXd\"}\n  keycard_shell_module: {version: \"0.2.1\", type: \"core\", root_hash:\
+    \ \"95119fa2127806fce1f73337a0744b9dfcd75478ccc1258f40a117c1f6456edb\", source: \"logos:logos.test:zDvZRwzm7HuHjLNmtrKNBmG8CG7Lp7jM57U4JVs3TrMxMLagJbme\"}\n \
+    \ keystore_module: {version: \"0.2.2\", type: \"core\", root_hash: \"d23448be0403dcf06e06b8e21ca973805e3cd411482acd7958381c5e07306d7c\", source: \"logos:logos.test:zDvZRwzkx8qUkd1vtFJ9uHcY8gKKQZgdEAmSBTcSRZckkrgJHh6W\"\
+    }\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash: \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\"\
+    , source: \"logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module: {version: \"0.3.3\", type: \"core\"\
+    , root_hash: \"cec814dca7db04e0d0f92089a2ac6dba934060732d1a7d0b8241152bc191c764\", source: \"https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx\"\
+    }\n  rln_lez_module: {version: \"6.3.0\", type: \"core\", name: \"RLN LEZ Module\", root_hash: \"4cf46f26151de674ec96e8e908f0b361f55d9433cd748f21d3813d1c472a1208\"\
+    , source: \"https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx\"}\n  rln_module: {version: \"\
+    0.20.0\", type: \"core\", name: \"RLN Module\", root_hash: \"632bfe3e08dcb47fb99a8de43d3f52ea70b6fcfa014259fdfc28a66691abe698\", source: \"https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx\"\
+    }\n  signer_manager_module: {version: \"0.2.1\", type: \"core\", root_hash: \"0485a0a53b7d2e4ad93bb298be02a701eabd26b03d7a8ac78bda4552076b0ac3\", source: \"https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx\"\
+    }\n  storage_module: {version: \"3.1.0\", type: \"core\", name: \"Storage Module\", root_hash: \"8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab\"\
+    , source: \"https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx\"}\napps:\n  blockchain_ui: {version:\
+    \ \"0.4.3\", type: \"ui_qml\", name: \"Blockchain\", root_hash: \"39bb412ca473d36258106f9e0aba138ab288f2192c0b46c8c83763be5120aa82\", source: \"logos:logos.test:zDvZRwzmCAeA6eEETmymY8g5WPjgMFbeNQh2RNBxTB2mTkGwafgi\"\
+    }\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\", source:\
+    \ \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"}\n  keycard_ui: {version: \"0.2.1\", type: \"ui_qml\", name: \"Keycard\", root_hash:\
+    \ \"eab5ec4ccc64d460c262b23528e0fc3d2c3363d5bd930933fbd03e7ae4e1ffd1\", source: \"logos:logos.test:zDvZRwzm3iAyX9exo6bt7hNeNW2cVKW8xJ6CrdVXj217dkZSxMbS\"}\n \
+    \ storage_ui: {version: \"3.1.0\", type: \"ui_qml\", name: \"Storage\", root_hash: \"dbcccfd0061f6d8b5077cb436a432e0babb6d8b13f8595062ef8f953bf83cf60\", source:\
+    \ \"https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx\"}\nbundled: \"not recorded (pass --app <install-dir>\
+    \ to read them)\"\ncatalog: \"not recorded\""
+profiles:
+  f1: fresh, Let's go; F-091 re-check, Blockchain installed
+  f2: fresh, Advanced setup
+  u1: 0.4.1 with Chat, Keycard, Storage, Blockchain installed (Chat identity created), then 0.4.2
+not_run:
+  j1 smoke: Chat cannot be installed on a fresh 0.4.2 profile (unsigned RLN modules), so the brief's condition was not met
+  keycard card steps: no reader
+  file-manager start, moving the AppImage: not re-walked; same code as 0.4.1
+  Install button target on logos.co: not verified which file it fetches
+steps:
+  find-download:
+    checks_042:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: friction
+      leads-on: pass
+    scenario: j0.find-download@2 (reviewed)
+    checked: 2026-12-12T11:30+01:00
+    actual: 'Rechecked 2026-12-12, 16 h after Basecamp 0.4.2 shipped: logos.co/basecamp still shows Basecamp v0.4.1 (badge, demo strip, and its page data names release
+      0.4.1), so a newcomer is told the previous release is current. Which file its Install button fetches now was not verified. Still two clicks to a download (home
+      page Install buttons go to /basecamp). The install guide links the latest release page, which is 0.4.2, so the site and the guide now point at different versions.'
+    evidence:
+    - https://logos.co/basecamp
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: 'Every Install Basecamp button on the home page goes to /basecamp, which has its own Install button: two clicks to a download.'
+      documented: The install guide, still marked for v0.4.0, sends people to the GitHub release page instead of logos.co/basecamp.
+      understandable: 16 h after 0.4.2 shipped, logos.co/basecamp still says Basecamp v0.4.1.
+  download-file:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: friction
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: friction
+    scenario: j0.download-file@2 (reviewed)
+    checked: 2026-12-12T11:30+01:00
+    actual: '0.4.2 release (2026-12-11): the Linux file now carries its version, LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (116 MB, x86_64 and aarch64),
+      and the release notes say to make it executable first (chmod +x). Downloaded 2026-12-12 and matched its checksum. Still there: logos.co/basecamp says nothing
+      about what an AppImage is or what to do after the download, and at the time of the check it still advertised v0.4.1.'
+    evidence:
+    - https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    - https://logos.co/basecamp
+    reasons:
+      understandable: Nothing on the site says what an AppImage is or that it must be made executable; only the GitHub release notes do.
+      leads-on: After the download the page stays where it was and says nothing about what to do next.
+  verify-file:
+    checks_042:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.verify-file@2 (reviewed)
+    checked: 2026-12-12T11:30+01:00
+    actual: '0.4.2 ships its checksums as LogosBasecamp-Desktop-v0.4.2-12e350.sha256 (no SHA256SUMS.txt any more). sha256sum -c on that file with --ignore-missing
+      printed the AppImage name and OK on 2026-12-12. The install guide''s command, sha256sum -c SHA256SUMS.txt --ignore-missing, now stops with ''SHA256SUMS.txt:
+      No such file or directory'', so someone following the guide can''t verify without working out the new name. Still there: the checksum is only on GitHub, not
+      on the site.'
+    evidence:
+    - https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    - evidence/2026-12-12/final042/final042-lin-term-verify-launch.png
+    reasons:
+      findable: The checksum is only on the GitHub release, not on the site, and working out the file's own value takes a terminal.
+      understandable: The site's Checksums and signatures link opens a release page with a checksum file but no signatures.
+      documented: 'The guide''s command checks SHA256SUMS.txt, which 0.4.2 doesn''t ship: it fails with No such file or directory.'
+    asks:
+    - url: https://github.com/logos-co/logos-web/issues/417
+      label: 'Website: Checksums and signatures links to a release with no signatures'
+      checks:
+      - understandable
+  install-app:
+    checks_042:
+      findable: friction
+      installs: friction
+      works: friction
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: friction
+      works: friction
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.install-app@2 (reviewed)
+    checked: 2026-12-12T11:30+01:00
+    actual: 'Still there on 0.4.2 (2026-12-12): started as downloaded, the AppImage only says Permission denied until it is made executable. The 0.4.2 release notes
+      now put ''Make it executable first: chmod +x'' next to the Linux download. The install guide''s launch line, ./logos-basecamp-x86_64.AppImage, now fails with
+      No such file or directory, because the file is called LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage.'
+    evidence:
+    - https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    - evidence/2026-12-12/final042/final042-lin-term-verify-launch.png
+    reasons:
+      findable: Only the install guide and the release notes say to make the file executable; the download page and its button don't.
+      installs: It has to be made executable (chmod +x) by hand, and nothing moves it out of the Downloads folder.
+      works: Started as it comes from the browser, the AppImage doesn't run.
+      understandable: The terminal only says Permission denied, which doesn't tell a person the file has to be made executable.
+      documented: The guide's launch line, ./logos-basecamp-x86_64.AppImage, names a file 0.4.2 doesn't ship.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/613
+      label: Ship the Linux AppImage in a .tar.gz with a README, so it runs without chmod
+      checks:
+      - findable
+      - installs
+      - works
+      - understandable
+  first-launch:
+    checks_042:
+      findable: friction
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    scenario: j0.first-launch@3 (draft)
+    checked: 2026-12-12T10:56+01:00
+    actual: 0.4.2 with a fresh profile opened on Welcome to Basecamp with Let's go and Advanced setup, as in 0.4.1. Still started only from a terminal, which keeps
+      logging while Basecamp runs. Run on a private headless session; starting from a file manager wasn't tried.
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-01-welcome.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: The only way to start it that the guide or the site gives is ./logos-basecamp-x86_64.AppImage in a terminal.
+      installs: It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all.
+      understandable: Basecamp lives only as long as its terminal, which fills with about 150 log lines in the first 25 seconds.
+      documented: The guide gives only a terminal command to start it; starting it from a file manager isn't described.
+  welcome:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.welcome@1 (draft)
+    checked: 2026-12-12T10:56+01:00
+    actual: 'Unchanged on 0.4.2: ''Welcome to Basecamp,'' with Let''s go and Advanced setup, and nothing says what either does. Let''s go reached the home screen
+      in about a second.'
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-01-welcome.png
+    - evidence/2026-12-12/final042/final042-lin-02-home.png
+    reasons:
+      understandable: 'Neither button says what it does: Let''s go quietly picks GitHub and Logos Storage and starts a storage node on this computer.'
+  home-screen:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: friction
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.home-screen@1 (draft)
+    checked: 2026-12-12T10:57+01:00
+    actual: 'Unchanged on 0.4.2: ''Welcome to Basecamp'' with ALPHA, a search field, Discover Applications and Manage Packages; the sidebar shows 0.4.2 · Portable.
+      Discover Applications lists the 25 official apps, but on a fresh profile only those whose every part Logos signed can be installed: Blockchain installed and
+      opened; Chat, Keycard and Storage were refused (''This can''t be installed. In Logos''s catalogue, but Logos hasn''t signed this release yet: ...''). By the
+      catalogue index of 2026-12-12 06:33Z, only Blockchain, Bitcoin Node and Ethereum RPC have every part signed.'
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-02-home.png
+    - evidence/2026-12-12/final042/final042-lin-03-applications-25.png
+    - evidence/2026-12-12/final042/final042-lin-04-fresh-chat-refused.png
+    - evidence/2026-12-12/final042/final042-lin-07-fresh-blockchain-signed-install.png
+    reasons:
+      understandable: 'Home says only ''Welcome to Basecamp'': nothing says what Basecamp is for or which of its two tiles to start with.'
+      leads-on: From a fresh profile only 3 of the 25 apps install; Chat, Keycard and Storage are refused because a part isn't signed.
+  welcome-advanced:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.welcome-advanced@1 (draft)
+    checked: 2026-12-12T11:23+01:00
+    actual: 'Unchanged on 0.4.2: step 1 Downloads (GitHub and Logos Storage, both ticked), step 2 ''Logos Storage is running'' within seconds, then Start Basecamp.
+      Clearing GitHub still shows no warning.'
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-11-advanced-downloads.png
+    - evidence/2026-12-12/final042/final042-lin-12-advanced-github-cleared-no-warning.png
+    - evidence/2026-12-12/final042/final042-lin-13-advanced-storage-running.png
+    reasons:
+      understandable: You can clear GitHub with no warning that most apps, Chat among them, then can't be installed.
+  app-menu:
+    checks_042:
+      findable: friction
+      installs: pass
+      works: friction
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: pass
+      works: friction
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    scenario: j0.app-menu@2 (reviewed)
+    checked: 2026-12-12T11:20+01:00
+    actual: 0.4.2 writes the same Logos Basecamp entry on first launch, pointing at the versioned file (LogosBasecamp-Desktop-v0.4.2-...AppImage), and still installs
+      no icon for it (Icon=logos-basecamp, nothing under icons). Since 2026-12-10 the install guide describes the app menu entry and says to put the file where it
+      will stay. Moving the file still breaks the entry (same code; not re-walked).
+    evidence:
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: 'The menu shows Logos Basecamp with an empty icon: the entry names logos-basecamp, but nothing installs that icon.'
+      works: Move the AppImage and the menu entry still points at the old place until Basecamp is started from the new one.
+      understandable: 'When the entry breaks, GNOME-style menus drop it without a message (gtk-launch: no such application).'
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/632
+      label: 'Linux: the app-menu entry has no icon, and moving the AppImage breaks it'
+      checks:
+      - findable
+      - works
+      - understandable
+  upgrade-notice:
+    checks_042:
+      findable: block
+      installs: block
+      works: block
+      understandable: friction
+      documented: pass
+      leads-on: block
+    checks_041:
+      findable: block
+      installs: block
+      works: block
+      understandable: friction
+      documented: friction
+      leads-on: block
+    scenario: j0.upgrade-notice@2 (reviewed)
+    checked: 2026-12-12T11:05+01:00
+    actual: 'Rechecked 2026-12-12: 0.4.1, run 15 h after 0.4.2 shipped with the catalogue reachable, showed no notice; 0.4.2 has no update check either (Settings
+      > Dashboard shows Version 0.4.2, Portable build, nothing about newer versions). Since 2026-12-10 the install guide says Basecamp doesn''t announce releases
+      and tells people to check the latest release page.'
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-14-041-chat-install-anyway.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: Basecamp never says a new release is out; people find out from the site, GitHub or chat.
+      installs: Basecamp offers no way to get or install the new version from inside it.
+      works: 0.4.1, run 15 h after 0.4.2 shipped, showed nothing; 0.4.2 has no update check either.
+      understandable: The version shows in the sidebar and in Settings > Dashboard, with nothing saying whether it is the latest.
+      leads-on: Nothing in Basecamp leads to the new release, so the upgrade has to start outside it.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/319
+      label: In-app update notification / auto-update for Basecamp itself
+      checks:
+      - findable
+      - installs
+      - works
+      - understandable
+      - leads-on
+  upgrade:
+    checks_042:
+      findable: friction
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    scenario: j0.upgrade@2 (reviewed)
+    checked: 2026-12-12T11:17+01:00
+    actual: 0.4.1 -> 0.4.2 on 2026-12-12 with four apps installed (Chat, Keycard, Storage, Blockchain). 0.4.2 opened the 0.4.1 profile straight to the home screen
+      with all four in the sidebar. The new file name carries the version, so a second download no longer gets a (1) suffix; the menu entry is rewritten to the new
+      file. Still no update notice, and the file has to be made executable again. The guide now has an Upgrade section, but it says every release has the same file
+      name and to rename the new one to logos-basecamp-x86_64.AppImage and check it against SHA256SUMS.txt, none of which fits 0.4.2.
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-15-041-four-apps-installed.png
+    - evidence/2026-12-12/final042/final042-lin-16-042-opens-041-profile-apps-kept.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    - https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    reasons:
+      findable: Nothing in Basecamp says a new release is out, so people hear of it from the site or GitHub.
+      installs: Download the new AppImage, make it executable again and start it; the old file stays next to it.
+      understandable: After the upgrade only 0.4.2 · Portable at the bottom of the sidebar shows that anything changed.
+      documented: The guide's Upgrade section says every release has the same file name and uses SHA256SUMS.txt; 0.4.2 has neither.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/613
+      label: 'Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod'
+      checks:
+      - installs
+    - url: https://github.com/logos-co/logos-basecamp/issues/632
+      label: 'Linux: the app-menu entry has no icon, and moving the AppImage breaks it'
+      checks:
+      - installs
+    - url: https://github.com/logos-co/logos-basecamp/issues/319
+      label: In-app update notification / auto-update for Basecamp itself
+      checks:
+      - findable
+      - installs
+  upgrade-data:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: friction
+      leads-on: pass
+    scenario: j0.upgrade-data@2 (reviewed)
+    checked: 2026-12-12T11:18+01:00
+    actual: '0.4.1 -> 0.4.2, 2026-12-12: every module and app version and root hash is unchanged after the upgrade (tools/versions.py before and after). Chat kept
+      its identity (de05fa93), and Chat, Storage, Keycard and Blockchain all open on 0.4.2, including Storage 3.1.0, which Logos hasn''t signed and which 0.4.2 would
+      refuse on a fresh profile. 0.4.2 runs its bundled storage_module 3.1.1 in place of the 3.1.0 installed under 0.4.1. Since 2026-12-10 the guide says the profile,
+      apps and settings carry over.'
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-16-042-opens-041-profile-apps-kept.png
+    - evidence/2026-12-12/final042/final042-lin-17-042-chat-identity-kept.png
+    - evidence/2026-12-12/final042/final042-lin-18-042-storage-opens.png
+    - evidence/2026-12-12/final042/final042-lin-19-042-keycard-opens.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+  upgrade-apps:
+    checks_042:
+      findable: friction
+      installs: friction
+      works: friction
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: friction
+      works: friction
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    scenario: j0.upgrade-apps@2 (reviewed)
+    checked: 2026-12-12T11:19+01:00
+    actual: After 0.4.1 -> 0.4.2 nothing newer was in the catalogue for the four installed apps, so no update was offered or tried. Package Manager > Installed shows
+      the bundled Storage Module 3.1.1 with a DOWNGRADE button to the catalogue's unsigned 3.1.0, which reads like something to do. The dialog fix (#624, scroll in
+      a short window) shipped in 0.4.2 and was confirmed on rc.2.
+    evidence:
+    - evidence/2026-12-12/final042/final042-lin-20-042-package-manager-nothing-to-upgrade.png
+    - https://docs.logos.co/basecamp/install-and-load-module-in-basecamp
+    reasons:
+      findable: An update shows only as an UPGRADE badge in Applications and Package Manager; the Welcome page and sidebar show nothing.
+      installs: No app update was on offer to try; Storage shows a DOWNGRADE to an unsigned 3.1.0 that the dialog then refuses.
+      works: Updating an open app stops it; for Blockchain that stops the node, and whether it comes back wasn't rechecked.
+      understandable: Package Manager offers DOWNGRADE for the bundled Storage Module (3.1.1 to 3.1.0) as if an action were due.
+      documented: Neither the install guide nor the Install and load a module guide says how to update an installed app.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/618
+      label: Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes
+      checks:
+      - understandable
+    - url: https://github.com/logos-co/logos-basecamp/issues/605
+      label: 'Package Manager: warn before updating an app that is open (Blockchain update stops the node)'
+      checks:
+      - works
+      - understandable
