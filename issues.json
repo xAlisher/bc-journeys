@@ -589,7 +589,7 @@
  "logos-co/logos-web#421": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Basecamp page: \"Load app \u2192\" does nothing when Basecamp isn't installed"
  },
  "logos-co/openmetrics-module#13": {

@@ -1,5 +1,51 @@
 [
  {
+  "id": "release-logos-basecamp-0.4.2",
+  "date": "2026-12-11",
+  "time": "19:32",
+  "kind": "release",
+  "title": "Basecamp 0.4.2 released",
+  "body": "Basecamp 0.4.2 released. No step rechecked on it yet.",
+  "scope": [],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2",
+    "label": "logos-basecamp 0.4.2"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true
+ },
+ {
+  "id": "issue-logos-web-421-closed",
+  "date": "2026-12-11",
+  "time": "16:31",
+  "kind": "issue",
+  "title": "logos-web#421 closed",
+  "body": "Closed: \"Basecamp page: 'Load app →' does nothing when Basecamp isn't installed\". Filed on 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-web/issues/421",
+    "label": "logos-web#421"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-package-manager-ui-127-filed",
   "date": "2026-12-11",
   "time": "09:39",
@@ -2821,7 +2867,7 @@
   "time": "13:41",
   "kind": "issue",
   "title": "logos-web#421 filed",
-  "body": "Filed: \"Basecamp page: 'Load app →' does nothing when Basecamp isn't installed\". Still open.",
+  "body": "Filed: \"Basecamp page: 'Load app →' does nothing when Basecamp isn't installed\". Closed.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -2841,7 +2887,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-619-closed",
