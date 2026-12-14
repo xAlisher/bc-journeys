@@ -1070,6 +1070,8 @@ journeys:
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/132", label: "PR: the mining button says Start mining and names the wait (Waiting for sync)", checks: [understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/135", label: "Start the node when Basecamp opens (it reads Not started after every restart)", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "An hour at the tip after time offline: say it is the prolonged bootstrap period, with time left", checks: [works, understandable]}
         os:
           macos:
             version: "0.4.1"

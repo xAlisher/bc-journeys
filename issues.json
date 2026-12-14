@@ -154,6 +154,18 @@
   "state": "open",
   "title": "Mining: a plan (stop at a share of stake, optional hours) (#116)"
  },
+ "logos-blockchain/logos-blockchain-ui#135": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed"
+ },
+ "logos-blockchain/logos-blockchain-ui#136": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "After time offline, the node waits an hour at the tip (prolonged bootstrap period) while the app says it is still catching up"
+ },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
   "labels": [],
