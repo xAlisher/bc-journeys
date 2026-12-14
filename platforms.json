@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T18:27:16Z",
+ "generatedAt": "2026-12-14T07:07:58Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -34,8 +34,8 @@
    "arch": "x86_64",
    "apps": 24,
    "available": 16,
-   "needs_dependency": 2,
-   "no_build": 6
+   "needs_dependency": 4,
+   "no_build": 4
   }
  ],
  "packages": [
@@ -43,7 +43,7 @@
    "name": "accounts_ui",
    "display": "Accounts",
    "type": "ui_qml",
-   "version": "0.4.1",
+   "version": "0.4.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -313,6 +313,33 @@
    "name": "lez_explorer_ui",
    "display": "LEZ Explorer",
    "type": "ui_qml",
+   "version": "1.4.2",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "needs",
+     "missing": [
+      "lez_core"
+     ]
+    }
+   },
+   "journeys": []
+  },
+  {
+   "name": "lez_wallet_ui",
+   "display": "LEZ Wallet",
+   "type": "ui_qml",
    "version": "1.4.1",
    "platforms": {
     "linux-amd64": {
@@ -328,33 +355,10 @@
      "missing": []
     },
     "windows-x86_64": {
-     "status": "none",
-     "missing": []
-    }
-   },
-   "journeys": []
-  },
-  {
-   "name": "lez_wallet_ui",
-   "display": "LEZ Wallet",
-   "type": "ui_qml",
-   "version": "1.4.0",
-   "platforms": {
-    "linux-amd64": {
-     "status": "yes",
-     "missing": []
-    },
-    "linux-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "darwin-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "windows-x86_64": {
-     "status": "none",
-     "missing": []
+     "status": "needs",
+     "missing": [
+      "lez_core"
+     ]
     }
    },
    "journeys": [
@@ -421,7 +425,7 @@
    "name": "monerod_ui",
    "display": "Monero Node",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -446,7 +450,7 @@
    "name": "monero_wallet_ui",
    "display": "Monero Wallet",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -503,7 +507,7 @@
    "name": "storage_ui",
    "display": "Storage",
    "type": "ui_qml",
-   "version": "3.1.0",
+   "version": "3.2.0",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -530,7 +534,7 @@
    "name": "token_ui",
    "display": "Token",
    "type": "ui_qml",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -557,7 +561,7 @@
    "name": "token_list_ui",
    "display": "Token Lists",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -584,7 +588,7 @@
    "name": "uniswap_ui",
    "display": "Uniswap",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -611,7 +615,7 @@
    "name": "verified_proxy_ui",
    "display": "Verified Proxy",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -636,7 +640,7 @@
    "name": "zcash_wallet_ui",
    "display": "Zcash Wallet",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -663,7 +667,7 @@
    "name": "zebrad_ui",
    "display": "Zcash Zebra Node",
    "type": "ui_qml",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1169,7 +1173,7 @@
    "name": "lez_core",
    "display": "LEZ Core Module",
    "type": "core",
-   "version": "0.8.0",
+   "version": "0.8.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1194,7 +1198,7 @@
    "name": "lez_indexer_module",
    "display": "lez_indexer_module",
    "type": "core",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1321,7 +1325,7 @@
    "name": "membership_allocation_client_module",
    "display": "membership_allocation_client_module",
    "type": "core",
-   "version": "0.3.3",
+   "version": "0.3.4",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1346,7 +1350,7 @@
    "name": "membership_allocation_module",
    "display": "membership_allocation_module",
    "type": "core",
-   "version": "0.1.0",
+   "version": "0.1.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1374,7 +1378,7 @@
    "name": "monero_node_module",
    "display": "Monero Node RPC",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1399,7 +1403,7 @@
    "name": "monero_wallet_backend",
    "display": "Monero Wallet Backend",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1424,7 +1428,7 @@
    "name": "monero_wallet_cli",
    "display": "monero_wallet_cli",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1449,7 +1453,7 @@
    "name": "monero_wallet_core_module",
    "display": "Monero Wallet Core",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1474,7 +1478,7 @@
    "name": "monerod_module",
    "display": "Monero Node (local)",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1499,7 +1503,7 @@
    "name": "openmetrics",
    "display": "openmetrics",
    "type": "core",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1524,7 +1528,7 @@
    "name": "oracle_module",
    "display": "oracle_module",
    "type": "core",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1549,7 +1553,7 @@
    "name": "rln_lez_module",
    "display": "RLN LEZ Module",
    "type": "core",
-   "version": "6.3.0",
+   "version": "6.3.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1574,7 +1578,7 @@
    "name": "rln_module",
    "display": "RLN Module",
    "type": "core",
-   "version": "0.20.0",
+   "version": "0.20.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1602,7 +1606,7 @@
    "name": "signer_manager_module",
    "display": "signer_manager_module",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1627,7 +1631,7 @@
    "name": "storage_module",
    "display": "Storage Module",
    "type": "core",
-   "version": "3.1.0",
+   "version": "3.1.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1677,7 +1681,7 @@
    "name": "token_module",
    "display": "token_module",
    "type": "core",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1727,7 +1731,7 @@
    "name": "uniswap_backend",
    "display": "Uniswap Backend",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1777,7 +1781,7 @@
    "name": "verified_proxy_module",
    "display": "Verified Proxy Module",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1802,7 +1806,7 @@
    "name": "zcash_node_module",
    "display": "Zcash Node Servers",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1827,7 +1831,7 @@
    "name": "zcash_wallet_backend",
    "display": "Zcash Wallet Backend",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1852,7 +1856,7 @@
    "name": "zcash_wallet_cli",
    "display": "Zcash Wallet CLI",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1877,7 +1881,7 @@
    "name": "zcash_wallet_core_module",
    "display": "Zcash Wallet Core",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1902,7 +1906,7 @@
    "name": "zebrad_module",
    "display": "Zcash Zebra Node (local)",
    "type": "core",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
