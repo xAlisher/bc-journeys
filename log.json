@@ -1,5 +1,109 @@
 [
  {
+  "id": "issue-logos-docs-775-closed",
+  "date": "2026-12-14",
+  "time": "17:39",
+  "kind": "issue",
+  "title": "logos-docs#775 closed",
+  "body": "Closed: \"Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)\". Filed on 2026-12-14.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/775",
+    "label": "logos-docs#775"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-135-filed",
+  "date": "2026-12-14",
+  "time": "15:45",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#135 filed",
+  "body": "Filed: \"The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/135",
+    "label": "logos-blockchain-ui#135"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-136-filed",
+  "date": "2026-12-14",
+  "time": "15:45",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#136 filed",
+  "body": "Filed: \"After time offline, the node waits an hour at the tip (prolonged bootstrap period) while the app says it is still catching up\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136",
+    "label": "logos-blockchain-ui#136"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-132-opened",
+  "date": "2026-12-14",
+  "time": "10:03",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#132 opened",
+  "body": "PR opened: \"Mining: a plan (stop at a share of stake, optional hours) (#116)\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/132",
+    "label": "logos-blockchain-ui#132"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-web-469-filed",
   "date": "2026-12-14",
   "time": "09:39",
@@ -33,7 +137,7 @@
   "time": "09:39",
   "kind": "issue",
   "title": "logos-docs#775 filed",
-  "body": "Filed: \"Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)\". Still open.",
+  "body": "Filed: \"Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)\". Closed.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -57,7 +161,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "status-j4-mine-bridge-bridge-2",

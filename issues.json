@@ -506,7 +506,7 @@
  "logos-co/logos-docs#775": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)"
  },
  "logos-co/logos-keycard-module#20": {

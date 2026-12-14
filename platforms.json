@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T11:06:49Z",
+ "generatedAt": "2026-12-14T18:26:24Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -920,7 +920,7 @@
    "name": "delivery_module",
    "display": "Delivery Module",
    "type": "core",
-   "version": "0.4.1",
+   "version": "0.4.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
