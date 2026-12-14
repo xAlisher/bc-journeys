@@ -142,17 +142,17 @@
   "state": "open",
   "title": "\"Ready to Claim\" counts vouchers on the Node tab and tickets on the Mining tab, so the two disagree"
  },
- "logos-blockchain/logos-blockchain-ui#126": {
-  "kind": "pr",
-  "labels": [],
-  "state": "open",
-  "title": "feat(combine): say how far the limit moved, the exact rounds left, and Combine until it fits"
- },
  "logos-blockchain/logos-blockchain-ui#130": {
   "kind": "issue",
   "labels": [],
   "state": "open",
   "title": "Mining button: call it \"Start mining\", and let it be pressed before the node is synced"
+ },
+ "logos-blockchain/logos-blockchain-ui#132": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Mining: a plan (stop at a share of stake, optional hours) (#116)"
  },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
@@ -195,12 +195,6 @@
   "labels": [],
   "state": "merged",
   "title": "Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account"
- },
- "logos-blockchain/logos-execution-zone-wallet-ui#71": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "LEZ app: wallet and Explorer in one app, bridge with the Blockchain app"
  },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",
