@@ -169,7 +169,7 @@
  "logos-blockchain/logos-execution-zone#1199": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "feat(core_ffi): support public transfers to recipients identified by initial keys"
  },
  "logos-blockchain/logos-execution-zone-wallet-ui#37": {
@@ -373,12 +373,6 @@
   "state": "open",
   "title": "Learn publisher key revocations without a Basecamp release, and let people decide about apps signed with a revoked key"
  },
- "logos-co/logos-basecamp#624": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "fix: let install/uninstall dialogs scroll in a short window"
- },
  "logos-co/logos-basecamp#626": {
   "kind": "issue",
   "labels": [],
@@ -503,6 +497,12 @@
   "state": "open",
   "title": "[Journey] Publish your app in your own repository"
  },
+ "logos-co/logos-docs#775": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)"
+ },
  "logos-co/logos-keycard-module#20": {
   "kind": "issue",
   "labels": [],
@@ -580,6 +580,12 @@
   "labels": [],
   "state": "closed",
   "title": "Basecamp page: \"Load app \u2192\" does nothing when Basecamp isn't installed"
+ },
+ "logos-co/logos-web#469": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Basecamp pages: small accuracy fixes (version badge, app count, unsourced stats, diagram deps, labels, typo)"
  },
  "logos-co/openmetrics-module#13": {
   "kind": "issue",

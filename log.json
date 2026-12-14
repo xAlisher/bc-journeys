@@ -1,12 +1,502 @@
 [
  {
+  "id": "issue-logos-web-469-filed",
+  "date": "2026-12-14",
+  "time": "09:39",
+  "kind": "issue",
+  "title": "logos-web#469 filed",
+  "body": "Filed: \"Basecamp pages: small accuracy fixes (version badge, app count, unsourced stats, diagram deps, labels, typo)\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-web/issues/469",
+    "label": "logos-web#469"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-775-filed",
+  "date": "2026-12-14",
+  "time": "09:39",
+  "kind": "issue",
+  "title": "logos-docs#775 filed",
+  "body": "Filed: \"Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/775",
+    "label": "logos-docs#775"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-data-linux-1",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "status",
+  "title": "Keep your profile, apps and settings (Linux): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-find-download-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Find the download on logos.co (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
+    "label": "Find the download on logos.co"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-01-logos-home.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-02-basecamp-page.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-03-basecamp-install-hover.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-download-file-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download the right file (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
+    "label": "Download the right file"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-03-basecamp-install-hover.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-05-basecamp-get-started-checksums.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-verify-file-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Verify the download (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
+    "label": "Verify the download"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-06-checksums-link-lands-042-release.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-07-release-042-assets.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-08-guide-linux-verify-sha256sums.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-install-app-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it: executable, in a stable place (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-first-launch-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "Start it: open Basecamp the way you open other apps"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-home-screen-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-13-042-applications-25.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-20-advanced-downloads.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-21-advanced-github-cleared-no-warning.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-22-advanced-back-choices-kept.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-23-advanced-storage-running.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-24-storage-only-applications-25.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-26-settings-package-repositories-storage-only.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-app-menu-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open it again from the app menu, with its icon (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
+    "label": "Open it again from the app menu, with its icon"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-18-opened-from-app-menu-home.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-14-terminal-app-menu-entry-move.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-notice-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Learn there's a new version (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
+    "label": "Learn there's a new version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-31-041-home-no-update-notice.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-32-041-settings-no-update-check.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Replace the old version (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
+    "label": "Replace the old version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-33-terminal-upgrade-041-to-042.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-34-042-opens-041-profile.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-data-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep your profile, apps and settings (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-30-041-tokenlists-020-1inch-on.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-35-042-tokenlists-1inch-kept.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-apps-linux-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Update installed apps and modules (Linux)",
+  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-36-042-first-start-applications-only-local.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-37-042-installed-upgrade-badge.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-38-042-details-required-0-of-2.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-39-042-upgrade-dialog-800px.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-40-042-upgrading-label-not-signed.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-41-042-tokenlists-021-1inch-kept.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-42-042-package-manager-reinstall-bundled-storage.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "release-logos-basecamp-0.4.2",
   "date": "2026-12-11",
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. No step rechecked on it yet.",
-  "scope": [],
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 13, in 1 journeys: Install Basecamp.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
   "links": [
    {
     "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2",
@@ -2912,30 +3402,6 @@
   "source": "github",
   "public_ok": true,
   "state": "closed"
- },
- {
-  "id": "issue-logos-basecamp-624-merged",
-  "date": "2026-12-09",
-  "time": "11:56",
-  "kind": "issue",
-  "title": "logos-basecamp#624 merged",
-  "body": "Merged: \"fix: let install/uninstall dialogs scroll in a short window\". Opened on 2026-12-04.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
-    "label": "logos-basecamp#624"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
  },
  {
   "id": "issue-logos-blockchain-ui-130-filed",
@@ -6161,7 +6627,7 @@
   "time": null,
   "kind": "status",
   "title": "Keep your profile, apps and settings (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -6184,7 +6650,7 @@
   "time": null,
   "kind": "status",
   "title": "Learn there's a new version (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -10917,33 +11383,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-find-download-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Find the download on logos.co (Linux)",
-  "body": "Updated for 0.4.1 (2026-12-09): logos.co/basecamp shows Basecamp v0.4.1, and on Linux x86_64 its Install Basecamp button downloads the 0.4.1 AppImage straight from the release (ARM gets the aarch64 one).",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "find-download"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
-    "label": "Find the download on logos.co"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-01-logos-home-install-button.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-02-basecamp-page-v041.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-11-guide-says-v040.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-find-download-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -10993,32 +11432,6 @@
    "evidence/2026-12-09/j0-windows/j0-win-02-basecamp-page-install-link.png",
    "evidence/2026-12-09/j0-windows/j0-win-07-get-started-checksums-guide.png",
    "evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-download-file-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Download the right file (Linux)",
-  "body": "The page offers the x86_64 and aarch64 AppImages.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
-    "label": "Download the right file"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-03-release-041-assets-sha256.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-04-basecamp-page-get-started-links.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11079,32 +11492,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-verify-file-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Verify the download (Linux)",
-  "body": "On 2026-12-09 the 0.4.1 x86_64 AppImage matched SHA256SUMS.txt, with the guide's command (sha256sum -c SHA256SUMS.txt --ignore-missing, which prints the file name and OK).",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
-    "label": "Verify the download"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-05-guide-download-and-verify-steps.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-06-terminal-sha256sum-ok.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-verify-file-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11160,32 +11547,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-install-app-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Install it: executable, in a stable place (Linux)",
-  "body": "Still there on 0.4.1 (2026-12-09): the AppImage won't run until it is made executable (chmod +x); started as it comes from the browser, the terminal only says Permission denied.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
-    "label": "Install it: executable, in a stable place"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-07-guide-linux-chmod-and-launch.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-08-terminal-permission-denied-then-logs.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-install-app-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11235,32 +11596,6 @@
   "media": [
    "evidence/2026-12-09/j0-windows/j0-win-15-installer-type.png",
    "evidence/2026-12-09/j0-windows/j0-win-17-installer-finish.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-first-launch-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Start it: open Basecamp the way you open other apps (Linux)",
-  "body": "The 0.4.1 AppImage with a fresh profile opens on Welcome to Basecamp. Still friction: the install guide starts it from a terminal that has to stay open, and the glibc and FUSE needs show up only as errors.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "Start it: open Basecamp the way you open other apps"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0/j0-first-launch-041-1280x800.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-09-041-first-launch-welcome.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11324,31 +11659,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-welcome-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Welcome: choose how to start (Linux)",
-  "body": "A fresh profile opens on 'Welcome to Basecamp,' with 'Let's get you set up, it'll only take a moment.' and two buttons, Let's go and Advanced setup; nothing says what either does.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
-    "label": "Welcome: choose how to start"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-lin-welcome.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-welcome-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11394,32 +11704,6 @@
   ],
   "media": [
    "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-home-screen-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Home: know what Basecamp is for and what to do first (Linux)",
-  "body": "The home screen shows 'Welcome to Basecamp' with an ALPHA tag, a search field and two tiles, Discover Applications and Manage Packages; the sidebar holds icons only, with the version and 'Portable' at the bottom.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
-    "label": "Home: know what Basecamp is for and what to do first"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-lin-home.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-home-discover-applications.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11471,38 +11755,6 @@
   "media": [
    "evidence/2026-12-09/j0-onboarding/j0-win-home.png",
    "evidence/2026-12-09/j0-onboarding/j0-win-home-discover-catalog-fails.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-welcome-advanced-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Advanced setup: choose where apps come from (Linux)",
-  "body": "Set up Basecamp has two steps.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome-advanced"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
-    "label": "Advanced setup: choose where apps come from"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-downloads.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-running.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-none-ticked.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-back-to-welcome.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-github-only-home.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-settings-package-repositories.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-only.png",
-   "evidence/2026-12-09/j0-onboarding/j0-lin-advanced-storage-only-apps-11.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11564,32 +11816,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-app-menu-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Open it again from the app menu, with its icon (Linux)",
-  "body": "Still there on 0.4.1 (2026-12-09, fresh profile): the first launch writes the menu entry, Logos Basecamp, into .local/share/applications in the home folder and registers basecamp:// links, with nothing for the user to do.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "app-menu"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
-    "label": "Open it again from the app menu, with its icon"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-12-app-menu-entry-no-icon.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-13-terminal-menu-entry-after-move.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-app-menu-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11644,32 +11870,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-upgrade-notice-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Learn there's a new version (Linux)",
-  "body": "Basecamp never says a new release is out.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-notice"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
-    "label": "Learn there's a new version"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-14-040-home-no-update-notice.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-15-040-settings-version-no-update-check.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-upgrade-notice-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11717,43 +11917,6 @@
   ],
   "media": [
    "evidence/2026-12-09/j0-macos/j0-macos-upgrade-notice-040-home-real.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Replace the old version (Linux)",
-  "body": "0.4.0 to 0.4.1 on Linux: the new version opened the 0.4.0 profile straight to the home screen. Nothing in Basecamp said a new version was out, and neither the guide nor the release notes say how to upgrade.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
-    "label": "Replace the old version"
-   },
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
-    "label": "Keep your profile, apps and settings"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0/j0-upgrade-041-over-040-profile.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-16-041-opens-040-profile-with-app.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-17-terminal-upgrade-leaves-old-file.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-18-040-token-lists-with-1inch-enabled.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-19-041-token-lists-data-kept.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11865,38 +12028,6 @@
    "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png",
    "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-token-lists-kept.png",
    "evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-app-opens.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-apps-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Update installed apps and modules (Linux)",
-  "body": "Tested the fix in logos-basecamp#624 against the #619 case: the install dialog now scrolls and its buttons stay in view at 1000x700.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
-    "label": "Update installed apps and modules"
-   },
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
-    "label": "logos-basecamp#624"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-linux/j0-lin-20-041-applications-upgrade-badge.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-21-041-upgrade-dialog-unloads-running.png",
-   "evidence/2026-12-09/j0-linux/j0-lin-22-041-token-lists-020-after-upgrade.png",
-   "evidence/2026-12-09/pr624/pr624-1000x700-before-after.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -17819,6 +17950,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-upgrade-apps-linux-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Update installed apps and modules (Linux)",
+  "body": "Tested the fix in logos-basecamp#624 against the #619 case: the install dialog now scrolls and its buttons stay in view at 1000x700.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   },
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
+    "label": "logos-basecamp#624"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/pr624/pr624-1000x700-before-after.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "decision-intents-pr2-waits",
   "date": "2026-12-09",
   "time": null,
@@ -18083,7 +18243,7 @@
   "time": null,
   "kind": "status",
   "title": "Update installed apps and modules (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -18728,30 +18888,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-basecamp-624-opened",
-  "date": "2026-12-04",
-  "time": "22:22",
-  "kind": "issue",
-  "title": "logos-basecamp#624 opened",
-  "body": "PR opened: \"fix: let install/uninstall dialogs scroll in a short window\". Merged.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/pull/624",
-    "label": "logos-basecamp#624"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
- },
- {
   "id": "issue-logos-basecamp-623-filed",
   "date": "2026-12-04",
   "time": "14:52",
@@ -18785,6 +18921,34 @@
   "scope": [
    {
     "journey": "j0-install-basecamp",
+    "step": "welcome"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   },
+   {
+    "journey": "j0-install-basecamp",
     "step": "find-download"
    },
    {
@@ -18805,35 +18969,7 @@
    },
    {
     "journey": "j0-install-basecamp",
-    "step": "welcome"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome-advanced"
-   },
-   {
-    "journey": "j0-install-basecamp",
     "step": "app-menu"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-notice"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
    },
    {
     "journey": "j1-first-chat",
@@ -19610,7 +19746,7 @@
   "time": null,
   "kind": "status",
   "title": "Open it again from the app menu, with its icon (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19656,7 +19792,7 @@
   "time": null,
   "kind": "status",
   "title": "Find the download on logos.co (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19702,7 +19838,7 @@
   "time": null,
   "kind": "status",
   "title": "Install it: executable, in a stable place (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, works, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19725,7 +19861,7 @@
   "time": null,
   "kind": "status",
   "title": "Verify the download (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
