@@ -1848,7 +1848,7 @@ function openViews() {
   $("#vbody").innerHTML = `<div class="dh"><nav><span>Views and settings</span></nav><button class="x" aria-label="Close" data-close autofocus>&times;</button></div><div class="db">
    <button class="big-btn" data-act="brief" style="margin-bottom:8px">${icon("brief")} Brief: launch readiness, the trend and the fixes that matter most, on one screen</button>
    <button class="big-btn" data-act="log" style="margin-bottom:8px">${icon("log")} Log: everything that changed, newest first (${LOG.length})</button>
-   <a class="big-btn" href="platforms.html">${icon("apps")} Official apps by system: which run on Linux, macOS and Windows${platformLine()}</a>
+   <a class="big-btn" href="platforms.html">${icon("apps")} Official apps by system: which run on Linux, macOS and Windows${platformLine()}</a>${(D.retired || []).length ? `<div class="small" style="margin:8px 0">Retired, off the board and out of every count: ${(D.retired || []).map(r => `<a href="${esc(r.id)}.html">${esc(r.name)}</a> (${esc(r.date || "")})`).join(", ")}</div>` : ""}
    <a class="big-btn" href="https://roadmap.logos.co" target="_blank" rel="noopener">${icon("ext")} Public roadmap: what's committed<small>roadmap.logos.co, opens in a new tab</small></a>
    <a class="big-btn" href="classic/index.html">${icon("list")} Classic list view: every journey and its steps on plain pages</a>
    <button class="big-btn" data-act="map">${icon("map")} Show every journey as a lane, all on one board</button>
@@ -2045,6 +2045,7 @@ const q = $("#q"), res = $("#results");
 const IDX = [];
 for (const j of J) { IDX.push({t: "j", label: j.name, sub: "Journey", hash: j.id, st: () => jStatus(j), text: (j.name + " " + j.value).toLowerCase()});
   for (const s of j.steps) IDX.push({t: "s", label: s.name, sub: j.name, hash: `${j.id}/${s.id}`, st: () => stOf(j, s), text: (s.name + " " + s.id + " " + j.name).toLowerCase()}); }
+for (const r of D.retired || []) IDX.push({t: "f", label: r.name, sub: "Retired " + (r.date || "") + ": " + (r.reason || ""), hash: "", st: () => "unknown", text: (r.name + " retired " + (r.reason || "")).toLowerCase(), href: r.id + ".html"});
 for (const f of F) IDX.push({t: "f", label: f.name, sub: "Not built yet · " + ((D.future_stages || {})[f.stage] || f.stage), hash: f.id, st: () => "unknown", text: (f.name + " " + (f.value || "") + " " + (f.why || "") + " future not built yet").toLowerCase()});
 for (const A of Object.values(ASKS)) if (A.a.key) IDX.push({t: "i", label: A.a.label, sub: ashort(A.a) + " · " + astate(A.a).word, hash: issueHash(A.k), st: () => "unknown", text: (A.a.label + " " + A.k + " " + ashort(A.a) + " " + ((A.a.state || {}).title || "")).toLowerCase()});
 let hits = [], sel = 0;
@@ -2057,6 +2058,7 @@ function doSearch() {
 function pick(i) {
   const x = hits[i]; if (!x) return; res.classList.remove("on"); q.blur(); q.classList.remove("open");
   if (x.t === "s") { const [jid, sid] = x.hash.split("/"); go(jid); setTimeout(() => { showNode(jid, sid); const n = document.getElementById(`n-${jid}--${sid}`); if (n) { n.classList.remove("hl"); void n.offsetWidth; n.classList.add("hl"); n.focus({preventScroll: true}); } }, 620); }
+  else if (x.href) location.href = x.href;
   else go(x.hash);
 }
 q.addEventListener("input", doSearch);

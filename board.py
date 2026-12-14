@@ -101,6 +101,8 @@ def data(cfg, cache, hist, plat):
     # Release candidates: their run records laid over the released grades (build.py rc_views), for the
     # title's version switch (?v=<version>). The released grades above stay as they are.
     out["rc"] = B.rc_views(cfg)
+    # Retired: off the board and out of every count; listed once at the bottom, with why.
+    out["retired"] = [{"id": j["id"], "name": j["name"], **(j.get("retired") or {})} for j in B.retired(cfg)]
     return out
 
 
@@ -395,6 +397,18 @@ As a plain list: <a href="classic/{B.e(jid)}.html">classic view</a>.</p>
 """
 
 
+def retired_page(j):
+    """The old <journey>.html of a retired journey: it is off the board, so say so instead of redirecting."""
+    name = B.e(j["name"])
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>{name} (retired): Basecamp journeys</title></head><body style="font:15px/1.5 system-ui,sans-serif;margin:24px 16px;max-width:720px">
+<h1>{name}</h1><p>{B.retired_note(j)}</p>
+<p>The record of its checks is kept: <a href="classic/{B.e(j["id"])}.html">classic view</a>. Back to the <a href="index.html">journeys board</a>.</p>
+</body></html>
+"""
+
+
 def main():
     cfg = yaml.safe_load((HERE / "journeys.yaml").read_text())
     cache = json.loads((HERE / "issues.json").read_text())
@@ -414,6 +428,8 @@ def main():
     tj = B.today(cfg)
     for j in tj:  # future cards never had their own page, so they get no redirect
         (HERE / f"{j['id']}.html").write_text(redirect(j))
+    for j in B.retired(cfg):
+        (HERE / f"{j['id']}.html").write_text(retired_page(j))
     (HERE / "brief.html").write_text(BRIEF_PAGE)  # a clean link to the Brief
     print(f"index.html {len(page)} bytes; {len(tj)} journey links redirect to it; {len(B.future(cfg))} future cards")
     import coverage  # the matrix page reads the same data, so it is rebuilt with the board

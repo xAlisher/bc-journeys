@@ -55,7 +55,7 @@ REASON_MAX = 140  # characters in one reason: a short plain sentence
 PLATFORM_DEFAULT = [{"id": o, "name": n, "basecamp": True} for o, n in OSES.items()]
 # Journeys come in two groups. `group: today` (the default) is checked step by step. `group: future` is
 # a card below the line on the board: not built yet, with a stage instead of a status.
-GROUPS = ("today", "future")
+GROUPS = ("today", "future", "retired")
 FUTURE_STAGES = {"idea": "Idea", "prototype": "Prototype", "proposed": "Proposed upstream", "shipped": "Shipped"}
 LINK_KINDS = {"prototype": "Prototype", "film": "Film", "issue": "Issue", "pr": "PR", "decision": "Decision"}
 # Today journeys sit on a track, each hanging off its root journey (`tracks:` in journeys.yaml).
@@ -97,12 +97,26 @@ def refresh_docs(cfg, cache):
 
 def today(cfg):
     """The journeys checked today (group: today, the default)."""
-    return [j for j in cfg["journeys"] if j.get("group", "today") != "future"]
+    return [j for j in cfg["journeys"] if j.get("group", "today") == "today"]
 
 
 def future(cfg):
     """The cards below the line: not built yet (group: future)."""
     return [j for j in cfg["journeys"] if j.get("group") == "future"]
+
+
+def retired(cfg):
+    """Journeys taken off the board (group: retired): the path no longer exists to check.
+    Their records stay; they count nowhere."""
+    return [j for j in cfg["journeys"] if j.get("group") == "retired"]
+
+
+def retired_note(j):
+    """One line: since when, why, and the links behind it."""
+    r = j.get("retired") or {}
+    links = ", ".join(f'<a href="{e(x["url"])}">{e(x.get("label") or short(x["url"]))}</a>' for x in r.get("links") or [])
+    return (f'<b>Retired {e(r.get("date", ""))}.</b> {e(r.get("reason", ""))}'
+            + (f" ({links})" if links else ""))
 
 
 def platforms(cfg):
@@ -805,6 +819,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
         status_html, strip_html, open_, close_ = chip(w), (flow(j) if 0 < len(branches(j)) <= 2 else strip(j)), "", ""
     body = f"""<div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#{e(j['id'])}">This journey on the board</a></div>
 <h1>{e(j['name'])}</h1>
+{f'<p class="card" style="border-left:4px solid #888">{retired_note(j)} Kept as a record; it no longer counts on the board.</p>' if j.get("group") == "retired" else ""}
 <div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{status_html}{crit}</div>
 <p><b>Value:</b> {e(j.get('value', ''))}</p>
 <p>{e(j.get('why', ''))}</p>
@@ -871,6 +886,9 @@ def render_index(cfg, cache, built):
             for c in cc) + "</ul>"
     fut = render_future(cfg, cache)
     fut_html = f'<h2 id="future">Future: not built yet</h2>{FUTURE_INTRO}{fut}' if fut else ""
+    ret = "".join(f'<li><a href="{e(j["id"])}.html">{e(j["name"])}</a>: {retired_note(j)}</li>' for j in retired(cfg))
+    fut_html += (f'<h2 id="retired">Retired</h2><p class="small muted">Paths that no longer exist to check. '
+                 f'Their records stay; they count nowhere.</p><ul class="asks small">{ret}</ul>') if ret else ""
     body = f"""<div class="small"><a href="../index.html">← The journeys board</a> · Classic list view</div>
 <h1>Basecamp journeys</h1>{INTRO}<p class="small"><a href="../platforms.html">Which official apps run on Linux, macOS and Windows</a></p><h2>Journeys</h2>{rows}{cc_html}{fut_html}
 <h2>How to read it</h2>{LEGEND}
@@ -1024,7 +1042,9 @@ def lint(cfg):
             errors.append(f"platforms: {p.get('id')} is listed twice")
     for j in cfg["journeys"]:
         if j.get("group", "today") not in GROUPS:
-            errors.append(f"{j['id']}: group must be today or future (got {j.get('group')!r})")
+            errors.append(f"{j['id']}: group must be today, future or retired (got {j.get('group')!r})")
+        if j.get("group") == "retired" and not ((j.get("retired") or {}).get("date") and (j.get("retired") or {}).get("reason")):
+            errors.append(f"{j['id']}: a retired journey needs retired: {{date, reason}}")
         # Every journey ends in something a person values; a path to nowhere isn't a journey.
         if not str(j.get("value", "")).strip():
             errors.append(f"{j['id']}: no value (what the person gets at the end)")
@@ -1215,6 +1235,9 @@ def main():
     for j in today(cfg):  # future cards are listed on the index only
         (CLASSIC / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built, hist))
         print(f"{worst(j):8} classic/{j['id']}.html")
+    for j in retired(cfg):  # kept as a record, with a banner
+        (CLASSIC / f"{j['id']}.html").write_text(render_journey(j, cfg, cache, wstate, built, hist))
+        print(f"retired  classic/{j['id']}.html")
     print("classic/index.html; run log.py, platforms.py, then board.py for the board")
 
 

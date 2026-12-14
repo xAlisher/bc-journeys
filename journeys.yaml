@@ -3734,6 +3734,12 @@ journeys:
           - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [works]}
 
   - id: j14-atomic-swap
+    group: retired
+    retired:
+      date: 2026-12-14
+      reason: "The atomic swap is a proof of concept, not an app for Basecamp users: its guide was removed and its catalogue is being taken down. Activate account failed on LEZ v0.4 when last checked."
+      links:
+        - {url: "https://github.com/logos-co/logos-docs/pull/698", label: "Guide removed (logos-docs#698)"}
     name: "Swap ETH and LEZ tokens"
     persona: non-technical
     launch_critical: false
