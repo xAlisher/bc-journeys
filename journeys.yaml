@@ -3737,7 +3737,7 @@ journeys:
     group: retired
     retired:
       date: 2026-12-14
-      reason: "The atomic swap is a proof of concept, not an app for Basecamp users: its guide was removed and its catalogue is being taken down. Activate account failed on LEZ v0.4 when last checked."
+      reason: "The atomic swap is a proof of concept, not an app for Basecamp users: its guide was removed and its catalogue was taken down on 2026-12-14. Activate account failed on LEZ v0.4 when last checked."
       links:
         - {url: "https://github.com/logos-co/logos-docs/pull/698", label: "Guide removed (logos-docs#698)"}
     name: "Swap ETH and LEZ tokens"
