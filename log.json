@@ -19906,7 +19906,7 @@
   "time": null,
   "kind": "status",
   "title": "Verify the download (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
