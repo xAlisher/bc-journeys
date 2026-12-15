@@ -1,5 +1,57 @@
 [
  {
+  "id": "issue-logos-docs-792-merged",
+  "date": "2026-12-15",
+  "time": "14:58",
+  "kind": "issue",
+  "title": "logos-docs#792 merged",
+  "body": "Merged: \"docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code\". Opened on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-code"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/792",
+    "label": "logos-docs#792"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-docs-797-filed",
+  "date": "2026-12-15",
+  "time": "14:35",
+  "kind": "issue",
+  "title": "logos-docs#797 filed",
+  "body": "Filed: \"RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/797",
+    "label": "logos-docs#797"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-659-filed",
   "date": "2026-12-15",
   "time": "13:02",
@@ -345,7 +397,7 @@
   "time": "08:35",
   "kind": "issue",
   "title": "logos-docs#792 opened",
-  "body": "PR opened: \"docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code\". Still open.",
+  "body": "PR opened: \"docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code\". Merged.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -365,7 +417,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "status-j0-install-basecamp-upgrade-data-windows-3",
@@ -5704,6 +5756,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-click-macos-2",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (macOS): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-landing-macos-2",
   "date": "2026-12-09",
   "time": null,
@@ -8009,7 +8084,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (macOS): Friction → Partly checked",
-  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -22673,6 +22748,30 @@
    {
     "url": "https://github.com/logos-blockchain/lez-programs/pull/494",
     "label": "lez-programs#494"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-1136-opened",
+  "date": "2026-11-18",
+  "time": "16:58",
+  "kind": "issue",
+  "title": "logos-execution-zone#1136 opened",
+  "body": "PR opened: \"feat!: PUTXO-aware bridging\". Still open.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone/pull/1136",
+    "label": "logos-execution-zone#1136"
    }
   ],
   "media": [],
