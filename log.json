@@ -566,7 +566,7 @@
   "time": null,
   "kind": "status",
   "title": "Bridge to LEZ and back: Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on documented.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j4-mine-bridge",

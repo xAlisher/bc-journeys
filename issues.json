@@ -166,6 +166,12 @@
   "state": "open",
   "title": "After time offline, the node waits an hour at the tip (prolonged bootstrap period) while the app says it is still catching up"
  },
+ "logos-blockchain/logos-blockchain-ui#137": {
+  "kind": "pr",
+  "labels": [],
+  "state": "merged",
+  "title": "fix(bridge): say LEZ usually credits within minutes; keep the progress in view on a short window"
+ },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
   "labels": [],
@@ -290,6 +296,12 @@
   ],
   "state": "closed",
   "title": "Use the Logos Storage module API from an app"
+ },
+ "logos-co/logos-app-manager-ui#16": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Applications says \"No apps in your repositories\" while the catalog hasn't loaded, and doesn't try again"
  },
  "logos-co/logos-basecamp#28": {
   "kind": "issue",
@@ -500,6 +512,12 @@
   "labels": [],
   "state": "closed",
   "title": "Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)"
+ },
+ "logos-co/logos-docs#792": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code"
  },
  "logos-co/logos-keycard-module#20": {
   "kind": "issue",
