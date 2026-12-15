@@ -557,7 +557,7 @@
  "logos-co/logos-package-downloader#61": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed"
  },
  "logos-co/logos-package-manager-ui#124": {
@@ -583,6 +583,12 @@
   "labels": [],
   "state": "open",
   "title": "Package signature label says \"Not signed\" while an upgrade downloads, after the dialog said \"signed by Logos\""
+ },
+ "logos-co/logos-rln-module#17": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows: Chat can't be installed: rln_module needs rln_lez_module and membership_allocation_client_module, which have no Windows build"
  },
  "logos-co/logos-rln-module#7": {
   "kind": "issue",
