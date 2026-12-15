@@ -1,0 +1,641 @@
+# Run record: j0-install-basecamp on windows, Basecamp 0.4.2 final re-check (lane W). Changes no step status in journeys.yaml.
+run: 2026-12-15-j0-install-basecamp-windows
+journey: j0-install-basecamp
+backfilled: false
+scenario: j0@2 (draft)
+started: 2026-12-15T11:36+01:00
+finished: 2026-12-15T12:45+01:00
+tester:
+  kind: agent
+  id: final 0.4.2 lane W
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+note: Re-check of Basecamp 0.4.2 final on Windows. The dashboard target is set to 0.4.2 but this record changes no step status; checks_042 are proposals (j0-windows-results-042
+  block).
+environment:
+  os: windows
+  version: Windows 11 Pro (image 10.0.26300)
+  arch: x86_64
+  machine: a fresh clone of the Windows test virtual machine on miner (QEMU/KVM, user-mode NAT, 3 vCPU, 6 GB), local user, en-GB; cloned from its snapshot with 0.4.1
+    installed (2026-12-09); removed after the run
+  display: 1280x800
+  isolation: the clone only; the 0.4.1 profile was renamed aside for the fresh-profile pass, then put back for the upgrade checks; a second fresh profile for Advanced
+    setup
+  start_method: installer Finish page (Run Logos Basecamp) for the first start, the Start menu and the desktop shortcut afterwards
+  driver: QMP clicks, keys and screenshots; PowerShell helpers for state, hashes and the root store
+  browser: Microsoft Edge (as shipped in the image)
+  host_load: 'miner also ran another Basecamp test bed with a live node and a second Windows VM: timings may run long'
+  trust_store_at_start: 16 roots in LocalMachine Root, no ISRG Root X1 and no USERTrust ECC; still 16 after 0.4.1 ran and after the Edge download; 18 after 0.4.2
+    read the catalogue (Windows fetched ISRG Root X1 and USERTrust ECC itself)
+build:
+  basecamp:
+    version: 0.4.2
+    file: logos-basecamp-0.4.2-x86_64-setup.exe
+    sha256: ddedbfd0d31f3c4f87d859f50aab303e234382a3f1f79c4f3deb1736eafe7208 (matches the release body and GitHub digest; checked on wild and with Get-FileHash in
+      the VM)
+    commit: 12e3506
+    release: https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    signing: not code-signed (#28)
+  previous:
+    version: 0.4.1
+    file: logos-basecamp-0.4.1-x86_64-setup.exe
+    note: installed in the snapshot on 2026-12-09
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-15T08:38:59Z'
+    packages: 75
+    windows: by the index, 17 of 25 official apps have a Windows build of every module they need; 8 do not (accounts_ui, lez_explorer_ui, lez_wallet_ui, token_ui,
+      blockchain_ui, amm_ui, delivery_demo, chat_ui); Discover showed Logos Official (21)
+  website:
+    url: https://logos.co/basecamp
+    fetched: 2026-12-15T11:44+01:00
+    shows: Basecamp v0.4.2; on Windows Install Basecamp links to logos-basecamp-0.4.2-x86_64-setup.exe on the 0.4.2 release
+versions_fresh: |
+  # Read by tools/versions.py at 2026-12-15T12:40+01:00 from the profile's installed manifests and its newest log.
+  # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+  basecamp:
+    version: "0.4.2"
+    build: "portable build"
+    started: "2026-12-15 11:53:55"
+    log: "logs/basecamp_20261215_115355.log"
+    commits:
+      logos-basecamp: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+      logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+      logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+      logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+      logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+      logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+      logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+      logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+      logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+      logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+      logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+      logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+      logos-package-manager-ui: "11ab4734d2ffd19540e3e6168033bfbfcb070665"
+      logos-app-manager-ui: "7433d517b3582de33edbd08af2b1eadd9f78add9"
+      logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+      basecamp-installer-common: "b0b7c42cbedb4509339d99f98f433968b91987b6"
+      logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+      logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+      nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+      nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+      nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+      nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+  modules:
+    storage_module: {version: "3.2.0", type: "core", name: "Storage Module", root_hash: "0d84acdf2195967cec8af2892a4f9a5ccf60f5fb39fb9862cc02ce94e50c6bf0", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.2.0/storage_module-3.2.0.lgx"}
+  apps:
+    storage_ui: {version: "3.2.0", type: "ui_qml", name: "Storage", root_hash: "c0fe3e2d0f7aa039e065e5b7aea26258f270dddb938a536efedd75eea942ae36", source: "logos:logos.test:zDvZRwzm8UaBoq5vxTEpGPCSQF5jRbpbgstBNnp6zqpGvALu1XPq"}
+  bundled:  # came with Basecamp, read from its install folder
+    modules:
+      capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+      intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+      modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+      package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "a51605f8beedd410ae3da3d9264f44720f817ffe439c4c7250a740326711e612"}
+      package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+      storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "a1d857380be58503a357a33a680a734a94bac33c6f0eebab526621b66cf845ba"}
+    apps:
+      app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "2e718600a3ead2681de88bdd51fcde2ad1787c9bf75dbd504579b14022bcda3a"}
+      package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "8666f8da27e44e8462721cf6632c28dd27b0d9eb4d0497027011464215560b69"}
+  catalog:  # the first catalog read logged in the newest log
+    url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+    packages: 75
+    logged_after: "2026-12-15 11:59:47"  # time of the last timestamped log line before it
+versions_upgraded: |
+  # Read by tools/versions.py at 2026-12-15T12:40+01:00 from the profile's installed manifests and its newest log.
+  # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+  basecamp:
+    version: "0.4.2"
+    build: "portable build"
+    started: "2026-12-15 12:13:15"
+    log: "logs/basecamp_20261215_121315.log"
+    commits:
+      logos-basecamp: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+      logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+      logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+      logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+      logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+      logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+      logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+      logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+      logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+      logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+      logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+      logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+      logos-package-manager-ui: "11ab4734d2ffd19540e3e6168033bfbfcb070665"
+      logos-app-manager-ui: "7433d517b3582de33edbd08af2b1eadd9f78add9"
+      logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+      basecamp-installer-common: "b0b7c42cbedb4509339d99f98f433968b91987b6"
+      logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+      logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+      nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+      nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+      nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+      nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    opened_by:  # every log in the profile, oldest first: the versions that opened it
+      - {log: "logs/basecamp_20261209_095648.log", version: "0.4.1", started: "2026-12-09 09:56:48"}
+      - {log: "logs/basecamp_20261209_100115.log", version: "0.4.1", started: "2026-12-09 10:01:15"}
+      - {log: "logs/basecamp_20261215_114119.log", version: "0.4.1", started: "2026-12-15 11:41:22"}
+      - {log: "logs/basecamp_20261215_121315.log", version: "0.4.2", started: "2026-12-15 12:13:15"}
+  modules:
+    token_list_module: {version: "0.1.0", type: "core", root_hash: "86ad5b268d82f2bbee51aeac46a405176ab3d10ddf69e567e54e1a116339329b", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+  apps:
+    storage_ui: {version: "3.2.0", type: "ui_qml", name: "Storage", root_hash: "c0fe3e2d0f7aa039e065e5b7aea26258f270dddb938a536efedd75eea942ae36", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.2.0/storage_ui-3.2.0.lgx"}
+    token_list_ui: {version: "0.1.0", type: "ui_qml", name: "Token Lists", root_hash: "6550574b0e76c5486edfca27ab46820188cce5f1c7a2ebb75397a99b7da89df2", source: "local .lgx file from logos-modules-release, installed on 0.4.1 with Install Local Package"}
+  bundled:  # came with Basecamp, read from its install folder
+    modules:
+      capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "0ed3b52ea35a43132804fde3f07a9ea80f8768082dde39ce3227b02ef201abc6"}
+      intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "4a144f76da0cdb623105e35b043fe325d32392d9fec968112689c63558c09c49"}
+      modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "d01829c39f49343e102340b85e17f6dab42a1129d7accf47576dc480026d0363"}
+      package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "a51605f8beedd410ae3da3d9264f44720f817ffe439c4c7250a740326711e612"}
+      package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f8c9c59fad34596e9de99ec576df60ad55cae8bcbadfb666160200af0dd02fe4"}
+      storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "a1d857380be58503a357a33a680a734a94bac33c6f0eebab526621b66cf845ba"}
+    apps:
+      app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "2e718600a3ead2681de88bdd51fcde2ad1787c9bf75dbd504579b14022bcda3a"}
+      package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "8666f8da27e44e8462721cf6632c28dd27b0d9eb4d0497027011464215560b69"}
+  catalog:  # the first catalog read logged in the newest log
+    url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+    packages: 75
+    logged_after: "2026-12-15 12:14:37"  # time of the last timestamped log line before it
+catalogue_061:
+  issue: https://github.com/logos-co/logos-package-downloader/issues/61
+  verdict: 'fixed on 0.4.2 final: a fresh profile reads the official catalogue and a community repository without any change to the root store by hand'
+  official: 'Discover Applications on a fresh profile: placeholder tiles about 9 s after the click, Logos Official (21) named and listed by 30 s; log: catalogue of
+    75 packages read, no curl error'
+  community: a community repository (a logos-apps logos-repo.json on raw.githubusercontent.com) added in Settings > Package Repositories within about 3
+    s; Applications then lists Logos Apps (22); none of its packages has a Windows build, so Dufs, tried, ends FAILED (no variant for windows-x86_64)
+  root_store: 16 before (no ISRG Root X1, no USERTrust ECC), 18 after the first catalogue read; nothing installed by hand
+  evidence:
+  - evidence/2026-12-15/final042-win/final042-win-22-discover-timed-grid.png
+  - evidence/2026-12-15/final042-win/final042-win-23-fresh-applications-30s.png
+  - evidence/2026-12-15/final042-win/final042-win-25-community-repo-added.png
+  - evidence/2026-12-15/final042-win/final042-win-26-community-apps-listed.png
+  - evidence/2026-12-15/final042-win/final042-win-00b-041-pm-nothing-for-windows.png
+timings:
+  installer_open: about 20 to 40 s from a double-click in Downloads
+  install: about 1 minute
+  first_start_fresh: '2 min 15 s from process start to window, no window or splash meanwhile, opened behind Explorer (rc.2: about 1 min 50 s; 0.4.1: 1 to 4 min)'
+  later_start_new_profile: 9.8 s (desktop shortcut)
+  later_start_upgraded_profile: 2.5 s (Start menu)
+  chat_install_attempt: about 6 minutes of downloads, then FAILED
+profiles:
+  fresh: Let's go; Storage installed (signed by Logos) and opened; Chat attempted (FAILED, no Windows build of two modules); Dufs from the community repository attempted
+    (FAILED)
+  fresh2: Advanced setup, both sources
+  upgraded: the 0.4.1 profile with storage_ui 3.0.2, token_list_module 0.1.0, token_list_ui 0.1.0 (installed on 0.4.1 from local .lgx files); Storage upgraded to
+    3.2.0 on 0.4.2
+upgrade_hashes: 'Per-package folder hashes (modules/*, plugins/*) and the profile files: identical before (0.4.1, after Quit) and after the upgrade (0.4.2 running),
+  3 packages; the keyring folder empty before and after'
+not_run:
+  SmartScreen after a non-Edge download: Edge only this pass
+  Firewall prompt (#636): the machine already had logos_host rules from 2026-12-09
+  uninstall then reinstall: not in scope
+  keycard and wallet apps: not in scope
+steps:
+  find-download:
+    checks_042:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: friction
+      leads-on: pass
+    scenario: j0.find-download@2 (reviewed)
+    checked: 2026-12-15T11:44+01:00
+    task:
+      result: completed
+    actual: 'Edge on Windows 11, 2026-12-15: logos.co/basecamp now says Basecamp v0.4.2. On Windows its Install Basecamp button points straight at logos-basecamp-0.4.2-x86_64-setup.exe
+      on the 0.4.2 GitHub release (shown in Edge''s status bar) and one click starts the download. Same two clicks from the home page as on 0.4.1. The install guide
+      now walks through the Windows download from the release page, including Edge''s warning.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-01-logos-home.png
+    - evidence/2026-12-15/final042-win/final042-win-02-basecamp-page.png
+    - evidence/2026-12-15/final042-win/final042-win-03-install-button-links-setup-exe.png
+    - https://logos.co/basecamp
+    reasons:
+      findable: Every Install Basecamp button on the home page goes to /basecamp first, so it takes two clicks to reach the download.
+  download-file:
+    checks_042:
+      findable: pass
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: friction
+    checks_041:
+      findable: pass
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: friction
+    scenario: j0.download-file@2 (reviewed)
+    checked: 2026-12-15T11:45+01:00
+    task:
+      result: completed-with-workaround
+    actual: 'On 2026-12-15 the button downloaded logos-basecamp-0.4.2-x86_64-setup.exe (64.0 MB) in Edge, which held it at once: ''isn''t commonly downloaded. Make
+      sure you trust it before you open it.'' Keeping it took the same three clicks as 0.4.1: the ... menu, Keep, then a dialog ''Microsoft Defender SmartScreen couldn''t
+      verify if this file is safe'', Publisher: Unknown, with Delete as the main button and Keep anyway behind its arrow. New: the install guide now describes exactly
+      these clicks (logos-docs#695 closed). The installer is still unsigned (#28).'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-04-after-install-click.png
+    - evidence/2026-12-15/final042-win/final042-win-05-edge-not-commonly-downloaded.png
+    - evidence/2026-12-15/final042-win/final042-win-06-keep-dialog.png
+    - evidence/2026-12-15/final042-win/final042-win-07-kept.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      installs: Keeping the file takes three clicks past Edge's warning (menu, Keep, Keep anyway); the bar is one browser confirmation.
+      understandable: Edge says the file isn't commonly downloaded, then SmartScreen names an unknown publisher with Delete as the main button.
+      leads-on: After the download the page stays where it was and says nothing about what to do next.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/28
+      checks:
+      - installs
+      - understandable
+  verify-file:
+    checks_042:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.verify-file@2 (reviewed)
+    checked: 2026-12-15T11:46+01:00
+    task:
+      result: completed-with-docs
+    actual: On 2026-12-15 the guide's command, Get-FileHash .\logos-basecamp-*-x86_64-setup.exe, in PowerShell in Downloads printed DDEDBFD0...7208, the value in
+      the 0.4.2 release notes (and GitHub's digest for the file). The guide now says how to open PowerShell in the folder, to ignore letter case, and that the .sha256
+      file covers only macOS and Linux. With the older 0.4.1 installer still in Downloads, the wildcard printed both hashes. Get-FileHash comes with Windows.
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-08-get-filehash.png
+    - https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: The Windows checksum is only in the GitHub release notes; the .sha256 file and logos.co don't carry it.
+      understandable: Get-FileHash prints 64 capitals to compare by eye with a lower-case line in the release notes.
+  install-app:
+    checks_042:
+      findable: pass
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.install-app@2 (reviewed)
+    checked: 2026-12-15T11:51+01:00
+    task:
+      result: completed
+    actual: 'On 2026-12-15 the 0.4.2 installer, kept in Edge, opened within about 20 to 40 s of a double-click in Downloads with no SmartScreen screen (as for 0.4.1
+      after Edge''s Keep anyway; the SmartScreen screen after a Firefox download was seen on 0.4.1 and not rerun). Same four NSIS pages as 0.4.1: Welcome to Logos
+      Basecamp 0.4.2 Setup, Installation type with Install (recommended) for the current user and Create a desktop shortcut ticked, Choose Install Location (the same
+      Programs folder), Install. Installing took about a minute; the Finish page offers Run Logos Basecamp, ticked.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-10-installer-welcome-no-smartscreen.png
+    - evidence/2026-12-15/final042-win/final042-win-11-installer-type.png
+    - evidence/2026-12-15/final042-win/final042-win-12-installer-folder.png
+    - evidence/2026-12-15/final042-win/final042-win-16-installer-finish.png
+    reasons:
+      installs: 'The installer is unsigned: Edge holds it at download, and SmartScreen stops it when another browser downloaded it.'
+      understandable: Nothing on screen says the warnings are expected for this release; only the guide and release notes do.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/28
+      checks:
+      - installs
+      - understandable
+  first-launch:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: friction
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: friction
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    scenario: j0.first-launch@3 (draft)
+    checked: 2026-12-15T11:56+01:00
+    task:
+      result: completed
+    actual: 'From the Finish page (Run Logos Basecamp ticked) on 2026-12-15, with a fresh profile: the process started at once and its window appeared 2 min 15 s
+      later (11:53:28 to 11:55:43), behind the Explorer window, with nothing on screen meanwhile. rc.2 took about 1 min 50 s, 0.4.1 1 to 4 minutes. The Basecamp log
+      starts 27 s after the process and its core modules are loaded within a minute; the rest of the wait is before the window. Later starts are fast: 9.8 s to the
+      window with a new profile (desktop shortcut) and 2.5 s on the upgraded profile (Start menu). No Firewall prompt this time, but this machine already had Firewall
+      rules for logos_host from 12-09, so #636 couldn''t be rechecked; the guide now explains that prompt. The miner host was also running another Basecamp test bed
+      and a second VM, so these times may run long.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-17-first-window.png
+    - evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png
+    - evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png
+    reasons:
+      works: The first start shows no window for over 2 minutes, then opens behind the window in front.
+      understandable: Nothing shows while it starts (no splash, no taskbar window), and the sidebar says Portable on an installed copy.
+      documented: The install guide doesn't mention that the first start takes minutes with nothing on screen.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/634
+      checks:
+      - works
+      - understandable
+    - url: https://github.com/logos-co/logos-basecamp/issues/637
+      checks:
+      - understandable
+  welcome:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.welcome@1 (draft)
+    checked: 2026-12-15T11:56+01:00
+    task:
+      result: completed
+    actual: 'Unchanged on 0.4.2 (2026-12-15), fresh profile: ''Welcome to Basecamp,'' with Let''s go and Advanced setup. Let''s go reached the home screen within
+      8 s.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png
+    - evidence/2026-12-15/final042-win/final042-win-20-after-letsgo-8s.png
+    reasons:
+      understandable: 'Neither button says what it does: Let''s go quietly picks GitHub and Logos Storage and starts a storage node on this computer.'
+  home-screen:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: friction
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: block
+    scenario: j0.home-screen@1 (draft)
+    checked: 2026-12-15T11:57+01:00
+    task:
+      result: completed
+    actual: 'Fixed on 0.4.2 (2026-12-15), fresh profile: Discover Applications loads the catalogue. About 9 s after the click it shows a grid of unnamed ''?'' tiles
+      with Install badges, then ''Logos Official (21)'' with names and icons. Windows fetched the two roots it was missing (ISRG Root X1, USERTrust ECC) by itself:
+      16 roots in LocalMachine Root before, 18 after; nothing was added by hand. Storage 3.2.0, signed by Logos, installed in about a minute and opened. Chat, also
+      signed by Logos, is offered with Install; its details mark two modules NOT AVAILABLE (rln_lez_module, membership_allocation_client_module have no Windows build),
+      and Install downloaded for about six minutes before ending in FAILED with Retry. By the catalogue index, 8 of the 25 official apps need a module with no Windows
+      build.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-20-after-letsgo-8s.png
+    - evidence/2026-12-15/final042-win/final042-win-22-discover-timed-grid.png
+    - evidence/2026-12-15/final042-win/final042-win-21-fresh-applications-listed.png
+    - evidence/2026-12-15/final042-win/final042-win-23-fresh-applications-30s.png
+    - evidence/2026-12-15/final042-win/final042-win-34-storage-installed.png
+    - evidence/2026-12-15/final042-win/final042-win-35-storage-opens.png
+    - evidence/2026-12-15/final042-win/final042-win-37-chat-deps.png
+    - evidence/2026-12-15/final042-win/final042-win-41-chat-install-result-final.png
+    reasons:
+      understandable: 'Home says only ''Welcome to Basecamp'': nothing says what Basecamp is for or which of its two tiles to start with.'
+      leads-on: 'Discover lists apps that can''t run on Windows, Chat among them: it downloads for minutes, then fails.'
+    asks:
+    - url: https://github.com/logos-co/logos-package-manager-ui/issues/125
+      checks:
+      - leads-on
+  welcome-advanced:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.welcome-advanced@1 (draft)
+    checked: 2026-12-15T12:23+01:00
+    task:
+      result: completed
+    actual: 'Unchanged on 0.4.2 (2026-12-15), a second fresh profile: Advanced setup shows GitHub and Logos Storage, both ticked; Continue showed ''Logos Storage
+      is running'' within 5 s, and Start Basecamp reached the home screen. The guide now says to keep GitHub ticked; the screen still doesn''t.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-54-advanced-setup.png
+    - evidence/2026-12-15/final042-win/final042-win-55-advanced-storage-step.png
+    - evidence/2026-12-15/final042-win/final042-win-56-advanced-home.png
+    reasons:
+      understandable: You can clear GitHub with no warning that most apps, Chat among them, then can't be installed.
+  app-menu:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: pass
+      documented: pass
+      leads-on: pass
+    scenario: j0.app-menu@2 (reviewed)
+    checked: 2026-12-15T12:13+01:00
+    task:
+      result: completed
+    actual: On 2026-12-15, after the upgrade, Start and typing 'basecamp' shows Logos Basecamp as Best match with its λ icon; Enter opened it in 2.5 s on the home
+      screen. The desktop shortcut also starts it.
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-45-start-menu-search.png
+    - evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png
+  upgrade-notice:
+    checks_042:
+      findable: block
+      installs: block
+      works: block
+      understandable: friction
+      documented: pass
+      leads-on: block
+    checks_041:
+      findable: block
+      installs: block
+      works: block
+      understandable: friction
+      documented: pass
+      leads-on: block
+    scenario: j0.upgrade-notice@2 (reviewed)
+    checked: 2026-12-15T11:41+01:00
+    task:
+      result: failed
+    actual: 'On 2026-12-15, four days after 0.4.2 shipped, 0.4.1 on Windows said nothing: home as before, Settings > Dashboard shows Version 0.4.1, Portable build,
+      and the tray menu has Show/Hide and Quit. 0.4.2''s Dashboard shows Version 0.4.2, Portable build, with no update check. New: the install guide now says Basecamp
+      doesn''t tell you about new releases and to check the latest release page.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-00-041-dashboard-no-update-notice.png
+    - evidence/2026-12-15/final042-win/final042-win-44-dashboard-042-no-update-check.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: Nothing in Basecamp says a new release is out; people hear of it from the site, GitHub or chat.
+      installs: Basecamp can't fetch or install a new version; the new installer has to be downloaded by hand.
+      works: 0.4.1 ran four days after 0.4.2 shipped and said nothing; 0.4.2 has no update check either.
+      understandable: Settings shows the version with no word on whether it is the latest.
+      leads-on: 'Nothing in Basecamp links to the new release: no button, no link, nothing in the tray menu.'
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/319
+      checks:
+      - findable
+      - installs
+      - works
+      - understandable
+      - leads-on
+    - url: https://github.com/logos-co/logos-basecamp/pull/523
+      checks:
+      - findable
+      - installs
+      - works
+      - understandable
+      - leads-on
+  upgrade:
+    checks_042:
+      findable: friction
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: friction
+      installs: friction
+      works: pass
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    scenario: j0.upgrade@2 (reviewed)
+    checked: 2026-12-15T11:51+01:00
+    task:
+      result: completed-with-workaround
+    actual: '0.4.1 -> 0.4.2 on 2026-12-15, run over the installed 0.4.1 with no uninstall. With 0.4.1 closed by its window''s X (so still in the tray), Install stopped
+      at ''Logos Basecamp is still running. Close it and run this again.'' then ''Installation Aborted: Logos Basecamp is running; nothing was changed.'' (#633 unchanged).
+      After Quit from the tray icon, the installer had to be started again; its pages look like a fresh install and offer the same folder, with no word that 0.4.1
+      is there or will be replaced. Add or remove programs then lists only Logos Basecamp 0.4.2; the install folder still holds 1,742 files, as with 0.4.1. New: the
+      install guide now explains Quit from the tray and the ''still running'' message, and says the installer upgrades in place.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-13-install-while-041-in-tray.png
+    - evidence/2026-12-15/final042-win/final042-win-14-install-aborted.png
+    - evidence/2026-12-15/final042-win/final042-win-10-installer-welcome-no-smartscreen.png
+    - evidence/2026-12-15/final042-win/final042-win-16-installer-finish.png
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    reasons:
+      findable: Nothing in Basecamp says a new release is out, so the upgrade starts only if people hear of it elsewhere.
+      installs: With the old version in the tray the installer aborts and has to be run again after Quit.
+      understandable: The installer looks like a fresh install, and when it refuses it doesn't say Basecamp is in the tray.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/633
+      checks:
+      - installs
+      - understandable
+    - url: https://github.com/logos-co/logos-basecamp/issues/319
+      checks:
+      - findable
+    - url: https://github.com/logos-co/logos-basecamp/pull/523
+      checks:
+      - findable
+  upgrade-data:
+    checks_042:
+      findable: pass
+      installs: pass
+      works: friction
+      understandable: friction
+      documented: pass
+      leads-on: pass
+    checks_041:
+      findable: pass
+      installs: block
+      works: pass
+      understandable: pass
+      documented: pass
+      leads-on: block
+    scenario: j0.upgrade-data@2 (reviewed)
+    checked: 2026-12-15T12:13+01:00
+    task:
+      result: completed
+    actual: 'On 2026-12-15 0.4.2 opened the 0.4.1 profile straight on the home screen with Storage and Token Lists in the sidebar. The three packages installed under
+      0.4.1 (storage_ui 3.0.2, token_list_module 0.1.0, token_list_ui 0.1.0, from local files, as 0.4.1 can''t read the catalogue on Windows) have the same file hashes
+      before and after, and Token Lists 0.1.0 opens. Still as on rc.2: the upgraded profile''s keyring folder stays empty and Settings > Trusted Publishers lists
+      nothing, while the fresh 0.4.2 profile has keyring/logos.json and lists Logos as built in. The guide now says the profile carries over.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-00c-041-baseline-three-local-packages.png
+    - evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png
+    - evidence/2026-12-15/final042-win/final042-win-47-upgraded-trusted-publishers.png
+    - evidence/2026-12-15/final042-win/final042-win-43-fresh-trusted-publishers.png
+    - evidence/2026-12-15/final042-win/final042-win-53-token-lists-010-opens-after-upgrade.png
+    reasons:
+      works: 'On the upgraded profile Logos isn''t a trusted publisher: Trusted Publishers is empty, while a fresh profile lists Logos.'
+      understandable: Logos-signed updates say 'signed by a publisher you don't trust yet' on the upgraded profile only.
+  upgrade-apps:
+    checks_042:
+      findable: friction
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    checks_041:
+      findable: block
+      installs: block
+      works: block
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    scenario: j0.upgrade-apps@2 (reviewed)
+    checked: 2026-12-15T12:16+01:00
+    task:
+      result: completed
+    actual: 'On 2026-12-15, after the upgrade, Package Manager''s Installed tab reads the catalogue and offers UPGRADE for all four: the bundled Storage Module 3.1.1
+      -> 3.2.0 (no more DOWNGRADE offer: the catalogue moved to 3.2.0), Storage 3.0.2 -> 3.2.0, token_list_module and Token Lists 0.1.0 -> 0.2.1. Storage was upgraded
+      with the dialog''s Upgrade button (it also offers Trust & upgrade): it showed Finding peers, then downloaded from GitHub, and was INSTALLED as 3.2.0 about 1.5
+      minutes later; it opens on its network setup. On 0.4.1 nothing could be updated on Windows.'
+    evidence:
+    - evidence/2026-12-15/final042-win/final042-win-48-upgraded-pm-installed.png
+    - evidence/2026-12-15/final042-win/final042-win-49-upgrade-storage-dialog.png
+    - evidence/2026-12-15/final042-win/final042-win-51-upgrade-storage-result-75s.png
+    - evidence/2026-12-15/final042-win/final042-win-52-upgraded-storage-320-opens.png
+    reasons:
+      findable: An update shows only as an UPGRADE badge in Package Manager; the home screen and the sidebar show nothing.
+      understandable: The upgrade dialog says Storage is 'signed by a publisher you don't trust yet', though Logos signed it.
+      documented: Neither the install guide nor the Install and load a module guide says how to update an installed app.
+session: none
