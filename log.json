@@ -19895,7 +19895,7 @@
   "time": null,
   "kind": "status",
   "title": "Fund the node's own payer account: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -19918,7 +19918,7 @@
   "time": null,
   "kind": "status",
   "title": "Fund the node's own payer account (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
   "scope": [
    {
     "journey": "j1-first-chat",

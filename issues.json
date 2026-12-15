@@ -559,6 +559,12 @@
   "state": "open",
   "title": "LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in"
  },
+ "logos-co/logos-docs#797": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited"
+ },
  "logos-co/logos-eth-wallet-ui#49": {
   "kind": "issue",
   "labels": [],
