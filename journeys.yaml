@@ -1108,6 +1108,13 @@ journeys:
           - "Staking happens on its own. **Rechecked 2026-12-14** on Basecamp 0.4.2 (Blockchain app 0.4.3): once Online, the Node tab's stage track ticks Started, Online, Funded, Aged and Proposing and highlights Earning; Total stake 2.778496638 TestToken in 648 notes across 3 keys; Earned 0, 'None claimed, 19 waiting'; Blend: Edge. Leads on: Wallet is one tab away."
           - "During the hour the node sat in Bootstrapping, every stake tile showed a dash. The claim-rewards guide (v0.4.0) describes the track. Nit: the Aging stage gives no time estimate (up to two epochs)."
         evidence: [evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png, evidence/2026-12-14/j4-linux/j4-lin-03-bootstrapping-at-tip-fund-disabled.png]
+        os:
+          macos:
+            version: "0.4.2"
+            checked: "2026-12-15T15:00+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            notes: "Checked by hand by Alisher on Basecamp 0.4.2 (macOS): staking happens on its own, as on Linux."
+            asks: []
       - id: bridge
         stage: value
         name: Bridge to LEZ and back
