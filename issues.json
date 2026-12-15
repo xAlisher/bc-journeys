@@ -291,14 +291,6 @@
   "state": "closed",
   "title": "Use the Logos Storage module API from an app"
  },
- "logos-co/logos-basecamp#27": {
-  "kind": "issue",
-  "labels": [
-   "infra"
-  ],
-  "state": "closed",
-  "title": "Add macOS code signing & notarization for DMG releases"
- },
  "logos-co/logos-basecamp#28": {
   "kind": "issue",
   "labels": [
