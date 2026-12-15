@@ -1025,6 +1025,7 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/132", label: "PR: the mining button says Start mining and names the wait (Waiting for sync)", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/135", label: "Start the node when Basecamp opens (it reads Not started after every restart)", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/139", label: "After an app update with the node running, the app shows Not started and Start Node fails (fix in PR #141)", checks: [works]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "An hour at the tip after time offline: say it is the prolonged bootstrap period, with time left", checks: [works, understandable]}
           - {url: "https://github.com/logos-co/logos-app-manager-ui/issues/16", label: "Applications says No apps while the catalog hasn't loaded, and doesn't try again", checks: [findable]}
         os:
@@ -1115,6 +1116,7 @@ journeys:
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/137", label: "Say LEZ usually credits within minutes (merged, waits on a release)", checks: [understandable]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/78", label: "LEZ app: the same within-minutes wording on the receiving side", checks: [understandable]}
           - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
         os:
           macos:
