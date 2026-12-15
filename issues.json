@@ -59,6 +59,11 @@
   "listed": true,
   "title": "Transfer LEZ tokens between public and private states"
  },
+ "https://docs.logos.co/lez/transfer-tokens/transfer-native-tokens-on-lez": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Transfer native tokens on the LEZ"
+ },
  "https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api": {
   "kind": "docs",
   "listed": true,
@@ -190,6 +195,12 @@
   "state": "merged",
   "title": "feat(core_ffi): support public transfers to recipients identified by initial keys"
  },
+ "logos-blockchain/logos-execution-zone-module#86": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "feat: support public transfers to recipients identified by initial keys"
+ },
  "logos-blockchain/logos-execution-zone-wallet-ui#37": {
   "kind": "issue",
   "labels": [],
@@ -213,6 +224,12 @@
   "labels": [],
   "state": "merged",
   "title": "Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account"
+ },
+ "logos-blockchain/logos-execution-zone-wallet-ui#77": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Account scan stops for good when the sequencer refuses a block range as too big (-32008), with no retry and, on master, a wrong reason"
  },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",

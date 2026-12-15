@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Transfer funds on LEZ</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%BA%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Pay someone on LEZ from the LEZ Wallet. Sending to an account that has received before takes its address. A fresh account, never used on LEZ, must first be started: by a first transfer that carries its initial key, or by a bridge deposit from the Logos Blockchain (L1) to its deposit code. Sending privately is in Create and swap tokens on LEZ."><style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#6b6b66;--line:#e3e2dd;--accent:#e8622c;
+--red:#c93b31;--red-bg:#fbe9e7;--yel:#a86b00;--yel-bg:#fdf3dc;--grn:#2c7a3f;--grn-bg:#e5f3e8;
+--gry:#77756f;--gry-bg:#eeede9}
+ul.notes{margin:4px 0 10px;padding-left:20px}ul.notes li{margin:4px 0;line-height:1.45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1e1c;--fg:#ecebe6;
+--muted:#9c9a93;--line:#33322f;--accent:#f08050;--red:#f2867c;--red-bg:#3a1f1c;--yel:#f0c060;--yel-bg:#352c16;
+--grn:#7fcf92;--grn-bg:#1b3222;--gry:#a9a79f;--gry-bg:#2a2a27}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--fg:#ecebe6;--muted:#9c9a93;--line:#33322f;--accent:#f08050;
+--red:#f2867c;--red-bg:#3a1f1c;--yel:#f0c060;--yel-bg:#352c16;--grn:#7fcf92;--grn-bg:#1b3222;--gry:#a9a79f;--gry-bg:#2a2a27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--accent)} h1{font-size:28px;margin:8px 0 4px} h2{font-size:20px;margin:32px 0 10px}
+h3{font-size:17px;margin:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.red{background:var(--red-bg);color:var(--red)} .yellow{background:var(--yel-bg);color:var(--yel)}
+.green{background:var(--grn-bg);color:var(--grn)} .unknown{background:var(--gry-bg);color:var(--gry)}
+.partial{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}
+.na{background:repeating-linear-gradient(135deg,var(--gry-bg) 0 6px,transparent 6px 12px);color:var(--gry);box-shadow:inset 0 0 0 1px var(--line)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.branch{margin:-4px 0 10px 18px;padding-left:10px;border-left:2px solid var(--line)}
+.branch .strip{margin:6px 0}
+.branch-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:6px}
+.branch-h{margin:28px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.flow{display:flex;flex-direction:column;align-items:stretch;margin:16px 0 8px;max-width:760px}
+.flow .node{display:block;text-decoration:none;font-size:14px;font-weight:600;border-radius:10px;padding:10px 12px;line-height:1.3}
+.flow .node small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+.flow .arrow{align-self:center;color:var(--muted);font-size:14px;line-height:1;padding:3px 0}
+.flow .fork{display:flex;flex-direction:column;align-items:stretch}
+.flow .diamond{align-self:center;width:230px;min-height:96px;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:18px 44px;font-size:13px;font-weight:700;background:var(--gry-bg);color:var(--fg);
+clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.flow .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.flow .path{display:flex;flex-direction:column;align-items:stretch}
+.flow .path.no{border-left:2px dashed var(--line);padding-left:14px}
+.flow .lbl{align-self:center;font-size:12px;font-weight:700;color:var(--muted);padding:2px 0}
+.flow .endbox{border:1.5px dashed var(--red);color:var(--red);background:transparent}
+.flow .rejoin{border:1.5px dashed var(--line);color:var(--muted);background:transparent}
+@media (max-width:600px){.flow .paths{grid-template-columns:1fr}.flow .path.no{order:-1;margin-left:10px}}
+.strip a{text-decoration:none;font-size:13px;border-radius:8px;padding:6px 10px;font-weight:500}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0}
+.check{border-radius:8px;padding:6px 8px;font-size:13px}
+.check b{display:block;font-weight:600}
+.c-pass{background:var(--grn-bg);color:var(--grn)} .c-friction{background:var(--yel-bg);color:var(--yel)}
+.c-block{background:var(--red-bg);color:var(--red)} .c-unchecked{background:var(--gry-bg);color:var(--gry)}
+.asks{margin:8px 0 0;padding-left:18px} .asks li{margin:4px 0}
+.st{font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:600;text-transform:uppercase}
+.s-open{background:var(--yel-bg);color:var(--yel)} .s-closed,.s-merged{background:var(--grn-bg);color:var(--grn)}
+.none{color:var(--red);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:6px 0}
+.team{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;margin-right:4px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .ev img{height:96px;border-radius:6px;border:1px solid var(--line)}
+.step:target,.future:target{outline:2px solid var(--accent)}
+.card.future{border-style:dashed;border-width:2px}
+.recheck{color:var(--yel);font-weight:600}
+.note{border-left:3px solid var(--accent);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (max-width:600px){h1{font-size:23px}.ev img{height:72px}}
+
+.osj .os-seg{display:none;border:0;padding:0;margin:14px 0 6px;min-width:0;position:relative}
+.osj:has(.os-seg input) .os-seg{display:block}
+.os-seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.seg input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg label{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label:hover{color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.osj:has(.os-seg input[value="linux"]:checked) .osp:not(.os-linux){display:none}
+.osj:has(.os-seg input[value="macos"]:checked) .osp:not(.os-macos){display:none}
+.osj:has(.os-seg input[value="windows"]:checked) .osp:not(.os-windows){display:none}
+
+.osj:has(.os-seg input:checked) .os-tag{display:none}
+.os-tag{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+div.os-tag{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.oss{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.osc{white-space:nowrap;font-size:13px}
+.osj a,.osj p{overflow-wrap:anywhere}
+</style></head><body><main><div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#j20-lez-transfer">This journey on the board</a></div>
+<h1>Transfer funds on LEZ</h1>
+
+<div class="meta"><span>Persona: non-technical</span><span class="oss"><span class="osc">Linux <span class="chip yellow">Friction</span></span><span class="osc">macOS <span class="chip unknown">Not checked</span></span><span class="osc">Windows <span class="chip na">Not available</span></span></span><span class="chip red" style="margin-left:6px">launch-critical (proposed)</span></div>
+<p><b>Value:</b> Tokens sent from your LEZ account to someone else&#x27;s, and showing in their wallet, ready for them to use.</p>
+<p>Pay someone on LEZ from the LEZ Wallet. Sending to an account that has received before takes its address. A fresh account, never used on LEZ, must first be started: by a first transfer that carries its initial key, or by a bridge deposit from the Logos Blockchain (L1) to its deposit code. Sending privately is in Create and swap tokens on LEZ.</p>
+<div class="osj"><fieldset class="os-seg"><legend>Show the steps on</legend><div class="seg"><input type="radio" name="os-j20-lez-transfer" id="os-j20-lez-transfer-linux" value="linux" checked><label for="os-j20-lez-transfer-linux">Linux</label><input type="radio" name="os-j20-lez-transfer" id="os-j20-lez-transfer-macos" value="macos"><label for="os-j20-lez-transfer-macos">macOS</label><input type="radio" name="os-j20-lez-transfer" id="os-j20-lez-transfer-windows" value="windows"><label for="os-j20-lez-transfer-windows">Windows</label></div></fieldset><div class="osp os-linux"><span class="os-tag">Linux</span><div class="strip"><a class="yellow" href="#lez-open" title="Friction">Open the LEZ Wallet and see your balance</a><a class="unknown" href="#recipient" title="Not checked">Enter the recipient&#x27;s account ID</a><a class="unknown" href="#review" title="Not checked">Enter the amount and review the fee</a><a class="unknown" href="#send" title="Not checked">Send</a><a class="unknown" href="#confirmed" title="Not checked">See the transfer confirmed</a><a class="unknown" href="#recipient-sees" title="Not checked">The recipient sees the tokens in their wallet</a></div><div class="branch"><span class="branch-tag">↳ Fresh account: bridge in from L1</span><span class="chip yellow">Friction</span><div class="strip"><a class="yellow" href="#br-code" title="Friction">Copy the account&#x27;s deposit code</a><a class="unknown" href="#br-deposit" title="Not checked">Bridge from L1 to that deposit code</a></div></div><div class="branch"><span class="branch-tag">↳ Fresh account: send to its initial key</span><span class="chip red">Blocked</span><div class="strip"><a class="red" href="#fa-key" title="Blocked">Get the account&#x27;s initial key from its owner</a><a class="red" href="#fa-send" title="Blocked">Send to the initial key</a></div></div></div><div class="osp os-macos"><span class="os-tag">macOS</span><div class="strip"><a class="unknown" href="#lez-open" title="Not checked">Open the LEZ Wallet and see your balance</a><a class="unknown" href="#recipient" title="Not checked">Enter the recipient&#x27;s account ID</a><a class="unknown" href="#review" title="Not checked">Enter the amount and review the fee</a><a class="unknown" href="#send" title="Not checked">Send</a><a class="unknown" href="#confirmed" title="Not checked">See the transfer confirmed</a><a class="unknown" href="#recipient-sees" title="Not checked">The recipient sees the tokens in their wallet</a></div><div class="branch"><span class="branch-tag">↳ Fresh account: bridge in from L1</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#br-code" title="Not checked">Copy the account&#x27;s deposit code</a><a class="unknown" href="#br-deposit" title="Not checked">Bridge from L1 to that deposit code</a></div></div><div class="branch"><span class="branch-tag">↳ Fresh account: send to its initial key</span><span class="chip unknown">Not checked</span><div class="strip"><a class="unknown" href="#fa-key" title="Not checked">Get the account&#x27;s initial key from its owner</a><a class="unknown" href="#fa-send" title="Not checked">Send to the initial key</a></div></div></div><div class="osp os-windows"><span class="os-tag">Windows</span><div class="strip"><a class="na" href="#lez-open" title="Not available">Open the LEZ Wallet and see your balance</a><a class="na" href="#recipient" title="Not available">Enter the recipient&#x27;s account ID</a><a class="na" href="#review" title="Not available">Enter the amount and review the fee</a><a class="na" href="#send" title="Not available">Send</a><a class="na" href="#confirmed" title="Not available">See the transfer confirmed</a><a class="na" href="#recipient-sees" title="Not available">The recipient sees the tokens in their wallet</a></div><div class="branch"><span class="branch-tag">↳ Fresh account: bridge in from L1</span><span class="chip na">Not available</span><div class="strip"><a class="na" href="#br-code" title="Not available">Copy the account&#x27;s deposit code</a><a class="na" href="#br-deposit" title="Not available">Bridge from L1 to that deposit code</a></div></div><div class="branch"><span class="branch-tag">↳ Fresh account: send to its initial key</span><span class="chip na">Not available</span><div class="strip"><a class="na" href="#fa-key" title="Not available">Get the account&#x27;s initial key from its owner</a><a class="na" href="#fa-send" title="Not available">Send to the initial key</a></div></div></div>
+<p class="small muted">Click a step to jump to it. Each step has its own link to share: this page + #step-id.</p>
+<h2>Steps</h2><section class="card step" id="lez-open">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#lez-open" style="color:inherit;text-decoration:none">Open the LEZ Wallet and see your balance</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>checked 2026-12-14T13:29+01:00 on 0.4.2</span><span>Friction since 2026-12-14</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-pass" title="The docs match what shipped"><b>documented</b>pass</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p><b>Checked 2026-12-14 on Basecamp 0.4.2</b> (released build, Linux, miner testbed) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run.</p><ul class="notes"><li><b>Works, pass:</b> after Refresh the Accounts panel lists each public account with its balance (8n5C5b…xE18 0.45, FjTMPs…bj9e 0.667000308 TestToken), with Send and Bridge beside it.</li><li><b>Understandable, friction:</b> the private-account scan stopped at 13153 of 17103 blocks with no message (the sequencer refused a block range as too big, -32008), so the panel keeps saying accounts and balances may be missing. Public balances still updated.</li><li><b>Documented, pass:</b> the LEZ Wallet guide (Testnet v0.4.0, written for 1.4.0) describes the Accounts panel, the sync and Refresh as the app shows them.</li></ul>
+<div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/77">logos-blockchain/logos-execution-zone-wallet-ui#77</a> Account scan stops for good on -32008, with no message or retry<span class="st s-open">open</span></li></ul>
+
+<div class="ev"><a href="../evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png" alt="evidence screenshot" loading="lazy"></a></div>
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="recipient">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#recipient" style="color:inherit;text-decoration:none">Enter the recipient&#x27;s account ID</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-15</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Public takes From, then To: &#x27;Recipient account ID&#x27;, or Use owned account to pick one of your own.</p><ul class="notes"><li>An account that has received before takes a plain send to its address. One that never has needs its initial key: see the branch. Your own never-used account is the exception: the wallet holds its key (the command-line guide says the same).</li></ul>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="review">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#review" style="color:inherit;text-decoration:none">Enter the amount and review the fee</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-15</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run on a released build yet for a recipient already on LEZ. With Review the fee before sending on (the default), Send opens Review fee: estimated fee, gas limit, maximum fee, lowest accepted maximum fee and tip, as seen in LEZ Wallet 1.4.0 on 2026-12-09 for a fresh recipient (see the branch).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="send">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#send" style="color:inherit;text-decoration:none">Send</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-15</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run on a released build yet. A public send to an account already on LEZ went through on unreleased builds (LEZ app master, 2026-12-15); that can&#x27;t set a status here.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="confirmed">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#confirmed" style="color:inherit;text-decoration:none">See the transfer confirmed</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-15</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#verify-l1-finalisation">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run on a released build yet. The guide says a result line reads &#x27;Success. Tx:&#x27; with the hash, and the LEZ explorer shows the transaction about an hour later.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#verify-l1-finalisation">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#verify-l1-finalisation">Run the LEZ wallet app and initiate native token transfers</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="recipient-sees">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#recipient-sees" style="color:inherit;text-decoration:none">The recipient sees the tokens in their wallet</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-15</span></div>
+
+<div class="small"><b>Continues in:</b> <a href="j13-lez-tokens.html">Create and swap tokens on LEZ</a></div>
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not run for a transfer on a released build yet. On 2026-12-14 (LEZ Wallet 1.4.1, Linux) a bridge deposit showed in the receiving wallet after Refresh, about 8 minutes after it was sent (Mine tokens and bridge them to LEZ).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+<div class="small"><b>Continues in:</b> <a href="j13-lez-tokens.html">Create and swap tokens on LEZ</a></div>
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+<div class="small"><b>Continues in:</b> <a href="j13-lez-tokens.html">Create and swap tokens on LEZ</a></div>
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><h3 class="branch-h">↳ Branch: Fresh account: bridge in from L1 <span class="chip yellow">Friction</span></h3><p class="small">A deposit from the Logos Blockchain (L1) to the account&#x27;s deposit code starts a fresh account and funds it, with no initial key. The bridge form itself is checked in Mine tokens and bridge them to LEZ.</p><section class="card step" id="br-code">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#br-code" style="color:inherit;text-decoration:none">Copy the account&#x27;s deposit code</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip yellow">Friction</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>checked 2026-12-14T13:29+01:00 on 0.4.2</span><span>Friction since 2026-12-14</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp">Bridge assets from Logos Blockchain to a Zone on Basecamp</a></div>
+
+<div class="checks"><div class="check c-pass" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>pass</div><div class="check c-pass" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>pass</div><div class="check c-pass" title="The outcome actually happens"><b>works</b>pass</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-pass" title="The next step of the journey is reachable from here"><b>leads-on</b>pass</div></div>
+<p><b>Checked 2026-12-14 on Basecamp 0.4.2</b> (released build, Linux) with LEZ Wallet 1.4.1 from the catalog.</p><ul class="notes"><li><b>Works, pass:</b> Bridge › L1 to LEZ picks an account (Receive into) and shows its Deposit code and the Channel, each with a copy button, also for Account 6NA7, which held 0 TestToken. It says to paste the code into the deposit&#x27;s metadata, never the address. The Blockchain app&#x27;s Choose LEZ account fills the same code by asking the LEZ Wallet.</li><li><b>Documented, friction:</b> the bridge guide, read live on 2026-12-15, still has you read the initial key with the CLI and encode the metadata yourself.</li></ul>
+<div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-co/logos-docs/pull/792">logos-co/logos-docs#792</a> Bridge guide: the Bridge section and the LEZ account&#x27;s deposit code<span class="st s-open">open</span></li></ul>
+
+<div class="ev"><a href="../evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png" alt="evidence screenshot" loading="lazy"></a></div>
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp">Bridge assets from Logos Blockchain to a Zone on Basecamp</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp">Bridge assets from Logos Blockchain to a Zone on Basecamp</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="br-deposit">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#br-deposit" style="color:inherit;text-decoration:none">Bridge from L1 to that deposit code</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip unknown">Not checked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>not checked yet</span><span>Not checked since 2026-12-15</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp">Bridge assets from Logos Blockchain to a Zone on Basecamp</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>The bridge itself is checked in Mine tokens and bridge them to LEZ › Bridge to LEZ and back: on 2026-12-14 (Blockchain app 0.4.3, LEZ Wallet 1.4.1) it credited an account that already held tokens. A deposit that starts a never-used account hasn&#x27;t been run on a released build.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing open.</div>
+
+
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp">Bridge assets from Logos Blockchain to a Zone on Basecamp</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp">Bridge assets from Logos Blockchain to a Zone on Basecamp</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><h3 class="branch-h">↳ Branch: Fresh account: send to its initial key <span class="chip red">Blocked</span></h3><p class="small">LEZ refuses a plain send to an account it has never seen. The first transfer must carry the account&#x27;s initial key, which only its owner can give you.</p><section class="card step" id="fa-key">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#fa-key" style="color:inherit;text-decoration:none">Get the account&#x27;s initial key from its owner</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip red">Blocked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>checked 2026-12-15T12:50+01:00 on 0.4.2</span><span>Blocked since 2026-12-15</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/transfer-tokens/transfer-native-tokens-on-lez">Transfer native tokens on the LEZ</a></div>
+
+<div class="checks"><div class="check c-block" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>block</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-friction" title="The docs match what shipped"><b>documented</b>friction</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p><b>Findable, block:</b> LEZ Wallet 1.4.1 (catalog, Linux, 2026-12-14) shows each account&#x27;s address and, under Bridge › L1 to LEZ, its deposit code; neither its screens nor its released package mention an initial key. Only the command-line wallet prints it (`wallet account new public`).</p><ul class="notes"><li><b>Documented, friction (read live 2026-12-15):</b> the command-line transfer guide says to send to an unused account with `--to-initial-key`; the LEZ Wallet guide&#x27;s Fund the account says to have another testnet user send to the account ID, or bridge.</li></ul>
+<div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-blockchain/logos-execution-zone/issues/1197">logos-blockchain/logos-execution-zone#1197</a> First public transfer to a new account: apps can&#x27;t take or show the initial key<span class="st s-open">open</span></li></ul>
+
+<div class="ev"><a href="../evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png" alt="evidence screenshot" loading="lazy"></a><a href="../evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"><img src="../evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png" alt="evidence screenshot" loading="lazy"></a></div>
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/transfer-tokens/transfer-native-tokens-on-lez">Transfer native tokens on the LEZ</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+<div class="small">Docs: <a href="https://docs.logos.co/lez/transfer-tokens/transfer-native-tokens-on-lez">Transfer native tokens on the LEZ</a></div>
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section><section class="card step" id="fa-send">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+<h3><a href="#fa-send" style="color:inherit;text-decoration:none">Send to the initial key</a></h3><span class="oss"><span class="osp os-linux"><span class="os-tag">Linux</span><span class="chip red">Blocked</span></span><span class="osp os-macos"><span class="os-tag">macOS</span><span class="chip unknown">Not checked</span></span><span class="osp os-windows"><span class="os-tag">Windows</span><span class="chip na">Not available</span></span></span></div>
+<div class="osp os-linux"><div class="os-tag">Linux</div><div class="meta"><span>Move value</span><span>checked 2026-12-09T16:45+01:00 on 0.4.1</span><span>Blocked since 2026-12-09</span><span class="recheck">⟳ recheck: lez_wallet_ui 1.4.1, lez_core 0.8.1 shipped since</span></div>
+
+
+<div class="checks"><div class="check c-block" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>block</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-block" title="The outcome actually happens"><b>works</b>block</div><div class="check c-friction" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>friction</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p><b>Checked 2026-12-09</b> in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed): a public send from a funded account to sqYKFS…DaJ, a never-used account in another wallet. Review fee showed &#x27;This transaction would revert: Program violated execution rules: A delivery named Actor { account_id: sqYKFS…, … }, whose account is declared public but not admitted&#x27;, and Send stayed greyed out unless Send anyway (the fee is still charged) was ticked.</p><ul class="notes"><li>LEZ Wallet 1.4.1 (catalog, 2026-12-14) has the same To field, read from its released package. The working path is the command-line wallet: `wallet auth-transfer send --to-initial-key`. On unreleased builds (LEZ app master) the refusal is worded plainly (&#x27;This account hasn&#x27;t received anything yet. Ask the owner for their initial key, or have them bridge in first.&#x27;), but Send still can&#x27;t take a key.</li></ul>
+<div class="small"><b>What turns it green</b></div><ul class='asks'><li><a href="https://github.com/logos-blockchain/logos-execution-zone/issues/1197">logos-blockchain/logos-execution-zone#1197</a> First public transfer to a new account: apps can&#x27;t pass the initial key<span class="st s-open">open</span></li><li><a href="https://github.com/logos-blockchain/logos-execution-zone-module/pull/86">logos-blockchain/logos-execution-zone-module#86</a> lez_core: public transfers to a recipient named by its initial key<span class="st s-open">open</span></li></ul>
+
+<div class="ev"><a href="../evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png"><img src="../evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png" alt="evidence screenshot" loading="lazy"></a></div>
+</div><div class="osp os-macos"><div class="os-tag">macOS</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not checked on macOS yet. This step&#x27;s checks were run on Linux.</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div><div class="osp os-windows"><div class="os-tag">Windows</div><div class="meta"><span>Move value</span><span>not checked yet</span></div>
+
+
+<div class="checks"><div class="check c-unchecked" title="A new user reaches it from a fresh Basecamp, without pasting a URL"><b>findable</b>unchecked</div><div class="check c-unchecked" title="Installs from the default catalog, dependencies resolve, in reasonable time"><b>installs</b>unchecked</div><div class="check c-unchecked" title="The outcome actually happens"><b>works</b>unchecked</div><div class="check c-unchecked" title="States and errors say what happened and what to do, in user terms"><b>understandable</b>unchecked</div><div class="check c-unchecked" title="The docs match what shipped"><b>documented</b>unchecked</div><div class="check c-unchecked" title="The next step of the journey is reachable from here"><b>leads-on</b>unchecked</div></div>
+<p>Not available on Windows: LEZ Wallet (lez_wallet_ui) has a Windows build, but these modules it needs don&#x27;t: lez_core. From the official catalog (Apps by system).</p>
+<div class="small"><b>What turns it green</b></div><div class="small muted">Nothing checked here.</div>
+
+
+</div>
+</section></div>
+<p class="small muted" style="margin-top:40px">Built 2026-12-15 11:52 UTC. Source: <a href="https://github.com/xAlisher/bc-journeys">xAlisher/bc-journeys</a>.</p></main></body></html>

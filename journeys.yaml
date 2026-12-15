@@ -1131,6 +1131,161 @@ journeys:
               - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Closed by #121: Bridge to LEZ from Transfer (released in Blockchain app 0.4.3)", checks: [findable, understandable]}
               - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Bridge section (released in Blockchain app 0.4.3, 2026-12-11)", checks: [findable, understandable]}
 
+  - id: j20-lez-transfer
+    name: "Transfer funds on LEZ"
+    persona: non-technical
+    launch_critical: true      # proposed
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [lez_wallet_ui]
+    value: "Tokens sent from your LEZ account to someone else's, and showing in their wallet, ready for them to use."
+    why: >-
+      Pay someone on LEZ from the LEZ Wallet. Sending to an account that has received before takes
+      its address. A fresh account, never used on LEZ, must first be started: by a first transfer that
+      carries its initial key, or by a bridge deposit from the Logos Blockchain (L1) to its deposit code.
+      Sending privately is in Create and swap tokens on LEZ.
+    branches:
+      "Fresh account: bridge in from L1":
+        from: lez-open
+        question: "Pay from a LEZ account?"
+        answers: ["From LEZ", "Bridge in from L1"]
+        rejoin: recipient-sees
+        why: >-
+          A deposit from the Logos Blockchain (L1) to the account's deposit code starts a fresh account and funds it,
+          with no initial key. The bridge form itself is checked in Mine tokens and bridge them to LEZ.
+      "Fresh account: send to its initial key":
+        from: recipient
+        question: "Has their account received before?"
+        answers: ["Yes", "No, it's fresh"]
+        rejoin: confirmed
+        why: >-
+          LEZ refuses a plain send to an account it has never seen. The first transfer must carry the account's
+          initial key, which only its owner can give you.
+    steps:
+      - id: lez-open
+        stage: value
+        name: Open the LEZ Wallet and see your balance
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
+        version: "0.4.2"
+        checked: "2026-12-14T13:29+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        reasons:
+          understandable: "The scan sat at Syncing 13153 / 17103 all session, under 'Accounts and balances may be missing until this finishes'."
+        notes:
+          - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux, miner testbed) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run."
+          - "**Works, pass:** after Refresh the Accounts panel lists each public account with its balance (8n5C5b…xE18 0.45, FjTMPs…bj9e 0.667000308 TestToken), with Send and Bridge beside it."
+          - "**Understandable, friction:** the private-account scan stopped at 13153 of 17103 blocks with no message (the sequencer refused a block range as too big, -32008), so the panel keeps saying accounts and balances may be missing. Public balances still updated."
+          - "**Documented, pass:** the LEZ Wallet guide (Testnet v0.4.0, written for 1.4.0) describes the Accounts panel, the sync and Refresh as the app shows them."
+        evidence: [evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png, evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/77", label: "Account scan stops for good on -32008, with no message or retry", checks: [understandable]}
+      - id: recipient
+        stage: value
+        name: Enter the recipient's account ID
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes:
+          - "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Public takes From, then To: 'Recipient account ID', or Use owned account to pick one of your own."
+          - "An account that has received before takes a plain send to its address. One that never has needs its initial key: see the branch. Your own never-used account is the exception: the wallet holds its key (the command-line guide says the same)."
+      - id: review
+        stage: value
+        name: Enter the amount and review the fee
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet for a recipient already on LEZ. With Review the fee before sending on (the default), Send opens Review fee: estimated fee, gas limit, maximum fee, lowest accepted maximum fee and tip, as seen in LEZ Wallet 1.4.0 on 2026-12-09 for a fresh recipient (see the branch)."
+      - id: send
+        stage: value
+        name: Send
+        components: [lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet. A public send to an account already on LEZ went through on unreleased builds (LEZ app master, 2026-12-15); that can't set a status here."
+      - id: confirmed
+        stage: value
+        name: See the transfer confirmed
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#verify-l1-finalisation"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet. The guide says a result line reads 'Success. Tx:' with the hash, and the LEZ explorer shows the transaction about an hour later."
+      - id: recipient-sees
+        stage: value
+        name: The recipient sees the tokens in their wallet
+        components: [lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        continues_in: j13-lez-tokens
+        notes: "Not run for a transfer on a released build yet. On 2026-12-14 (LEZ Wallet 1.4.1, Linux) a bridge deposit showed in the receiving wallet after Refresh, about 8 minutes after it was sent (Mine tokens and bridge them to LEZ)."
+      - id: br-code
+        branch: "Fresh account: bridge in from L1"
+        stage: value
+        name: Copy the account's deposit code
+        components: [lez, docs]
+        docs: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp"
+        version: "0.4.2"
+        checked: "2026-12-14T13:29+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+        reasons:
+          understandable: "The Bridge tab says a deposit is credited after finality, 'several hours'; LEZ credited one in about 8 minutes."
+          documented: "The bridge guide builds the metadata by hand with the CLI and never mentions the LEZ Wallet's deposit code."
+        notes:
+          - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog."
+          - "**Works, pass:** Bridge › L1 to LEZ picks an account (Receive into) and shows its Deposit code and the Channel, each with a copy button, also for Account 6NA7, which held 0 TestToken. It says to paste the code into the deposit's metadata, never the address. The Blockchain app's Choose LEZ account fills the same code by asking the LEZ Wallet."
+          - "**Documented, friction:** the bridge guide, read live on 2026-12-15, still has you read the initial key with the CLI and encode the metadata yourself."
+        evidence: [evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
+      - id: br-deposit
+        branch: "Fresh account: bridge in from L1"
+        stage: value
+        name: Bridge from L1 to that deposit code
+        components: [blockchain, lez]
+        docs: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "The bridge itself is checked in Mine tokens and bridge them to LEZ › Bridge to LEZ and back: on 2026-12-14 (Blockchain app 0.4.3, LEZ Wallet 1.4.1) it credited an account that already held tokens. A deposit that starts a never-used account hasn't been run on a released build."
+      - id: fa-key
+        branch: "Fresh account: send to its initial key"
+        stage: value
+        name: Get the account's initial key from its owner
+        components: [lez, docs]
+        docs: "https://docs.logos.co/lez/transfer-tokens/transfer-native-tokens-on-lez"
+        version: "0.4.2"
+        checked: "2026-12-15T12:50+01:00"
+        checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: friction, leads-on: unchecked}
+        reasons:
+          findable: "No released app shows an account's initial key: the LEZ Wallet shows its address and a deposit code, neither of which a send takes."
+          documented: "The app guide says to fund a new account by having someone send to its account ID, which LEZ refuses for a never-used account."
+        notes:
+          - "**Findable, block:** LEZ Wallet 1.4.1 (catalog, Linux, 2026-12-14) shows each account's address and, under Bridge › L1 to LEZ, its deposit code; neither its screens nor its released package mention an initial key. Only the command-line wallet prints it (`wallet account new public`)."
+          - "**Documented, friction (read live 2026-12-15):** the command-line transfer guide says to send to an unused account with `--to-initial-key`; the LEZ Wallet guide's Fund the account says to have another testnet user send to the account ID, or bridge."
+        evidence: [evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't take or show the initial key", checks: [findable]}
+      - id: fa-send
+        branch: "Fresh account: send to its initial key"
+        stage: value
+        name: Send to the initial key
+        components: [lez]
+        version: "0.4.1"
+        checked: "2026-12-09T16:45+01:00"
+        checks: {findable: block, installs: unchecked, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+        reasons:
+          findable: "Send's To field takes an account ID or private keys as JSON; there is no place for an initial key."
+          works: "Review fee says the send would revert, the account 'is declared public but not admitted'; Send stays greyed out."
+          understandable: "The refusal is the raw program error with the account's id; nothing says the account is new or what to ask for."
+        notes:
+          - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed): a public send from a funded account to sqYKFS…DaJ, a never-used account in another wallet. Review fee showed 'This transaction would revert: Program violated execution rules: A delivery named Actor { account_id: sqYKFS…, … }, whose account is declared public but not admitted', and Send stayed greyed out unless Send anyway (the fee is still charged) was ticked."
+          - "LEZ Wallet 1.4.1 (catalog, 2026-12-14) has the same To field, read from its released package. The working path is the command-line wallet: `wallet auth-transfer send --to-initial-key`. On unreleased builds (LEZ app master) the refusal is worded plainly ('This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.'), but Send still can't take a key."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't pass the initial key", checks: [findable, works]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-module/pull/86", label: "lez_core: public transfers to a recipient named by its initial key", checks: [works]}
+
   - id: j2-store-share
     name: "Store and share a file"
     persona: non-technical

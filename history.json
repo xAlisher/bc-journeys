@@ -2907,6 +2907,76 @@
    "version": "0.4.1"
   }
  ],
+ "j20-lez-transfer/br-code": [
+  {
+   "date": "2026-12-14",
+   "status": "yellow",
+   "version": "0.4.2"
+  }
+ ],
+ "j20-lez-transfer/br-deposit": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j20-lez-transfer/confirmed": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j20-lez-transfer/fa-key": [
+  {
+   "date": "2026-12-15",
+   "status": "red",
+   "version": "0.4.2"
+  }
+ ],
+ "j20-lez-transfer/fa-send": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j20-lez-transfer/lez-open": [
+  {
+   "date": "2026-12-14",
+   "status": "yellow",
+   "version": "0.4.2"
+  }
+ ],
+ "j20-lez-transfer/recipient": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j20-lez-transfer/recipient-sees": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j20-lez-transfer/review": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j20-lez-transfer/send": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j3-sequence-lez/seq-bridge-stake": [
   {
    "date": "2026-12-02",

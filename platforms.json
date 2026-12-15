@@ -363,6 +363,7 @@
    },
    "journeys": [
     "j4-mine-bridge",
+    "j20-lez-transfer",
     "j3-sequence-lez",
     "j13-lez-tokens"
    ]
