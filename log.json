@@ -506,6 +506,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-find-download-linux-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Find the download on logos.co (Linux)",
+  "body": "Rechecked 2026-12-15 on Linux (Chromium, page rendered and read): logos.co/basecamp now says Basecamp v0.4.2, and every Install Basecamp button and the Linux link point at LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage on the 0.4.2 release (the link answers).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
+    "label": "Find the download on logos.co"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/j0-linux/j0-lin-15-basecamp-page-v042.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-find-download-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -1506,30 +1531,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-web-469-filed",
-  "date": "2026-12-14",
-  "time": "09:39",
-  "kind": "issue",
-  "title": "logos-web#469 filed",
-  "body": "Filed: \"Basecamp pages: small accuracy fixes (version badge, app count, unsourced stats, diagram deps, labels, typo)\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "find-download"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-web/issues/469",
-    "label": "logos-web#469"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
   "id": "issue-logos-docs-775-filed",
   "date": "2026-12-14",
   "time": "09:39",
@@ -1751,7 +1752,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Find the download on logos.co (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-15 on Linux (Chromium, page rendered and read): logos.co/basecamp now says Basecamp v0.4.2, and every Install Basecamp button and the Linux link point at LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage on the 0.4.2 release (the link answers).",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -1765,9 +1766,7 @@
    }
   ],
   "media": [
-   "evidence/2026-12-14/j0-linux/j0-lin-01-logos-home.png",
-   "evidence/2026-12-14/j0-linux/j0-lin-02-basecamp-page.png",
-   "evidence/2026-12-14/j0-linux/j0-lin-03-basecamp-install-hover.png"
+   "evidence/2026-12-14/j0-linux/j0-lin-01-logos-home.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8010,7 +8009,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (macOS): Friction → Partly checked",
-  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1.",
+  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -21021,7 +21020,7 @@
   "time": null,
   "kind": "status",
   "title": "Find the download on logos.co (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",

@@ -649,12 +649,6 @@
   "state": "closed",
   "title": "Basecamp page: \"Load app \u2192\" does nothing when Basecamp isn't installed"
  },
- "logos-co/logos-web#469": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Basecamp pages: small accuracy fixes (version badge, app count, unsourced stats, diagram deps, labels, typo)"
- },
  "logos-co/logos-web#520": {
   "kind": "issue",
   "labels": [],

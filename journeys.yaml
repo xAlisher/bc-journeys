@@ -129,17 +129,13 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T10:49+01:00"
-            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            checked: "2026-12-15T14:48+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
             reasons:
               findable: "Every Install Basecamp button on the home page goes to /basecamp, which has its own Install button: two clicks to a download."
-              works: "Three days after 0.4.2 shipped, every Install button on logos.co/basecamp still downloads the 0.4.1 AppImage."
-              understandable: "The page says Basecamp v0.4.1 while 0.4.2 is the latest release."
-              documented: "The site's button gives the 0.4.1 file; the install guide sends people to the GitHub latest release, which is 0.4.2."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Three days after 0.4.2 shipped, logos.co/basecamp still says Basecamp v0.4.1, and every Install Basecamp button (and Linux under Get started) links the 0.4.1 AppImage, logos-basecamp-x86_64.AppImage. View all versions opens the latest release, 0.4.2. Still two clicks from the home page (its Install buttons go to /basecamp). The install guide sends people to the latest release page, so the site and the guide now hand over different versions."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-01-logos-home.png, evidence/2026-12-14/j0-linux/j0-lin-02-basecamp-page.png, evidence/2026-12-14/j0-linux/j0-lin-03-basecamp-install-hover.png, https://logos.co/basecamp]
-            asks:
-              - {url: "https://github.com/logos-co/logos-web/issues/469", label: "Basecamp pages: version badge still v0.4.1 (build-time snapshot), plus small accuracy fixes", checks: [works, understandable]}
+            notes: "Rechecked 2026-12-15 on Linux (Chromium, page rendered and read): logos.co/basecamp now says Basecamp v0.4.2, and every Install Basecamp button and the Linux link point at LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage on the 0.4.2 release (the link answers). On 12-14 the page still said v0.4.1 and gave the 0.4.1 AppImage. The install guide sends people to the latest release, 0.4.2, so the site and the guide now agree. Still two clicks from the home page."
+            evidence: [evidence/2026-12-15/j0-linux/j0-lin-15-basecamp-page-v042.png, evidence/2026-12-14/j0-linux/j0-lin-01-logos-home.png]
+            asks: []
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:02+01:00
@@ -2213,8 +2209,10 @@ journeys:
           macos:
             version: "0.4.1"
             checked: "2026-12-09T16:05+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-            notes: "Mac (Apple silicon), Basecamp 0.4.1 installed and opened before, 2026-12-09. Safari asks 'Do you want to allow this website to open LogosBasecamp?' with Always Allow, Cancel and Allow. Chrome asks 'Open LogosBasecamp? https://logos.co wants to open this application.' with a box to always allow logos.co. Either way Basecamp comes to the front, and starts first if it was closed. The page is the same as on Linux: nothing on the card says that the link needs Basecamp. Site re-read 2026-12-15: Load app on logos.co/basecamp is now a button that opens a dialog, Open <app> in Basecamp, with the platforms it runs on, the basecamp:// link, 'Don't have Basecamp? Get Basecamp' and, on Linux, 'open the AppImage once first to register basecamp:// links' (logos-web#421). The browser's own prompt is unchanged. So understandable is now Works."
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            reasons:
+              understandable: "Safari asks to allow the website to open LogosBasecamp, and Load app doesn't say Basecamp is needed."
+            notes: "Mac (Apple silicon), Basecamp 0.4.1 installed and opened before, 2026-12-09. Safari asks 'Do you want to allow this website to open LogosBasecamp?' with Always Allow, Cancel and Allow. Chrome asks 'Open LogosBasecamp? https://logos.co wants to open this application.' with a box to always allow logos.co. Either way Basecamp comes to the front, and starts first if it was closed. The page is the same as on Linux: nothing on the card says that the link needs Basecamp. Site re-read 2026-12-15: Load app on logos.co/basecamp is now a button that opens a dialog, Open <app> in Basecamp, with the platforms it runs on, the basecamp:// link, 'Don't have Basecamp? Get Basecamp' and, on Linux, 'open the AppImage once first to register basecamp:// links' (logos-web#421). The browser's own prompt is unchanged. So understandable is now Works. The evidence shows both prompts but nothing after Allow; re-check Safari's Allow on the next macOS run."
             evidence: [evidence/2026-12-09/link/j7-mac-01-safari-allow-prompt.png, evidence/2026-12-09/link/j7-mac-02-chrome-open-prompt.png, https://logos.co/basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/421", label: "Basecamp page: Load app does nothing when Basecamp isn't installed", checks: [understandable]}
