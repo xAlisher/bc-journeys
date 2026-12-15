@@ -1400,6 +1400,7 @@ journeys:
         notes:
           - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Mine tokens and bridge them to LEZ run: Withdraw 0.01 TestToken from 8n5C5b…xE18 to PoWClaim's key. Review fee (estimated fee 0.080005152) said 'This transaction would revert: Failed to execute program: Guest panicked: Withdraws are disabled in the current version of LEZ'; Send stayed greyed out unless Send anyway (the fee is still charged) was ticked. Cancelled."
           - "The LEZ Wallet guide, read live on 2026-12-15, says the same: withdrawals are disabled in LEZ v0.4.1, which the testnet runs."
+          - "**Next release (master, read 2026-12-15, not released):** the unified LEZ app greys out the LEZ to L1 form and Send, with the notice 'LEZ doesn't allow withdrawals yet on this version.' (logos-execution-zone-wallet-ui#76). Re-check once it ships."
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/pull/1136", label: "Re-enable withdrawals with PUTXO-aware bridging (draft)", checks: [works]}
