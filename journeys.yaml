@@ -1119,19 +1119,25 @@ journeys:
           - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
         os:
           macos:
-            version: "0.4.1"
-            checked: "2026-12-09T16:17+01:00"
-            checks: {findable: friction, installs: friction, works: unchecked, understandable: block, documented: unchecked, leads-on: unchecked}
+            version: "0.4.2"
+            checked: "2026-12-15T13:44+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
             reasons:
-              findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form; the LEZ Wallet's Bridge tab only withdraws."
-              installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
-              understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
-            notes: "Blockchain 0.4.2 on the Mac: Wallet has Accounts, Transfer and Channel Deposit, no Bridge section. LEZ Wallet 1.4.0's Bridge tab is a withdrawal to a 'Bedrock (L1) public key'. No deposit was sent from the Mac."
-            evidence: [evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png, evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png, evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png]
+              understandable: "The review and the result say LEZ gets the deposit after finality, about 10 hours; LEZ credited it in about 6.5 minutes. On a Mac set to a decimal-comma region, typing 0.01 drops the dot and reads 001, 'More than this account holds'."
+              documented: "The bridge guide still describes only the Channel Deposit wizard and metadata built with the CLI, not the new Bridge forms."
+            notes:
+              - "**Rechecked 2026-12-15 on Basecamp 0.4.2** (the notarized Logos-signed macOS build, Apple silicon, fresh isolated profile) with the catalog's Blockchain app 0.4.3 and LEZ Wallet 1.4.1, both installed from Applications and signed by Logos (blockchain_module 0.4.3 and lez_core 0.8.1 came along as dependencies). Quick start; a fresh LEZ wallet; the L1 account funded with 0.05 TestToken from another node."
+              - "**Findable, pass:** the Blockchain app's Wallet has a Bridge section next to Transfer and Channel Deposit (From, To: Choose LEZ account, Amount, Review bridge). The LEZ Wallet's Bridge tab has LEZ to L1 and L1 to LEZ; L1 to LEZ shows the account's Deposit code and the Channel, each with a copy button, and says to paste the code, never the address."
+              - "**Installs, pass:** both apps show 'Signed by Logos' on their card and in the install dialog, with their dependencies listed. While downloading, the Details panel says 'Couldn't check who signed it' (graded on j0 upgrade-apps)."
+              - "**Understandable, friction:** Choose LEZ account asks 'Use this app? Blockchain wants to lez.choose_deposit_account' (LEZ Wallet, signed by Logos), then the LEZ Wallet's 'Receive a deposit' picker; the account fills To ('Named by the app you picked. LEZ channel found on this network'). The review shows the deposit code (6nfUaCwd…NaUBPz) and the channel, and says it reaches LEZ 'after the deposit is final, about 10 hours'. The form follows the Mac's region (0,05 TestToken available): typed with a dot, 0.01 became 001 and 'More than this account holds'; 0,01 worked, and the review then wrote it as 0.01. At 1600x900 the 'Step 1 of 2' progress text was in view."
+              - "**Works, pass:** 0.01 TestToken from PoWClaim to 9QVpzd…f9aH, confirmed 13:38:04; the deposit (tx e149185af2f73e8c0fbae908e65917e21f9c5420251cf4a285490e654ae77a30) was in a block the node received at 13:38:40, and the app said 'Deposit submitted. It reaches LEZ after finality (about 10 h)' by 13:40. The fresh LEZ account went from 0 to 0,01 TestToken by 13:44:36, about 6.5 minutes after the confirm."
+              - "**Leads on, pass:** after Refresh the LEZ Wallet lists Account 9QVp at 0,01 TestToken, a brand-new account started by the deposit alone (no initial key sent)."
+              - "**Documented, friction:** the bridge guide (Testnet v0.4.0, fetched 2026-12-15) covers the Channel Deposit wizard and building the metadata with the wallet CLI and python; it doesn't mention the Bridge section or the LEZ Wallet's deposit code."
+              - "Waits on a fresh profile: the Bridge form is greyed out ('The node is still catching up') from Quick start at 12:11 until Online at 13:35, first sync then the hour of prolonged bootstrap (see Run a node). Not rerun: LEZ to L1 (Withdraw), refused at fee review on 2026-12-09."
+            evidence: [evidence/2026-12-15/j4-macos/j4-mac-01-blockchain-043-signed.png, evidence/2026-12-15/j4-macos/j4-mac-05-lez-wallet-141-signed.png, evidence/2026-12-15/j4-macos/j4-mac-03-downloading-couldnt-check-signer.png, evidence/2026-12-15/j4-macos/j4-mac-08-wallet-has-bridge-section.png, evidence/2026-12-15/j4-macos/j4-mac-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-15/j4-macos/j4-mac-12-bridge-greyed-prolonged-bootstrap.png, evidence/2026-12-15/j4-macos/j4-mac-14-choose-lez-account-asks-lez-wallet.png, evidence/2026-12-15/j4-macos/j4-mac-15-lez-wallet-receive-a-deposit.png, evidence/2026-12-15/j4-macos/j4-mac-16-to-filled-by-lez-wallet.png, evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png, evidence/2026-12-15/j4-macos/j4-mac-18-amount-comma-accepted.png, evidence/2026-12-15/j4-macos/j4-mac-19-review-about-10-hours.png, evidence/2026-12-15/j4-macos/j4-mac-20-step-1-of-2.png, evidence/2026-12-15/j4-macos/j4-mac-21-deposit-submitted-tx.png, evidence/2026-12-15/j4-macos/j4-mac-09-lez-balance-before-0.png, evidence/2026-12-15/j4-macos/j4-mac-23-lez-credited-6-minutes.png]
             asks:
-              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112", label: "Closed by #121: Bridge to LEZ from Transfer (released in Blockchain app 0.4.3)", checks: [findable, understandable]}
-              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Bridge section (released in Blockchain app 0.4.3, 2026-12-11)", checks: [findable, understandable]}
-
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/137", label: "Say LEZ usually credits within minutes (merged, waits on a release)", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
   - id: j20-lez-transfer
     name: "Transfer funds on LEZ"
     persona: non-technical

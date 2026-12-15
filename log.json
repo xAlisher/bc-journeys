@@ -1091,6 +1091,46 @@
   "public_ok": true
  },
  {
+  "id": "check-j4-mine-bridge-bridge-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Bridge to LEZ and back (macOS)",
+  "body": "Rechecked 2026-12-15 on Basecamp 0.4.2 (the notarized Logos-signed macOS build, Apple silicon, fresh isolated profile) with the catalog's Blockchain app 0.4.3 and LEZ Wallet 1.4.1, both installed from Applications and signed by Logos (blockchain_module 0.4.3 and lez_cor.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/j4-macos/j4-mac-01-blockchain-043-signed.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-05-lez-wallet-141-signed.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-03-downloading-couldnt-check-signer.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-08-wallet-has-bridge-section.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-10-lez-l1-to-lez-deposit-code.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-12-bridge-greyed-prolonged-bootstrap.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-14-choose-lez-account-asks-lez-wallet.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-15-lez-wallet-receive-a-deposit.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-16-to-filled-by-lez-wallet.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-18-amount-comma-accepted.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-19-review-about-10-hours.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-20-step-1-of-2.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-21-deposit-submitted-tx.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-09-lez-balance-before-0.png",
+   "evidence/2026-12-15/j4-macos/j4-mac-23-lez-credited-6-minutes.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j7-open-link-ol-click-linux-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -11392,7 +11432,7 @@
   "time": null,
   "kind": "status",
   "title": "Bridge to LEZ and back (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on findable, installs.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -13415,33 +13455,6 @@
    "evidence/2026-12-09/j4-macos/j4-mac-04-upgrade-dialog.png",
    "evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png",
    "evidence/2026-12-09/j4-macos/j4-mac-06-node-stopped-after-upgrade.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j4-mine-bridge-bridge-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Bridge to LEZ and back (macOS)",
-  "body": "Blockchain 0.4.2 on the Mac: Wallet has Accounts, Transfer and Channel Deposit, no Bridge section.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
-    "label": "Bridge to LEZ and back"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j4-macos/j4-mac-07-channel-deposit.png",
-   "evidence/2026-12-09/j4-macos/j4-mac-08-lez-wallet-bridge-withdraw-only.png",
-   "evidence/2026-12-09/link/j7-mac-07-lez-wallet-install-gate.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -19323,30 +19336,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-blockchain-ui-112-closed",
-  "date": "2026-12-07",
-  "time": "12:55",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#112 closed",
-  "body": "Closed: \"Bridge to LEZ from Transfer: amount-based deposit, recipient picked in the LEZ wallet\". Filed on 2026-12-01.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112",
-    "label": "logos-blockchain-ui#112"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-blockchain-ui-121-merged",
   "date": "2026-12-07",
   "time": "12:55",
@@ -19354,10 +19343,6 @@
   "title": "logos-blockchain-ui#121 merged",
   "body": "Merged: \"Wallet: Bridge to LEZ, recipient pickers for Transfer, testnet info line\". Opened on 2026-12-02.",
   "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   },
    {
     "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
@@ -20715,10 +20700,6 @@
   "body": "PR opened: \"Wallet: Bridge to LEZ, recipient pickers for Transfer, testnet info line\". Merged.",
   "scope": [
    {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   },
-   {
     "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
    },
@@ -21498,30 +21479,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-blockchain-ui-112-filed",
-  "date": "2026-12-01",
-  "time": "13:52",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#112 filed",
-  "body": "Filed: \"Bridge to LEZ from Transfer: amount-based deposit, recipient picked in the LEZ wallet\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/112",
-    "label": "logos-blockchain-ui#112"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-docs-656-filed",
