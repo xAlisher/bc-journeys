@@ -188,6 +188,12 @@
   "state": "open",
   "title": "Amount fields on a decimal-comma system silently drop a typed \".\": 0.01 becomes 001 (1 TestToken)"
  },
+ "logos-blockchain/logos-execution-zone#1136": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "feat!: PUTXO-aware bridging"
+ },
  "logos-blockchain/logos-execution-zone#1183": {
   "kind": "issue",
   "labels": [],
