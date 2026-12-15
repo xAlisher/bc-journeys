@@ -1,5 +1,101 @@
 [
  {
+  "id": "issue-logos-blockchain-ui-140-closed",
+  "date": "2026-12-15",
+  "time": "19:03",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#140 closed",
+  "body": "Closed: \"Amount fields on a decimal-comma system silently drop a typed '.': 0.01 becomes 001 (1 TestToken)\". Filed on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/140",
+    "label": "logos-blockchain-ui#140"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-basecamp-656-merged",
+  "date": "2026-12-15",
+  "time": "18:24",
+  "kind": "issue",
+  "title": "logos-basecamp#656 merged",
+  "body": "Merged: \"fix: name the Package Repositories section in setup\". Opened on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/656",
+    "label": "logos-basecamp#656"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-135-closed",
+  "date": "2026-12-15",
+  "time": "18:03",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#135 closed",
+  "body": "Closed: \"The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed\". Filed on 2026-12-14.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/135",
+    "label": "logos-blockchain-ui#135"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-139-closed",
+  "date": "2026-12-15",
+  "time": "18:03",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#139 closed",
+  "body": "Closed: \"After an app update with the node still running, the app shows Not started and Start Node fails: 'The node is already running'\". Filed on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/139",
+    "label": "logos-blockchain-ui#139"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-docs-792-merged",
   "date": "2026-12-15",
   "time": "14:58",
@@ -81,7 +177,7 @@
   "time": "12:53",
   "kind": "issue",
   "title": "logos-blockchain-ui#140 filed",
-  "body": "Filed: \"Amount fields on a decimal-comma system silently drop a typed '.': 0.01 becomes 001 (1 TestToken)\". Still open.",
+  "body": "Filed: \"Amount fields on a decimal-comma system silently drop a typed '.': 0.01 becomes 001 (1 TestToken)\". Closed.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -97,7 +193,55 @@
   "media": [],
   "source": "github",
   "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-78-opened",
+  "date": "2026-12-15",
+  "time": "12:42",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#78 opened",
+  "body": "PR opened: \"fix(bridge): say LEZ usually credits a deposit within minutes\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/78",
+    "label": "logos-execution-zone-wallet-ui#78"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
   "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-139-filed",
+  "date": "2026-12-15",
+  "time": "12:35",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#139 filed",
+  "body": "Filed: \"After an app update with the node still running, the app shows Not started and Start Node fails: 'The node is already running'\". Closed.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/139",
+    "label": "logos-blockchain-ui#139"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
  },
  {
   "id": "issue-logos-docs-793-filed",
@@ -321,7 +465,7 @@
   "time": "09:28",
   "kind": "issue",
   "title": "logos-basecamp#656 opened",
-  "body": "PR opened: \"fix: name the Package Repositories section in setup\". Still open.",
+  "body": "PR opened: \"fix: name the Package Repositories section in setup\". Merged.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -337,7 +481,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "issue-logos-app-manager-ui-17-filed",
@@ -1516,7 +1660,7 @@
   "time": "15:45",
   "kind": "issue",
   "title": "logos-blockchain-ui#135 filed",
-  "body": "Filed: \"The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed\". Still open.",
+  "body": "Filed: \"The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed\". Closed.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -1532,7 +1676,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-blockchain-ui-136-filed",

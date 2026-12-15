@@ -167,7 +167,7 @@
  "logos-blockchain/logos-blockchain-ui#135": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed"
  },
  "logos-blockchain/logos-blockchain-ui#136": {
@@ -182,10 +182,16 @@
   "state": "merged",
   "title": "fix(bridge): say LEZ usually credits within minutes; keep the progress in view on a short window"
  },
+ "logos-blockchain/logos-blockchain-ui#139": {
+  "kind": "issue",
+  "labels": [],
+  "state": "closed",
+  "title": "After an app update with the node still running, the app shows Not started and Start Node fails: \"The node is already running\""
+ },
  "logos-blockchain/logos-blockchain-ui#140": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Amount fields on a decimal-comma system silently drop a typed \".\": 0.01 becomes 001 (1 TestToken)"
  },
  "logos-blockchain/logos-execution-zone#1136": {
@@ -247,6 +253,12 @@
   "labels": [],
   "state": "open",
   "title": "Account scan stops for good when the sequencer refuses a block range as too big (-32008), with no retry and, on master, a wrong reason"
+ },
+ "logos-blockchain/logos-execution-zone-wallet-ui#78": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "fix(bridge): say LEZ usually credits a deposit within minutes"
  },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",
@@ -468,7 +480,7 @@
  "logos-co/logos-basecamp#656": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "fix: name the Package Repositories section in setup"
  },
  "logos-co/logos-basecamp#659": {
