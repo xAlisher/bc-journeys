@@ -460,6 +460,12 @@
   "state": "open",
   "title": "fix: name the Package Repositories section in setup"
  },
+ "logos-co/logos-basecamp#659": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Stable release checksum file leaves out the Windows installer"
+ },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
   "labels": [],

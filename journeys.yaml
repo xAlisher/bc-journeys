@@ -238,7 +238,8 @@ journeys:
               understandable: "Get-FileHash prints 64 capitals to compare by eye with a lower-case line in the release notes."
             notes: "On 2026-12-15 the guide's command, Get-FileHash .\\logos-basecamp-*-x86_64-setup.exe, in PowerShell in Downloads printed DDEDBFD0...7208, the value in the 0.4.2 release notes (and GitHub's digest for the file). The guide now says how to open PowerShell in the folder, to ignore letter case, and that the .sha256 file covers only macOS and Linux. With the older 0.4.1 installer still in Downloads, the wildcard printed both hashes. Get-FileHash comes with Windows."
             evidence: [evidence/2026-12-15/final042-win/final042-win-08-get-filehash.png, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2, https://docs.logos.co/basecamp/install-logos-basecamp]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/659", label: "Put the Windows installer in the release checksum file", checks: [findable, understandable]}
       - id: install-app
         stage: install
         name: "Install it: executable, in a stable place"
