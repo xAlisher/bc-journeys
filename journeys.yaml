@@ -1267,6 +1267,7 @@ journeys:
         evidence: [evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't take or show the initial key", checks: [findable]}
+          - {url: "https://github.com/logos-co/logos-docs/issues/793", label: "LEZ Wallet guide: fund a new account by initial key or bridge, not its account ID", checks: [documented]}
       - id: fa-send
         branch: "Fresh account: send to its initial key"
         stage: value

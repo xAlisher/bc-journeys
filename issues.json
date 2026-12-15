@@ -530,6 +530,12 @@
   "state": "open",
   "title": "docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code"
  },
+ "logos-co/logos-docs#793": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in"
+ },
  "logos-co/logos-eth-wallet-ui#49": {
   "kind": "issue",
   "labels": [],
