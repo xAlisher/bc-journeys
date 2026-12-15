@@ -19860,7 +19860,7 @@
   "time": null,
   "kind": "status",
   "title": "Start it: open Basecamp the way you open other apps (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19883,7 +19883,7 @@
   "time": null,
   "kind": "status",
   "title": "Install it: executable, in a stable place (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, installs, works, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19906,7 +19906,7 @@
   "time": null,
   "kind": "status",
   "title": "Verify the download (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",

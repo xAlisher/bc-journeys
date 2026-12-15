@@ -217,13 +217,12 @@ journeys:
           linux:
             version: "0.4.2"
             checked: "2026-12-14T10:52+01:00"
-            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               findable: "The checksum is only on the GitHub release, not on the site, and working out the file's own value takes a terminal."
               works: "The site gives the 0.4.1 file but its Checksums link opens 0.4.2's list: sha256sum says no file was verified."
               understandable: "On the site's file the check says only 'no file was verified', not whether it matches."
-              documented: "The guide's command checks SHA256SUMS.txt, which 0.4.2 doesn't ship: it fails with No such file or directory."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). The site's Checksums link (renamed from Checksums and signatures, logos-web#417 closed) opens the 0.4.2 release, whose checksum file is LogosBasecamp-Desktop-v0.4.2-12e350.sha256 (no SHA256SUMS.txt). The guide's command, sha256sum -c SHA256SUMS.txt --ignore-missing, stops with No such file or directory. Against the .sha256 the site's 0.4.1 file gives only 'no file was verified', because the list names 0.4.2 files. The 0.4.2 AppImage, downloaded from the release page, checks OK against the .sha256. Verifying the site's file takes finding the 0.4.1 release's SHA256SUMS.txt."
+            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). The site's Checksums link (renamed from Checksums and signatures, logos-web#417 closed) opens the 0.4.2 release, whose checksum file is LogosBasecamp-Desktop-v0.4.2-12e350.sha256 (no SHA256SUMS.txt). The guide's command, sha256sum -c SHA256SUMS.txt --ignore-missing, stops with No such file or directory. Against the .sha256 the site's 0.4.1 file gives only 'no file was verified', because the list names 0.4.2 files. The 0.4.2 AppImage, downloaded from the release page, checks OK against the .sha256. Verifying the site's file takes finding the 0.4.1 release's SHA256SUMS.txt. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files and checks the .sha256 file, so documented is now Works."
             evidence: [evidence/2026-12-14/j0-linux/j0-lin-06-checksums-link-lands-042-release.png, evidence/2026-12-14/j0-linux/j0-lin-07-release-042-assets.png, evidence/2026-12-14/j0-linux/j0-lin-08-guide-linux-verify-sha256sums.png, evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/469", label: "Basecamp pages: version badge still v0.4.1 (build-time snapshot), plus small accuracy fixes", checks: [works, understandable]}
@@ -260,14 +259,13 @@ journeys:
           linux:
             version: "0.4.2"
             checked: "2026-12-14T10:52+01:00"
-            checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: friction, leads-on: pass}
+            checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               findable: "Only the install guide and the release notes say to make the file executable; the download page and its button don't."
               installs: "It has to be made executable (chmod +x) by hand, and nothing moves it out of the Downloads folder."
               works: "Started as it comes from the browser, the AppImage doesn't run."
               understandable: "The terminal only says Permission denied, which doesn't tell a person the file has to be made executable."
-              documented: "The guide's chmod and launch lines name logos-basecamp-x86_64.AppImage; 0.4.2's file is LogosBasecamp-Desktop-v0.4.2-…"
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). As downloaded, the 0.4.2 AppImage only says Permission denied. The guide's lines, chmod +x logos-basecamp-*.AppImage and ./logos-basecamp-x86_64.AppImage, fail on the 0.4.2 file (No such file or directory) because it is now LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage; they still fit the 0.4.1 file the site hands over. After chmod +x on the real name it starts. Nothing moves it out of Downloads."
+            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). As downloaded, the 0.4.2 AppImage only says Permission denied. The guide's lines, chmod +x logos-basecamp-*.AppImage and ./logos-basecamp-x86_64.AppImage, fail on the 0.4.2 file (No such file or directory) because it is now LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage; they still fit the 0.4.1 file the site hands over. After chmod +x on the real name it starts. Nothing moves it out of Downloads. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files in the chmod and launch lines, so documented is now Works."
             evidence: [evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [findable, installs, works, understandable]}
@@ -303,13 +301,12 @@ journeys:
           linux:
             version: "0.4.2"
             checked: "2026-12-14T10:53+01:00"
-            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              findable: "The only way to start it that the guide or the site gives is a terminal command."
+              findable: "The first start takes a terminal command: the site gives none and the guide gives only that one. Later starts can use the app menu entry it adds (its own step)."
               installs: "It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all."
               understandable: "Basecamp lives only as long as its terminal, which fills with over a hundred log lines in the first 40 seconds."
-              documented: "The guide gives only a terminal command to start it; starting it from a file manager isn't described."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Started from a terminal, 0.4.2 showed its window in about 2.3 s (timed twice) on Welcome to Basecamp. The terminal stays attached and had 137 log lines within the first 40 s. The guide gives only a terminal command to start it, and that command names a file 0.4.2 doesn't ship. Requirements (glibc 2.39+, FUSE 3) not re-tested: khidr has glibc 2.44."
+            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Started from a terminal, 0.4.2 showed its window in about 2.3 s (timed twice) on Welcome to Basecamp. The terminal stays attached and had 137 log lines within the first 40 s. The guide gives only a terminal command to start it, and that command names a file 0.4.2 doesn't ship. Requirements (glibc 2.39+, FUSE 3) not re-tested: khidr has glibc 2.44. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files and says each start adds Logos Basecamp to the app menu, so documented is now Works."
             evidence: [evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks: []
           macos:
