@@ -81,7 +81,7 @@ components:
 
 # The Basecamp release the board is checked against. Switch it by hand at each release, once the journeys are
 # rechecked on it: steps last checked on another version show an "on <version>" tag on the board.
-target: "0.4.1"
+target: "0.4.2"
 
 # Two tracks of Today journeys, each hanging off its root: people using Basecamp, and people building for it.
 tracks:
