@@ -148,6 +148,52 @@
   "state": "open"
  },
  {
+  "id": "status-j0-install-basecamp-upgrade-data-windows-3",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "status",
+  "title": "Keep your profile, apps and settings (Windows): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-upgrade-apps-windows-2",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "status",
+  "title": "Update installed apps and modules (Windows): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on findable, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j0-install-basecamp-upgrade-data-macos-2",
   "date": "2026-12-15",
   "time": null,
@@ -164,6 +210,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
     "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j0-install-basecamp-home-screen-windows-1",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "status",
+  "title": "Home: know what Basecamp is for and what to do first (Windows): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
    }
   ],
   "media": [],
@@ -198,6 +267,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-find-download-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Find the download on logos.co (Windows)",
+  "body": "Edge on Windows 11, 2026-12-15: logos.co/basecamp now says Basecamp v0.4.2.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
+    "label": "Find the download on logos.co"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-01-logos-home.png",
+   "evidence/2026-12-15/final042-win/final042-win-02-basecamp-page.png",
+   "evidence/2026-12-15/final042-win/final042-win-03-install-button-links-setup-exe.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-download-file-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -225,6 +321,34 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-download-file-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download the right file (Windows)",
+  "body": "On 2026-12-15 the button downloaded logos-basecamp-0.4.2-x86_64-setup.exe (64.0 MB) in Edge, which held it at once: 'isn't commonly downloaded.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
+    "label": "Download the right file"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-04-after-install-click.png",
+   "evidence/2026-12-15/final042-win/final042-win-05-edge-not-commonly-downloaded.png",
+   "evidence/2026-12-15/final042-win/final042-win-06-keep-dialog.png",
+   "evidence/2026-12-15/final042-win/final042-win-07-kept.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-verify-file-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -245,6 +369,31 @@
   ],
   "media": [
    "evidence/2026-12-15/final042-mac/final042-mac-07-terminal-shasum-ok.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-verify-file-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Verify the download (Windows)",
+  "body": "On 2026-12-15 the guide's command, Get-FileHash .\\logos-basecamp-*-x86_64-setup.exe, in PowerShell in Downloads printed DDEDBFD0...7208, the value in the 0.4.2 release notes (and GitHub's digest for the file).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
+    "label": "Verify the download"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-08-get-filehash.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -276,6 +425,34 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-install-app-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it: executable, in a stable place (Windows)",
+  "body": "On 2026-12-15 the 0.4.2 installer, kept in Edge, opened within about 20 to 40 s of a double-click in Downloads with no SmartScreen screen (as for 0.4.1 after Edge's Keep anyway; the SmartScreen screen after a Firefox download was seen on 0.4.1 and not rerun).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-10-installer-welcome-no-smartscreen.png",
+   "evidence/2026-12-15/final042-win/final042-win-11-installer-type.png",
+   "evidence/2026-12-15/final042-win/final042-win-12-installer-folder.png",
+   "evidence/2026-12-15/final042-win/final042-win-16-installer-finish.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-first-launch-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -302,6 +479,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-first-launch-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (Windows)",
+  "body": "From the Finish page (Run Logos Basecamp ticked) on 2026-12-15, with a fresh profile: the process started at once and its window appeared 2 min 15 s later (11:53:28 to 11:55:43), behind the Explorer window, with nothing on screen meanwhile.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "Start it: open Basecamp the way you open other apps"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-17-first-window.png",
+   "evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png",
+   "evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-welcome-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -323,6 +527,32 @@
   "media": [
    "evidence/2026-12-15/final042-mac/final042-mac-11-welcome.png",
    "evidence/2026-12-15/final042-mac/final042-mac-12-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (Windows)",
+  "body": "Unchanged on 0.4.2 (2026-12-15), fresh profile: 'Welcome to Basecamp,' with Let's go and Advanced setup.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png",
+   "evidence/2026-12-15/final042-win/final042-win-20-after-letsgo-8s.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -359,6 +589,38 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-home-screen-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (Windows)",
+  "body": "Fixed on 0.4.2 (2026-12-15), fresh profile: Discover Applications loads the catalogue.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-20-after-letsgo-8s.png",
+   "evidence/2026-12-15/final042-win/final042-win-22-discover-timed-grid.png",
+   "evidence/2026-12-15/final042-win/final042-win-21-fresh-applications-listed.png",
+   "evidence/2026-12-15/final042-win/final042-win-23-fresh-applications-30s.png",
+   "evidence/2026-12-15/final042-win/final042-win-34-storage-installed.png",
+   "evidence/2026-12-15/final042-win/final042-win-35-storage-opens.png",
+   "evidence/2026-12-15/final042-win/final042-win-37-chat-deps.png",
+   "evidence/2026-12-15/final042-win/final042-win-41-chat-install-result-final.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-welcome-advanced-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -382,6 +644,33 @@
    "evidence/2026-12-15/final042-mac/final042-mac-21-advanced-github-cleared-no-warning.png",
    "evidence/2026-12-15/final042-mac/final042-mac-22-advanced-storage-running.png",
    "evidence/2026-12-15/final042-mac/final042-mac-23-advanced-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (Windows)",
+  "body": "Unchanged on 0.4.2 (2026-12-15), a second fresh profile: Advanced setup shows GitHub and Logos Storage, both ticked; Continue showed 'Logos Storage is running' within 5 s, and Start Basecamp reached the home screen.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-54-advanced-setup.png",
+   "evidence/2026-12-15/final042-win/final042-win-55-advanced-storage-step.png",
+   "evidence/2026-12-15/final042-win/final042-win-56-advanced-home.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -412,6 +701,58 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-app-menu-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open it again from the app menu, with its icon (Windows)",
+  "body": "On 2026-12-15, after the upgrade, Start and typing 'basecamp' shows Logos Basecamp as Best match with its λ icon; Enter opened it in 2.5 s on the home screen.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
+    "label": "Open it again from the app menu, with its icon"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-45-start-menu-search.png",
+   "evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-notice-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Learn there's a new version (Windows)",
+  "body": "On 2026-12-15, four days after 0.4.2 shipped, 0.4.1 on Windows said nothing: home as before, Settings > Dashboard shows Version 0.4.1, Portable build, and the tray menu has Show/Hide and Quit.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
+    "label": "Learn there's a new version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-00-041-dashboard-no-update-notice.png",
+   "evidence/2026-12-15/final042-win/final042-win-44-dashboard-042-no-update-check.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-upgrade-notice-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -433,6 +774,34 @@
   "media": [
    "evidence/2026-12-15/final042-mac/final042-mac-25-041-no-update-notice.png",
    "evidence/2026-12-15/final042-mac/final042-mac-30-settings-dashboard-042.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Replace the old version (Windows)",
+  "body": "0.4.1 -> 0.4.2 on 2026-12-15, run over the installed 0.4.1 with no uninstall.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
+    "label": "Replace the old version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-13-install-while-041-in-tray.png",
+   "evidence/2026-12-15/final042-win/final042-win-14-install-aborted.png",
+   "evidence/2026-12-15/final042-win/final042-win-10-installer-welcome-no-smartscreen.png",
+   "evidence/2026-12-15/final042-win/final042-win-16-installer-finish.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -466,6 +835,35 @@
   "public_ok": true
  },
  {
+  "id": "check-j0-install-basecamp-upgrade-data-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep your profile, apps and settings (Windows)",
+  "body": "On 2026-12-15 0.4.2 opened the 0.4.1 profile straight on the home screen with Storage and Token Lists in the sidebar.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-00c-041-baseline-three-local-packages.png",
+   "evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png",
+   "evidence/2026-12-15/final042-win/final042-win-47-upgraded-trusted-publishers.png",
+   "evidence/2026-12-15/final042-win/final042-win-43-fresh-trusted-publishers.png",
+   "evidence/2026-12-15/final042-win/final042-win-53-token-lists-010-opens-after-upgrade.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-upgrade-data-macos-2026-12-15",
   "date": "2026-12-15",
   "time": null,
@@ -487,6 +885,34 @@
   "media": [
    "evidence/2026-12-15/final042-mac/final042-mac-29-upgraded-home-apps-kept.png",
    "evidence/2026-12-15/final042-mac/final042-mac-31-trusted-publishers-kept.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-apps-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Update installed apps and modules (Windows)",
+  "body": "On 2026-12-15, after the upgrade, Package Manager's Installed tab reads the catalogue and offers UPGRADE for all four: the bundled Storage Module 3.1.1 -> 3.2.0 (no more DOWNGRADE offer: the catalogue moved to 3.2.0), Storage 3.0.2 -> 3.2.0, token_list_module and Token .",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-win/final042-win-48-upgraded-pm-installed.png",
+   "evidence/2026-12-15/final042-win/final042-win-49-upgrade-storage-dialog.png",
+   "evidence/2026-12-15/final042-win/final042-win-51-upgrade-storage-result-75s.png",
+   "evidence/2026-12-15/final042-win/final042-win-52-upgraded-storage-320-opens.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1688,69 +2114,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-download-file-windows-2026-12-11",
-  "date": "2026-12-11",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Download the right file (Windows)",
-  "body": "On 2026-12-09 the Install button downloaded logos-basecamp-0.4.1-x86_64-setup.exe (64.2 MB) in Edge, which holds it at once: the file 'isn't commonly downloaded.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
-    "label": "Download the right file"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-11/j0-windows-repro/04-logos-install-link-hover.png",
-   "evidence/2026-12-11/j0-windows-repro/05-edge-held-not-commonly-downloaded.png",
-   "evidence/2026-12-11/j0-windows-repro/08-explorer-shows-unconfirmed-crdownload.png",
-   "evidence/2026-12-11/j0-windows-repro/09-crdownload-open-with-dialog.png",
-   "evidence/2026-12-11/j0-windows-repro/10-edge-downloads-held-keep-delete.png",
-   "evidence/2026-12-11/j0-windows-repro/11-edge-after-keep-proper-name.png",
-   "evidence/2026-12-11/j0-windows-repro/18-firefox-download-completed-no-hold.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-install-app-windows-2026-12-11",
-  "date": "2026-12-11",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Install it: executable, in a stable place (Windows)",
-  "body": "On 2026-12-09 (Windows 11 Pro, a new local user) the 0.4.1 installer opened about 25 s after a double-click on it in Downloads.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
-    "label": "Install it: executable, in a stable place"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-11/j0-windows-repro/13-edge-file-properties-unblock-checkbox.png",
-   "evidence/2026-12-11/j0-windows-repro/14-edge-file-runs-no-smartscreen.png",
-   "evidence/2026-12-11/j0-windows-repro/20-firefox-file-smartscreen-windows-protected.png",
-   "evidence/2026-12-11/j0-windows-repro/21-firefox-file-smartscreen-more-info-run-anyway.png",
-   "evidence/2026-12-11/j0-windows-repro/22-firefox-file-properties-unblock.png",
-   "evidence/2026-12-11/j0-windows-repro/23-firefox-file-after-unblock-runs.png",
-   "evidence/2026-12-11/j0-windows-repro/15-reputation-protection-settings-on.png",
-   "evidence/2026-12-11/j0-windows-repro/17-smart-app-control-evaluation.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j16-send-monero-xmr-node-windows-2026-12-11",
   "date": "2026-12-11",
   "time": null,
@@ -1921,19 +2284,7 @@
   "scope": [
    {
     "journey": "j0-install-basecamp",
-    "step": "download-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-notice"
-   },
-   {
-    "journey": "j0-install-basecamp",
     "step": "upgrade"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
    },
    {
     "journey": "j8-build-for-basecamp",
@@ -2015,6 +2366,10 @@
   "title": "logos-package-manager-ui#125 filed",
   "body": "Filed: \"Apps with no build for this system still offer Install, then Retry\". Still open.",
   "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   },
    {
     "journey": "j5-publish-app",
     "step": "publish-repo"
@@ -4349,30 +4704,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-basecamp-636-filed",
-  "date": "2026-12-09",
-  "time": "09:43",
-  "kind": "issue",
-  "title": "logos-basecamp#636 filed",
-  "body": "Filed: \"Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/636",
-    "label": "logos-basecamp#636"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
   "id": "issue-logos-basecamp-637-filed",
   "date": "2026-12-09",
   "time": "09:43",
@@ -4397,6 +4728,30 @@
   "state": "open"
  },
  {
+  "id": "issue-logos-basecamp-633-filed",
+  "date": "2026-12-09",
+  "time": "09:43",
+  "kind": "issue",
+  "title": "logos-basecamp#633 filed",
+  "body": "Filed: \"Windows installer: upgrading while Basecamp is in the tray aborts with 'still running' and doesn't say where it is\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/633",
+    "label": "logos-basecamp#633"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-package-downloader-61-filed",
   "date": "2026-12-09",
   "time": "09:43",
@@ -4404,18 +4759,6 @@
   "title": "logos-package-downloader#61 filed",
   "body": "Filed: \"Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed\". Still open.",
   "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   },
    {
     "journey": "j2-store-share",
     "step": "storage-start"
@@ -4501,54 +4844,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-basecamp-633-filed",
-  "date": "2026-12-09",
-  "time": "09:43",
-  "kind": "issue",
-  "title": "logos-basecamp#633 filed",
-  "body": "Filed: \"Windows installer: upgrading while Basecamp is in the tray aborts with 'still running' and doesn't say where it is\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/633",
-    "label": "logos-basecamp#633"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
-  "id": "issue-logos-basecamp-635-filed",
-  "date": "2026-12-09",
-  "time": "09:43",
-  "kind": "issue",
-  "title": "logos-basecamp#635 filed",
-  "body": "Filed: \"Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder\". Still open.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/635",
-    "label": "logos-basecamp#635"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
   "id": "issue-logos-web-417-filed",
   "date": "2026-12-09",
   "time": "07:15",
@@ -4565,46 +4860,6 @@
    {
     "url": "https://github.com/logos-co/logos-web/issues/417",
     "label": "logos-web#417"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-docs-695-filed",
-  "date": "2026-12-09",
-  "time": "06:56",
-  "kind": "issue",
-  "title": "logos-docs#695 filed",
-  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Closed.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-notice"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   },
-   {
-    "journey": "j8-build-for-basecamp",
-    "step": "bfb-basecamp"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/695",
-    "label": "logos-docs#695"
    }
   ],
   "media": [],
@@ -4639,6 +4894,34 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-695-filed",
+  "date": "2026-12-09",
+  "time": "06:56",
+  "kind": "issue",
+  "title": "logos-docs#695 filed",
+  "body": "Filed: \"Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu\". Closed.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   },
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/695",
+    "label": "logos-docs#695"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-630-opened",
@@ -4756,7 +5039,7 @@
   "time": null,
   "kind": "status",
   "title": "Keep your profile, apps and settings (Windows): Friction → Blocked",
-  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on installs, leads-on.",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4963,7 +5246,7 @@
   "time": null,
   "kind": "status",
   "title": "Find the download on logos.co (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5101,7 +5384,7 @@
   "time": null,
   "kind": "status",
   "title": "Update installed apps and modules (Windows): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -7654,7 +7937,7 @@
   "time": null,
   "kind": "status",
   "title": "Home: know what Basecamp is for and what to do first (Windows): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on leads-on. Friction on understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -12430,367 +12713,6 @@
   ],
   "media": [],
   "source": "history",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-find-download-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Find the download on logos.co (Windows)",
-  "body": "Edge on Windows 11, 2026-12-09: logos.co shows no cookie banner.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "find-download"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
-    "label": "Find the download on logos.co"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-02-basecamp-page-install-link.png",
-   "evidence/2026-12-09/j0-windows/j0-win-07-get-started-checksums-guide.png",
-   "evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-download-file-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Download the right file (Windows)",
-  "body": "On 2026-12-09 the Install button downloaded logos-basecamp-0.4.1-x86_64-setup.exe (64.2 MB) in Edge, which holds it at once: the file 'isn't commonly downloaded.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
-    "label": "Download the right file"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-03-edge-not-commonly-downloaded.png",
-   "evidence/2026-12-09/j0-windows/j0-win-05-edge-publisher-unknown.png",
-   "evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-verify-file-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Verify the download (Windows)",
-  "body": "On 2026-12-09 the 0.4.1 installer matched SHA256SUMS.txt with the guide's command, Get-FileHash .\\logos-basecamp-*-x86_64-setup.exe, in PowerShell; the value is also the one in the release's own SHA256SUMS.txt.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
-    "label": "Verify the download"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-09-guide-verify-step.png",
-   "evidence/2026-12-09/j0-windows/j0-win-13-powershell-hash-match.png",
-   "evidence/2026-12-09/j0-windows/j0-win-44-powershell-get-filehash-built-in.png",
-   "evidence/2026-12-09/j0-windows/j0-win-45-guide-next-step-run-setup.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-install-app-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Install it: executable, in a stable place (Windows)",
-  "body": "On 2026-12-09 (Windows 11 Pro, a new local user) the 0.4.1 installer opened about 25 s after a double-click on it in Downloads.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
-    "label": "Install it: executable, in a stable place"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-15-installer-type.png",
-   "evidence/2026-12-09/j0-windows/j0-win-17-installer-finish.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-first-launch-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Start it: open Basecamp the way you open other apps (Windows)",
-  "body": "On 2026-12-09 the installer's finish page started 0.4.1 on a fresh profile, but nothing showed for about 4 minutes, with no splash or progress: Task Manager listed LogosBasecamp as a background process with no window while its module hosts started.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "Start it: open Basecamp the way you open other apps"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-19-taskmgr-details-stuck.png",
-   "evidence/2026-12-09/j0-windows/j0-win-20-first-launch-welcome.png",
-   "evidence/2026-12-09/j0-windows/j0-win-21-firewall-prompt-logos-host.png",
-   "evidence/2026-12-09/j0-windows/j0-win-46-041-module-inspector-core-modules-loaded.png",
-   "evidence/2026-12-09/j0-windows/j0-win-43-guide-prereqs-windows-no-tooling.png",
-   "evidence/2026-12-09/j0-windows/j0-win-47-041-reinstall-run-opens-behind-window.png",
-   "evidence/2026-12-09/j0-onboarding/j0-win-start-menu-search.png",
-   "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-welcome-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Welcome: choose how to start (Windows)",
-  "body": "Same screen and the same result as on Linux, on a fresh profile in the Windows 11 VM: Let's go reached the home screen in about a second.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
-    "label": "Welcome: choose how to start"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-home-screen-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Home: know what Basecamp is for and what to do first (Windows)",
-  "body": "The same home screen as on Linux.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
-    "label": "Home: know what Basecamp is for and what to do first"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-win-home.png",
-   "evidence/2026-12-09/j0-onboarding/j0-win-home-discover-catalog-fails.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-welcome-advanced-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Advanced setup: choose where apps come from (Windows)",
-  "body": "Same two steps as on Linux with both sources ticked: 'Logos Storage is running' within 2 s, Back twice returned to Welcome, and Start Basecamp reached the home screen.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome-advanced"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
-    "label": "Advanced setup: choose where apps come from"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-downloads.png",
-   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-storage-running.png",
-   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-back-to-welcome.png",
-   "evidence/2026-12-09/j0-onboarding/j0-win-advanced-home.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-app-menu-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Open it again from the app menu, with its icon (Windows)",
-  "body": "On 2026-12-09 the installer put Logos Basecamp, with its λ icon, in the Start menu (under Recommended as Recently added; searching 'basecamp' finds it, with Uninstall in its menu) and, by default, on the desktop, with nothing for the person to set up.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "app-menu"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
-    "label": "Open it again from the app menu, with its icon"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-25-start-search-basecamp.png",
-   "evidence/2026-12-09/j0-windows/j0-win-26-desktop-shortcut.png",
-   "evidence/2026-12-09/j0-windows/j0-win-23-close-to-tray-notice.png",
-   "evidence/2026-12-09/j0-windows/j0-win-48-start-menu-cold-start-home.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-notice-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Learn there's a new version (Windows)",
-  "body": "On 2026-12-09, five days after 0.4.1 shipped, 0.4.0 on Windows said nothing about it: no notice on the home screen, and Settings, Dashboard shows only Version 0.4.0, Portable build, with no update check.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-notice"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
-    "label": "Learn there's a new version"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-31-040-settings-version.png",
-   "evidence/2026-12-09/j0-windows/j0-win-49-041-settings-version-no-update-check.png",
-   "evidence/2026-12-09/j0-windows/j0-win-50-041-tray-menu-show-hide-quit.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Replace the old version (Windows)",
-  "body": "0.4.0 → 0.4.1 on Windows, 2026-12-09: download the new installer from logos.co (the same Edge warnings) and run it over the old one; no uninstall needed.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
-    "label": "Replace the old version"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-34-upgrade-still-running-error.png",
-   "evidence/2026-12-09/j0-windows/j0-win-35-upgrade-aborted.png",
-   "evidence/2026-12-09/j0-windows/j0-win-39-upgrade-leftover-files-and-apps-entry.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-data-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Keep your profile, apps and settings (Windows)",
-  "body": "On 2026-12-09, after the upgrade, 0.4.1 opened the profile 0.4.0 made straight to the home screen, without the setup screen; both versions use the same user directory (Logos, LogosBasecamp in the user's roaming AppData), so there is nothing to find or do.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
-    "label": "Keep your profile, apps and settings"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-36-upgrade-041-home-profile-kept.png",
-   "evidence/2026-12-09/j0-windows/j0-win-51-settings-uninstall-related-info.png",
-   "evidence/2026-12-09/j0-windows/j0-win-52-uninstaller-program-folder-only.png",
-   "evidence/2026-12-09/j0-windows/j0-win-53-profile-kept-after-uninstall.png",
-   "evidence/2026-12-09/j0-windows/j0-win-54-reinstall-opens-old-profile.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-apps-windows-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Update installed apps and modules (Windows)",
-  "body": "Not possible on Windows on 2026-12-09: in 0.4.0 and 0.4.1, fresh or upgraded, Discover Applications says 'Couldn't reach the repositories.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
-    "label": "Update installed apps and modules"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-windows/j0-win-37-041-catalog-unreachable.png",
-   "evidence/2026-12-09/j0-windows/j0-win-38-041-repo-curl-error-60.png",
-   "evidence/2026-12-09/j0-windows/j0-win-41-edge-reaches-same-url.png",
-   "evidence/2026-12-09/j0-windows/j0-win-55-041-package-manager-nothing-for-windows.png",
-   "evidence/2026-12-09/j0-windows/j0-win-56-041-curl-error-60-after-edge-and-restart.png",
-   "evidence/2026-12-09/j0-windows/j0-win-57-guide-apps-available-on-windows.png",
-   "evidence/2026-12-09/j0-windows/j0-win-58-start-opens-041-after-reinstall.png"
-  ],
-  "source": "yaml",
   "public_ok": true
  },
  {
@@ -22139,10 +22061,6 @@
    {
     "journey": "j0-install-basecamp",
     "step": "install-app"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
    }
   ],
   "links": [

@@ -419,18 +419,6 @@
   "state": "open",
   "title": "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows"
  },
- "logos-co/logos-basecamp#635": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Windows installer: upgrading over 0.4.0 leaves about 1,280 old files in the install folder"
- },
- "logos-co/logos-basecamp#636": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch"
- },
  "logos-co/logos-basecamp#637": {
   "kind": "issue",
   "labels": [],
