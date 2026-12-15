@@ -1,5 +1,153 @@
 [
  {
+  "id": "issue-logos-web-520-filed",
+  "date": "2026-12-15",
+  "time": "10:37",
+  "kind": "issue",
+  "title": "logos-web#520 filed",
+  "body": "Filed: \"Basecamp download: after the file arrives, show the next steps for the person's system\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-web/issues/520",
+    "label": "logos-web#520"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-eth-wallet-ui-49-filed",
+  "date": "2026-12-15",
+  "time": "09:33",
+  "kind": "issue",
+  "title": "logos-eth-wallet-ui#49 filed",
+  "body": "Filed: \"Ethereum Wallet never re-reads balances for incoming funds: 0 until Basecamp restarts\". Still open.",
+  "scope": [
+   {
+    "journey": "j10-send-ethereum",
+    "step": "eth-balances"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-eth-wallet-ui/issues/49",
+    "label": "logos-eth-wallet-ui#49"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-656-opened",
+  "date": "2026-12-15",
+  "time": "09:28",
+  "kind": "issue",
+  "title": "logos-basecamp#656 opened",
+  "body": "PR opened: \"fix: name the Package Repositories section in setup\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/656",
+    "label": "logos-basecamp#656"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-app-manager-ui-17-filed",
+  "date": "2026-12-15",
+  "time": "09:26",
+  "kind": "issue",
+  "title": "logos-app-manager-ui#17 filed",
+  "body": "Filed: \"App details count 'Required Packages 0 / 2' when both packages are installed but have an update\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   },
+   {
+    "journey": "j11-keycard-signer",
+    "step": "kc-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-app-manager-ui/issues/17",
+    "label": "logos-app-manager-ui#17"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-app-manager-ui-16-filed",
+  "date": "2026-12-15",
+  "time": "09:18",
+  "kind": "issue",
+  "title": "logos-app-manager-ui#16 filed",
+  "body": "Filed: \"Applications says 'No apps in your repositories' while the catalog hasn't loaded, and doesn't try again\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-app-manager-ui/issues/16",
+    "label": "logos-app-manager-ui#16"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-792-opened",
+  "date": "2026-12-15",
+  "time": "08:35",
+  "kind": "issue",
+  "title": "logos-docs#792 opened",
+  "body": "PR opened: \"docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/792",
+    "label": "logos-docs#792"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "status-j0-install-basecamp-upgrade-data-macos-2",
   "date": "2026-12-15",
   "time": null,
@@ -504,6 +652,54 @@
   "source": "github",
   "public_ok": true,
   "state": "closed"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-137-merged",
+  "date": "2026-12-14",
+  "time": "17:39",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#137 merged",
+  "body": "Merged: \"fix(bridge): say LEZ usually credits within minutes; keep the progress in view on a short window\". Opened on 2026-12-14.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/137",
+    "label": "logos-blockchain-ui#137"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-137-opened",
+  "date": "2026-12-14",
+  "time": "16:04",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#137 opened",
+  "body": "PR opened: \"fix(bridge): say LEZ usually credits within minutes; keep the progress in view on a short window\". Merged.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/137",
+    "label": "logos-blockchain-ui#137"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
  },
  {
   "id": "issue-logos-blockchain-ui-135-filed",

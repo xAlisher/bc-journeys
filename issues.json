@@ -303,6 +303,12 @@
   "state": "open",
   "title": "Applications says \"No apps in your repositories\" while the catalog hasn't loaded, and doesn't try again"
  },
+ "logos-co/logos-app-manager-ui#17": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "App details count \"Required Packages 0 / 2\" when both packages are installed but have an update"
+ },
  "logos-co/logos-basecamp#28": {
   "kind": "issue",
   "labels": [
@@ -437,6 +443,12 @@
   "state": "open",
   "title": "Windows: uninstalling keeps the profile and keys without saying so"
  },
+ "logos-co/logos-basecamp#656": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "fix: name the Package Repositories section in setup"
+ },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
   "labels": [],
@@ -493,12 +505,6 @@
   "state": "closed",
   "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
  },
- "logos-co/logos-docs#701": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "docs(messaging): package Chat and Delivery modules with lgx-portable"
- },
  "logos-co/logos-docs#702": {
   "kind": "issue",
   "labels": [
@@ -518,6 +524,12 @@
   "labels": [],
   "state": "open",
   "title": "docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code"
+ },
+ "logos-co/logos-eth-wallet-ui#49": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Ethereum Wallet never re-reads balances for incoming funds: 0 until Basecamp restarts"
  },
  "logos-co/logos-keycard-module#20": {
   "kind": "issue",
