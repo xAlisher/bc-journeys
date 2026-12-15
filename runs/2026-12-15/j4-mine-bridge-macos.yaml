@@ -1,0 +1,166 @@
+# Run record: j4-mine-bridge (bridge step) on macos, Basecamp 0.4.2 released build. Proposes the macOS bridge block in j4-bridge-macos-results-042.yaml.
+run: 2026-12-15-j4-mine-bridge-macos
+journey: j4-mine-bridge
+backfilled: false
+scenario: j4@1 (draft)
+started: 2026-12-15T11:59+01:00
+finished: 2026-12-15T13:45+01:00
+tester:
+  kind: agent
+  id: j4 bridge recheck 0.4.2 macos
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+note: Re-check of the j4 bridge step on Basecamp 0.4.2 for macOS (the 2026-12-09 macOS record was 0.4.1). Proposes the macOS block in j4-bridge-macos-results-042.yaml;
+  journeys.yaml not edited. Only the bridge step was graded; run-node observations are recorded as notes.
+environment:
+  os: macos
+  version: macOS 26.5.1
+  arch: arm64 (Apple silicon, M1)
+  display: the Mac's own screen, Basecamp window 1600x900 points; region format Spain (en_US@rg=eszzzz, decimal comma)
+  isolation: 'fresh profile b1: the notarized 0.4.2 app copy in the home folder, its own HOME, XDG folders and LOGOS_INSTANCE_ID; the Mac''s own Basecamp and two
+    other test instances left running and untouched. Harness leak: the LEZ Wallet remembers its wallet path in the user''s global macOS preferences (com.logos.ExecutionZoneWalletUI),
+    so the isolated LEZ Wallet first opened the main profile''s wallet; that wallet folder and the preference were backed up outside the profile first, a new wallet
+    was created for the run, and the preference restored afterwards. A person with one profile would not meet this.'
+  start_method: direct start of the app binary with its own profile (iso script)
+  driver: system clicks and keys (CGEvent), screencapture; the LEZ wallet password typed from its file, never shown; the recovery phrase saved to a private file,
+    its screenshot destroyed
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg (same app as the j0 macOS run of 2026-12-15)
+    commit: 12e3506
+    release: https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    signing: 'Developer ID Application: Logos Collective Association, notarized'
+    shown: 0.4.2 · Portable (sidebar)
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-15T08:38:59Z'
+    fetched: 2026-12-15T12:05+01:00
+    regenerated_since: '2026-12-15T12:32:47Z, still blockchain_ui 0.4.3 / lez_wallet_ui 1.4.1 (PR #137 not released)'
+    apps: blockchain_ui 0.4.3, blockchain_module 0.4.3, lez_wallet_ui 1.4.1, lez_core 0.8.1; all darwin-arm64, signed by Logos
+  versions_b1: |
+    # Read by tools/versions.py at 2026-12-15T12:25+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-15 12:25:15"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261215_115923.4.log", version: "not recorded", started: "2026-12-15 12:24:47"}
+        - {log: "logs/basecamp_20261215_115923.3.log", version: "not recorded", started: "2026-12-15 12:24:55"}
+        - {log: "logs/basecamp_20261215_115923.2.log", version: "not recorded", started: "2026-12-15 12:25:02"}
+        - {log: "logs/basecamp_20261215_115923.1.log", version: "not recorded", started: "2026-12-15 12:25:09"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-15 12:25:15"}
+    modules:
+      blockchain_module: {version: "0.4.3", type: "core", name: "Blockchain Module", root_hash: "e5f6c5a9181847cc4de806647e780f145e571f5d42df475d8fa0f371e4f08544", source: "logos:logos.test:zDvZRwzm2vjX651USnhQnLNZcmx7Q4G4ma4LkNHGbHyoBicUqUmU"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+    apps:
+      blockchain_ui: {version: "0.4.3", type: "ui_qml", name: "Blockchain", root_hash: "39bb412ca473d36258106f9e0aba138ab288f2192c0b46c8c83763be5120aa82", source: "logos:logos.test:zDvZRwzmCAeA6eEETmymY8g5WPjgMFbeNQh2RNBxTB2mTkGwafgi"}
+      lez_wallet_ui: {version: "1.4.1", type: "ui_qml", name: "LEZ Wallet", root_hash: "4145c5e25512161e810f333d1ca36c86aaea258458a20c4d48e989330c5829f5", source: "logos:logos.test:zDvZRwzm2cfSJWkyzyWTYxsN9vczGyqubypU2jwtneFq8my4hvkg"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "b62943887e19f826cc02ce3806d9b14dfbd9cf47649d3a467e8469e47fd6a633"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "d26a6d0bf836f29a1a8042d5c26e617d2c0383f024245d5595ac88c16ebbd168"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "f959d0d4f67c6998eb556fb2ca36ce98f5739342194fa1bdd81c64ad0ec2ace0"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "8487b9db0c5d427c36383fcbc36d8e644d50247f3957be373802cb5b6f02d98a"}
+    catalog: "not recorded"
+profiles:
+  b1: 'fresh 0.4.2 profile on the Mac: Let''s go, Blockchain 0.4.3 and LEZ Wallet 1.4.1 installed from Applications, Quick start, new LEZ wallet'
+funding: 0.05 TestToken sent at 12:12:36 from the miner testbed (Linux) PoWClaim to the Mac PoWClaim 6a226d8b…8c9a19, tx 1b8dc500…5e3926; seen in the balance during
+  prolonged bootstrap
+not_run:
+  bridge V3 (Withdraw LEZ to L1): rotate; refused at fee review on 2026-12-09
+  run-node grading: not graded in this run (bridge-only recheck); timings kept as notes
+  charter session: none
+steps:
+  bridge:
+    scenario: j4.bridge@1 (draft)
+    checked: 2026-12-15T13:44+01:00
+    readiness:
+      preconditions_met: true
+      note: node Online at 13:35, about 84 minutes after Quick start at 12:11
+    variants:
+    - V2 (released Bridge form)
+    extensions_hit:
+    - 1b
+    task:
+      result: completed
+      minutes: 5
+      dead_ends: 1
+      dead_end: 'typed 0.01 on a decimal-comma Mac: the field dropped the dot, showed 001 and ''More than this account holds''; retyped as 0,01'
+    waits:
+      node_ready: 'Bridge greyed (The node is still catching up) from 12:11 to 13:35: first sync until 12:35, then the hour of prolonged bootstrap'
+      inclusion: deposit tx in a block the node received at 13:38:40, 36 s after the confirm (13:38:04); Deposit submitted shown by 13:40:08
+      credit: 'LEZ 0 at 13:43:04, 0,01 at 13:44:36: about 6.5 minutes after the confirm; the app said about 10 hours'
+    checks:
+      findable: pass
+      installs: pass
+      works: pass
+      understandable: friction
+      documented: friction
+      leads-on: pass
+    actual: 'Blockchain 0.4.3, Wallet, Bridge: From PoWClaim (0,05 TestToken), Choose LEZ account asked ''Use this app? Blockchain wants to lez.choose_deposit_account''
+      (Open), the LEZ Wallet''s ''Receive a deposit'' picker (Account 9QVp, Use this account) filled To with 9QVpzdnTsGgae4U6Jjqye6wi3AD59sfDcMNbMv2zf9aH. Amount
+      0.01 typed with a dot became 001; 0,01 accepted. Review: deposit code 6nfUaCwdDn3dukcEqz4mcegnyRaYmQ8Fs5GFuPcqqNaUBPz, channel 0404…04, ''about 10 hours''.
+      Confirm & bridge 13:38:04; ''Step 1 of 2: waiting for that note to reach a block'' in view at 1600x900; Deposit submitted, tx e149185af2f73e8c0fbae908e65917e21f9c5420251cf4a285490e654ae77a30
+      (one opcode-18 tx seen in the node''s log, slot 5782119); available 0,039987055 after. LEZ Wallet Refresh: 9QVp 0 to 0,01 TestToken by 13:44:36. The bridge
+      guide covers only Channel Deposit with CLI-built metadata.'
+    rules:
+    - UX-WORD-01
+    - UX-STAT-01
+    - UX-INST-01
+    - UX-DOC-01
+    - UX-FLOW-01
+    evidence:
+    - evidence/2026-12-15/j4-macos/j4-mac-00-first-open-no-apps-until-reload.png
+    - evidence/2026-12-15/j4-macos/j4-mac-01-blockchain-043-signed.png
+    - evidence/2026-12-15/j4-macos/j4-mac-02-install-blockchain-dialog.png
+    - evidence/2026-12-15/j4-macos/j4-mac-03-downloading-couldnt-check-signer.png
+    - evidence/2026-12-15/j4-macos/j4-mac-04-blockchain-043-installed.png
+    - evidence/2026-12-15/j4-macos/j4-mac-05-lez-wallet-141-signed.png
+    - evidence/2026-12-15/j4-macos/j4-mac-06-install-lez-wallet-dialog.png
+    - evidence/2026-12-15/j4-macos/j4-mac-07-quick-start-bootstrapping.png
+    - evidence/2026-12-15/j4-macos/j4-mac-08-wallet-has-bridge-section.png
+    - evidence/2026-12-15/j4-macos/j4-mac-09-lez-balance-before-0.png
+    - evidence/2026-12-15/j4-macos/j4-mac-10-lez-l1-to-lez-deposit-code.png
+    - evidence/2026-12-15/j4-macos/j4-mac-11-bridge-greyed-catching-up.png
+    - evidence/2026-12-15/j4-macos/j4-mac-12-bridge-greyed-prolonged-bootstrap.png
+    - evidence/2026-12-15/j4-macos/j4-mac-13-bridge-ready-online.png
+    - evidence/2026-12-15/j4-macos/j4-mac-14-choose-lez-account-asks-lez-wallet.png
+    - evidence/2026-12-15/j4-macos/j4-mac-15-lez-wallet-receive-a-deposit.png
+    - evidence/2026-12-15/j4-macos/j4-mac-16-to-filled-by-lez-wallet.png
+    - evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png
+    - evidence/2026-12-15/j4-macos/j4-mac-18-amount-comma-accepted.png
+    - evidence/2026-12-15/j4-macos/j4-mac-19-review-about-10-hours.png
+    - evidence/2026-12-15/j4-macos/j4-mac-20-step-1-of-2.png
+    - evidence/2026-12-15/j4-macos/j4-mac-21-deposit-submitted-tx.png
+    - evidence/2026-12-15/j4-macos/j4-mac-22-lez-still-0-at-1342.png
+    - evidence/2026-12-15/j4-macos/j4-mac-23-lez-credited-6-minutes.png
+    asks: []
+compared_to_041:
+  findable: friction -> pass (Bridge section released in Blockchain 0.4.3)
+  installs: friction -> pass (LEZ Wallet 1.4.1 signed by Logos; 1.4.0 was unsigned)
+  works: unchecked -> pass (deposit credited)
+  understandable: block -> friction (deposit code shown; about 10 hours vs 6.5 minutes; decimal-comma input)
+  documented: unchecked -> friction
+  leads-on: unchecked -> pass
+asks_considered:
+  logos-blockchain-ui PR#137: 'kept on understandable: merged 2026-12-14, not in the catalog (blockchain_ui still 0.4.3 at 2026-12-15T12:32Z)'
+  logos-docs PR#792: 'kept on documented: open, updated 2026-12-15T08:35Z'
+  logos-blockchain-ui#112 / PR#121: 'dropped from macOS: released in Blockchain app 0.4.3; findable passes'
+findings:
+- 'new: on a Mac with a decimal-comma region, the Bridge amount field silently drops a typed ''.'' (0.01 becomes 001, ''More than this account holds''); the review
+  then writes the amount with a dot (0.01) while the form and balances use a comma. Unfiled.'
+- 'new (harness note): LEZ Wallet keeps its wallet path in global macOS preferences shared by every Basecamp profile; an isolated profile opens another profile''s
+  wallet.'
+- 'seen again on macOS: fresh profile, Applications search said No apps in your repositories until Reload (F-060)'
+- 'seen again on macOS: request dialog shows the raw request name lez.choose_deposit_account'
+- 'seen again on macOS: the hour of prolonged bootstrap greys out Bridge after first sync (F-106)'
+- 'observation: during first sync the Basecamp log gets every new block as a ~50 KB JSON line and rotates its 10 MB files every few seconds (capped at 5 files)'
