@@ -1,5 +1,101 @@
 [
  {
+  "id": "issue-logos-basecamp-659-filed",
+  "date": "2026-12-15",
+  "time": "13:02",
+  "kind": "issue",
+  "title": "logos-basecamp#659 filed",
+  "body": "Filed: \"Stable release checksum file leaves out the Windows installer\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/659",
+    "label": "logos-basecamp#659"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-140-filed",
+  "date": "2026-12-15",
+  "time": "12:53",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#140 filed",
+  "body": "Filed: \"Amount fields on a decimal-comma system silently drop a typed '.': 0.01 becomes 001 (1 TestToken)\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/140",
+    "label": "logos-blockchain-ui#140"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-docs-793-filed",
+  "date": "2026-12-15",
+  "time": "12:35",
+  "kind": "issue",
+  "title": "logos-docs#793 filed",
+  "body": "Filed: \"LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in\". Still open.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "fa-key"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/793",
+    "label": "logos-docs#793"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-rln-module-17-filed",
+  "date": "2026-12-15",
+  "time": "11:56",
+  "kind": "issue",
+  "title": "logos-rln-module#17 filed",
+  "body": "Filed: \"Windows: Chat can't be installed: rln_module needs rln_lez_module and membership_allocation_client_module, which have no Windows build\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-module/issues/17",
+    "label": "logos-rln-module#17"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-package-downloader-61-closed",
   "date": "2026-12-15",
   "time": "11:52",
@@ -126,6 +222,10 @@
    {
     "journey": "j20-lez-transfer",
     "step": "lez-open"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
    }
   ],
   "links": [
@@ -1577,6 +1677,75 @@
   "public_ok": true
  },
  {
+  "id": "status-j21-lez-private-pv-balance-0",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "status",
+  "title": "See the private balance (the private scan catches up): Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2. Blocked on works. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
+    "label": "See the private balance (the private scan catches up)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j22-lez-withdraw-wd-open-0",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "status",
+  "title": "Open Bridge › LEZ to L1 in the LEZ Wallet: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
+    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j24-node-keys-nk-notice-0",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "status",
+  "title": "See the \"Back up your keys\" notice: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-notice",
+    "label": "See the \"Back up your keys\" notice"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "check-j0-install-basecamp-find-download-linux-2026-12-14",
   "date": "2026-12-14",
   "time": null,
@@ -2160,12 +2329,89 @@
   "public_ok": true
  },
  {
+  "id": "check-j21-lez-private-pv-balance-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the private balance (the private scan catches up)",
+  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run: the Accounts panel showed 'Syncing 13153 / 17103' all session under 'Private accounts are found by sc.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
+    "label": "See the private balance (the private scan catches up)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png",
+   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j22-lez-withdraw-wd-open-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open Bridge › LEZ to L1 in the LEZ Wallet",
+  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
+    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png",
+   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j24-node-keys-nk-notice-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the \"Back up your keys\" notice",
+  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with the catalog's Blockchain app 0.4.3, during the Mine tokens and bridge them to LEZ run: the Node tab showed 'Back up your keys: Your keystore has not been saved anywhere else.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-notice",
+    "label": "See the \"Back up your keys\" notice"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "release-logos-basecamp-0.4.2",
   "date": "2026-12-11",
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. Steps checked on it since: 21, in 4 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ.",
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 24, in 7 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Back up and restore node keys.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -2250,6 +2496,18 @@
    {
     "journey": "j20-lez-transfer",
     "step": "fa-key"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   },
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-open"
+   },
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-notice"
    }
   ],
   "links": [
@@ -11335,6 +11593,75 @@
   "public_ok": true
  },
  {
+  "id": "status-j21-lez-private-pv-shield-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Shield public TestToken into your private account: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-shield",
+    "label": "Shield public TestToken into your private account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j22-lez-withdraw-wd-review-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Review the fee and withdraw: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-review",
+    "label": "Review the fee and withdraw"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j23-restore-wallet-rw-phrase-0",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Write down the recovery phrase when you create the wallet: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-phrase",
+    "label": "Write down the recovery phrase when you create the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j3-sequence-lez-seq-bridge-stake-macos-0",
   "date": "2026-12-09",
   "time": null,
@@ -13503,6 +13830,109 @@
   ],
   "media": [
    "evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j21-lez-private-pv-shield-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Shield public TestToken into your private account",
+  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Create and swap tokens on LEZ run: Send › Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group of the same wallet (npk 9696c8…, vpk 490861…).",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-shield",
+    "label": "Shield public TestToken into your private account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png",
+   "evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j21-lez-private-pv-balance-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the private balance (the private scan catches up)",
+  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run: the Accounts panel showed 'Syncing 13153 / 17103' all session under 'Private accounts are found by sc.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
+    "label": "See the private balance (the private scan catches up)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j22-lez-withdraw-wd-review-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Review the fee and withdraw",
+  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Mine tokens and bridge them to LEZ run: Withdraw 0.01 TestToken from 8n5C5b…xE18 to PoWClaim's key.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-review",
+    "label": "Review the fee and withdraw"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-phrase-2026-12-09",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Write down the recovery phrase when you create the wallet",
+  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-phrase",
+    "label": "Write down the recovery phrase when you create the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -19748,7 +20178,7 @@
   "time": "12:56",
   "kind": "release",
   "title": "Basecamp 0.4.1 released",
-  "body": "Basecamp 0.4.1 released. Steps checked on it since: 157, in 21 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Store and share a file; Earn by sequencing LEZ; Get your app to people; and 14 more.",
+  "body": "Basecamp 0.4.1 released. Steps checked on it since: 160, in 24 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 17 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19873,6 +20303,18 @@
    {
     "journey": "j20-lez-transfer",
     "step": "fa-send"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   },
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-review"
+   },
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
    },
    {
     "journey": "j2-store-share",

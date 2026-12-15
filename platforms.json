@@ -141,6 +141,7 @@
    },
    "journeys": [
     "j4-mine-bridge",
+    "j24-node-keys",
     "j3-sequence-lez"
    ]
   },
@@ -364,6 +365,9 @@
    "journeys": [
     "j4-mine-bridge",
     "j20-lez-transfer",
+    "j21-lez-private",
+    "j22-lez-withdraw",
+    "j23-restore-wallet",
     "j3-sequence-lez",
     "j13-lez-tokens"
    ]

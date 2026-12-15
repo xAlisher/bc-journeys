@@ -1296,6 +1296,214 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't pass the initial key", checks: [findable, works]}
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-module/pull/86", label: "lez_core: public transfers to a recipient named by its initial key", checks: [works]}
 
+  - id: j21-lez-private
+    name: "Move funds to a private account"
+    persona: non-technical
+    launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [lez_wallet_ui]
+    value: "TestToken in a private account that only you can see, sent privately when you want, and back in public when you need it."
+    why: >-
+      Shield public TestToken into your own private account, see the private balance once the wallet's
+      private scan catches up, send privately to someone else's private account, and unshield back to
+      public. All in the LEZ Wallet. Sending privately from a public account to someone's published keys is
+      a side path of Create and swap tokens on LEZ.
+    steps:
+      - id: pv-shield
+        stage: value
+        name: Shield public TestToken into your private account
+        components: [lez, docs]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
+        version: "0.4.1"
+        checked: "2026-12-09T16:30+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
+        reasons:
+          understandable: "Proof generation took about 17 minutes behind one spinner line, with no estimate of how long it would take."
+          documented: "The app guide covers the Shielded tab in one line; the step-by-step private-transfer guide is command line only."
+          leads-on: "The sender's public balance still showed 0.5 after a refresh, while the sequencer already had 0.45."
+        notes:
+          - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Create and swap tokens on LEZ run: Send › Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group of the same wallet (npk 9696c8…, vpk 490861…) pasted as JSON."
+          - "Review fee: estimated 0.00559978, reserved 0.00884354. Proof started 16:13, Success at about 16:30, tx 61fcce0ef1736b8b24b3456beb7d7c6308a378486215cb7c1edafd85faad13c3; the sequencer's receipt says success."
+        evidence: [evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png, evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png, evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png, evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png]
+      - id: pv-balance
+        stage: value
+        name: See the private balance (the private scan catches up)
+        components: [lez]
+        version: "0.4.2"
+        checked: "2026-12-14T13:29+01:00"
+        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+        reasons:
+          works: "The private scan stopped at block 13153 of 17103 and never moved on, so private balances after that block can't show."
+          understandable: "It stopped with no message or retry; the panel kept saying accounts and balances may be missing."
+        notes:
+          - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run: the Accounts panel showed 'Syncing 13153 / 17103' all session under 'Private accounts are found by scanning blocks. Accounts and balances may be missing until this finishes.' The log says the sequencer refused a block range as too big (-32008)."
+          - "Earlier, on 2026-12-09 (LEZ Wallet 1.4.0, Basecamp 0.4.1): after the shield above, Refresh and a full sync (wallet and sequencer both at block 11112), the private account 3EHAum…kxqs under npk 9696c8… still showed 0 TestToken."
+        evidence: [evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png, evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/77", label: "Private scan stops for good on -32008, with no message or retry", checks: [works, understandable]}
+      - id: pv-send-private
+        stage: value
+        name: Send privately to someone else's private account
+        components: [lez]
+        docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Private sends from one of your private accounts to the recipient's public keys pasted as JSON (nullifier_public_key and viewing_public_key). The shielded send to someone's published keys was run in Create and swap tokens on LEZ › Send privately, where the recipient never received it."
+      - id: pv-unshield
+        stage: value
+        name: Unshield back to a public account
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Deshielded sends from a private account to a public account ID, or one of your own with Use owned account."
+
+  - id: j22-lez-withdraw
+    name: "Withdraw from LEZ to L1"
+    persona: non-technical
+    launch_critical: false
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [lez_wallet_ui]
+    value: "TestToken moved from your LEZ account back to the Logos Blockchain (L1), spendable there."
+    why: >-
+      The way back from Mine tokens and bridge them to LEZ: the LEZ Wallet's Bridge › LEZ to L1 sends from a
+      public LEZ account to a Logos Blockchain public key. LEZ v0.4.1, which the testnet runs, has
+      withdrawals turned off.
+    steps:
+      - id: wd-open
+        stage: value
+        name: Open Bridge › LEZ to L1 in the LEZ Wallet
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#withdraw-tokens-to-the-l1"
+        version: "0.4.2"
+        checked: "2026-12-14T13:29+01:00"
+        checks: {findable: pass, installs: pass, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ. Only the L1 → LEZ side was used that day."
+        evidence: [evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
+      - id: wd-fill
+        stage: value
+        name: Enter the L1 public key and the amount
+        components: [lez, blockchain]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#withdraw-tokens-to-the-l1"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on 1.4.1 yet. In LEZ Wallet 1.4.0 (2026-12-09) the form asked for a 'Bedrock (L1) public key' as hex. Version 1.4.1 (catalog) labels it 'To (Logos Blockchain public key)' and adds Choose in Blockchain app; the guide still describes the 1.4.0 form."
+      - id: wd-review
+        stage: value
+        name: Review the fee and withdraw
+        components: [lez]
+        version: "0.4.1"
+        checked: "2026-12-09T16:08+01:00"
+        checks: {findable: pass, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        reasons:
+          works: "Review fee says it would revert: 'Withdraws are disabled in the current version of LEZ'. Send stays greyed out."
+        notes:
+          - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Mine tokens and bridge them to LEZ run: Withdraw 0.01 TestToken from 8n5C5b…xE18 to PoWClaim's key. Review fee (estimated fee 0.080005152) said 'This transaction would revert: Failed to execute program: Guest panicked: Withdraws are disabled in the current version of LEZ'; Send stayed greyed out unless Send anyway (the fee is still charged) was ticked. Cancelled."
+          - "The LEZ Wallet guide, read live on 2026-12-15, says the same: withdrawals are disabled in LEZ v0.4.1, which the testnet runs."
+        evidence: [evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png]
+      - id: wd-arrive
+        stage: value
+        name: See the tokens arrive on L1
+        components: [blockchain]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not reached: withdrawals are disabled on the testnet's LEZ."
+
+  - id: j23-restore-wallet
+    name: "Restore a wallet on a new machine"
+    persona: non-technical
+    launch_critical: true      # proposed
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [lez_wallet_ui]
+    value: "Your LEZ accounts and balances back on a new computer, from the recovery phrase you wrote down."
+    why: >-
+      A lost or replaced computer shouldn't cost your tokens. The LEZ Wallet shows a recovery phrase once,
+      when the wallet is created; on a new machine the wallet should come back from it. A node's keys are a
+      separate file: see Back up and restore node keys.
+    steps:
+      - id: rw-phrase
+        stage: keys
+        name: Write down the recovery phrase when you create the wallet
+        components: [lez]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
+        version: "0.4.1"
+        checked: "2026-12-09T20:35+01:00"
+        checks: {findable: pass, installs: unchecked, works: pass, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved."
+        evidence: [evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
+      - id: rw-install
+        stage: install
+        name: Install Basecamp and the LEZ Wallet on the new machine
+        components: [basecamp, lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run for this journey. Installing Basecamp is its own journey (Install Basecamp)."
+      - id: rw-restore
+        stage: keys
+        name: Restore the wallet from its recovery phrase
+        components: [lez, docs]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes:
+          - "Not run on a released build yet. LEZ Wallet 1.4.1 (catalog) offers Create a new wallet or I already have a wallet, which points at the wallet's storage and config files; its released package has no field for a recovery phrase."
+          - "The LEZ Wallet guide, read live on 2026-12-15, says recovering a wallet from its recovery phrase is not yet supported. The command-line wallet has `wallet restore-keys`, which restores only the accounts generated from the phrase."
+      - id: rw-accounts
+        stage: keys
+        name: See your accounts and balances come back
+        components: [lez]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not reached. Private balances come back only once the wallet's private scan catches up (see Move funds to a private account)."
+
+  - id: j24-node-keys
+    name: "Back up and restore node keys"
+    persona: non-technical
+    launch_critical: true      # proposed
+    checked_on: [linux]      # where these checks were run; other systems show Not checked
+    apps: [blockchain_ui]
+    value: "A copy of your node's keystore kept safe, and your node running again from it, with its stake and rewards."
+    why: >-
+      A node's keys hold its stake and rewards, and nothing can reissue them. The Blockchain app asks you to
+      download the keystore, and on a fresh profile or a new machine, Use an existing config starts the node
+      from the files you kept.
+    steps:
+      - id: nk-notice
+        stage: keys
+        name: See the "Back up your keys" notice
+        components: [blockchain, docs]
+        docs: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
+        version: "0.4.2"
+        checked: "2026-12-14T13:17+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        notes:
+          - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with the catalog's Blockchain app 0.4.3, during the Mine tokens and bridge them to LEZ run: the Node tab showed 'Back up your keys: Your keystore has not been saved anywhere else. Nothing can reissue these keys, and the rewards this node earns are only reachable with them. Settings → Back up your keys has the download.'"
+          - "The run-a-node guide, read live on 2026-12-15, describes the notice and points to Settings the same way."
+        evidence: [evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png]
+      - id: nk-backup
+        stage: keys
+        name: Download keystore.yaml from Settings › Back up your keys
+        components: [blockchain]
+        docs: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet. The guide says Download keystore.yaml saves a copy, a Keystore saved message confirms it, and the card shows a Done badge."
+      - id: nk-restore
+        stage: keys
+        name: Start the node from your files on a fresh profile
+        components: [blockchain]
+        docs: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not run on a released build yet. In Blockchain app 0.4.3 (catalog) the first screen's Advanced setup offers Use an existing config: point at a user config (and optionally a deployment config), and the node reads its keys from beside that config. There is no separate keystore import, so the user config and keystore.yaml must sit side by side."
+      - id: nk-same-keys
+        stage: network
+        name: See the node back with the same stake and rewards
+        components: [blockchain]
+        checked: null
+        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        notes: "Not reached."
+
   - id: j2-store-share
     name: "Store and share a file"
     persona: non-technical

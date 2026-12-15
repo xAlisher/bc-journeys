@@ -742,7 +742,7 @@ const SITE = "https://xalisher.github.io/bc-journeys/";          // the log link
 /* ---------- data model ---------- */
 const J = D.journeys, JM = Object.fromEntries(J.map(j => [j.id, j]));   // journeys checked today
 const F = D.future || [], FM = Object.fromEntries(F.map(f => [f.id, f])); // cards below the line: not built yet
-const PREF = ["j0-install-basecamp","j1-first-chat","j4-mine-bridge","j20-lez-transfer","j3-sequence-lez","j7-open-link","j2-store-share","j6-find-community-apps",
+const PREF = ["j0-install-basecamp","j1-first-chat","j4-mine-bridge","j20-lez-transfer","j21-lez-private","j22-lez-withdraw","j23-restore-wallet","j24-node-keys","j3-sequence-lez","j7-open-link","j2-store-share","j6-find-community-apps",
               "j8-build-for-basecamp","j9-first-app","j5-publish-app"];
 const ORD0 = PREF.filter(id => JM[id]).concat(J.map(j => j.id).filter(id => !PREF.includes(id)));
 /* Two tracks, each hanging off its root journey: people using Basecamp (Install Basecamp) and builders. */

@@ -2977,6 +2977,118 @@
    "version": ""
   }
  ],
+ "j21-lez-private/pv-balance": [
+  {
+   "date": "2026-12-14",
+   "status": "red",
+   "version": "0.4.2"
+  }
+ ],
+ "j21-lez-private/pv-send-private": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j21-lez-private/pv-shield": [
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
+  }
+ ],
+ "j21-lez-private/pv-unshield": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j22-lez-withdraw/wd-arrive": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j22-lez-withdraw/wd-fill": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j22-lez-withdraw/wd-open": [
+  {
+   "date": "2026-12-14",
+   "status": "partial",
+   "version": "0.4.2"
+  }
+ ],
+ "j22-lez-withdraw/wd-review": [
+  {
+   "date": "2026-12-09",
+   "status": "red",
+   "version": "0.4.1"
+  }
+ ],
+ "j23-restore-wallet/rw-accounts": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j23-restore-wallet/rw-install": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j23-restore-wallet/rw-phrase": [
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
+  }
+ ],
+ "j23-restore-wallet/rw-restore": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j24-node-keys/nk-backup": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j24-node-keys/nk-notice": [
+  {
+   "date": "2026-12-14",
+   "status": "green",
+   "version": "0.4.2"
+  }
+ ],
+ "j24-node-keys/nk-restore": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
+ "j24-node-keys/nk-same-keys": [
+  {
+   "date": "2026-12-15",
+   "status": "unknown",
+   "version": ""
+  }
+ ],
  "j3-sequence-lez/seq-bridge-stake": [
   {
    "date": "2026-12-02",

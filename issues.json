@@ -9,6 +9,11 @@
   "listed": true,
   "title": "Install Logos Basecamp"
  },
+ "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Run a Blockchain node from Basecamp"
+ },
  "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp": {
   "kind": "docs",
   "listed": true,
