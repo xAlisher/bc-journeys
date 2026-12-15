@@ -595,6 +595,11 @@
    "date": "2026-12-09",
    "status": "green",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-14",
+   "status": "partial",
+   "version": "0.4.2"
   }
  ],
  "j1-first-chat/orientation/macos": [

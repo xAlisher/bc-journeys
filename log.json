@@ -538,6 +538,29 @@
   "state": "closed"
  },
  {
+  "id": "status-j1-first-chat-orientation-3",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "status",
+  "title": "Open the Chat app: Works → Partly checked",
+  "body": "Status changed from Works to Partly checked, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "Open the Chat app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j4-mine-bridge-bridge-2",
   "date": "2026-12-14",
   "time": null,
@@ -938,6 +961,33 @@
   "public_ok": true
  },
  {
+  "id": "check-j1-first-chat-orientation-2026-12-14",
+  "date": "2026-12-14",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the Chat app",
+  "body": "Starts where Install Basecamp ends, on the home screen.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "Open the Chat app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png",
+   "evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "check-j4-mine-bridge-run-node-2026-12-14",
   "date": "2026-12-14",
   "time": null,
@@ -1065,7 +1115,7 @@
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. Steps checked on it since: 17, in 2 journeys: Install Basecamp; Mine tokens and bridge them to LEZ.",
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 18, in 3 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -1118,6 +1168,10 @@
    {
     "journey": "j0-install-basecamp",
     "step": "upgrade-apps"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
    },
    {
     "journey": "j4-mine-bridge",
@@ -4488,7 +4542,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
-  "title": "First launch, know what to do next: Partly checked → Works",
+  "title": "Open the Chat app: Partly checked → Works",
   "body": "Status changed from Partly checked to Works, checked against version 0.4.1.",
   "scope": [
    {
@@ -4499,7 +4553,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
-    "label": "First launch, know what to do next"
+    "label": "Open the Chat app"
    }
   ],
   "media": [],
@@ -5109,7 +5163,7 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
-  "title": "First launch, know what to do next: Friction → Partly checked",
+  "title": "Open the Chat app: Friction → Partly checked",
   "body": "Status changed from Friction to Partly checked, checked against version 0.4.1.",
   "scope": [
    {
@@ -5120,7 +5174,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
-    "label": "First launch, know what to do next"
+    "label": "Open the Chat app"
    }
   ],
   "media": [],
@@ -7570,8 +7624,8 @@
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
-  "title": "First launch, know what to do next (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "title": "Open the Chat app (macOS): Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -7581,7 +7635,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
-    "label": "First launch, know what to do next"
+    "label": "Open the Chat app"
    }
   ],
   "media": [],
@@ -12343,38 +12397,12 @@
   "public_ok": true
  },
  {
-  "id": "check-j1-first-chat-orientation-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: First launch, know what to do next",
-  "body": "0.4.1 opens on 'Welcome to Basecamp' with Let's go or Advanced setup, then a Welcome tab with two tiles, Discover Applications and Manage Packages.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "orientation"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
-    "label": "First launch, know what to do next"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j1-first-chat/j1-lin-a01-first-launch-welcome.png",
-   "evidence/2026-12-09/j1-first-chat/j1-lin-a03-discover-applications.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j1-first-chat-orientation-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
   "kind": "check",
-  "title": "Checked: First launch, know what to do next (macOS)",
-  "body": "A second, fresh profile on the Mac: 'Welcome to Basecamp, Let's get you set up' with Let's go and Advanced setup, then a home screen with Discover Applications and Manage Packages, as on Linux.",
+  "title": "Checked: Open the Chat app (macOS)",
+  "body": "A second, fresh profile on the Mac: the home screen shows Discover Applications and Manage Packages, as on Linux, and nothing points at Chat.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -12384,11 +12412,10 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
-    "label": "First launch, know what to do next"
+    "label": "Open the Chat app"
    }
   ],
   "media": [
-   "evidence/2026-12-09/j1-macos/j1-mac-01-welcome-fresh-profile.png",
    "evidence/2026-12-09/j1-macos/j1-mac-02-home.png"
   ],
   "source": "yaml",
@@ -18561,8 +18588,8 @@
   "body": "Experimental Basecamp builds that try onboarding pages after first launch: what Basecamp is, what runs on this computer, and what to do next.",
   "scope": [
    {
-    "journey": "j1-first-chat",
-    "step": "orientation"
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
    }
   ],
   "links": [
@@ -21145,7 +21172,7 @@
   "date": "2026-12-01",
   "time": null,
   "kind": "status",
-  "title": "First launch, know what to do next: Not checked → Friction",
+  "title": "Open the Chat app: Not checked → Friction",
   "body": "Status changed from Not checked to Friction.",
   "scope": [
    {
@@ -21156,7 +21183,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
-    "label": "First launch, know what to do next"
+    "label": "Open the Chat app"
    }
   ],
   "media": [],

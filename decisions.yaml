@@ -282,7 +282,7 @@
     Experimental Basecamp builds that try onboarding pages after first launch: what Basecamp is,
     what runs on this computer, and what to do next.
   scope:
-    - {journey: j1-first-chat, step: orientation}
+    - {journey: j0-install-basecamp, step: home-screen}
   links:
     - url: https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments
       label: "Experiments branch on our logos-basecamp fork"

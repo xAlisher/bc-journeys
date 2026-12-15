@@ -23,7 +23,7 @@ level: user goal
 
 | # | Step | Scenario |
 |---|---|---|
-| 1 | First launch, know what to do next | [orientation](orientation.md) |
+| 1 | Open the Chat app | [orientation](orientation.md) |
 | 2 | Get a messaging membership (automatic) | not drafted yet |
 | 3 | Find someone to talk to | not drafted yet |
 | 4 | Send a first chat message | not drafted yet |

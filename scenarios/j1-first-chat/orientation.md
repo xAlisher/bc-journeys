@@ -2,26 +2,26 @@
 id: j1.orientation
 journey: j1-first-chat
 step: orientation
-version: 1
+version: 2
 status: draft
-applies_to: {basecamp: ">=0.4.1"}
+applies_to: {basecamp: ">=0.4.2"}
 platforms: [linux, macos]
 persona: non-technical
 rules: [UX-FLOW-01, UX-NAV-01]
 ---
 
 ## Task card
-When I open Basecamp for the first time, I want to see what I can do next, so I get to my first app without help.
-Card (read as is, no hints): "You just installed Basecamp. Open it and find a way to chat with someone."
+When I have Basecamp open for the first time, I want to get the Chat app, so I can talk to someone.
+Card (read as is, no hints): "Basecamp is installed and open. Get the Chat app and open it."
 Stop rule (effort clock, waits excluded): 3 minutes or 2 dead ends.
 
 ## Given
-- A fresh profile, Basecamp 0.4.1, nothing installed beyond what it bundles.
+- A fresh profile on the target Basecamp, at the home screen (where Install Basecamp ends). Chat is not installed.
 
 ## Main path (intent, not UI)
-1. Person opens Basecamp.
-2. Person reads the first screen and follows its suggestion.
-3. Person reaches the list of apps and sees Chat.
+1. Person looks for Chat from the home screen.
+2. Person opens the list of apps and finds Chat.
+3. Person installs it (and its dependencies) and opens it from the sidebar.
 
 ## Extensions
 1a. 'Advanced setup' instead of Let's go: not run.
