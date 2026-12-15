@@ -1,5 +1,379 @@
 [
  {
+  "id": "status-j0-install-basecamp-upgrade-data-macos-2",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "status",
+  "title": "Keep your profile, apps and settings (macOS): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-find-download-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Find the download on logos.co (macOS)",
+  "body": "Rechecked in Safari on 2026-12-15: logos.co/basecamp now says Basecamp v0.4.2 (it said v0.4.1 on 12-12 and 12-14).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "find-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
+    "label": "Find the download on logos.co"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-01-logos-home.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-02-basecamp-page-v042.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-03-install-opens-github-release.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-download-file-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download the right file (macOS)",
+  "body": "0.4.2 ships one Mac file, LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg (121 MB), and the release notes' Download section names it first as macOS (Apple Silicon), signed and notarized by Apple.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
+    "label": "Download the right file"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-04-release-assets.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-05-safari-allow-downloads.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-06-safari-dmg-downloading.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-verify-file-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Verify the download (macOS)",
+  "body": "Rechecked in Terminal on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
+    "label": "Verify the download"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-07-terminal-shasum-ok.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-install-app-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it: executable, in a stable place (macOS)",
+  "body": "0.4.2 is a signed and notarized dmg (Developer ID Logos Collective Association, 2N8RKYXBZ7; spctl: accepted, Notarized Developer ID).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-08-dmg-window.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-09-dragged-to-applications.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-first-launch-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (macOS)",
+  "body": "Opened through macOS like a double-click (2026-12-15), macOS asked its standard question: 'LogosBasecamp is an app downloaded from the Internet.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "Start it: open Basecamp the way you open other apps"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-10-gatekeeper-open.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-11-welcome.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (macOS)",
+  "body": "Unchanged on 0.4.2 (2026-12-15): 'Welcome to Basecamp,' with Let's go and Advanced setup, and nothing says what either does.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-11-welcome.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-12-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-home-screen-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (macOS)",
+  "body": "Same home screen on 0.4.2 (2026-12-15), 0.4.2 · Portable in the sidebar.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-12-home.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-13-local-network-prompt.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-14-fresh-chat-install-dialog.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-16-fresh-chat-installed.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-17-fresh-chat-opens.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-18-fresh-keycard-install-dialog.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-19-fresh-blockchain-install-dialog.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (macOS)",
+  "body": "Unchanged on 0.4.2 (2026-12-15), on a second fresh profile: step 1 Downloads (GitHub and Logos Storage, both ticked; clearing GitHub shows no warning), step 2 'Logos Storage is running' within seconds, Back returned to step 1, and Start Basecamp reached the home screen.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-20-advanced-downloads.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-21-advanced-github-cleared-no-warning.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-22-advanced-storage-running.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-23-advanced-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-app-menu-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open it again from the app menu, with its icon (macOS)",
+  "body": "Unchanged on 0.4.2 (2026-12-15): searching Basecamp in Spotlight lists it as LogosBasecamp with its λ icon (and every other copy on the Mac).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
+    "label": "Open it again from the app menu, with its icon"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-24-spotlight-apps.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-notice-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Learn there's a new version (macOS)",
+  "body": "The Mac's own 0.4.1, running for four days after 0.4.2 shipped (2026-12-15), showed nothing about it: the home screen has 0.4.1 · Portable at the bottom of the sidebar.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
+    "label": "Learn there's a new version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-25-041-no-update-notice.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-30-settings-dashboard-042.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Replace the old version (macOS)",
+  "body": "0.4.1 -> 0.4.2 in Finder (2026-12-15), on the Mac's own Basecamp and profile (backed up first).",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
+    "label": "Replace the old version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-26-finder-replace.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-27-replace-asks-password.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-28-upgrade-gatekeeper.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-29-upgraded-home-apps-kept.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-data-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep your profile, apps and settings (macOS)",
+  "body": "0.4.1 -> 0.4.2 on the Mac's own profile (2026-12-15), with 45 packages installed (28 modules, 17 apps: Chat, Blockchain, Keycard, Storage, LEZ Wallet, Ethereum Wallet and community apps among them): every module and app version and root hash is the same before and after.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-29-upgraded-home-apps-kept.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-31-trusted-publishers-kept.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-apps-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Update installed apps and modules (macOS)",
+  "body": "After 0.4.1 -> 0.4.2 on the Mac's own profile (2026-12-15) the catalogue offers updates again: Applications marks Blockchain, Chat, Ethereum RPC, Ethereum Wallet, Keycard, LEZ Wallet, Signer and Storage UPGRADE.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
+    "label": "Update installed apps and modules"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/final042-mac/final042-mac-32-upgrade-badges.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-33-storage-reinstall-no-downgrade.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-34-chat-upgrade-dialog.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-35-chat-upgrading-not-signed.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-36-chat-upgraded-button-says-install.png",
+   "evidence/2026-12-15/final042-mac/final042-mac-37-chat-opens-after-upgrade.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-docs-775-closed",
   "date": "2026-12-14",
   "time": "17:39",
@@ -1202,14 +1576,6 @@
    {
     "journey": "j0-install-basecamp",
     "step": "download-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "app-menu"
    },
    {
     "journey": "j0-install-basecamp",
@@ -3930,14 +4296,6 @@
    },
    {
     "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "app-menu"
-   },
-   {
-    "journey": "j0-install-basecamp",
     "step": "upgrade-notice"
    },
    {
@@ -4085,7 +4443,7 @@
   "time": null,
   "kind": "status",
   "title": "Start it: open Basecamp the way you open other apps (macOS): Partly checked → Friction",
-  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on findable, installs.",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on installs.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4223,7 +4581,7 @@
   "time": null,
   "kind": "status",
   "title": "Download the right file (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4361,7 +4719,7 @@
   "time": null,
   "kind": "status",
   "title": "Install it: executable, in a stable place (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4453,7 +4811,7 @@
   "time": null,
   "kind": "status",
   "title": "Keep your profile, apps and settings (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4499,7 +4857,7 @@
   "time": null,
   "kind": "status",
   "title": "Learn there's a new version (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4568,7 +4926,7 @@
   "time": null,
   "kind": "status",
   "title": "Replace the old version (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4614,7 +4972,7 @@
   "time": null,
   "kind": "status",
   "title": "Verify the download (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -11624,33 +11982,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-find-download-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Find the download on logos.co (macOS)",
-  "body": "On a Mac (2026-12-09), logos.co/basecamp shows Basecamp v0.4.1 and lists macOS · Apple silicon under its Install Basecamp button.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "find-download"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#find-download",
-    "label": "Find the download on logos.co"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-find-download-basecamp-page.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-find-download-get-started.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-find-download-safari-release-assets.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-find-download-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11678,34 +12009,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-download-file-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Download the right file (macOS)",
-  "body": "Walked in Safari and Chrome on 2026-12-09.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
-    "label": "Download the right file"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-download-file-safari-unpacked-tar.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-download-file-finder-downloads.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-download-file-chrome-done.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-download-file-release-notes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-download-file-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11728,33 +12031,6 @@
    "evidence/2026-12-09/j0-windows/j0-win-03-edge-not-commonly-downloaded.png",
    "evidence/2026-12-09/j0-windows/j0-win-05-edge-publisher-unknown.png",
    "evidence/2026-12-09/j0-windows/j0-win-42-guide-download-step-github-v040.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-verify-file-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Verify the download (macOS)",
-  "body": "Rechecked in Terminal on 2026-12-09.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
-    "label": "Verify the download"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-shasum-output.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-safari-no-such-file.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-verify-file-sha256sums-textedit.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11788,34 +12064,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-install-app-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Install it: executable, in a stable place (macOS)",
-  "body": "Walked on 2026-12-09 (macOS 26.5.1).",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
-    "label": "Install it: executable, in a stable place"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-install-app-archive-utility-unpacked.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-install-app-gatekeeper-damaged.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-install-app-finder-move-password.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-install-app-terminal-commands.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-install-app-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11837,32 +12085,6 @@
   "media": [
    "evidence/2026-12-09/j0-windows/j0-win-15-installer-type.png",
    "evidence/2026-12-09/j0-windows/j0-win-17-installer-finish.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-first-launch-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Start it: open Basecamp the way you open other apps (macOS)",
-  "body": "After the guide's commands, 0.4.1 from the Applications folder opened with a fresh profile on the Welcome screen (next step) (2026-12-09, macOS 26.5.1); a second fresh profile at 19:41 opened the same way, with no system prompt.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
-    "label": "Start it: open Basecamp the way you open other apps"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-first-launch-041-welcome-real.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -11900,31 +12122,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-welcome-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Welcome: choose how to start (macOS)",
-  "body": "Same screen and the same result as on Linux, on a second fresh profile beside this Mac's own Basecamp: Let's go saved the source 'any' and reached the home screen.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
-    "label": "Welcome: choose how to start"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-mac-welcome.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-welcome-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -11945,31 +12142,6 @@
   ],
   "media": [
    "evidence/2026-12-09/j0-onboarding/j0-win-welcome.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-home-screen-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Home: know what Basecamp is for and what to do first (macOS)",
-  "body": "The same home screen as on Linux; Discover Applications lists the 25 official apps.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
-    "label": "Home: know what Basecamp is for and what to do first"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-mac-home.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -12001,34 +12173,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-welcome-advanced-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Advanced setup: choose where apps come from (macOS)",
-  "body": "Same two steps as on Linux with both sources ticked: 'Logos Storage is running' within about a second, Back twice returned to Welcome, and Start Basecamp reached the home screen (source 'any').",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "welcome-advanced"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
-    "label": "Advanced setup: choose where apps come from"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-downloads.png",
-   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-storage-running.png",
-   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-back-to-welcome.png",
-   "evidence/2026-12-09/j0-onboarding/j0-mac-advanced-home.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-welcome-advanced-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -12052,32 +12196,6 @@
    "evidence/2026-12-09/j0-onboarding/j0-win-advanced-storage-running.png",
    "evidence/2026-12-09/j0-onboarding/j0-win-advanced-back-to-welcome.png",
    "evidence/2026-12-09/j0-onboarding/j0-win-advanced-home.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-app-menu-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Open it again from the app menu, with its icon (macOS)",
-  "body": "A Mac has no menu entry to write: Basecamp is wherever the person keeps the .app, and macOS finds it there.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "app-menu"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
-    "label": "Open it again from the app menu, with its icon"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-app-menu-apps-search.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-app-menu-dock.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -12138,31 +12256,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-upgrade-notice-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Learn there's a new version (macOS)",
-  "body": "0.4.0 on a Mac, run on 2026-12-09 (five days after 0.4.1 shipped), showed nothing about a new release: the home screen has only 0.4.0 · Portable at the bottom of the sidebar, and 'Portable' is the label on the Mac app too.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-notice"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
-    "label": "Learn there's a new version"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-notice-040-home-real.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-upgrade-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -12185,34 +12278,6 @@
    "evidence/2026-12-09/j0-windows/j0-win-34-upgrade-still-running-error.png",
    "evidence/2026-12-09/j0-windows/j0-win-35-upgrade-aborted.png",
    "evidence/2026-12-09/j0-windows/j0-win-39-upgrade-leftover-files-and-apps-entry.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Replace the old version (macOS)",
-  "body": "0.4.0 → 0.4.1 in Finder (2026-12-09).",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
-    "label": "Replace the old version"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-finder-replace.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-replace-password.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-gatekeeper-damaged-again.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -12247,33 +12312,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j0-install-basecamp-upgrade-data-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Keep your profile, apps and settings (macOS)",
-  "body": "On a Mac (2026-12-09): a profile set up in 0.4.0, with Token Lists 0.1.0 installed, its built-in list switched on and one token (1INCH) turned on, opened in 0.4.1 straight on the home screen, without the setup screen.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-data"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
-    "label": "Keep your profile, apps and settings"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-041-home-sidebar.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-data-token-lists-kept.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-041-app-opens.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j0-install-basecamp-upgrade-apps-windows-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -12300,35 +12338,6 @@
    "evidence/2026-12-09/j0-windows/j0-win-56-041-curl-error-60-after-edge-and-restart.png",
    "evidence/2026-12-09/j0-windows/j0-win-57-guide-apps-available-on-windows.png",
    "evidence/2026-12-09/j0-windows/j0-win-58-start-opens-041-after-reinstall.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j0-install-basecamp-upgrade-apps-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Update installed apps and modules (macOS)",
-  "body": "On a Mac (2026-12-09): in 0.4.0, Token Lists (Wallet category) offered v0.2.0 by default; v0.1.0 was picked in its version menu and installed with token_list_module 0.1.0 after a confirmation saying it isn't signed (Install anyway).",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade-apps"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-apps",
-    "label": "Update installed apps and modules"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-040-install-unsigned.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-040-installed-010.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-upgrade-badge.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-upgrade-dialog.png",
-   "evidence/2026-12-09/j0-macos/j0-macos-upgrade-apps-041-token-lists-020.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -21669,42 +21678,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-basecamp-27-closed",
-  "date": "2026-04-16",
-  "time": "10:27",
-  "kind": "issue",
-  "title": "logos-basecamp#27 closed",
-  "body": "Closed: \"Add macOS code signing & notarization for DMG releases\". Filed on 2026-01-07.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/27",
-    "label": "logos-basecamp#27"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-basecamp-28-filed",
   "date": "2026-01-07",
   "time": "15:07",
@@ -21735,41 +21708,5 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-basecamp-27-filed",
-  "date": "2026-01-07",
-  "time": "15:06",
-  "kind": "issue",
-  "title": "logos-basecamp#27 filed",
-  "body": "Filed: \"Add macOS code signing & notarization for DMG releases\". Closed.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "download-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "first-launch"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/issues/27",
-    "label": "logos-basecamp#27"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  }
 ]

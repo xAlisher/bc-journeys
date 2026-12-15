@@ -243,6 +243,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-15",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j0-install-basecamp/upgrade-data/windows": [
