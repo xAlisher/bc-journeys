@@ -360,6 +360,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j4-mine-bridge-bridge-macos-1",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "status",
+  "title": "Bridge to LEZ and back (macOS): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j20-lez-transfer-fa-key-0",
   "date": "2026-12-15",
   "time": null,
@@ -11432,7 +11455,7 @@
   "time": null,
   "kind": "status",
   "title": "Bridge to LEZ and back (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j4-mine-bridge",

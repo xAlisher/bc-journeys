@@ -3069,6 +3069,11 @@
    "date": "2026-12-09",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-15",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j4-mine-bridge/empowering": [
