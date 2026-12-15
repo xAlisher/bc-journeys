@@ -654,6 +654,11 @@
    "date": "2026-12-07",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-07",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j1-first-chat/rln-fail-retry": [
@@ -3428,6 +3433,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-click/windows": [
@@ -3624,6 +3634,11 @@
    "date": "2026-12-09",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yellow",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-landing/macos": [
@@ -3636,12 +3651,22 @@
    "date": "2026-12-09",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-landing/windows": [
   {
    "date": "2026-12-09",
    "status": "red",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
    "version": "0.4.1"
   }
  ],
@@ -3837,6 +3862,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j8-build-for-basecamp/bfb-basecamp/macos": [
@@ -3844,12 +3874,22 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j8-build-for-basecamp/bfb-basecamp/windows": [
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "partial",
    "version": "0.4.1"
   }
  ],

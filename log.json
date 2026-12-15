@@ -374,6 +374,106 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-click-linux-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link to an app on a web page (Linux)",
+  "body": "logos.co/basecamp lists 15 apps under 'Apps you can run today', each card with a Load app → link of the form basecamp://app/<package> and a Guide link: LEZ Wallet, LEZ Explorer, Blockchain, Monero Node, Monero Wallet, Storage, Delivery Demo, Verified Proxy, Chat, Token .",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/j7-site/j7-site-01-load-app-dialog-linux.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-linux-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Linux)",
+  "body": "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/j7-site/j7-site-01-load-app-dialog-linux.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-windows-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Windows)",
+  "body": "Edge on a Windows 11 without Basecamp (2026-12-09): a click on Storage's Load app → does nothing at all.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/j7-site/j7-site-02-load-app-dialog-windows-ua.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-macos-2026-12-15",
+  "date": "2026-12-15",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (macOS)",
+  "body": "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-15/j7-site/j7-site-01-load-app-dialog-linux.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-docs-775-closed",
   "date": "2026-12-14",
   "time": "17:39",
@@ -488,10 +588,6 @@
    {
     "journey": "j0-install-basecamp",
     "step": "find-download"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
    }
   ],
   "links": [
@@ -1660,34 +1756,6 @@
   "state": "closed"
  },
  {
-  "id": "issue-logos-docs-701-merged",
-  "date": "2026-12-10",
-  "time": "16:06",
-  "kind": "issue",
-  "title": "logos-docs#701 merged",
-  "body": "Merged: \"docs(messaging): package Chat and Delivery modules with lgx-portable\". Opened on 2026-12-10.",
-  "scope": [
-   {
-    "journey": "j5-publish-app",
-    "step": "package"
-   },
-   {
-    "journey": "j9-first-app",
-    "step": "fa-api"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/pull/701",
-    "label": "logos-docs#701"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
- },
- {
   "id": "issue-logos-docs-702-filed",
   "date": "2026-12-10",
   "time": "15:00",
@@ -1742,34 +1810,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-docs-701-opened",
-  "date": "2026-12-10",
-  "time": "14:52",
-  "kind": "issue",
-  "title": "logos-docs#701 opened",
-  "body": "PR opened: \"docs(messaging): package Chat and Delivery modules with lgx-portable\". Merged.",
-  "scope": [
-   {
-    "journey": "j5-publish-app",
-    "step": "package"
-   },
-   {
-    "journey": "j9-first-app",
-    "step": "fa-api"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/pull/701",
-    "label": "logos-docs#701"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
  },
  {
   "id": "issue-logos-package-manager-ui-125-filed",
@@ -4520,7 +4560,7 @@
   "time": null,
   "kind": "status",
   "title": "Keep your profile, apps and settings (Windows): Friction → Blocked",
-  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on installs, leads-on. Friction on documented.",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on installs, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4577,6 +4617,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-start",
     "label": "Start with tokens in your LEZ account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-landing-macos-2",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (macOS): Blocked → Partly checked",
+  "body": "Status changed from Blocked to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
    }
   ],
   "media": [],
@@ -4658,7 +4721,7 @@
   "time": null,
   "kind": "status",
   "title": "Download the right file (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4934,7 +4997,7 @@
   "time": null,
   "kind": "status",
   "title": "Learn there's a new version (Windows): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, works, leads-on. Friction on understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4957,7 +5020,7 @@
   "time": null,
   "kind": "status",
   "title": "Replace the old version (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5003,7 +5066,7 @@
   "time": null,
   "kind": "status",
   "title": "Replace the old version (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -6861,6 +6924,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-click-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (macOS): Friction → Partly checked",
+  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-confirm-linux-1",
   "date": "2026-12-09",
   "time": null,
@@ -6976,12 +7062,58 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-landing-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (Linux): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs, documented.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-landing-macos-1",
   "date": "2026-12-09",
   "time": null,
   "kind": "status",
   "title": "Land on a page that says what the link does and how to get Basecamp (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on leads-on.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-landing-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (Windows): Blocked → Partly checked",
+  "body": "Status changed from Blocked to Partly checked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -7130,6 +7262,75 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-trust",
     "label": "See who runs the repository and what is signed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j8-build-for-basecamp-bfb-basecamp-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp to run your app in (Linux): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j8-build-for-basecamp-bfb-basecamp-macos-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp to run your app in (macOS): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j8-build-for-basecamp-bfb-basecamp-windows-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp to run your app in (Windows): Friction → Partly checked",
+  "body": "Status changed from Friction to Partly checked, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j8-build-for-basecamp",
+    "step": "bfb-basecamp"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j8-build-for-basecamp.html#bfb-basecamp",
+    "label": "Install Basecamp to run your app in"
    }
   ],
   "media": [],
@@ -10500,7 +10701,7 @@
   "time": null,
   "kind": "status",
   "title": "Package the app as a .lgx (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -10523,7 +10724,7 @@
   "time": null,
   "kind": "status",
   "title": "Package the app as a .lgx (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -11006,7 +11207,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -11029,7 +11230,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -11236,7 +11437,7 @@
   "time": null,
   "kind": "status",
   "title": "Land on a page that says what the link does and how to get Basecamp (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on installs, documented, leads-on.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -11259,7 +11460,7 @@
   "time": null,
   "kind": "status",
   "title": "Land on a page that says what the link does and how to get Basecamp (Windows): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable. Friction on leads-on.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -11443,7 +11644,7 @@
   "time": null,
   "kind": "status",
   "title": "Install Basecamp to run your app in (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j8-build-for-basecamp",
@@ -11466,7 +11667,7 @@
   "time": null,
   "kind": "status",
   "title": "Install Basecamp to run your app in (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j8-build-for-basecamp",
@@ -11489,7 +11690,7 @@
   "time": null,
   "kind": "status",
   "title": "Install Basecamp to run your app in (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j8-build-for-basecamp",
@@ -18319,7 +18520,7 @@
   "time": null,
   "kind": "status",
   "title": "Send a first chat message: Friction → Blocked",
-  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on installs, works, documented, leads-on.",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on installs, works, leads-on.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -18740,7 +18941,30 @@
   "time": null,
   "kind": "status",
   "title": "Membership registers after funding: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-register"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-register",
+    "label": "Membership registers after funding"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-rln-fail-register-macos-1",
+  "date": "2026-12-07",
+  "time": null,
+  "kind": "status",
+  "title": "Membership registers after funding (macOS): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -18763,7 +18987,7 @@
   "time": null,
   "kind": "status",
   "title": "Fund the node's own payer account: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -18786,7 +19010,7 @@
   "time": null,
   "kind": "status",
   "title": "Fund the node's own payer account (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -18832,7 +19056,7 @@
   "time": null,
   "kind": "status",
   "title": "Membership registers after funding (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j1-first-chat",
