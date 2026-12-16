@@ -1,5 +1,53 @@
 [
  {
+  "id": "issue-logos-docs-797-closed",
+  "date": "2026-12-16",
+  "time": "01:56",
+  "kind": "issue",
+  "title": "logos-docs#797 closed",
+  "body": "Closed: \"RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited\". Filed on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/797",
+    "label": "logos-docs#797"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-793-closed",
+  "date": "2026-12-15",
+  "time": "19:20",
+  "kind": "issue",
+  "title": "logos-docs#793 closed",
+  "body": "Closed: \"LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in\". Filed on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "fa-key"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/793",
+    "label": "logos-docs#793"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-blockchain-ui-140-closed",
   "date": "2026-12-15",
   "time": "19:03",
@@ -129,7 +177,7 @@
   "time": "14:35",
   "kind": "issue",
   "title": "logos-docs#797 filed",
-  "body": "Filed: \"RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited\". Still open.",
+  "body": "Filed: \"RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited\". Closed.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -145,7 +193,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-659-filed",
@@ -249,7 +297,7 @@
   "time": "12:35",
   "kind": "issue",
   "title": "logos-docs#793 filed",
-  "body": "Filed: \"LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in\". Still open.",
+  "body": "Filed: \"LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in\". Closed.",
   "scope": [
    {
     "journey": "j20-lez-transfer",
@@ -265,7 +313,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-rln-module-17-filed",
