@@ -620,12 +620,14 @@ journeys:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/619", label: "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window", checks: [installs]}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/618", label: "Installing an app replaces the bundled storage_module with the same version, and warns that its signer changes", checks: [understandable]}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)", checks: [works, understandable]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/594", label: "Update all apps from one repository in one action", checks: [works]}
         os:
           linux:
             version: "0.4.2"
             checked: "2026-12-14T11:25+01:00"
-            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
             reasons:
+              works: "Updating the official catalogue's apps takes around 50 clicks, one app at a time with a wait after each (Alisher's own profile, 2026-12-16)."
               findable: "An update shows only as an UPGRADE badge; on the first start after the upgrade Applications showed no catalogue until Reload."
               understandable: "Details counts Required Packages 0 / 2 with both installed, and says Not signed mid-upgrade for a package signed by Logos."
               documented: "Neither the install guide nor the Install and load a module guide says how to update an installed app."
@@ -648,8 +650,9 @@ journeys:
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:32+01:00
-            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
             reasons:
+              works: "After 0.4.1 -> 0.4.2, eight apps needed an upgrade, each with its own dialog and wait (Chat alone about 8 min)."
               findable: "An update shows only as an UPGRADE badge in Applications; the Welcome page and the sidebar show nothing."
               understandable: "While an app upgrade downloads, Details says 'Not signed: nobody vouches for it' after the dialog said signed by Logos."
               documented: "Neither the install guide nor the Install and load a module guide says how to update an installed app."
