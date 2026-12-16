@@ -434,6 +434,8 @@ def main():
     print(f"index.html {len(page)} bytes; {len(tj)} journey links redirect to it; {len(B.future(cfg))} future cards")
     import coverage  # the matrix page reads the same data, so it is rebuilt with the board
     coverage.main()
+    import personas  # who each journey is for, by lifecycle stage
+    personas.main()
 
 
 if __name__ == "__main__":

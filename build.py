@@ -785,6 +785,12 @@ def doc_title(url):
     return t or doc_key(url).rsplit("/", 1)[-1].replace("-", " ").capitalize()
 
 
+def persona_names(cfg, j):
+    """The journey's personas by name, primary first (journeys.yaml personas:)."""
+    names = {p["id"]: p["name"] for p in cfg.get("personas") or []}
+    return ", ".join(names.get(x, x) for x in j.get("personas") or [])
+
+
 def render_journey(j, cfg, cache, wstate, built, hist=None):
     w = worst(j)
     up = j.get("upstream") or []
@@ -820,7 +826,7 @@ can do it end to end.</p><ul class="asks small">{rows}</ul>"""
     body = f"""<div class="small"><a href="index.html">← All journeys</a> · <a href="../index.html#{e(j['id'])}">This journey on the board</a></div>
 <h1>{e(j['name'])}</h1>
 {f'<p class="card" style="border-left:4px solid #888">{retired_note(j)} Kept as a record; it no longer counts on the board.</p>' if j.get("group") == "retired" else ""}
-<div class="meta"><span>Persona: {e(j.get('persona', ''))}</span>{status_html}{crit}</div>
+<div class="meta"><span>For: {e(persona_names(cfg, j))}</span>{status_html}{crit}</div>
 <p><b>Value:</b> {e(j.get('value', ''))}</p>
 <p>{e(j.get('why', ''))}</p>
 {open_}{strip_html}
@@ -1048,6 +1054,17 @@ def lint(cfg):
         # Every journey ends in something a person values; a path to nowhere isn't a journey.
         if not str(j.get("value", "")).strip():
             errors.append(f"{j['id']}: no value (what the person gets at the end)")
+        # Who it is for and where they are (personas:, lifecycle: at the top of journeys.yaml).
+        known = {p.get("id") for p in cfg.get("personas") or []}
+        stages = {x.get("id") for x in cfg.get("lifecycle") or []}
+        if not j.get("personas"):
+            errors.append(f"{j['id']}: no personas (who it is for, primary first)")
+        for x in j.get("personas") or []:
+            if x not in known:
+                errors.append(f"{j['id']}: unknown persona {x!r}")
+        for where, lc in [(j["id"], j.get("lifecycle"))] + [(f"{j['id']}#{s_.get('id')}", s_.get("lifecycle")) for s_ in j.get("steps") or [] if "lifecycle" in s_]:
+            if lc not in stages:
+                errors.append(f"{where}: lifecycle must be one of {', '.join(sorted(stages))} (got {lc!r})")
     for j in future(cfg):
         lint_future(j, errors, warns)
     tracks = cfg.get("tracks") or {}

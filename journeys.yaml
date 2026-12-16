@@ -94,10 +94,41 @@ platforms:
   - {id: android, name: Android, basecamp: false, note: "There is no Basecamp build for Android yet."}
   - {id: ios,     name: iOS,     basecamp: false, note: "There is no Basecamp build for iOS yet."}
 
+# Personas: who a journey is for. Order = current priority. Ids are stable slugs.
+# status proto = from our own runs and public signals, not yet confirmed by interviews.
+# Evidence from private sources stays out of this file (kept in a private overlay).
+personas:
+  - {id: explorer-builder, name: "Explorer builder", side: build, status: proto,
+     need: "Find out what Logos can do today and what is missing, by building fast, often with AI tools."}
+  - {id: platform-builder, name: "Builder choosing a platform", side: build, status: proto,
+     need: "Decide whether to build a new or existing project on Logos: maturity, docs, reach, a path to users."}
+  - {id: private-money, name: "Private finance user", side: use, status: proto,
+     need: "Hold, send and swap money privately (Monero, Zcash, shielded LEZ) without trusting a third party."}
+  - {id: ui-operator, name: "Node operator who prefers a UI", side: use, status: proto,
+     need: "Run a node and earn from it without the command line: start, watch, keep it running, back it up."}
+  - {id: community-member, name: "Circle or local community member", side: use, status: proto,
+     need: "Talk, share files and organise with their local group, such as a city meetup or a Logos Circle."}
+  - {id: evaluator, name: "Evaluator", side: use, status: proto,
+     need: "Work out what is real: what runs, how many apps, where to find them, what is still missing."}
+  - {id: contributor, name: "Logos contributor", side: both, status: proto,
+     need: "Dogfood every release and report what breaks. Tests every journey; sets no priority on its own."}
+
+# Lifecycle: where the person is in their life with Basecamp. A journey has one; a step can override it.
+# first-time follows the Discovery Report's steps: awareness, consideration, decision, install, orientation.
+lifecycle:
+  - {id: first-time, name: "First time"}
+  - {id: activation, name: "First value"}
+  - {id: regular-use, name: "Regular use"}
+  - {id: extending, name: "Extending"}
+  - {id: upgrading, name: "Upgrading or moving"}
+  - {id: recovering, name: "Recovering"}
+  - {id: leaving, name: "Leaving"}
+
 journeys:
   - id: j0-install-basecamp
+    personas: [evaluator, community-member, private-money, ui-operator]
+    lifecycle: first-time
     name: "Install Basecamp"
-    persona: non-technical
     launch_critical: true      # proposed
     value: "Basecamp on your computer, opening from the app menu like any other app, and upgradable when a new release comes out."
     why: >-
@@ -472,6 +503,7 @@ journeys:
             evidence: [evidence/2026-12-15/final042-win/final042-win-45-start-menu-search.png, evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png]
             asks: []
       - id: upgrade-notice
+        lifecycle: upgrading
         stage: install
         name: Learn there's a new version
         branch: "Upgrading Basecamp"
@@ -525,6 +557,7 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
       - id: upgrade
+        lifecycle: upgrading
         stage: install
         name: Replace the old version
         branch: "Upgrading Basecamp"
@@ -577,6 +610,7 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable]}
       - id: upgrade-data
+        lifecycle: upgrading
         stage: install
         name: Keep your profile, apps and settings
         branch: "Upgrading Basecamp"
@@ -610,6 +644,7 @@ journeys:
             evidence: [evidence/2026-12-15/final042-mac/final042-mac-29-upgraded-home-apps-kept.png, evidence/2026-12-15/final042-mac/final042-mac-31-trusted-publishers-kept.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks: []
       - id: upgrade-apps
+        lifecycle: upgrading
         stage: install
         name: Update installed apps and modules
         branch: "Upgrading Basecamp"
@@ -662,8 +697,9 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/127", label: "The signature label flips to Not signed while an upgrade downloads", checks: [understandable]}
 
   - id: j1-first-chat
+    personas: [community-member]
+    lifecycle: activation
     name: "Chat with someone"
-    persona: non-technical
     launch_critical: true      # proposed
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [chat_ui]
@@ -743,6 +779,7 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "Provision Relay and Mix memberships at start and report readiness", checks: [understandable]}
       - id: rln-fail-notice
+        lifecycle: recovering
         branch: "If the free membership fails"
         stage: network
         name: See that the free membership failed
@@ -760,6 +797,7 @@ journeys:
         asks:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/7", label: "rln_module: a reason code apps can act on (follow-up comment)", checks: [understandable, leads-on]}
       - id: rln-fail-retry
+        lifecycle: recovering
         branch: "If the free membership fails"
         checked_on: [linux, macos]    # macOS 12-07, Linux 12-09; the checks are the worse of the two
         stage: network
@@ -782,6 +820,7 @@ journeys:
           - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "rln_module: a membership registered by someone else (or granted late) is never picked up", checks: [works, leads-on]}
           - {url: "https://github.com/logos-messaging/logos-chat/pull/398", label: "Chat: keep a group's MLS state in the store, so groups survive a restart", checks: [leads-on]}
       - id: rln-fail-fund
+        lifecycle: recovering
         branch: "If the free membership fails"
         stage: network
         name: Fund the node's own payer account
@@ -801,6 +840,7 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer", checks: [works, leads-on]}
           - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths", checks: [documented]}
       - id: rln-fail-register
+        lifecycle: recovering
         branch: "If the free membership fails"
         checked_on: [macos]    # the notes: run on a macOS Basecamp
         stage: network
@@ -996,8 +1036,9 @@ journeys:
             asks: []
 
   - id: j4-mine-bridge
+    personas: [ui-operator, private-money]
+    lifecycle: activation
     name: "Mine tokens and bridge them to LEZ"
-    persona: non-technical
     launch_critical: true      # proposed
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [blockchain_ui, lez_wallet_ui]
@@ -1144,8 +1185,9 @@ journeys:
               - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/140", label: "Decimal-comma systems: a typed . is dropped, 0.01 becomes 1", checks: [understandable]}
               - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
   - id: j20-lez-transfer
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Transfer funds on LEZ"
-    persona: non-technical
     launch_critical: true      # proposed
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui]
@@ -1300,8 +1342,9 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-module/pull/86", label: "lez_core: public transfers to a recipient named by its initial key", checks: [works]}
 
   - id: j21-lez-private
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Move funds to a private account"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui]
@@ -1362,8 +1405,9 @@ journeys:
         notes: "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Deshielded sends from a private account to a public account ID, or one of your own with Use owned account."
 
   - id: j22-lez-withdraw
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Withdraw from LEZ to L1"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui]
@@ -1416,8 +1460,9 @@ journeys:
         notes: "Not reached: withdrawals are disabled on the testnet's LEZ."
 
   - id: j23-restore-wallet
+    personas: [private-money]
+    lifecycle: upgrading
     name: "Restore a wallet on a new machine"
-    persona: non-technical
     launch_critical: true      # proposed
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui]
@@ -1463,8 +1508,9 @@ journeys:
         notes: "Not reached. Private balances come back only once the wallet's private scan catches up (see Move funds to a private account)."
 
   - id: j24-node-keys
+    personas: [ui-operator]
+    lifecycle: upgrading
     name: "Back up and restore node keys"
-    persona: non-technical
     launch_critical: true      # proposed
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [blockchain_ui]
@@ -1511,8 +1557,9 @@ journeys:
         notes: "Not reached."
 
   - id: j2-store-share
+    personas: [community-member]
+    lifecycle: activation
     name: "Store and share a file"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, windows]      # where these checks were run; other systems show Not checked
     apps: [storage_ui]
@@ -1652,8 +1699,9 @@ journeys:
 # Issues that cut across journeys.
 
   - id: j3-sequence-lez
+    personas: [ui-operator]
+    lifecycle: activation
     name: "Earn by sequencing LEZ"
-    persona: operator
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [blockchain_ui, lez_wallet_ui]
@@ -1807,9 +1855,10 @@ journeys:
             notes: "Rechecked 2026-12-10 (guide only; joining is blocked one step earlier). Rewards go to the stake's ownership account; a turn can take up to one full rotation of the committee. Nothing here differs on macOS."
 
   - id: j5-publish-app
+    personas: [explorer-builder, platform-builder]
+    lifecycle: activation
     name: "Get your app to people"
     track: builder
-    persona: builder
     launch_critical: false
     value: "Your app installed by someone else from a link you shared, without waiting for the official catalog."
     why: >-
@@ -1987,8 +2036,9 @@ journeys:
             asks: []
 
   - id: j6-find-community-apps
+    personas: [evaluator, platform-builder, community-member]
+    lifecycle: extending
     name: "Find apps beyond the default catalog"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     value: "Apps that communities pick and vouch for, installed and kept up to date as easily as official ones."
@@ -2155,8 +2205,9 @@ journeys:
 
   # ---- Open a link: the user side of every shared link (j5 hands off here) ----------------------
   - id: j7-open-link
+    personas: [community-member, evaluator, explorer-builder]
+    lifecycle: first-time
     name: "Open a link to Basecamp"
-    persona: non-technical
     launch_critical: false
     value: "Click a link on the web and land in the right app with the request filled in, whatever you had installed before."
     why: >-
@@ -2712,9 +2763,10 @@ journeys:
 
   # ---- Builder track: Build for Basecamp → Build your first app → Get your app to people -----------
   - id: j8-build-for-basecamp
+    personas: [platform-builder, explorer-builder]
+    lifecycle: first-time
     name: "Build for Basecamp"
     track: builder
-    persona: developer
     launch_critical: false
     value: "A computer set up to build Basecamp apps, with Basecamp installed to run them in."
     why: >-
@@ -2828,9 +2880,10 @@ journeys:
             evidence: ["https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module", "evidence/2026-12-09/j8-windows/j8-win-06-wsl-install-asks-admin.png", "evidence/2026-12-09/j8-windows/j8-win-07-wsl-installed-reboot-needed.png", "evidence/2026-12-09/j8-windows/j8-win-08-after-reboot-no-ubuntu-in-start.png", "evidence/2026-12-09/j8-windows/j8-win-09-ubuntu-ready-after-second-install.png", "evidence/2026-12-09/j8-windows/j8-win-10-nix-flakes-logos-cache.png"]
 
   - id: j9-first-app
+    personas: [explorer-builder, platform-builder]
+    lifecycle: activation
     name: "Build your first app"
     track: builder
-    persona: developer
     launch_critical: false
     value: "Your own app running in your Basecamp, using one Logos module, ready to share."
     why: >-
@@ -3113,8 +3166,9 @@ journeys:
             notes: "A core module, not an app: Module Inspector, Load, Interface, greet with 'Basecamp on Windows', Call returned {\"result\":\"Hello, Basecamp on Windows! Greetings from the hello_win module.\"}. No UI app was possible on Windows (see fa-scaffold, fa-cpp). Scenario j9.fa-works@1 (draft)."
             evidence: ["evidence/2026-12-09/j9-windows/j9-win-05-basecamp-041-calls-greet.png"]
   - id: j10-send-ethereum
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Send on Ethereum"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [eth_wallet_ui, evm_signer_ui, evm_keystore_ui]
@@ -3397,8 +3451,9 @@ journeys:
             evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-22-confirmed.png"]
 
   - id: j11-keycard-signer
+    personas: [private-money]
+    lifecycle: extending
     name: "Set up Keycard as your signer"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, macos]
     apps: [keycard_ui, evm_signer_ui]
@@ -3674,8 +3729,9 @@ journeys:
               - evidence/2026-12-10/j11-keycard-signer/j11-lin-44-confirmed.png
 
   - id: j12-swap-ethereum
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Swap on Ethereum"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [uniswap_ui, token_list_ui, evm_signer_ui, evm_keystore_ui]
@@ -3854,8 +3910,9 @@ journeys:
 
   # ---- LEZ tokens --------------------------------------------------------------------------------
   - id: j13-lez-tokens
+    personas: [private-money, explorer-builder]
+    lifecycle: regular-use
     name: "Create and swap tokens on LEZ"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [lez_wallet_ui, amm_ui, token_ui]
@@ -4060,6 +4117,8 @@ journeys:
           - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [works]}
 
   - id: j14-atomic-swap
+    personas: [private-money]
+    lifecycle: regular-use
     group: retired
     retired:
       date: 2026-12-14
@@ -4067,7 +4126,6 @@ journeys:
       links:
         - {url: "https://github.com/logos-co/logos-docs/pull/698", label: "Guide removed (logos-docs#698)"}
     name: "Swap ETH and LEZ tokens"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     value: "Sepolia ETH traded for LEZ testnet tokens with someone you never have to trust, and a receipt you can check on both chains."
@@ -4233,8 +4291,9 @@ journeys:
 
   # ---- Bitcoin, Monero, Zcash --------------------------------------------------------------------
   - id: j15-send-bitcoin
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Send Bitcoin"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [bitcoin_wallet_ui, evm_signer_ui]
@@ -4479,8 +4538,9 @@ journeys:
             evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-15-after-approve.png"]
 
   - id: j16-send-monero
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Send Monero"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     apps: [monero_wallet_ui]
@@ -4721,8 +4781,9 @@ journeys:
             evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-11-activity.png"]
 
   - id: j17-send-zcash
+    personas: [private-money]
+    lifecycle: regular-use
     name: "Send shielded Zcash"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     apps: [zcash_wallet_ui]
@@ -4924,8 +4985,9 @@ journeys:
         asks:
   # ---- Requests between apps, and the operator's view --------------------------------------------
   - id: j18-app-requests
+    personas: [explorer-builder, private-money]
+    lifecycle: regular-use
     name: "Answer a request from another app"
-    persona: non-technical
     launch_critical: false
     checked_on: [linux]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
@@ -5171,8 +5233,9 @@ journeys:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/612", checks: [findable, works]}
 
   - id: j19-node-health
+    personas: [ui-operator]
+    lifecycle: regular-use
     name: "Watch your node's health"
-    persona: operator
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
@@ -5406,6 +5469,8 @@ journeys:
 
   # ---- Future: below the line, not built yet -------------------------------------------------------
   - id: f-feedback
+    personas: [contributor, community-member]
+    lifecycle: regular-use
     group: future
     name: "Send feedback to the team"
     stage: prototype
@@ -5421,6 +5486,8 @@ journeys:
       - {url: "https://github.com/logos-co/feedback-app", label: "The app's upstream repository"}
 
   - id: f-notifications
+    personas: [community-member, ui-operator]
+    lifecycle: regular-use
     group: future
     name: "Get notified, and manage notifications"
     stage: idea
@@ -5434,6 +5501,8 @@ journeys:
       - {url: "https://github.com/logos-co/lambda-prize", label: "Propose it as a λ Prize"}
 
   - id: f-restore
+    personas: [private-money, ui-operator]
+    lifecycle: upgrading
     group: future
     name: "Move to a new computer, or restore"
     stage: idea
@@ -5447,6 +5516,8 @@ journeys:
       - {url: "https://github.com/logos-co/logos-basecamp/issues/638", label: "Comment on logos-basecamp#638"}
 
   - id: f-keep-running
+    personas: [ui-operator]
+    lifecycle: regular-use
     group: future
     name: "Keep Basecamp running"
     stage: idea
@@ -5458,6 +5529,8 @@ journeys:
       - {url: "https://github.com/logos-co/logos-basecamp/issues", label: "Open or upvote an issue on logos-basecamp"}
 
   - id: f-name
+    personas: [private-money, community-member]
+    lifecycle: regular-use
     group: future
     name: "Share one code to get paid"
     stage: proposed
@@ -5472,6 +5545,8 @@ journeys:
       - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "Comment on logos-execution-zone#1197"}
 
   - id: f-community
+    personas: [community-member]
+    lifecycle: activation
     group: future
     name: "Join a community"
     stage: idea
@@ -5487,6 +5562,8 @@ journeys:
       - {url: "https://github.com/logos-co/logos-rln-module/issues/9", label: "Comment on logos-rln-module#9"}
 
   - id: f-earn-infra
+    personas: [ui-operator]
+    lifecycle: activation
     group: future
     name: "Earn by running network infrastructure"
     stage: idea
@@ -5502,6 +5579,8 @@ journeys:
       - {url: "https://github.com/logos-co/lambda-prize", label: "Propose it as a λ Prize"}
 
   - id: f-make-yours
+    personas: [community-member, explorer-builder]
+    lifecycle: extending
     group: future
     name: "Make Basecamp yours"
     stage: prototype
@@ -5518,6 +5597,8 @@ journeys:
       - {url: "https://github.com/xAlisher/basecamp-themes", label: "Add yours to basecamp-themes"}
 
   - id: f-phone
+    personas: [community-member, private-money]
+    lifecycle: extending
     group: future
     name: "Use Basecamp on your phone"
     stage: prototype
@@ -5534,6 +5615,8 @@ journeys:
       - {url: "https://roadmap.logos.co/logoscore/roadmap/mobile-support", label: "Mobile support on the public roadmap"}
 
   - id: f-intents-settings
+    personas: [explorer-builder, private-money]
+    lifecycle: extending
     group: future
     name: "Manage which app answers which request"
     stage: proposed
@@ -5549,6 +5632,8 @@ journeys:
       - {url: "https://github.com/logos-co/logos-basecamp/pull/630", label: "Review logos-basecamp#630"}
 
   - id: f-onboarding
+    personas: [evaluator, community-member]
+    lifecycle: first-time
     group: future
     name: "Know what to do after first launch"
     stage: prototype
@@ -5562,6 +5647,8 @@ journeys:
       - {url: "https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments", label: "Try the experiments branch"}
 
   - id: f-after-download
+    personas: [evaluator, community-member]
+    lifecycle: first-time
     group: future
     name: "Know what to do after the download"
     stage: prototype
