@@ -6229,7 +6229,7 @@
   "time": null,
   "kind": "status",
   "title": "Update installed apps and modules (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -19815,7 +19815,7 @@
   "time": null,
   "kind": "status",
   "title": "Update installed apps and modules (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -22859,6 +22859,10 @@
   "title": "logos-basecamp#594 filed",
   "body": "Filed: \"App Manager: update all apps from one repository in one action\". Still open.",
   "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   },
    {
     "journey": "j6-find-community-apps",
     "step": "repo-updates"
