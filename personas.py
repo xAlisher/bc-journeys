@@ -39,10 +39,10 @@ def rows_for(cfg):
             if s.get("lifecycle") and s["lifecycle"] != j.get("lifecycle"):
                 parts.setdefault(s["lifecycle"], []).append(s["id"])
         for p in j.get("personas") or []:
-            out.setdefault((p, j.get("lifecycle")), []).append((j, "future" if fut else B.worst(j), ""))
+            out.setdefault((p, j.get("lifecycle")), []).append((j, "future" if fut else B.worst(j), "", ""))
             for stage, sids in parts.items():
                 st = "future" if fut else part_status(j, sids)
-                out.setdefault((p, stage), []).append((j, st, f"{len(sids)} steps"))
+                out.setdefault((p, stage), []).append((j, st, f"{len(sids)} steps", sids[0]))
     return out
 
 
@@ -66,16 +66,17 @@ def main():
                 tds.append('<td class="gap"></td>')
                 continue
             links = "".join(
-                f'<a class="j {st}" href="index.html#{e(j["id"])}" title="{e(B.LABEL.get(st, "Future") if st != "future" else "Future journey")}">'
+                f'<a class="j {st}" href="index.html#{e(j["id"])}{"/" + e(sid) if sid else ""}" title="{e(B.LABEL.get(st, "Future") if st != "future" else "Future journey")}">'
                 f'{e(j["name"])}{f" <span>({e(lab)})</span>" if lab else ""}</a>'
-                for j, st, lab in js)
+                for j, st, lab, sid in js)
             tds.append(f"<td>{links}</td>")
         body.append(f'<tr><th class="p">{e(p["name"])}<small>{e(p["need"])}</small></th>{"".join(tds)}</tr>')
     key = ('<div class="key"><span class="red-k" style="background:#e5484d33">Blocked</span>'
            '<span style="background:#f5d90a33">Friction</span><span style="background:#30a46c33">Works</span>'
            '<span style="background:#8882">Not checked</span><span style="border:1px dashed #8888">Future</span>'
            '<span class="gap" style="background:repeating-linear-gradient(45deg,#8881 0 6px,transparent 6px 12px)">No journey yet</span></div>')
-    intro = ("<h1>Who each journey is for</h1><p>Rows are personas, in priority order; columns are where the person "
+    intro = ('<p class="nav" style="font-size:13px;margin:0 0 18px"><a href="index.html">Board</a> · <a href="coverage.html">Coverage</a> · Personas · <a href="platforms.html">Apps by system</a> · <a href="about.html">About</a></p>'
+             "<h1>Who each journey is for</h1><p>Rows are personas, in priority order; columns are where the person "
              "is in their life with Basecamp. A journey is coloured by its worst step across Linux, macOS and Windows. "
              "Empty cells are journeys nobody has mapped yet. Personas are working assumptions (proto) until interviews "
              "confirm them.</p>")
