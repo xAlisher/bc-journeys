@@ -5540,11 +5540,11 @@ journeys:
       the command line can check it. Today its dashboard can say the node is unreachable while it is fine,
       or catching up while it waits at the tip, and a failure shows only "call failed".
     steps:
-      - {id: nh-glance, name: "See at a glance that the node is synced and connected", checks: {understandable: unchecked}}
-      - {id: nh-peers, name: "See how many peers it has and whether it can reach the network", checks: {understandable: unchecked}}
-      - {id: nh-earning, name: "See whether it is eligible to win blocks and what it earned", checks: {understandable: unchecked}}
-      - {id: nh-trouble, name: "Notice when it stalls, crashes or falls behind, with the reason", checks: {understandable: unchecked}}
-      - {id: nh-fix, name: "Follow the suggested fix (restart, free a port, open the log)", checks: {works: unchecked}}
+      - {id: nh-glance, stage: network, components: [blockchain], name: "See at a glance that the node is synced and connected", checks: {understandable: unchecked}}
+      - {id: nh-peers, stage: network, components: [blockchain], name: "See how many peers it has and whether it can reach the network", checks: {understandable: unchecked}}
+      - {id: nh-earning, stage: network, components: [blockchain], name: "See whether it is eligible to win blocks and what it earned", checks: {understandable: unchecked}}
+      - {id: nh-trouble, stage: network, components: [blockchain], name: "Notice when it stalls, crashes or falls behind, with the reason", checks: {understandable: unchecked}}
+      - {id: nh-fix, stage: network, components: [blockchain], name: "Follow the suggested fix (restart, free a port, open the log)", checks: {works: unchecked}}
     links:
       - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/100", label: "Dashboard says unreachable while the node is healthy"}
       - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "App says catching up while the node waits at the tip"}
