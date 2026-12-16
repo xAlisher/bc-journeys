@@ -128,6 +128,24 @@
   "state": "open",
   "title": "/blend/join accepts a join that can't land while the node's withdrawal is pending"
  },
+ "logos-blockchain/logos-blockchain-module#123": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "[blockchain_module] RPC dispatch of a running node stops responding after ~1 day uptime; all method calls time out while network thread continues"
+ },
+ "logos-blockchain/logos-blockchain-module#84": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "New-block subscription dies permanently during IBD and never recovers"
+ },
+ "logos-blockchain/logos-blockchain-ui#100": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Dashboard reports the node unreachable for hours (\"No response\" / \"Call failed\", frozen tiles) while the node is healthy and fully synced; only an app restart recovers"
+ },
  "logos-blockchain/logos-blockchain-ui#112": {
   "kind": "issue",
   "labels": [],
@@ -193,6 +211,12 @@
   "labels": [],
   "state": "closed",
   "title": "Amount fields on a decimal-comma system silently drop a typed \".\": 0.01 becomes 001 (1 TestToken)"
+ },
+ "logos-blockchain/logos-blockchain-ui#38": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "\"call failed\" is the only diagnostic when the core is unreachable \u2014 needs an actionable error + log pointer"
  },
  "logos-blockchain/logos-execution-zone#1136": {
   "kind": "pr",

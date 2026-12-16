@@ -5528,6 +5528,32 @@ journeys:
     help:
       - {url: "https://github.com/logos-co/logos-basecamp/issues", label: "Open or upvote an issue on logos-basecamp"}
 
+  - id: f-node-health
+    personas: [ui-operator]
+    lifecycle: regular-use
+    group: future
+    name: "Check your blockchain node is healthy"
+    stage: idea
+    value: "Open the Blockchain app and see in one glance whether your node is synced, connected and earning, and what to do when it is not."
+    why: >-
+      Running a node is the operator's whole job, and the Blockchain app is the only place a person without
+      the command line can check it. Today its dashboard can say the node is unreachable while it is fine,
+      or catching up while it waits at the tip, and a failure shows only "call failed".
+    steps:
+      - {id: nh-glance, name: "See at a glance that the node is synced and connected", checks: {understandable: unchecked}}
+      - {id: nh-peers, name: "See how many peers it has and whether it can reach the network", checks: {understandable: unchecked}}
+      - {id: nh-earning, name: "See whether it is eligible to win blocks and what it earned", checks: {understandable: unchecked}}
+      - {id: nh-trouble, name: "Notice when it stalls, crashes or falls behind, with the reason", checks: {understandable: unchecked}}
+      - {id: nh-fix, name: "Follow the suggested fix (restart, free a port, open the log)", checks: {works: unchecked}}
+    links:
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/100", label: "Dashboard says unreachable while the node is healthy"}
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "App says catching up while the node waits at the tip"}
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/38", label: "\"call failed\" is the only diagnostic"}
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-module/issues/84", label: "New-block subscription dies during sync and never recovers"}
+      - {kind: issue, url: "https://github.com/logos-blockchain/logos-blockchain-module/issues/123", label: "Calls to a running node stop answering after about a day"}
+    help:
+      - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues", label: "Open or upvote an issue on the Blockchain app"}
+
   - id: f-name
     personas: [private-money, community-member]
     lifecycle: regular-use
