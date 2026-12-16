@@ -9,7 +9,7 @@ persona: operator
 level: user goal
 ---
 
-# j19 Watch your node's health
+# j19 See your modules' metrics on dashboards
 
 **Goal (job story).** When my node runs, I want to see what it and its modules are doing on dashboards on my own computer, so I spot trouble early.
 

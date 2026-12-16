@@ -5233,9 +5233,9 @@ journeys:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/612", checks: [findable, works]}
 
   - id: j19-node-health
-    personas: [ui-operator]
+    personas: [explorer-builder, contributor]
     lifecycle: regular-use
-    name: "Watch your node's health"
+    name: "See your modules' metrics on dashboards"
     launch_critical: false
     checked_on: [linux, macos]      # where these checks were run; other systems show Not checked
     checked_on: [linux]      # where these checks were run; other systems show Not checked
