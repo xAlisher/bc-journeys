@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T06:27:32Z",
+ "generatedAt": "2026-12-17T10:20:27Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -34,8 +34,8 @@
    "arch": "x86_64",
    "apps": 24,
    "available": 16,
-   "needs_dependency": 4,
-   "no_build": 4
+   "needs_dependency": 3,
+   "no_build": 5
   }
  ],
  "packages": [
@@ -120,7 +120,7 @@
    "name": "blockchain_ui",
    "display": "Blockchain",
    "type": "ui_qml",
-   "version": "0.4.3",
+   "version": "0.4.4",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -311,10 +311,43 @@
    ]
   },
   {
-   "name": "lez_explorer_ui",
-   "display": "LEZ Explorer",
+   "name": "lez_wallet_ui",
+   "display": "LEZ App",
    "type": "ui_qml",
-   "version": "1.4.2",
+   "version": "1.5.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "none",
+     "missing": []
+    }
+   },
+   "journeys": [
+    "j4-mine-bridge",
+    "j20-lez-transfer",
+    "j21-lez-private",
+    "j22-lez-withdraw",
+    "j23-restore-wallet",
+    "j3-sequence-lez",
+    "j13-lez-tokens"
+   ]
+  },
+  {
+   "name": "lez_explorer_ui",
+   "display": "LEZ Explorer (archived)",
+   "type": "ui_qml",
+   "version": "1.4.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -336,41 +369,6 @@
     }
    },
    "journeys": []
-  },
-  {
-   "name": "lez_wallet_ui",
-   "display": "LEZ Wallet",
-   "type": "ui_qml",
-   "version": "1.4.1",
-   "platforms": {
-    "linux-amd64": {
-     "status": "yes",
-     "missing": []
-    },
-    "linux-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "darwin-arm64": {
-     "status": "yes",
-     "missing": []
-    },
-    "windows-x86_64": {
-     "status": "needs",
-     "missing": [
-      "lez_core"
-     ]
-    }
-   },
-   "journeys": [
-    "j4-mine-bridge",
-    "j20-lez-transfer",
-    "j21-lez-private",
-    "j22-lez-withdraw",
-    "j23-restore-wallet",
-    "j3-sequence-lez",
-    "j13-lez-tokens"
-   ]
   },
   {
    "name": "amm_ui",
