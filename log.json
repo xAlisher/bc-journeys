@@ -1,5 +1,49 @@
 [
  {
+  "id": "issue-lez-programs-494-merged",
+  "date": "2026-12-17",
+  "time": "13:38",
+  "kind": "issue",
+  "title": "lez-programs#494 merged",
+  "body": "Merged: \"LEZ v0.4.x upgrade branch\". Opened on 2026-11-23.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-start"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-create"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-pool"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-swap"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-position"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/lez-programs/pull/494",
+    "label": "lez-programs#494"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
   "id": "issue-logos-basecamp-669-filed",
   "date": "2026-12-17",
   "time": "05:16",
@@ -22961,7 +23005,7 @@
   "time": "13:17",
   "kind": "issue",
   "title": "lez-programs#494 opened",
-  "body": "PR opened: \"LEZ v0.4.x upgrade branch\". Still open.",
+  "body": "PR opened: \"LEZ v0.4.x upgrade branch\". Merged.",
   "scope": [
    {
     "journey": "j13-lez-tokens",
@@ -22997,7 +23041,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "issue-logos-execution-zone-1136-opened",

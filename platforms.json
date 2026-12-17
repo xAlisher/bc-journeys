@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T10:20:27Z",
+ "generatedAt": "2026-12-17T14:20:34Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -870,7 +870,7 @@
    "name": "blockchain_module",
    "display": "Blockchain Module",
    "type": "core",
-   "version": "0.4.3",
+   "version": "0.4.4",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
