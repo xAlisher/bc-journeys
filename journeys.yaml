@@ -695,6 +695,7 @@ journeys:
             evidence: [evidence/2026-12-15/final042-mac/final042-mac-32-upgrade-badges.png, evidence/2026-12-15/final042-mac/final042-mac-33-storage-reinstall-no-downgrade.png, evidence/2026-12-15/final042-mac/final042-mac-34-chat-upgrade-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-35-chat-upgrading-not-signed.png, evidence/2026-12-15/final042-mac/final042-mac-36-chat-upgraded-button-says-install.png, evidence/2026-12-15/final042-mac/final042-mac-37-chat-opens-after-upgrade.png, https://docs.logos.co/basecamp/install-and-load-module-in-basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/127", label: "The signature label flips to Not signed while an upgrade downloads", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/669", label: "Applications offers a version with no build for this OS; Install does nothing and says nothing", checks: [works, understandable]}
 
   - id: j1-first-chat
     personas: [community-member]

@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-execution-zone-wallet-ui-78-merged",
+  "date": "2026-12-16",
+  "time": "15:57",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#78 merged",
+  "body": "Merged: \"fix(bridge): say LEZ usually credits a deposit within minutes\". Opened on 2026-12-15.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/78",
+    "label": "logos-execution-zone-wallet-ui#78"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
   "id": "issue-logos-docs-797-closed",
   "date": "2026-12-16",
   "time": "01:56",
@@ -249,7 +273,7 @@
   "time": "12:42",
   "kind": "issue",
   "title": "logos-execution-zone-wallet-ui#78 opened",
-  "body": "PR opened: \"fix(bridge): say LEZ usually credits a deposit within minutes\". Still open.",
+  "body": "PR opened: \"fix(bridge): say LEZ usually credits a deposit within minutes\". Merged.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -265,7 +289,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "issue-logos-blockchain-ui-139-filed",

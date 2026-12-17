@@ -232,7 +232,9 @@
  },
  "logos-blockchain/logos-execution-zone#1197": {
   "kind": "issue",
-  "labels": [],
+  "labels": [
+   "from eco dev"
+  ],
   "state": "open",
   "title": "First public transfer to a new account: apps can't pass the recipient's initial key (and its format differs between CLI and lez_core)"
  },
@@ -281,7 +283,7 @@
  "logos-blockchain/logos-execution-zone-wallet-ui#78": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "fix(bridge): say LEZ usually credits a deposit within minutes"
  },
  "logos-co/journeys.logos.co#15": {
@@ -512,6 +514,12 @@
   "labels": [],
   "state": "open",
   "title": "Stable release checksum file leaves out the Windows installer"
+ },
+ "logos-co/logos-basecamp#669": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Applications offers a package version with no build for this OS; Install does nothing and says nothing"
  },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
