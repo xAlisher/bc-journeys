@@ -1,0 +1,6 @@
+2026-12-17 miner, Basecamp 0.4.2 dev-portable, blockchain_ui 0.4.4 (final, catalog Logos Official), blockchain_module 0.4.3
+16:39:24 CET  Start Node clicked (blockchain_ui 0.4.4-rc.2); Online at 16:39:44
+16:43:08      RC card: "Uptime: 3m 36s" (correct)  -> 07-bc-rc-node-online.png
+16:43:31      Upgrade Blockchain 0.4.4-rc.2 -> 0.4.4 in Package Manager while the node runs; installed 16:45:16
+16:45:32      Blockchain 0.4.4 opened: "Not started", Start Node button, all dashes (node running)  -> 09-F129-bc044-after-upgrade-node-running.png
+16:46:04      ps: blockchain_module logos_host etime 06:50; card says "Online ... Uptime: 14s"  -> 10-F129-bc044-35s.png

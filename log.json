@@ -1,5 +1,77 @@
 [
  {
+  "id": "issue-logos-monero-wallet-ui-27-filed",
+  "date": "2026-12-18",
+  "time": "10:29",
+  "kind": "issue",
+  "title": "logos-monero-wallet-ui#27 filed",
+  "body": "Filed: \"Own node picked, send goes through a public node: fails after ~5 min with daemon text, no offer to use your node\". Still open.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-monero-wallet-ui/issues/27",
+    "label": "logos-monero-wallet-ui#27"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-bitcoin-wallet-ui-37-filed",
+  "date": "2026-12-18",
+  "time": "10:21",
+  "kind": "issue",
+  "title": "logos-bitcoin-wallet-ui#37 filed",
+  "body": "Filed: \"Send to your own address: the wallet says 0.00020141 BTC leaves, the Signer says only the 141 sat fee does\". Still open.",
+  "scope": [
+   {
+    "journey": "j15-send-bitcoin",
+    "step": "btc-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/issues/37",
+    "label": "logos-bitcoin-wallet-ui#37"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-86-filed",
+  "date": "2026-12-18",
+  "time": "10:10",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#86 filed",
+  "body": "Filed: \"Send: switching the transfer type and back drops the chosen From account\". Still open.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/86",
+    "label": "logos-execution-zone-wallet-ui#86"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-lez-programs-494-merged",
   "date": "2026-12-17",
   "time": "13:38",

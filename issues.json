@@ -286,6 +286,12 @@
   "state": "merged",
   "title": "fix(bridge): say LEZ usually credits a deposit within minutes"
  },
+ "logos-blockchain/logos-execution-zone-wallet-ui#86": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Send: switching the transfer type and back drops the chosen From account"
+ },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",
   "labels": [
@@ -521,6 +527,12 @@
   "state": "open",
   "title": "Applications offers a package version with no build for this OS; Install does nothing and says nothing"
  },
+ "logos-co/logos-bitcoin-wallet-ui#37": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Send to your own address: the wallet says 0.00020141 BTC leaves, the Signer says only the 141 sat fee does"
+ },
  "logos-co/logos-chat-module#124": {
   "kind": "issue",
   "labels": [],
@@ -632,6 +644,12 @@
   "labels": [],
   "state": "open",
   "title": "No catalog package can be downloaded over Logos Storage: every `logos:` URL answers \"Key doesn't exist\" on logos.dev and logos.test"
+ },
+ "logos-co/logos-monero-wallet-ui#27": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Own node picked, send goes through a public node: fails after ~5 min with daemon text, no offer to use your node"
  },
  "logos-co/logos-package-downloader#61": {
   "kind": "issue",
