@@ -4514,6 +4514,8 @@ journeys:
           leads-on: "Each approval first shows a 'Use this app?' prompt naming a permission (evm.signing.approve) and raw app ids."
         notes: "Review warns approval must come within 60 s. The Signer shows change and receive paths, 'Everything comes back to this wallet; you pay only the 141-sat fee'. Approved with the password. Scenario j15.btc-approve@1 (draft)."
         evidence: [evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-15-review.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-16-prompt.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-17-signer.png, evidence/2026-12-09/j15-send-bitcoin/j15-lin-p2-btc-19-after.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-bitcoin-wallet-ui/issues/37", label: "Send to your own address: wallet and Signer disagree on what leaves", checks: [understandable]}
         os:
           macos:
             version: "0.4.1"
