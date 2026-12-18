@@ -1073,6 +1073,7 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/139", label: "After an app update with the node running, the app shows Not started and Start Node fails (fix in PR #141)", checks: [works]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "An hour at the tip after time offline: say it is the prolonged bootstrap period, with time left", checks: [works, understandable]}
           - {url: "https://github.com/logos-co/logos-app-manager-ui/issues/16", label: "Applications says No apps while the catalog hasn't loaded, and doesn't try again", checks: [findable]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", label: "Uptime counts from when the app attached, not from when the node started", checks: [understandable]}
         os:
           macos:
             version: "0.4.1"
