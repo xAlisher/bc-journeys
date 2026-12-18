@@ -4754,6 +4754,8 @@ journeys:
               understandable: "The failure is raw text ('no connection to daemon') naming a public node, with no hint to send through your node."
             notes: "Own node branch. Sent 0.0001 XMR to the wallet's own address; Review took about 25 s and showed amount, fee 0.00004384 and total. With the default 'Sending payments' choice (through a public node, marked recommended) the send sat at 'Status: committing' for about 5 minutes, then 'Status: failed'. Changing it needs the wallet closed (Settings says so); with 'Through your node' the same send went out in about 30 s: txid 9b2751f30cf9d03d85b0e51a582f1e90e23c341a8dfbc97b1c4d44e822955f3b. Scenario j16.xmr-send@1 (draft)."
             evidence: ["evidence/2026-12-11/j16-send-monero/j16-win-n2-09-review.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-10-committing-3min.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-11-send-failed-public-route.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-12-sending-through-your-node.png", "evidence/2026-12-11/j16-send-monero/j16-win-n2-13-sent-own-node.png"]
+            asks:
+              - {url: "https://github.com/logos-co/logos-monero-wallet-ui/issues/27", label: "Public-node send fails after ~5 min in daemon text, no offer to use your own node", checks: [works, understandable]}
           macos:
             version: "0.4.1"
             checked: "2026-12-09T20:14+01:00"
