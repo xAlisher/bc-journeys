@@ -399,6 +399,12 @@
   "state": "open",
   "title": "App details count \"Required Packages 0 / 2\" when both packages are installed but have an update"
  },
+ "logos-co/logos-app-manager-ui#19": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "apps.install: a batch of apps from one repository, for install links"
+ },
  "logos-co/logos-basecamp#28": {
   "kind": "issue",
   "labels": [
@@ -538,6 +544,18 @@
   "labels": [],
   "state": "open",
   "title": "Applications offers a package version with no build for this OS; Install does nothing and says nothing"
+ },
+ "logos-co/logos-basecamp#676": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Install apps from a link: one confirmation, the install dialog's facts"
+ },
+ "logos-co/logos-basecamp#677": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "search: best match first in the Welcome search"
  },
  "logos-co/logos-bitcoin-wallet-ui#37": {
   "kind": "issue",

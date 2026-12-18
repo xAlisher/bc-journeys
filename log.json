@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-basecamp-677-opened",
+  "date": "2026-12-18",
+  "time": "12:20",
+  "kind": "issue",
+  "title": "logos-basecamp#677 opened",
+  "body": "PR opened: \"search: best match first in the Welcome search\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/677",
+    "label": "logos-basecamp#677"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-rln-lez-module-13-filed",
   "date": "2026-12-18",
   "time": "11:42",
@@ -140,6 +164,62 @@
    {
     "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/86",
     "label": "logos-execution-zone-wallet-ui#86"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-app-manager-ui-19-opened",
+  "date": "2026-12-18",
+  "time": "10:03",
+  "kind": "issue",
+  "title": "logos-app-manager-ui#19 opened",
+  "body": "PR opened: \"apps.install: a batch of apps from one repository, for install links\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-app-manager-ui/pull/19",
+    "label": "logos-app-manager-ui#19"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-676-opened",
+  "date": "2026-12-18",
+  "time": "09:43",
+  "kind": "issue",
+  "title": "logos-basecamp#676 opened",
+  "body": "PR opened: \"Install apps from a link: one confirmation, the install dialog's facts\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "share-link"
+   },
+   {
+    "journey": "j6-find-community-apps",
+    "step": "add-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/676",
+    "label": "logos-basecamp#676"
    }
   ],
   "media": [],
