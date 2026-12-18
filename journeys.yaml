@@ -768,6 +768,7 @@ journeys:
         notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. This board checks it against one rule: invisible when it works; when it doesn't, say what failed and what to do (logos-rln-module#7 asks for the reason code that needs)."
         asks:
           - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)", checks: [works, understandable]}
+          - {url: "https://github.com/logos-co/logos-rln-lez-module/issues/13", label: "RLN LEZ wallet sync never finishes: 100-block batches too big for the sequencer", checks: [works]}
         os:
           macos:
             version: "0.4.1"
