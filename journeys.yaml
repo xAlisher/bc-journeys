@@ -1252,6 +1252,8 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on a released build yet for a recipient already on LEZ. With Review the fee before sending on (the default), Send opens Review fee: estimated fee, gas limit, maximum fee, lowest accepted maximum fee and tip, as seen in LEZ Wallet 1.4.0 on 2026-12-09 for a fresh recipient (see the branch)."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/86", label: "Send: switching the transfer type and back drops the chosen From account", checks: [works]}
       - id: send
         stage: value
         name: Send
