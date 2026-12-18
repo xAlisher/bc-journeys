@@ -1,0 +1,17 @@
+2026-12-17 17:07:46.095 Warning: LogosAPIClient: token for "lez_core" rejected by provider; re-exchanging and retrying once
+2026-12-17 17:07:47.859 Received new block: {"header":{"slot":5967459,"parent_block":"bad15cabb8a5b43f841258114ae5b014bf27f55de52e706607d456b231d5564c","body_root":"4449ab099d39b4ecb2d16ed4ec02297c82e
+2026-12-17 17:08:06.339 Warning: RemoteLogosObject: callRemoteMethod timed out
+2026-12-17 17:08:06.339 Warning: LezCore::get_last_synced_block: remote call failed: "call to 'lez_core.get_last_synced_block' timed out after 20000ms"
+2026-12-17 17:08:07.339 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 17:08:26.339 Warning: RemoteLogosObject: callRemoteMethod timed out
+2026-12-17 17:08:26.340 Warning: LezCore::get_current_block_height: remote call failed: "call to 'lez_core.get_current_block_height' timed out after 20000ms"
+2026-12-17 17:08:29.338 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 17:08:46.339 Warning: RemoteLogosObject: callRemoteMethod timed out
+2026-12-17 17:08:46.339 Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+2026-12-17 17:08:51.339 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 17:09:06.339 Warning: RemoteLogosObject: callRemoteMethod timed out
+2026-12-17 17:09:06.339 Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+2026-12-17 17:09:09.276 Received new block: {"header":{"slot":5967541,"parent_block":"f3ad14e69b5fa643cd4f03bbc7825f6dab49acb221be92b8f029bf02cbf7b621","body_root":"7c018951c875c923cc3714f3217dfeaeea9
+2026-12-17 17:09:13.339 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 17:09:26.340 Warning: RemoteLogosObject: callRemoteMethod timed out
+2026-12-17 17:09:26.340 Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
