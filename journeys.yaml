@@ -395,6 +395,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/677", label: "Search: best match first (PR)", checks: [findable]}
         os:
           linux:
             version: "0.4.2"
@@ -2013,6 +2014,8 @@ journeys:
         continues_in: j7-open-link
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [works, installs]}
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/676", label: "Install apps from a link (PR)", checks: [works, installs]}
+          - {url: "https://github.com/logos-co/logos-app-manager-ui/pull/19", label: "Batch install for install links (PR)", checks: [works, installs]}
         os:
           linux:
             version: "0.4.1"
@@ -2164,6 +2167,8 @@ journeys:
         evidence: [evidence/2026-12-09/j6-find-community-apps/j6-lin-c25-package-repositories.png, evidence/2026-12-09/j6-find-community-apps/j6-lin-c31-kym-open.png]
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link that adds a repository and installs apps, with one confirmation", checks: [findable, installs]}
+          - {url: "https://github.com/logos-co/logos-basecamp/pull/676", label: "Install apps from a link (PR)", checks: [findable, installs]}
+          - {url: "https://github.com/logos-co/logos-app-manager-ui/pull/19", label: "Batch install for install links (PR)", checks: [installs]}
       - id: repo-updates
         stage: explore
         name: Keep getting updates from that repository
