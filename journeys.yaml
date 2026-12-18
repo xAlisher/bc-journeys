@@ -1270,6 +1270,8 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on a released build yet. The guide says a result line reads 'Success. Tx:' with the hash, and the LEZ explorer shows the transaction about an hour later."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", label: "Explorer says 'Up to date' / 'No results' / 'Account not found' when it couldn't check", checks: [understandable]}
       - id: recipient-sees
         stage: value
         name: The recipient sees the tokens in their wallet
@@ -1399,6 +1401,8 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Private sends from one of your private accounts to the recipient's public keys pasted as JSON (nullifier_public_key and viewing_public_key). The shielded send to someone's published keys was run in Create and swap tokens on LEZ › Send privately, where the recipient never received it."
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", label: "Explorer hangs on 'Loading the account...' while a proof runs", checks: [understandable]}
       - id: pv-unshield
         stage: value
         name: Unshield back to a public account
