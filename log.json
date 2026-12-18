@@ -1,5 +1,81 @@
 [
  {
+  "id": "issue-logos-rln-lez-module-13-filed",
+  "date": "2026-12-18",
+  "time": "11:42",
+  "kind": "issue",
+  "title": "logos-rln-lez-module#13 filed",
+  "body": "Filed: \"Wallet sync asks for 100 blocks per call and never finishes: sequencer refuses the reply as too big (-32008)\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-rln-lez-module/issues/13",
+    "label": "logos-rln-lez-module#13"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-87-filed",
+  "date": "2026-12-18",
+  "time": "11:37",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#87 filed",
+  "body": "Filed: \"Explorer states guesses as facts: 'Up to date' with the node stopped, endless loading while a proof runs, 'Account not found' on a timeout\". Still open.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "confirmed"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-send-private"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87",
+    "label": "logos-execution-zone-wallet-ui#87"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-149-filed",
+  "date": "2026-12-18",
+  "time": "11:20",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#149 filed",
+  "body": "Filed: \"Uptime counts from when the app attached, not from when the node started\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149",
+    "label": "logos-blockchain-ui#149"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-monero-wallet-ui-27-filed",
   "date": "2026-12-18",
   "time": "10:29",

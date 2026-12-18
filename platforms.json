@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-18T10:20:24Z",
+ "generatedAt": "2026-12-18T14:21:07Z",
  "summary": [
   {
    "platform": "linux-amd64",
    "os": "Linux",
    "arch": "x86_64",
-   "apps": 24,
-   "available": 24,
+   "apps": 25,
+   "available": 25,
    "needs_dependency": 0,
    "no_build": 0
   },
@@ -14,8 +14,8 @@
    "platform": "linux-arm64",
    "os": "Linux",
    "arch": "ARM",
-   "apps": 24,
-   "available": 24,
+   "apps": 25,
+   "available": 25,
    "needs_dependency": 0,
    "no_build": 0
   },
@@ -23,8 +23,8 @@
    "platform": "darwin-arm64",
    "os": "macOS",
    "arch": "Apple silicon",
-   "apps": 24,
-   "available": 24,
+   "apps": 25,
+   "available": 25,
    "needs_dependency": 0,
    "no_build": 0
   },
@@ -32,8 +32,8 @@
    "platform": "windows-x86_64",
    "os": "Windows",
    "arch": "x86_64",
-   "apps": 24,
-   "available": 16,
+   "apps": 25,
+   "available": 17,
    "needs_dependency": 3,
    "no_build": 5
   }
@@ -643,7 +643,7 @@
    "name": "zcash_wallet_ui",
    "display": "Zcash Wallet",
    "type": "ui_qml",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -667,10 +667,35 @@
    ]
   },
   {
+   "name": "zakurad_ui",
+   "display": "Zcash Zakura Node",
+   "type": "ui_qml",
+   "version": "0.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
    "name": "zebrad_ui",
    "display": "Zcash Zebra Node",
    "type": "ui_qml",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -820,7 +845,7 @@
    "name": "bitcoin_wallet_core_module",
    "display": "Bitcoin Wallet Core",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1456,7 +1481,7 @@
    "name": "monero_wallet_core_module",
    "display": "Monero Wallet Core",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1481,7 +1506,7 @@
    "name": "monerod_module",
    "display": "Monero Node (local)",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1806,10 +1831,35 @@
    "journeys": []
   },
   {
+   "name": "zakurad_module",
+   "display": "Zcash Zakura Node (local)",
+   "type": "core",
+   "version": "0.1.0",
+   "platforms": {
+    "linux-amd64": {
+     "status": "yes",
+     "missing": []
+    },
+    "linux-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "darwin-arm64": {
+     "status": "yes",
+     "missing": []
+    },
+    "windows-x86_64": {
+     "status": "yes",
+     "missing": []
+    }
+   },
+   "journeys": []
+  },
+  {
    "name": "zcash_node_module",
    "display": "Zcash Node Servers",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1834,7 +1884,7 @@
    "name": "zcash_wallet_backend",
    "display": "Zcash Wallet Backend",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1859,7 +1909,7 @@
    "name": "zcash_wallet_cli",
    "display": "Zcash Wallet CLI",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1884,7 +1934,7 @@
    "name": "zcash_wallet_core_module",
    "display": "Zcash Wallet Core",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1909,7 +1959,7 @@
    "name": "zebrad_module",
    "display": "Zcash Zebra Node (local)",
    "type": "core",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
