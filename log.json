@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-basecamp-680-filed",
+  "date": "2026-12-21",
+  "time": "14:16",
+  "kind": "issue",
+  "title": "logos-basecamp#680 filed",
+  "body": "Filed: \"Install dialog: warn when an app's name matches or nearly matches one from another publisher\". Still open.",
+  "scope": [
+   {
+    "journey": "j6-find-community-apps",
+    "step": "trust-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/680",
+    "label": "logos-basecamp#680"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-677-opened",
   "date": "2026-12-18",
   "time": "12:20",

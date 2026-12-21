@@ -51,8 +51,8 @@
  },
  "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers": {
   "kind": "docs",
-  "listed": true,
-  "title": "Run the LEZ wallet app and initiate native token transfers"
+  "listed": false,
+  "title": null
  },
  "https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer": {
   "kind": "docs",
