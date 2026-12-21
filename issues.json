@@ -557,6 +557,12 @@
   "state": "open",
   "title": "search: best match first in the Welcome search"
  },
+ "logos-co/logos-basecamp#680": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Install dialog: warn when an app's name matches or nearly matches one from another publisher"
+ },
  "logos-co/logos-bitcoin-wallet-ui#37": {
   "kind": "issue",
   "labels": [],

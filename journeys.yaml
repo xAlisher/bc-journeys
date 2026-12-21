@@ -2105,6 +2105,7 @@ journeys:
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/623", label: "Learn publisher key revocations without a Basecamp release", checks: [understandable]}
           - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/125", label: "Apps with no build for this system still offer Install, then Retry", checks: [installs, understandable]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/680", label: "Warn when an app's name matches one from another publisher", checks: [understandable]}
         os:
           macos:
             version: "0.4.1"
