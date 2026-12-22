@@ -6,7 +6,7 @@ level: should
 checks: [understandable, findable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U12                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if an icon can't be recognised or a control is cut off or unclea
 - UX-NAV-01 A button or link leads straight to what it names: where it goes; this rule is about whether it can be read.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U12); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U12); reviewed and published the same day.

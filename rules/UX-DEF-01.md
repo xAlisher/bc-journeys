@@ -6,7 +6,7 @@ level: should
 checks: [works, understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U4                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -37,4 +37,4 @@ Expected: fails if the task can't be completed with the defaults when a working 
 - UX-ERR-01: what a refusal says; this rule is about not walking into one.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U4); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U4); reviewed and published the same day.

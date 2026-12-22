@@ -6,7 +6,7 @@ level: should
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U2                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -37,4 +37,4 @@ Expected: fails if a wait over 5 s shows no counter or step, or the form can sti
 - UX-STAT-01: any visible response; this rule asks for elapsed time and the step, on long work.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U2); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U2); reviewed and published the same day.

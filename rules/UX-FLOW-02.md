@@ -6,7 +6,7 @@ level: should
 checks: [leads-on, understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U10                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if an empty state says nothing about how to fill it.
 - UX-FLOW-01 Each step ends by showing the next one: after a task; this rule is about the start, when there is nothing yet.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U10); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U10); reviewed and published the same day.

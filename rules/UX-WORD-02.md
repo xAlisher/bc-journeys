@@ -6,7 +6,7 @@ level: should
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U8                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if an amount is in base units or a long key can't be copied.
 - UX-WORD-01 Names are plain and the same everywhere: names; this rule is about numbers and keys.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U8); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U8); reviewed and published the same day.

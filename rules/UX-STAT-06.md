@@ -6,7 +6,7 @@ level: should
 checks: [understandable, leads-on]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U6                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if a state has no word, or the click leads nowhere useful.
 - UX-STAT-01: progress of a wait; this rule is about standing state.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U6); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U6); reviewed and published the same day.

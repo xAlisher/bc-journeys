@@ -6,7 +6,7 @@ level: should
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U9                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if a disabled control has no visible reason, or a filled-in valu
 - UX-ERR-01: a refusal after an action; this rule is about controls that are off before one.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U9); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U9); reviewed and published the same day.

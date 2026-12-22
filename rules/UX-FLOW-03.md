@@ -6,7 +6,7 @@ level: should
 checks: [understandable, leads-on]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U11                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if the record takes more than one click or can't be reached.
 - UX-FLOW-01: the next step; this rule is about evidence of the last one.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U11); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U11); reviewed and published the same day.

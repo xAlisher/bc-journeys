@@ -6,7 +6,7 @@ level: should
 checks: [understandable, works]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U15                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if a fact of the full flow is missing from the shortcut, or the 
 - UX-INST-03 An upgrade names what it replaces: upgrades only; this rule is about any shortcut.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U15); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U15); reviewed and published the same day.

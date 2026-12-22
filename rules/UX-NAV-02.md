@@ -6,7 +6,7 @@ level: should
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U14                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -37,4 +37,4 @@ Expected: fails if Esc does nothing, or its outcome differs from Cancel.
 - UX-NAV-01: where a control leads; this rule is about leaving.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U14); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U14); reviewed and published the same day.

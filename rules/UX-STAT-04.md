@@ -6,7 +6,7 @@ level: should
 checks: [works, understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U3                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if the page stays wrong until a click, a reopen or a restart.
 - UX-STAT-01: a wait the person started and watches; this rule is about pages that go stale.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U3); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U3); reviewed and published the same day.

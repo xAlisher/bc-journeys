@@ -6,7 +6,7 @@ level: should
 checks: [understandable, works]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U1                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -37,4 +37,4 @@ Expected: fails if the control doesn't change within 100 ms, or returns to norma
 - UX-STAT-01 A wait shows that something is happening: any wait; this rule is about the control the person pressed.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U1); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U1); reviewed and published the same day.

@@ -6,7 +6,7 @@ level: should
 checks: [understandable]
 on_fail: friction
 version: 1
-status: draft
+status: published
 since: 2026-12-22
 runbook: U5                         # the app-review runbook item this rule carries (rules/index.yaml)
 sources:
@@ -36,4 +36,4 @@ Expected: fails if a value or warning is shown before its source answered, or co
 - UX-ERR-02 A message names the real cause: wrong text after a failure; this rule is about state shown too early.
 
 ## Change log
-- v1 2026-12-22: draft, carried over from the app-review runbook (U5); waits for review.
+- v1 2026-12-22: carried over from the app-review runbook (U5); reviewed and published the same day.
