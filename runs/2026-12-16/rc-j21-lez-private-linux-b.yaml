@@ -1,0 +1,28 @@
+# Backfilled 2026-12-22 from the release-candidate recheck report and evidence; what one session saw: a shielded send in LEZ App 1.5.0-rc.3 on Linux. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j21-lez-private-linux-b
+journey: j21-lez-private
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "miner (funded testnet wallet)"}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "1.5.0-rc.3", blockchain_ui: "0.4.4-rc.2", lez_explorer_ui: "1.4.3-rc.1", catalog: "the release-candidate catalog"}
+  modules: "lez_core 0.8.1, blockchain_module 0.4.3 (from the report)"
+sources: ["release-candidate recheck report 2026-12-16 (private)", "finding F-130 (private list)", "evidence/2026-12-16/rc2-linux/"]
+note: "Same session as 2026-12-16-rc-j20-lez-transfer-linux-b. The send went to one of the wallet's own accounts (Shielded, My accounts in the evidence). rc_checks were not graded."
+steps:
+  pv-shield:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass; Explorer hang during the proof not fixed"
+    actual: "Shielded send 0.001: proved in about 16 min, then Sent; fee about 0.005. During the proof the Explorer account page sat on 'Loading the account...' for 80+ s and searches did nothing, with no reason shown (F-130)."
+    evidence: [evidence/2026-12-16/rc2-linux/46-send.png, evidence/2026-12-16/rc2-linux/47-shielded-myaccounts.png, evidence/2026-12-16/rc2-linux/48-shield-filled.png, evidence/2026-12-16/rc2-linux/49-shield-sending.png, evidence/2026-12-16/rc2-linux/52-proof-explorer-block.png, evidence/2026-12-16/rc2-linux/53-proof-explorer-account.png, evidence/2026-12-16/rc2-linux/54-proof-explorer-account-80s.png, evidence/2026-12-16/rc2-linux/55-after-proof-account.png, evidence/2026-12-16/rc2-linux/56-after-proof-send.png]
+  pv-balance: {status: not_run, note: "Not a separate case in this pass."}
+  pv-send-private: {status: not_run, note: "Not in this pass's cases."}
+  pv-unshield: {status: not_run, note: "Not in this pass's cases."}
+session: none

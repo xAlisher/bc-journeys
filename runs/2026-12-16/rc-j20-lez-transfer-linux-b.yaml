@@ -1,0 +1,49 @@
+# Backfilled 2026-12-22 from the release-candidate recheck report and evidence; what one session saw: LEZ App 1.5.0-rc.3 on Linux, the evening recheck. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j20-lez-transfer-linux-b
+journey: j20-lez-transfer
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "miner (funded testnet wallet)"}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "1.5.0-rc.3", blockchain_ui: "0.4.4-rc.2", lez_explorer_ui: "1.4.3-rc.1", catalog: "the release-candidate catalog"}
+  modules: "lez_core 0.8.1, blockchain_module 0.4.3 (from the report)"
+sources: ["release-candidate recheck report 2026-12-16 (private)", "findings F-112, F-116, F-117, F-126, F-131, F-132 (private list)", "evidence/2026-12-16/rc2-linux/"]
+note: "Second candidate round the same day. The archived LEZ Explorer 1.4.3-rc.1 opened beside the app; starting it still kept LEZ Core busy about 1.5 min (F-116 partly). The shielded send is in 2026-12-16-rc-j21-lez-private-linux-b. rc_checks were not graded."
+steps:
+  lez-open:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "scan stall fixed; fresh-profile install fixed; wording not fixed"
+    actual: "The wallet scan ran 13212 to 20002 in about 2 min, no stall (F-112 fixed). On a fresh profile the install pulls LEZ Core 0.8.1 from Logos Official and the app opens (F-126 fixed). The LEZ Core freeze seen on macOS in the first round (F-132) did not reproduce on Linux. Settings still says 'Create new or unlock other wallet' (F-117)."
+    evidence: [evidence/2026-12-16/rc2-linux/05-pm-lez.png, evidence/2026-12-16/rc2-linux/08-lez-upgrade-dialog.png, evidence/2026-12-16/rc2-linux/09-lez-upgraded.png, evidence/2026-12-16/rc2-linux/16-lez-open.png, evidence/2026-12-16/rc2-linux/18-lez-settings.png, evidence/2026-12-16/rc2-linux/24-lez-synced.png, evidence/2026-12-16/rc2-linux/F126-00-fresh.png, evidence/2026-12-16/rc2-linux/F126-05-install-dialog.png, evidence/2026-12-16/rc2-linux/F126-07-installed.png, evidence/2026-12-16/rc2-linux/F126-08-lez-open.png, evidence/2026-12-16/rc2-linux/F132-try3-mont.png]
+  confirmed:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "status partly fixed"
+    actual: "'Node catching up' is honest now, but the Explorer says 'Node offline' for about 70 s after Start Node and 'Up to date' for 3+ min after the node stopped (F-131 partly); the search still says 'Connect a sequencer to search...' with the node off (F-117)."
+    evidence: [evidence/2026-12-16/rc2-linux/25-lez-explorer.png, evidence/2026-12-16/rc2-linux/41-node-stopping.png, evidence/2026-12-16/rc2-linux/42-lez-node-off-20s.png, evidence/2026-12-16/rc2-linux/43-lez-node-off-2min.png, evidence/2026-12-16/rc2-linux/44-lez-node-off-search.png, evidence/2026-12-16/rc2-linux/45-reopen-node-off-explorer.png]
+  br-code:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "wording fixed"
+    actual: "The LEZ App's L1 to LEZ panel no longer says deposits take about 10 hours (F-118 fixed on both systems)."
+    evidence: [evidence/2026-12-16/rc2-linux/17-lez-bridge.png, evidence/2026-12-16/rc2-linux/19-lez-bridge-l1-lez.png]
+  br-deposit:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass"
+    actual: "L1 to LEZ deposit 0.001 through the LEZ App hand-off: credited about 5 min after submit."
+    evidence: [evidence/2026-12-16/rc2-linux/31-open-lez-app-button.png, evidence/2026-12-16/rc2-linux/32-handoff.png, evidence/2026-12-16/rc2-linux/33-bc-bridge-prefilled.png, evidence/2026-12-16/rc2-linux/38-bridge-submitted-1280.png]
+  recipient: {status: not_run, note: "Not in this pass's cases."}
+  review: {status: not_run, note: "Not in this pass's cases."}
+  send: {status: not_run, note: "Only the shielded send ran (see the j21 record)."}
+  recipient-sees: {status: not_run, note: "Not in this pass's cases."}
+  fa-key: {status: not_run, note: "Not in this pass's cases."}
+  fa-send: {status: not_run, note: "Not in this pass's cases."}
+session: none

@@ -1,0 +1,33 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: Blockchain app master build as a candidate, on miner. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-15-rc-j4-mine-bridge-linux
+journey: j4-mine-bridge
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "window 1280x800", start_method: not recorded, machine: "miner (funded testnet testbed)"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  candidate: {blockchain_ui: "master 960a19c (still says 0.4.2)", lez_wallet_ui: "master 40c805b (still says 1.4.1)"}
+  modules: not recorded
+sources: ["release-candidate test report 2026-12-15 (private)", "findings F-113 to F-120 (private list)", "evidence/2026-12-15/rc-apps/"]
+note: "Release-candidate pass of the Blockchain app's master build before its release, on a Basecamp 0.4.2 developer build. Verdict in the report: no-go as built (F-113: the build carries the released version number, so Package Manager offers it as a downgrade; F-114 below). rc_checks were not graded; case_result is the report's own word per case."
+steps:
+  run-node:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "fail (B4, node across update and restart)"
+    actual: "After the app updated while the node ran, it said Not started, and Start Node ended in an 'already running' error (F-114). Not started after a Basecamp restart reproduced (#135); the prolonged bootstrap lasted 61 min (#136). Once Online: earning, auto-claim on."
+    evidence: [evidence/2026-12-15/rc-apps/rc-B4-starting.png, evidence/2026-12-15/rc-apps/rc-B4-bootstrapping.png, evidence/2026-12-15/rc-apps/rc-B4-online-after-61min.png, evidence/2026-12-15/rc-apps/rc-B4-after-update-not-started-while-running.png, evidence/2026-12-15/rc-apps/rc-B4-start-node-already-running-error.png, evidence/2026-12-15/rc-apps/rc-pm-blockchain-master-downgrade-prompt.png, evidence/2026-12-15/rc-apps/rc-pm-blockchain-master-offers-upgrade.png]
+  empowering: {status: not_run, note: "Not in this pass's cases."}
+  stake: {status: not_run, note: "Not in this pass's cases."}
+  bridge:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "B1 Combine pass; B2 layout fail at 390; B3 Bridge to LEZ pass"
+    actual: "Combine predicted 9 rounds; 'Combine until it fits' finished in 8 rounds (2:20), up to 6.044 in one transfer. At 390 the From rows with long balances lose their name and key (F-119); a stale Combine block on Bridge pushes Review below the panel (F-120). Bridge to LEZ: 'Step 1 of 2' stays in view, Deposit submitted 10:51:26, credited on LEZ 10:54:28 (about 3 min). The chooser says 'several hours' and names the raw 'blockchain_ui'. The poll's first read showed 'Bridge failed' before success; whether stale is not known."
+    evidence: [evidence/2026-12-15/rc-apps/rc-B1-01-over-limit.png, evidence/2026-12-15/rc-apps/rc-B1-03-combine-done.png, evidence/2026-12-15/rc-apps/rc-B1-04-until-running.png, evidence/2026-12-15/rc-apps/rc-B1-05-until-done.png, evidence/2026-12-15/rc-apps/rc-B2-05-transfer-sent.png, evidence/2026-12-15/rc-apps/rc-B2-06-new-transfer.png, evidence/2026-12-15/rc-apps/rc-B2-390-from-rows-lose-names.png, evidence/2026-12-15/rc-apps/rc-B2-700-390-transfer-bridge.png, evidence/2026-12-15/rc-apps/rc-B3-01-change.png, evidence/2026-12-15/rc-apps/rc-B3-02-lez-chooser.png, evidence/2026-12-15/rc-apps/rc-B3-04-review.png, evidence/2026-12-15/rc-apps/rc-B3-06-confirmed.png, evidence/2026-12-15/rc-apps/B3-07-deposit-submitted.png, evidence/2026-12-15/rc-apps/B3-08-lez-credited.png, evidence/2026-12-15/rc-apps/rc-B3-09-deposit-submitted-final.png, evidence/2026-12-15/rc-apps/rc-B3-bridge-poll.log]
+session: none

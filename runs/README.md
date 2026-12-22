@@ -15,7 +15,11 @@ regression run of every `must` cell of the journeys that block a launch.
 run: 2026-12-09-j0-linux            # <date>-<journey>-<platform>[-b]
 journey: j0-install-basecamp
 backfilled: false                   # true: written after the fact from journeys.yaml, not during the run
+backfilled_on: 2026-12-22           # backfills only: the day the record was written (puts it under the strict lint)
 scenario: j0@1                      # the journey scenario version; steps name their own below
+brief: "tools/brief.py j0-install-basecamp install-app --platform linux"   # the brief the tester loaded first
+personas: [evaluator, community-member]   # required: who this run stood in for, ids from journeys.yaml personas:, or all
+personas_by: agent 2026-12-22       # optional: set when an agent chose them; a reviewer deletes it
 started: "2026-12-09T10:05+01:00"   # local time with offset
 tester: {kind: agent | person, id: "...", reviewed_by: "...", reviewed_on: 2026-12-10}
 environment:
@@ -41,6 +45,8 @@ steps:
     task: {result: completed-with-docs, minutes: 6, dead_ends: 1}   # completed | completed-with-docs | completed-with-workaround | failed
     checks:
       installs: {value: friction, rules: [UX-INST-01], actual: "Permission denied until chmod +x"}
+      # or step-level: rules: [UX-INST-01] (covers every friction/block check of the step),
+      # rules: {works: [UX-STAT-01], understandable: [none-fits]} with none_fits: "one-line reason" 
     evidence: [evidence/2026-12-09/j0-linux/j0-lin-08-terminal-permission-denied-then-logs.png]
     deviations: "V3 not run: no file manager in the test session."
     asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/613", checks: [findable, installs, works, understandable]}]
@@ -52,17 +58,38 @@ session:                            # the journey charter's session sheet; "none
   issues: ["..."]                   # questions the session raised
 ```
 
+## Before the run: the brief
+
+Every run starts with `python3 tools/brief.py <journey> <step> --platform <os>`, once per step it will judge. It
+prints the personas to play (need and lifecycle stage), the scenario file, today's verdict, the UX rules that
+apply (rules/index.yaml) and, on steps that touch an app, the app guards. The reviewer compares the record
+against the brief: the personas played, the rules cited.
+
+## Strict lint (from 2026-12-22)
+
+`python3 build.py --status` fails (exit 1) and `build.py --strict` refuses to publish when a record dated
+2026-12-22 or later, or carrying `backfilled_on:` from that day on, has:
+
+- no `personas:` (ids from journeys.yaml `personas:`, or `all`), or an unknown id;
+- a friction or block check (in `checks:` or `rc_checks:`) without rule ids: on the check
+  (`{value, rules}`), or on the step (`rules: [...]` for all its failing checks, or `rules: {check: [...]}`);
+- an id not in rules/index.yaml, or `none-fits` without a one-line `none_fits:` reason.
+
+Records dated before 2026-12-22 are exempt: run records are append-only, so they keep what they said.
+`personas_by: agent <date>` marks an agent's choice; build.py --status counts those still waiting for review.
+
 ## Rules
 
 - Anything not recorded is written `not recorded`. Never fill a version, hash or time from memory.
 - Module and app versions come from `tools/versions.py`, which reads the profile's installed manifests
   and its newest log, read-only. Run it on the test profile at the end of the session.
 - `checks` use the six check names; `actual` says what the person met, in one plain sentence, and
-  `rules` cites rule IDs from `rules/`.
+  `rules` cites rule IDs from `rules/` (the list: rules/index.yaml).
 - Evidence paths are relative to the repository root, as in journeys.yaml.
 - Backfilled records (written before scenarios existed) say `backfilled: true` and
   `scenario: none (ad-hoc run before scenarios existed)`, and copy results from journeys.yaml as it
-  stood after the run.
+  stood after the run. Backfills written from 2026-12-22 add `backfilled_on:` and `sources:` (what they were
+  written from) and pass the strict lint like any new record.
 
 ## Release-candidate records
 

@@ -1,0 +1,23 @@
+# Backfilled 2026-12-22 from the release-candidate recheck report, journeys.yaml commits and evidence; what one session saw: Basecamp's Applications during the evening candidate recheck on macOS.
+run: 2026-12-16-j0-install-basecamp-macos-b
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  modules: "LEZ App 1.5.0-rc.2 installed; 1.5.0-rc.3 listed in the candidate catalog before its macOS build existed"
+sources: ["release-candidate recheck report 2026-12-16 (private)", "journeys.yaml commit 026d469", "evidence commit 0190f7a", "findings F-133, F-137 (private list)", "evidence/2026-12-16/rc2-macos/"]
+note: "Seen in the same session as 2026-12-16-rc-j20-lez-transfer-macos-b; recorded here because it is Basecamp's shell. journeys.yaml only gained the ask; no check changed."
+steps:
+  upgrade-apps:
+    checked: not recorded
+    actual: "While the catalog's newest LEZ App (1.5.0-rc.3) had no macOS build (before 20:21 UTC), Applications still offered it; Install did nothing and said nothing, and Package Manager showed INSTALLED (disabled) beside Upgrade Available (F-137). Welcome search now opens details with Open as the main button, but opening the app from the backend still pops 'Downgrade App?' with Downgrade as the default, for the LEZ App and the archived Explorer (F-133 partly)."
+    evidence: [evidence/2026-12-16/f137-p-16-install-click.png, evidence/2026-12-16/rc2-macos/p-15-lezapp-offers-rc3-no-darwin.png, evidence/2026-12-16/rc2-macos/p-09-lez-details-installed-but-upgrade.png, evidence/2026-12-16/rc2-macos/p-06-pm-lezapp-installed-label.png, evidence/2026-12-16/rc2-macos/p-28-F133-search-open.png, evidence/2026-12-16/rc2-macos/p-56-F133-openapp-downgrade-dialog.png, evidence/2026-12-16/rc2-macos/p-66-F133-openapp-explorer-downgrade.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/669", checks: [works, understandable]}]
+session: none

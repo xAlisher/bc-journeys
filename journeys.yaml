@@ -18,6 +18,9 @@
 # Every friction or block check has an ask mapped to it, a reason, or both (README: Why a check isn't green):
 #   asks:    - {url: "...", label: "...", checks: [works, understandable]}   # checks the issue would turn green
 #   reasons: {understandable: "One plain sentence, at most 140 characters: what a person hits."}
+# Such a step (friction or block on any system) also names who it hurts: personas: [ids from personas: below]
+# or personas: all. personas_by: agent <date> marks an agent's proposal; delete that line once reviewed.
+# build.py --status fails without it (strict lint, 2026-12-22).
 #
 # A step may link its docs page: docs: "https://docs.logos.co/..." (or a list). A step whose journey hands off
 # to another names it: continues_in: <journey id>.
@@ -153,6 +156,8 @@ journeys:
       - id: find-download
         stage: install
         name: Find the download on logos.co
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [website]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -189,6 +194,8 @@ journeys:
       - id: download-file
         stage: install
         name: Download the right file
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [website, basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -231,6 +238,8 @@ journeys:
       - id: verify-file
         stage: install
         name: Verify the download
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [website, basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -270,6 +279,8 @@ journeys:
       - id: install-app
         stage: install
         name: "Install it: executable, in a stable place"
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -313,6 +324,8 @@ journeys:
       - id: first-launch
         stage: orientation
         name: "Start it: open Basecamp the way you open other apps"
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -354,6 +367,8 @@ journeys:
       - id: welcome
         stage: orientation
         name: "Welcome: choose how to start"
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -390,6 +405,8 @@ journeys:
       - id: home-screen
         stage: orientation
         name: "Home: know what Basecamp is for and what to do first"
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -431,6 +448,8 @@ journeys:
         branch: "Advanced setup"
         stage: orientation
         name: "Advanced setup: choose where apps come from"
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -468,6 +487,8 @@ journeys:
       - id: app-menu
         stage: install
         name: Open it again from the app menu, with its icon
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -507,6 +528,8 @@ journeys:
         lifecycle: upgrading
         stage: install
         name: Learn there's a new version
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         branch: "Upgrading Basecamp"
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -561,6 +584,8 @@ journeys:
         lifecycle: upgrading
         stage: install
         name: Replace the old version
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         branch: "Upgrading Basecamp"
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -614,6 +639,8 @@ journeys:
         lifecycle: upgrading
         stage: install
         name: Keep your profile, apps and settings
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         branch: "Upgrading Basecamp"
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -648,6 +675,8 @@ journeys:
         lifecycle: upgrading
         stage: install
         name: Update installed apps and modules
+        personas: [evaluator, community-member, private-money, ui-operator]
+        personas_by: agent 2026-12-22
         branch: "Upgrading Basecamp"
         components: [basecamp, catalog-infra]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -735,6 +764,8 @@ journeys:
       - id: orientation
         stage: orientation
         name: Open the Chat app
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [basecamp, chat]
         version: "0.4.2"
         checked: "2026-12-14T11:06+01:00"
@@ -758,6 +789,8 @@ journeys:
       - id: rln-membership
         stage: network
         name: Get a messaging membership (RLN, automatic)
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [rln, delivery]
         version: "0.4.1"
         checked: 2026-12-08
@@ -786,6 +819,8 @@ journeys:
         branch: "If the free membership fails"
         stage: network
         name: See that the free membership failed
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [rln, basecamp]
         version: "0.4.1"
         checked: "2026-12-09T16:04+01:00"
@@ -805,6 +840,8 @@ journeys:
         checked_on: [linux, macos]    # macOS 12-07, Linux 12-09; the checks are the worse of the two
         stage: network
         name: Try the free membership again
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [rln]
         version: "0.4.1"
         checked: "2026-12-09T16:14+01:00"
@@ -827,6 +864,8 @@ journeys:
         branch: "If the free membership fails"
         stage: network
         name: Fund the node's own payer account
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [rln, lez]
         version: "0.4.1"
         checked: 2026-12-07
@@ -858,6 +897,8 @@ journeys:
       - id: find-someone
         stage: first-app
         name: Find someone to talk to
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [chat]
         version: "0.4.0"
         checked: 2026-12-01
@@ -901,6 +942,8 @@ journeys:
         branch: "Chat in a group"
         stage: first-app
         name: Invite members by their address
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [chat]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol"
         version: "0.4.1"
@@ -923,6 +966,8 @@ journeys:
         branch: "Chat in a group"
         stage: first-app
         name: Send a message the whole group gets
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [chat, delivery, rln]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group"
         version: "0.4.1"
@@ -953,6 +998,8 @@ journeys:
       - id: first-message
         stage: first-app
         name: Send a first chat message
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [chat, delivery, rln]
         version: "0.4.1"
         checked: 2026-12-08
@@ -982,6 +1029,8 @@ journeys:
         branch: "Hide who's sending"
         stage: first-app
         name: Start the Chat app built for the mix network
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [chat, delivery]
         docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet"
         version: "0.4.1"
@@ -1017,6 +1066,8 @@ journeys:
       - id: keep-talking
         stage: first-app
         name: Keep a conversation going after a restart
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [chat]
         version: "0.4.0"
         checked: 2026-12-01
@@ -1054,6 +1105,8 @@ journeys:
       - id: run-node
         stage: network
         name: Run a Logos Blockchain node (Quick start)
+        personas: [ui-operator, private-money]
+        personas_by: agent 2026-12-22
         components: [blockchain]
         version: "0.4.2"
         checked: "2026-12-14T13:17+01:00"
@@ -1090,6 +1143,8 @@ journeys:
       - id: empowering
         stage: network
         name: Earn test tokens (Empowering claim)
+        personas: [ui-operator, private-money]
+        personas_by: agent 2026-12-22
         components: [blockchain]
         version: "0.4.2"
         checked: "2026-12-14T13:22+01:00"
@@ -1145,6 +1200,8 @@ journeys:
       - id: bridge
         stage: value
         name: Bridge to LEZ and back
+        personas: [ui-operator, private-money]
+        personas_by: agent 2026-12-22
         components: [lez, blockchain]
         version: "0.4.2"
         checked: "2026-12-14T13:29+01:00"
@@ -1222,6 +1279,8 @@ journeys:
       - id: lez-open
         stage: value
         name: Open the LEZ Wallet and see your balance
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez]
         docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
         version: "0.4.2"
@@ -1286,6 +1345,8 @@ journeys:
         branch: "Fresh account: bridge in from L1"
         stage: value
         name: Copy the account's deposit code
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         docs: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp"
         version: "0.4.2"
@@ -1314,6 +1375,8 @@ journeys:
         branch: "Fresh account: send to its initial key"
         stage: value
         name: Get the account's initial key from its owner
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-native-tokens-on-lez"
         version: "0.4.2"
@@ -1333,6 +1396,8 @@ journeys:
         branch: "Fresh account: send to its initial key"
         stage: value
         name: Send to the initial key
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez]
         version: "0.4.1"
         checked: "2026-12-09T16:45+01:00"
@@ -1366,6 +1431,8 @@ journeys:
       - id: pv-shield
         stage: value
         name: Shield public TestToken into your private account
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
         version: "0.4.1"
@@ -1382,6 +1449,8 @@ journeys:
       - id: pv-balance
         stage: value
         name: See the private balance (the private scan catches up)
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez]
         version: "0.4.2"
         checked: "2026-12-14T13:29+01:00"
@@ -1448,6 +1517,8 @@ journeys:
       - id: wd-review
         stage: value
         name: Review the fee and withdraw
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez]
         version: "0.4.1"
         checked: "2026-12-09T16:08+01:00"
@@ -1582,6 +1653,8 @@ journeys:
       - id: storage-start
         stage: data
         name: Storage starts
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [storage]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -1624,6 +1697,8 @@ journeys:
       - id: install-over-storage
         stage: explore
         name: Install apps over Logos Storage
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [storage, catalog-infra]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -1663,6 +1738,8 @@ journeys:
       - id: upload-share
         stage: data
         name: Upload a file and share it
+        personas: [community-member]
+        personas_by: agent 2026-12-22
         components: [storage]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -1724,6 +1801,8 @@ journeys:
       - id: seq-hold-stake
         stage: network
         name: Earn the minimum stake (25 TestToken)
+        personas: [ui-operator]
+        personas_by: agent 2026-12-22
         components: [blockchain]
         version: "0.4.1"
         checked: "2026-12-09T16:30+01:00"
@@ -1758,6 +1837,8 @@ journeys:
       - id: seq-bridge-stake
         stage: value
         name: Move the stake to a LEZ public account
+        personas: [ui-operator]
+        personas_by: agent 2026-12-22
         components: [blockchain, lez]
         version: "0.4.1"
         checked: "2026-12-09T16:08+01:00"
@@ -1793,6 +1874,8 @@ journeys:
       - id: seq-run
         stage: network
         name: Run a LEZ sequencer
+        personas: [ui-operator]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         version: "0.4.1"
         checked: "2026-12-09T16:30+01:00"
@@ -1824,6 +1907,8 @@ journeys:
       - id: seq-join
         stage: network
         name: Stake and join the committee
+        personas: [ui-operator]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         version: "0.4.1"
         checked: "2026-12-09T16:30+01:00"
@@ -1848,6 +1933,8 @@ journeys:
       - id: seq-earn
         stage: value
         name: Earn producer rewards
+        personas: [ui-operator]
+        personas_by: agent 2026-12-22
         components: [lez]
         version: "0.4.1"
         checked: "2026-12-09T16:30+01:00"
@@ -1879,6 +1966,8 @@ journeys:
       - id: package
         stage: publish
         name: Package the app as a .lgx
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools, docs]
         docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
         checked: null
@@ -1914,6 +2003,8 @@ journeys:
       - id: publish-repo
         stage: publish
         name: Publish it in your own repository (logos-repo.json)
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [catalog-infra, docs]
         notes: "docs.logos.co has no procedure for publishing to your own repository yet: its index (https://docs.logos.co/llms.txt) has only the LGX package format reference."
         checked: null
@@ -1962,6 +2053,8 @@ journeys:
       - id: sign
         stage: publish
         name: Sign it, so people aren't asked to install anyway
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools, basecamp]
         docs: "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference"
         notes: "docs.logos.co has no step-by-step procedure for signing yet; the LGX reference describes the lgx tool that signs packages."
@@ -2000,6 +2093,8 @@ journeys:
       - id: share-link
         stage: publish
         name: Share one link that installs it
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2061,6 +2156,8 @@ journeys:
       - id: find-directory
         stage: explore
         name: Come across a community directory or starter pack
+        personas: [evaluator, platform-builder, community-member]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         version: "0.4.1"
         checked: "2026-12-09T16:14+01:00"
@@ -2094,6 +2191,8 @@ journeys:
       - id: trust-repo
         stage: explore
         name: See who runs it and what is signed, before adding it
+        personas: [evaluator, platform-builder, community-member]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         version: "0.4.1"
         checked: "2026-12-09T16:15+01:00"
@@ -2156,6 +2255,8 @@ journeys:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/626", checks: ["findable", "installs"]}
         stage: explore
         name: Add a repository and install from one link
+        personas: [evaluator, platform-builder, community-member]
+        personas_by: agent 2026-12-22
         components: [basecamp, catalog-infra]
         notes: "Reached from a link to an app, this is the 'No repository yet' side path of Open a link to Basecamp. 12-09 (Linux, 0.4.1): the URL pasted in Settings › Package Repositories added 23 apps after Reload. KYM (Finance) installed in about 1 min and opened; the dialog said two of its dependencies come from Logos Official. Afterwards its details showed both Open and Install. Scenario j6.add-install@1 (draft)."
         version: "0.4.1"
@@ -2173,6 +2274,8 @@ journeys:
       - id: repo-updates
         stage: explore
         name: Keep getting updates from that repository
+        personas: [evaluator, platform-builder, community-member]
+        personas_by: agent 2026-12-22
         components: [basecamp, catalog-infra]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2196,6 +2299,8 @@ journeys:
       - id: remove-repo
         stage: explore
         name: Remove the repository and its apps cleanly
+        personas: [evaluator, platform-builder, community-member]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         version: "0.4.1"
         checked: "2026-12-09T16:16+01:00"
@@ -2254,6 +2359,8 @@ journeys:
       - id: ol-click
         stage: explore
         name: Click a link to an app on a web page
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp, website]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2293,6 +2400,8 @@ journeys:
         branch: "No Basecamp yet"
         stage: install
         name: Land on a page that says what the link does and how to get Basecamp
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [website]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2329,6 +2438,8 @@ journeys:
         branch: "No Basecamp yet"
         stage: install
         name: Download and install Basecamp
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [website, basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2362,6 +2473,8 @@ journeys:
         branch: "No Basecamp yet"
         stage: orientation
         name: First launch picks up the link's request
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2405,6 +2518,8 @@ journeys:
       - id: ol-open
         stage: explore
         name: Basecamp opens and says what the link asks for
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2449,6 +2564,8 @@ journeys:
         branch: "No repository yet"
         stage: explore
         name: See who runs the repository and what is signed
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2485,6 +2602,8 @@ journeys:
         branch: "No repository yet"
         stage: explore
         name: Add the repository, with one confirmation
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp, catalog-infra]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2520,6 +2639,8 @@ journeys:
       - id: ol-find
         stage: explore
         name: Basecamp finds the app that answers the link
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2559,6 +2680,8 @@ journeys:
         branch: "App not installed"
         stage: explore
         name: Install the app
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp, catalog-infra]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2606,6 +2729,8 @@ journeys:
       - id: ol-start-app
         stage: first-app
         name: Open the app
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2640,6 +2765,8 @@ journeys:
         branch: "App not set up"
         stage: first-app
         name: Set the app up (an account or a wallet)
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp, lez]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2674,6 +2801,8 @@ journeys:
         branch: "App not set up"
         stage: first-app
         name: Come back to the request after setup
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -2707,6 +2836,8 @@ journeys:
       - id: ol-prefilled
         stage: first-app
         name: The app opens with the request filled in (a donation, say)
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez, basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2744,6 +2875,8 @@ journeys:
       - id: ol-confirm
         stage: value
         name: Check it and confirm
+        personas: [community-member, evaluator, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -2791,6 +2924,8 @@ journeys:
       - id: bfb-choose
         stage: build
         name: Choose what to build
+        personas: [platform-builder, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [docs]
         docs: "https://docs.logos.co/build-an-app"
         checked: null
@@ -2857,6 +2992,8 @@ journeys:
       - id: bfb-tools
         stage: build
         name: Install the build tools
+        personas: [platform-builder, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools, docs]
         docs: "https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold"
         checked: null
@@ -2927,6 +3064,8 @@ journeys:
       - id: fa-start
         stage: build
         name: Pick how to start
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [docs]
         docs: "https://docs.logos.co/build-an-app"
         checked: null
@@ -2964,6 +3103,8 @@ journeys:
         branch: "Build a core module by hand"
         stage: build
         name: Build and run a core module
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools, docs]
         docs: "https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module"
         checked: null
@@ -2991,6 +3132,8 @@ journeys:
       - id: fa-scaffold
         stage: build
         name: Create a module with Logos Scaffold
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools, docs]
         docs: "https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"
         checked: null
@@ -3029,6 +3172,8 @@ journeys:
         branch: "Build a C++ UI module"
         stage: build
         name: Build a C++ UI module
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools, docs]
         docs: "https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module"
         checked: null
@@ -3056,6 +3201,8 @@ journeys:
       - id: fa-api
         stage: build
         name: "Use one module's API: Chat, Storage or Delivery"
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [chat, storage, delivery, docs]
         docs:
           - "https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api"
@@ -3098,6 +3245,8 @@ journeys:
       - id: fa-load
         stage: build
         name: Install it in Basecamp from the local .lgx and load it
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp#install-from-a-local-lgx-file"
         checked: null
@@ -3133,6 +3282,8 @@ journeys:
         branch: "Test it before you share it"
         stage: build
         name: Click through it at phone and desktop width, headlessly
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [builder-tools]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3151,6 +3302,8 @@ journeys:
       - id: fa-works
         stage: build
         name: See it work in your Basecamp
+        personas: [explorer-builder, platform-builder]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3227,6 +3380,8 @@ journeys:
             evidence: ["evidence/2026-12-09/j10-send-ethereum/j10-mac-01-eth-install-dialog.png"]
         stage: first-app
         name: Install the Ethereum Wallet, the Signer and the Keystore
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [eth-wallet, signer, keystore]
         version: "0.4.1"
         checked: "2026-12-09T16:15+01:00"
@@ -3241,6 +3396,8 @@ journeys:
         branch: "Sign with Keycard"
         stage: keys
         name: Add accounts from your Keycard
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3267,6 +3424,8 @@ journeys:
         branch: "Sign with Keycard"
         stage: keys
         name: Unlock the card's wallet in the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3289,6 +3448,8 @@ journeys:
       - id: eth-keystore
         stage: keys
         name: "Create or import an account in the Keystore"
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keystore]
         version: "0.4.1"
         checked: "2026-12-09T16:20+01:00"
@@ -3307,6 +3468,8 @@ journeys:
       - id: eth-unlock
         stage: keys
         name: Unlock it in the Signer, once per session
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [signer, keystore]
         version: "0.4.1"
         checked: "2026-12-09T18:41+01:00"
@@ -3325,6 +3488,8 @@ journeys:
       - id: eth-balances
         stage: value
         name: See your balances
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [eth-wallet, eth-rpc]
         version: "0.4.1"
         checked: "2026-12-09T18:41+01:00"
@@ -3352,6 +3517,8 @@ journeys:
         branch: "Choose your connection"
         stage: value
         name: Set your own endpoint in Ethereum RPC
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [eth-rpc]
         version: "0.4.1"
         checked: "2026-12-09T16:21+01:00"
@@ -3371,6 +3538,8 @@ journeys:
         branch: "Choose your connection"
         stage: value
         name: Or have it checked by Verified Proxy
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [eth-rpc]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3391,6 +3560,8 @@ journeys:
       - id: eth-send
         stage: value
         name: "Fill in Send: network, recipient and amount"
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [eth-wallet]
         version: "0.4.1"
         checked: "2026-12-09T18:42+01:00"
@@ -3411,6 +3582,8 @@ journeys:
       - id: eth-review
         stage: value
         name: Review what leaves, to whom and the most it can cost, then confirm
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [eth-wallet]
         version: "0.4.1"
         checked: "2026-12-09T18:42+01:00"
@@ -3429,6 +3602,8 @@ journeys:
       - id: eth-approve
         stage: keys
         name: Approve it in the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [signer]
         version: "0.4.1"
         checked: "2026-12-09T18:43+01:00"
@@ -3486,6 +3661,8 @@ journeys:
       - id: kc-install
         stage: first-app
         name: Install Keycard and the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard, signer]
         version: 0.4.1
         checked: "2026-12-09T17:08+01:00"
@@ -3524,6 +3701,8 @@ journeys:
       - id: kc-connect
         stage: keys
         name: Connect the card, in a reader or as a Keycard Shell over USB
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard]
         version: 0.4.1
         checked: "2026-12-09T17:09+01:00"
@@ -3557,6 +3736,8 @@ journeys:
       - id: kc-ready
         stage: keys
         name: "Get a new card ready: PIN, PUK and recovery phrase"
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard]
         version: 0.4.1
         checked: "2026-12-09T17:17+01:00"
@@ -3598,6 +3779,8 @@ journeys:
       - id: kc-add
         stage: keys
         name: Add accounts from it, entering the PIN once
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard]
         version: 0.4.1
         checked: "2026-12-09T17:18+01:00"
@@ -3634,6 +3817,8 @@ journeys:
       - id: kc-unlock
         stage: keys
         name: Unlock the card's wallet in the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard, signer]
         version: 0.4.1
         checked: "2026-12-09T17:19+01:00"
@@ -3668,6 +3853,8 @@ journeys:
         branch: "Card locked: PIN blocked"
         stage: keys
         name: See that the PIN is blocked and how many PUK tries are left
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3696,6 +3883,8 @@ journeys:
         branch: "Card locked: PIN blocked"
         stage: keys
         name: Unblock it with the PUK and set a new PIN
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3719,6 +3908,8 @@ journeys:
       - id: kc-sign
         stage: keys
         name: Sign a first request, checked in the Signer, then approved with the PIN
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3783,6 +3974,8 @@ journeys:
             evidence: ["evidence/2026-12-09/j12-swap-ethereum/j12-mac-01-uniswap.png"]
         stage: first-app
         name: Install Uniswap and Token Lists
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [uniswap, token-lists]
         version: "0.4.1"
         checked: "2026-12-09T16:23+01:00"
@@ -3795,6 +3988,8 @@ journeys:
         branch: "Sign with Keycard"
         stage: keys
         name: Use a Keycard account, unlocked in the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [keycard, signer]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -3852,6 +4047,8 @@ journeys:
       - id: sw-quote
         stage: value
         name: "Enter an amount and read the quote: rate, minimum received, price impact"
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [uniswap]
         version: "0.4.1"
         checked: "2026-12-09T16:23+01:00"
@@ -3886,6 +4083,8 @@ journeys:
       - id: sw-approve
         stage: keys
         name: Approve it in the Signer, as one decision
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [signer]
         version: "0.4.1"
         checked: "2026-12-09T18:44+01:00"
@@ -3907,6 +4106,8 @@ journeys:
       - id: sw-done
         stage: value
         name: See the new balance
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [uniswap, eth-wallet]
         version: "0.4.1"
         checked: "2026-12-09T18:45+01:00"
@@ -3947,6 +4148,8 @@ journeys:
       - id: lt-start
         stage: value
         name: Start with tokens in your LEZ account
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez]
         version: "0.4.1"
         checked: "2026-12-09T16:36+01:00"
@@ -3987,6 +4190,8 @@ journeys:
         branch: "Send privately"
         stage: value
         name: Send to their private account, checking the fee first
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-2-send-funds-to-the-recipients-private-account"
         version: "0.4.1"
@@ -4005,6 +4210,8 @@ journeys:
         branch: "Send privately"
         stage: value
         name: The recipient scans for it and receives it
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states#step-3-receive-and-spend-the-incoming-funds-as-the-recipient"
         version: "0.4.1"
@@ -4022,6 +4229,8 @@ journeys:
       - id: lt-install
         stage: first-app
         name: Install the Logos DEX App and Token
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez-dex]
         version: "0.4.1"
         checked: "2026-12-09T16:26+01:00"
@@ -4051,6 +4260,8 @@ journeys:
       - id: lt-connect
         stage: first-app
         name: Connect both apps to your LEZ wallet
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez-dex, lez]
         version: "0.4.1"
         checked: "2026-12-09T16:29+01:00"
@@ -4064,6 +4275,8 @@ journeys:
       - id: lt-create
         stage: value
         name: Create a token, with its supply and who can mint more
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez-dex]
         version: "0.4.1"
         checked: "2026-12-09T16:45+01:00"
@@ -4085,6 +4298,8 @@ journeys:
       - id: lt-pool
         stage: value
         name: Create a pool for it on the Logos DEX
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez-dex]
         version: "0.4.1"
         checked: "2026-12-09T18:47+01:00"
@@ -4101,6 +4316,8 @@ journeys:
       - id: lt-swap
         stage: value
         name: Swap on the Logos DEX
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez-dex]
         version: "0.4.1"
         checked: "2026-12-09T18:42+01:00"
@@ -4117,6 +4334,8 @@ journeys:
       - id: lt-position
         stage: value
         name: See your position, and take your liquidity out
+        personas: [private-money, explorer-builder]
+        personas_by: agent 2026-12-22
         components: [lez-dex]
         version: "0.4.1"
         checked: "2026-12-09T18:48+01:00"
@@ -4158,6 +4377,8 @@ journeys:
       - id: as-add-repo
         stage: explore
         name: Add the swap app's catalogue
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-1-add-the-catalogue-and-install-the-app"
         version: "0.4.1"
@@ -4212,6 +4433,8 @@ journeys:
             asks: []
         stage: first-app
         name: Install the atomic swap app
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-1-add-the-catalogue-and-install-the-app"
         version: "0.4.1"
@@ -4224,6 +4447,8 @@ journeys:
       - id: as-setup
         stage: keys
         name: "Set up its accounts: an Ethereum key and a LEZ account, activated"
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [lez, docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-2-set-up-your-accounts"
         version: "0.4.1"
@@ -4252,6 +4477,8 @@ journeys:
       - id: as-fund
         stage: value
         name: Send test ETH to the address it shows
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [docs]
         docs: "https://docs.logos.co/basecamp/atomic-swaps-poc#step-2-set-up-your-accounts"
         version: "0.4.1"
@@ -4346,6 +4573,8 @@ journeys:
             evidence: ["evidence/2026-12-09/j15-send-bitcoin/j15-mac-03-btc-open.png"]
         stage: first-app
         name: Install the Bitcoin Wallet
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [bitcoin, signer]
         version: "0.4.1"
         checked: "2026-12-09T16:35+01:00"
@@ -4357,6 +4586,8 @@ journeys:
       - id: btc-sources
         stage: network
         name: Choose where the wallet reads the chain
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [bitcoin]
         version: "0.4.1"
         checked: "2026-12-09T18:47+01:00"
@@ -4378,6 +4609,8 @@ journeys:
         branch: "Your own node"
         stage: network
         name: Install the Bitcoin Node and let it sync
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [bitcoin]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -4415,6 +4648,8 @@ journeys:
         branch: "Your own node"
         stage: network
         name: Pick your own node in the wallet
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [bitcoin]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -4454,6 +4689,8 @@ journeys:
       - id: btc-account
         stage: keys
         name: Open an account from the Keystore or a Keycard, approved in the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [bitcoin, keystore, signer]
         version: "0.4.1"
         checked: "2026-12-09T16:37+01:00"
@@ -4517,6 +4754,8 @@ journeys:
       - id: btc-approve
         stage: keys
         name: Review it, then approve it in the Signer
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [bitcoin, signer]
         version: "0.4.1"
         checked: "2026-12-09T18:51+01:00"
@@ -4595,6 +4834,8 @@ journeys:
             evidence: ["evidence/2026-12-09/j16-send-monero/j16-mac-01-monero-open.png"]
         stage: first-app
         name: Install the Monero Wallet
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [monero]
         version: "0.4.1"
         checked: "2026-12-09T16:30+01:00"
@@ -4623,6 +4864,8 @@ journeys:
         branch: "Your own node"
         stage: network
         name: Install the Monero Node and let it sync
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [monero]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -4664,6 +4907,8 @@ journeys:
         branch: "Your own node"
         stage: network
         name: Pick your own node in the wallet
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [monero]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -4698,6 +4943,8 @@ journeys:
       - id: xmr-wallet
         stage: keys
         name: Create or restore a wallet, with a password, and write down its seed
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [monero]
         version: "0.4.1"
         checked: "2026-12-09T16:32+01:00"
@@ -4748,6 +4995,8 @@ journeys:
       - id: xmr-send
         stage: value
         name: Fill in Send and review it
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [monero]
         version: "0.4.1"
         checked: "2026-12-09T18:49+01:00"
@@ -4840,6 +5089,8 @@ journeys:
             asks: []
         stage: first-app
         name: Install the Zcash Wallet
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
         version: "0.4.1"
         checked: "2026-12-09T16:40+01:00"
@@ -4851,6 +5102,8 @@ journeys:
       - id: zec-source
         stage: network
         name: Choose where the wallet reads the chain
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
         version: "0.4.1"
         checked: "2026-12-09T16:40+01:00"
@@ -4873,6 +5126,8 @@ journeys:
         branch: "Your own node"
         stage: network
         name: Install the Zcash Zebra Node and let it sync
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -4903,6 +5158,8 @@ journeys:
         branch: "Your own node"
         stage: network
         name: Pick your own node in the wallet
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -4921,6 +5178,8 @@ journeys:
       - id: zec-wallet
         stage: keys
         name: Create or restore a wallet and keep its recovery phrase
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
         version: "0.4.1"
         checked: "2026-12-09T16:41+01:00"
@@ -4942,6 +5201,8 @@ journeys:
       - id: zec-receive
         stage: value
         name: Receive Zcash to a shielded address or its QR code
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
         version: "0.4.1"
         checked: "2026-12-09T16:42+01:00"
@@ -4992,6 +5253,8 @@ journeys:
       - id: zec-done
         stage: value
         name: See it in history
+        personas: [private-money]
+        personas_by: agent 2026-12-22
         components: [zcash]
 
         version: "0.4.1"
@@ -5027,6 +5290,8 @@ journeys:
       - id: ir-start
         stage: first-app
         name: Do something that needs another app (bridging to LEZ, say)
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp, blockchain, lez]
         version: "0.4.1"
         checked: "2026-12-09T16:12+01:00"
@@ -5069,6 +5334,8 @@ journeys:
         branch: "A request from a web link"
         stage: first-app
         name: Click a link that asks an app for something
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp, website]
         version: "0.4.1"
         checked: "2026-12-09T16:13+01:00"
@@ -5102,6 +5369,8 @@ journeys:
         branch: "A request from a web link"
         stage: first-app
         name: Pick the app that answers it, this time only
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -5134,6 +5403,8 @@ journeys:
       - id: ir-choose
         stage: first-app
         name: Pick which app answers
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -5164,6 +5435,8 @@ journeys:
       - id: ir-remember
         stage: first-app
         name: "Choose: only this time, or always"
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -5197,6 +5470,8 @@ journeys:
       - id: ir-answer
         stage: first-app
         name: The app answers, and you're back where you were
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -5232,6 +5507,8 @@ journeys:
       - id: ir-settings
         stage: first-app
         name: See and change remembered choices in Settings › Intents
+        personas: [explorer-builder, private-money]
+        personas_by: agent 2026-12-22
         components: [basecamp]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -5277,6 +5554,8 @@ journeys:
       - id: mx-node
         stage: network
         name: Have your node running
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [blockchain, storage, delivery]
         version: "0.4.1"
         checked: "2026-12-09T16:12+01:00"
@@ -5306,6 +5585,8 @@ journeys:
         branch: "From the command line"
         stage: network
         name: Run a node from the command line
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [blockchain, storage, delivery, docs]
         docs: "https://docs.logos.co/run-a-node"
         checked: null
@@ -5355,6 +5636,8 @@ journeys:
         branch: "From the command line"
         stage: network
         name: Scrape it with your own Prometheus
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [docs]
         docs: "https://docs.logos.co/run-a-node/expose-node-metrics#step-6-scrape-the-node-with-prometheus"
         checked: null
@@ -5395,6 +5678,8 @@ journeys:
             evidence: ["evidence/2026-12-09/j19-node-health/j19-mac-02-install-dialog.png", "evidence/2026-12-09/j19-node-health/j19-mac-03-installing.png", "evidence/2026-12-09/j19-node-health/j19-mac-04-installed.png"]
         stage: first-app
         name: Install the Metrics app
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [metrics]
         version: "0.4.1"
         checked: "2026-12-09T16:05+01:00"
@@ -5406,6 +5691,8 @@ journeys:
       - id: mx-download
         stage: first-app
         name: Let it fetch Prometheus and Grafana on first open
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [metrics]
         version: "0.4.1"
         checked: "2026-12-09T16:06+01:00"
@@ -5428,6 +5715,8 @@ journeys:
       - id: mx-summary
         stage: network
         name: "Read the summary: the Delivery node and the services running"
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [metrics]
         version: "0.4.1"
         checked: "2026-12-09T16:20+01:00"
@@ -5450,6 +5739,8 @@ journeys:
       - id: mx-dashboards
         stage: network
         name: Open the dashboards in your browser
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [metrics]
         version: "0.4.1"
         checked: "2026-12-09T16:20+01:00"
@@ -5468,6 +5759,8 @@ journeys:
       - id: mx-keep
         stage: network
         name: Keep the dashboards you changed after a restart
+        personas: [explorer-builder, contributor]
+        personas_by: agent 2026-12-22
         components: [metrics]
         version: "0.4.1"
         checked: "2026-12-09T16:09+01:00"

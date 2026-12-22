@@ -1,0 +1,22 @@
+# Backfilled 2026-12-22 from a journeys.yaml commit; what one session saw: the stake step checked by hand on macOS.
+run: 2026-12-15-j4-mine-bridge-macos-b
+journey: j4-mine-bridge
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: person, id: "Alisher (Sherali)", reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded}
+build:
+  basecamp: {version: "0.4.2", file: not recorded, sha256: not recorded, commit: not recorded}
+  modules: not recorded
+sources: ["journeys.yaml commit 32a9f39"]
+note: "A separate hand check from the agent's bridge recheck the same day (2026-12-15-j4-mine-bridge-macos). Only the stake step; which profile and Blockchain app version are not recorded."
+steps:
+  stake:
+    checked: "2026-12-15T15:00+01:00"
+    checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+    actual: "Checked by hand on Basecamp 0.4.2 (macOS): staking happens on its own, as on Linux."
+session: none

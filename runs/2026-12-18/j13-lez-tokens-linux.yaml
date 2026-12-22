@@ -1,0 +1,24 @@
+# Backfilled 2026-12-22 from run notes and evidence; what one session saw: installing the Logos DEX App next to the LEZ apps on Basecamp 0.4.2, a re-run of F-001.
+run: 2026-12-18-j13-lez-tokens-linux
+journey: j13-lez-tokens
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money, explorer-builder]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "headless", start_method: not recorded, isolation: "fresh profile"}
+build:
+  basecamp: {version: "0.4.2", file: not recorded, sha256: not recorded, commit: not recorded}
+  modules: "lez_core 0.8.1 before the DEX install, 0.4.3 after it (from the notes)"
+  catalog: {index: "the official catalog as of 2026-12-18", fetched: not recorded}
+sources: ["run notes (private)", "finding F-001 and F-167 notes (private list)", "evidence commit 7d3092b", "evidence/2026-12-18/f001-downgrade/"]
+note: "A re-run of an older finding (F-001) on 0.4.2, not a full journey run; journeys.yaml was not changed by it, so no check is graded. The result went to logos-package-manager-ui#124 as a comment."
+steps:
+  lt-install:
+    checked: not recorded
+    actual: "With LEZ App and LEZ Explorer installed and open, installing the Logos DEX App downgrades lez_core 0.8.1 to 0.4.3, after which LEZ App and LEZ Explorer say 'Incompatible Dependencies'. Package Manager then offers lez_core as an upgrade; its dialog says dependents 'keep working with the new version' (F-167), but after it the DEX App is incompatible and its module doesn't load, while the LEZ App opens again."
+    evidence: [evidence/2026-12-18/f001-downgrade/01-basecamp-042-home.png, evidence/2026-12-18/f001-downgrade/04-lez-app-installed.png, evidence/2026-12-18/f001-downgrade/08-dex-details-downgrade-badge.png, evidence/2026-12-18/f001-downgrade/09-dex-details-scrolled-notice.png, evidence/2026-12-18/f001-downgrade/10-dex-install-dialog-downgrade.png, evidence/2026-12-18/f001-downgrade/11-dex-installing-lez-core-0.4.3.png, evidence/2026-12-18/f001-downgrade/12-dex-installed-lez-badges.png, evidence/2026-12-18/f001-downgrade/13-lez-app-incompatible.png, evidence/2026-12-18/f001-downgrade/14-lez-explorer-incompatible.png, evidence/2026-12-18/f001-downgrade/18-package-manager-offers-upgrade.png, evidence/2026-12-18/f001-downgrade/19-upgrade-dialog-claims-keep-working.png, evidence/2026-12-18/f001-downgrade/21-dex-app-incompatible-after-upgrade.png, evidence/2026-12-18/f001-downgrade/22-lez-app-opens-after-upgrade.png, evidence/2026-12-18/f001-downgrade/24-module-inspector-amm-not-loaded.png]
+    asks: [{url: "https://github.com/logos-co/logos-package-manager-ui/issues/124", checks: [understandable]}]
+session: none

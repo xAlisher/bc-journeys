@@ -1,0 +1,22 @@
+# Backfilled 2026-12-22 from run notes and a demo film; what one session saw: the repository chip and the same-name publisher warning (logos-basecamp#676, #680), a PR demo on Linux.
+run: 2026-12-21-j6-find-community-apps-linux
+journey: j6-find-community-apps
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, platform-builder, community-member]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded}
+build:
+  basecamp: {version: not recorded, file: "fork build", sha256: not recorded, commit: "ad2bd4c5"}
+  modules: not recorded
+sources: ["run notes (private)", "demo film 2026-12-21 (private)", "journeys.yaml commit 34e20ad"]
+note: "A PR demo with local test repositories and throwaway keys (deleted after), not a run of the released build; closest steps are j6 trust-repo and add-install. The journeys.yaml commit only linked #680; no check graded."
+steps:
+  trust-repo:
+    checked: not recorded
+    actual: "The narrated film (1:51) shows an install link's repository marked as a New repository or as In your repositories, a warning for a look-alike app name from another publisher ('Adress Book'), and a switched-off repository with Turn on and install."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/680", checks: [understandable]}]
+session: none

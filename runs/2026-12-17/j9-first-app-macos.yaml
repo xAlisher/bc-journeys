@@ -1,0 +1,22 @@
+# Backfilled 2026-12-22 from run notes; what one session saw: a PR demo, dropping a .lgx onto Package Manager (logos-package-manager-ui#131) by hand on macOS.
+run: 2026-12-17-j9-first-app-macos
+journey: j9-first-app
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [explorer-builder, platform-builder]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: person, id: "Alisher (Sherali)", reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "test instance with Package Manager pinned to the PR head baf6373", sha256: not recorded, commit: not recorded}
+  modules: not recorded
+sources: ["run notes (private)"]
+note: "A PR demo, not a run of the released build: the closest journey step is j9 fa-load. An agent also ran simulated Finder drops through Qt's drop handlers on m1 (all passed: spaces, .LGX, non-ASCII names, a .txt and two files refused). No screenshots kept in the repository; no check graded."
+steps:
+  fa-load:
+    checked: not recorded
+    actual: "Dropping a .lgx from Finder onto Package Manager installs it, by hand."
+    pr: "https://github.com/logos-co/logos-package-manager-ui/pull/131"
+session: none

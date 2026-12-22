@@ -1,0 +1,31 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: Blockchain app 0.4.4-rc.1 on macOS. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j4-mine-bridge-macos
+journey: j4-mine-bridge
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: "macOS 26.5.1", arch: arm64, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {blockchain_ui: "0.4.4-rc.1", lez_wallet_ui: "1.5.0-rc.1", catalog: "blockchain-modules-release"}
+  modules: not recorded
+sources: ["release-candidate test report 2026-12-16 (private)", "finding F-134 (private list)", "evidence/2026-12-16/rc-macos/"]
+note: "Release-candidate pass on a Basecamp 0.4.2 developer build. The bridge couldn't run: after a restart the node needed about an hour before Online. Combine was not run. rc_checks were not graded."
+steps:
+  run-node:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass"
+    actual: "Node start, status, mining and auto-claim passed. After a restart the node needs about an hour, which blocked the bridge case."
+    evidence: [evidence/2026-12-16/rc-macos/d-11-pm-bc.png, evidence/2026-12-16/rc-macos/d-12-bc-upgrade-dialog.png, evidence/2026-12-16/rc-macos/d-13-bc-upgraded.png, evidence/2026-12-16/rc-macos/d-B4-01-reopen.png, evidence/2026-12-16/rc-macos/d-B4-03-started.png, evidence/2026-12-16/rc-macos/d-B4-05-after-restart.png, evidence/2026-12-16/rc-macos/d-B4-07-start3.png]
+  empowering: {status: not_run, note: "Not in this pass's cases."}
+  stake: {status: not_run, note: "Not in this pass's cases."}
+  bridge:
+    status: not_run
+    note: "Blocked: the node needed about an hour after restart. Form and hand-off seen only: 'Install LEZ Wallet from Package Manager', 'Named by lez_wallet_ui', and the consent 'LEZ App wants to blockchain.bridge.' (F-134)."
+    evidence: [evidence/2026-12-16/rc-macos/d-B-wallet-1280.png, evidence/2026-12-16/rc-macos/d-B2-bridge-390.png, evidence/2026-12-16/rc-macos/d-B2-bridge-700.png, evidence/2026-12-16/rc-macos/d-B3-bridge-1280.png, evidence/2026-12-16/rc-macos/d-L4-handoff-bridge.png, evidence/2026-12-16/rc-macos/d-L4-consent-small.png]
+session: none

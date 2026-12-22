@@ -1,0 +1,40 @@
+# Backfilled 2026-12-22 from journeys.yaml commits and evidence; what one session saw: logos.co and the install guide re-read on Linux after 0.4.2.
+run: 2026-12-15-j0-install-basecamp-linux
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, browser: "Chromium (page rendered and read)"}
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage", sha256: not recorded, commit: not recorded}
+  modules: not recorded
+  website: {url: "https://logos.co/basecamp", fetched: not recorded}
+sources: ["journeys.yaml commit 41bcef3", "journeys.yaml commit b882a68", "journeys.yaml commit 78707dd", "journeys.yaml commit a06a82a", "evidence/2026-12-15/j0-linux/", "run notes (private)"]
+note: "A re-read of logos.co/basecamp and the live install guide the day after the 2026-12-14 Linux run, once the site moved to 0.4.2 and the guide was fixed. No Basecamp window was opened; only the checks this re-read changed are recorded."
+steps:
+  find-download:
+    checked: "2026-12-15T14:48+01:00"
+    checks: {works: pass, understandable: pass, documented: pass}
+    actual: "logos.co/basecamp now says Basecamp v0.4.2, and every Install Basecamp button and the Linux link point at LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage on the 0.4.2 release; on 2026-12-14 it still gave the 0.4.1 file. The guide sends people to the latest release, so the two agree."
+    evidence: [evidence/2026-12-15/j0-linux/j0-lin-15-basecamp-page-v042.png]
+  verify-file:
+    checked: not recorded
+    checks: {works: pass, understandable: pass, documented: pass}
+    actual: "The site's Checksums link opens the 0.4.2 release, and the guide's sha256sum -c LogosBasecamp-Desktop-*.sha256 --ignore-missing on the site's file prints OK. The live guide names 0.4.2's files and checks the .sha256 file (logos-docs#776)."
+  install-app:
+    checked: not recorded
+    checks: {documented: pass}
+    actual: "Docs re-read: the live guide names 0.4.2's files in the chmod and launch lines."
+  first-launch:
+    checked: not recorded
+    checks: {documented: pass}
+    actual: "Docs re-read: the live guide names 0.4.2's files and says each start adds Logos Basecamp to the app menu."
+  upgrade:
+    checked: not recorded
+    checks: {documented: pass}
+    actual: "Docs re-read: the guide's Upgrade Basecamp section says each AppImage name carries its version, to delete the old file, make the new one executable and check it against its .sha256 file."
+session: none

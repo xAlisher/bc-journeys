@@ -1,0 +1,28 @@
+# Backfilled 2026-12-22 from the findings recheck notes and evidence; what one session saw: the released Blockchain app 0.4.4 rechecked against the candidate findings on Linux.
+run: 2026-12-17-j4-mine-bridge-linux
+journey: j4-mine-bridge
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "miner: 1600x900 (Xvfb); wild: not recorded", start_method: not recorded, machines: "miner (Basecamp 0.4.2 dev-portable with the candidates installed, then upgraded to the finals) and wild (stock 0.4.2 dev-portable, fresh isolated profile)"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  modules: "miner after the upgrade: blockchain_ui 0.4.4, lez_wallet_ui 1.5.0, lez_explorer_ui 1.4.3-rc.1, blockchain_module 0.4.3, lez_core 0.8.1 (evidence/2026-12-17/final-miner/installed-versions-1217.txt)"
+  catalog: {index: "Logos Official", generated: "2026-12-17T14:20Z (wild)", fetched: not recorded}
+sources: ["findings F-113, F-128, F-129, F-134 recheck notes 2026-12-17 (private list)", "evidence/2026-12-17/final-miner/"]
+note: "A recheck of the candidate findings on the released apps, not a full journey run; journeys.yaml was not changed by it, so no check is graded."
+steps:
+  run-node:
+    checked: not recorded
+    actual: "Package Manager offered UPGRADE 0.4.4-rc.2 to 0.4.4, signed by Logos (F-113 fixed). Upgraded at 16:43:31 while the node ran (process up 6:50): Blockchain 0.4.4 opened on 'Not started' with a Start Node button for about 30 s, then the card read 'Uptime: 14s' (F-129 still present)."
+    evidence: [evidence/2026-12-17/final-miner/06-bc-rc-open.png, evidence/2026-12-17/final-miner/07-bc-rc-node-online.png, evidence/2026-12-17/final-miner/08-bc-upgrade-dialog.png, evidence/2026-12-17/final-miner/09-F129-bc044-after-upgrade-node-running.png, evidence/2026-12-17/final-miner/10-F129-bc044-35s.png, evidence/2026-12-17/final-miner/F129-node-process-1217.txt]
+    asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", checks: [understandable]}]
+  bridge:
+    checked: not recorded
+    actual: "A 0.001 L1 to LEZ bridge (tx 35e32610...) credited in about 5 min; the 'Deposit submitted' notice sits below Review bridge, and at 390x844 the panel scrolls to both (F-128 fixed). Picking the account from the Blockchain app reads 'Named by the app you picked.' The install note still says 'Package Manager' and Basecamp's consents name raw requests (F-134 partly)."
+    evidence: [evidence/2026-12-17/final-miner/25-bc-wallet.png, evidence/2026-12-17/final-miner/26-F134-bridge-form.png, evidence/2026-12-17/final-miner/27-F134-consent.png, evidence/2026-12-17/final-miner/28-F134-lez-choose-account.png, evidence/2026-12-17/final-miner/29-F134-after-choose.png, evidence/2026-12-17/final-miner/33-F128-bc-bridge-prefilled.png, evidence/2026-12-17/final-miner/34-F128-bridge-filled.png, evidence/2026-12-17/final-miner/35-F128-bridge-review.png, evidence/2026-12-17/final-miner/36-F128-after-deposit-1280.png, evidence/2026-12-17/final-miner/37-F128-deposit-result-1280.png, evidence/2026-12-17/final-miner/38-F128-deposit-result-390.png, evidence/2026-12-17/final-miner/39-F128-deposit-result-390-scrolled.png, evidence/2026-12-17/final-miner/F134-qml-strings-bc044-lez150.txt]
+session: none

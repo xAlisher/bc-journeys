@@ -1,0 +1,22 @@
+# Backfilled 2026-12-22 from run notes and a demo clip; what one session saw: install links round two (single installed app opens directly), a PR demo on Linux.
+run: 2026-12-18-j6-find-community-apps-linux
+journey: j6-find-community-apps
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, platform-builder, community-member]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded}
+build:
+  basecamp: {version: "0.4.2", file: "fork build of the install-links branch prepared for upstream", sha256: not recorded, commit: "37e4eedb"}
+  modules: not recorded
+sources: ["run notes (private)", "demo clip 2026-12-18 (private)"]
+note: "A demo of the fork work behind logos-basecamp#676, not a run of the released build; the closest journey step is j6 add-install. The change's tests: red first, then unit 59/59 and QML 368/368. No check graded."
+steps:
+  add-install:
+    checked: not recorded
+    actual: "After a link installs a single app, the main button is an orange 'Open <app>' with Done second, and the card's own Open is gone; failed, refused and multi-app results keep Done. The 84 s clip shows one app; three apps (installed, refused, not in the repository); and an http link refused."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/pull/676", checks: [findable, installs]}]
+session: none

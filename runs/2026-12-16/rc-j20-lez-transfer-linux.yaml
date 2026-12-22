@@ -1,0 +1,49 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: LEZ App 1.5.0-rc.1 on Linux. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j20-lez-transfer-linux
+journey: j20-lez-transfer
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: x86_64, display: not recorded, start_method: not recorded, machine: "the funded testnet machine (not named in the report)"}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "1.5.0-rc.1", blockchain_ui: "0.4.4-rc.1", catalog: "blockchain-modules-release"}
+  modules: not recorded
+sources: ["release-candidate test report 2026-12-16 (private)", "findings F-126, F-130, F-131 (private list)", "evidence/2026-12-16/rc-linux/"]
+note: "Release-candidate pass on a Basecamp 0.4.2 developer build. Verdict in the report: LEZ App 1.5.0-rc.1 not yet (macOS freeze, fresh-profile install). On Linux the app worked end to end. A private 0.001 send also ran (about 14 min of proof); whether to an own or another private account is not recorded. rc_checks were not graded."
+steps:
+  lez-open:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass on an upgraded profile; fresh profile cannot install"
+    actual: "Installed via 'Upgrade anyway'. Wallet, accounts and password were kept across the upgrade and the Explorer config migrated; the backend survived a restart; unlock and the 1280/700/390 layouts passed. On a fresh profile the app is NOT AVAILABLE: it needs LEZ Core 0.8.0 or newer and the candidate catalog has 0.7.1; dependencies resolve within one repository (F-126)."
+    evidence: [evidence/2026-12-16/rc-linux/15-pm-lez.png, evidence/2026-12-16/rc-linux/16-lez-upgrade-dialog.png, evidence/2026-12-16/rc-linux/25-lez-rc-open.png, evidence/2026-12-16/rc-linux/29-after-unlock.png, evidence/2026-12-16/rc-linux/L2-1280-mont1.png, evidence/2026-12-16/rc-linux/L2-700-mont.png, evidence/2026-12-16/rc-linux/L2-390-m2.png, evidence/2026-12-16/rc-linux/f-05-lez-details.png, evidence/2026-12-16/rc-linux/f-07-both-details.png, evidence/2026-12-16/rc-linux/f-10-lezapp-after-core.png, evidence/2026-12-16/rc-linux/sig-07-lez-upgrade-click.png]
+  send:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass"
+    actual: "A public 0.001 send took about 2 min."
+    evidence: [evidence/2026-12-16/rc-linux/L3-public-result.png, evidence/2026-12-16/rc-linux/L3-priv-filled.png, evidence/2026-12-16/rc-linux/L3-priv-result.png]
+  confirmed:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "Open Blockchain app pass; status friction (report: should fix)"
+    actual: "With the node stopped, the Explorer chip kept 'Up to date' for 6+ min and a block search said 'No results'; after a restart it went Syncing 0% then 'Not running' for about 2 min. The account page said 'Account not found' above that account's transactions (F-131). During the private send's proof, lookups sat on 'Loading the account...' (F-130). 'Open Blockchain app' works."
+    evidence: [evidence/2026-12-16/rc-linux/L5-account.png, evidence/2026-12-16/rc-linux/L5-tx.png, evidence/2026-12-16/rc-linux/L5-node-off.png, evidence/2026-12-16/rc-linux/L5-node-off-2.png, evidence/2026-12-16/rc-linux/L5-node-off-3.png, evidence/2026-12-16/rc-linux/L5-during-proof-2.png, evidence/2026-12-16/rc-linux/L5-open-bc.png, evidence/2026-12-16/rc-linux/R1-restart-explorer.png, evidence/2026-12-16/rc-linux/R-acc-to-explorer.png]
+  br-deposit:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass"
+    actual: "A deposit request asked while the wallet was locked showed after unlock; 0.01 bridged from L1 and credited about 2 min after submit."
+    evidence: [evidence/2026-12-16/rc-linux/27-choose-locked.png, evidence/2026-12-16/rc-linux/29-after-unlock.png, evidence/2026-12-16/rc-linux/30-after-choose.png, evidence/2026-12-16/rc-linux/L4-l1-lez.png, evidence/2026-12-16/rc-linux/L4-in-blockchain.png]
+  recipient: {status: not_run, note: "Not a separate case in this pass."}
+  review: {status: not_run, note: "Not a separate case in this pass."}
+  recipient-sees: {status: not_run, note: "Not in this pass's cases."}
+  br-code: {status: not_run, note: "Not a separate case in this pass."}
+  fa-key: {status: not_run, note: "Not in this pass's cases."}
+  fa-send: {status: not_run, note: "Not in this pass's cases."}
+session: none

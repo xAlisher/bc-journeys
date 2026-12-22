@@ -1,0 +1,23 @@
+# Backfilled 2026-12-22 from the findings recheck notes and evidence; what one session saw: app upgrades and a fresh profile's installs after the Blockchain and LEZ finals, on Linux.
+run: 2026-12-17-j0-install-basecamp-linux
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machines: "wild (stock 0.4.2 dev-portable, fresh isolated profile) and miner (candidates installed)"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  modules: not recorded
+  catalog: {index: "Logos Official", generated: "2026-12-17T14:20Z", fetched: not recorded}
+sources: ["findings F-091, F-113, F-125 recheck notes 2026-12-17 (private list)", "evidence/2026-12-17/final-wild/", "evidence/2026-12-17/final-miner/"]
+note: "Same session as the 2026-12-17 j4, j20 and j21 Linux records. journeys.yaml was not changed by it, so no check is graded. With the finals installed, adding a second catalog repository with release candidates still offers Blockchain Module 0.5.0-rc.1 as an upgrade (F-125)."
+steps:
+  upgrade-apps:
+    checked: not recorded
+    actual: "With Blockchain 0.4.3 and LEZ Wallet 1.4.1 installed, Applications offered UPGRADE v0.4.3 to v0.4.4 and v1.4.1 to v1.5.0; both upgraded cleanly (F-113 fixed). On the fresh profile every package in each of the 25 apps' install plans read trusted (signed by Logos), none blocked or missing; six installed for real, all signed by Logos, LEZ App 1.5.0, Blockchain 0.4.4, Delivery Demo 0.4.1, Chat 0.4.1, Keycard 0.2.1 and Storage 3.2.0 (F-091 not seen). The dev-portable build doesn't refuse unsigned packages, so the refusal itself wasn't exercised."
+    evidence: [evidence/2026-12-17/final-wild/f113-bc-043-offers-upgrade-044.png, evidence/2026-12-17/final-wild/f113-lez-141-offers-upgrade-150.png, evidence/2026-12-17/final-wild/f091-fresh-apps-25.png, evidence/2026-12-17/final-wild/f091-installed-6-signed.png, evidence/2026-12-17/final-wild/f091-plan-trust-25-apps.txt, evidence/2026-12-17/final-wild/f125-internal-offers-bcmodule-050rc1-upgrade.png, evidence/2026-12-17/final-wild/f125-pm-lez.png, evidence/2026-12-17/final-miner/F125-logos-internal-catalog-1217.txt]
+session: none
