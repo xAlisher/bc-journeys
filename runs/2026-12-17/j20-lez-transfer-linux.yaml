@@ -1,0 +1,32 @@
+# Backfilled 2026-12-22 from the findings recheck notes and evidence; what one session saw: the released LEZ App 1.5.0 rechecked against the candidate findings on Linux.
+run: 2026-12-17-j20-lez-transfer-linux
+journey: j20-lez-transfer
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "miner: 1600x900 (Xvfb); wild: not recorded", start_method: not recorded, machines: "miner (Basecamp 0.4.2 dev-portable with the candidates installed, then upgraded to the finals) and wild (stock 0.4.2 dev-portable, fresh isolated profile)"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  modules: "miner after the upgrade: blockchain_ui 0.4.4, lez_wallet_ui 1.5.0, lez_explorer_ui 1.4.3-rc.1, blockchain_module 0.4.3, lez_core 0.8.1 (evidence/2026-12-17/final-miner/installed-versions-1217.txt)"
+  catalog: {index: "Logos Official", generated: "2026-12-17T14:20Z (wild)", fetched: not recorded}
+sources: ["findings F-113, F-126, F-131, F-132, F-134 recheck notes 2026-12-17 (private list)", "evidence/2026-12-17/final-miner/", "evidence/2026-12-17/final-wild/"]
+note: "A recheck of the candidate findings on the released apps, not a full journey run; journeys.yaml was not changed by it, so no check is graded. The shielded send is in 2026-12-17-j21-lez-private-linux."
+steps:
+  lez-open:
+    checked: not recorded
+    actual: "On wild's fresh profile, LEZ App 1.5.0 from Logos Official: the install plan pulls lez_core 0.8.1 (signed) and the app loads (F-126 fixed). On miner, Package Manager offered UPGRADE 1.5.0-rc.3 to 1.5.0, signed by Logos (F-113 fixed). Two node starts with the app open did not freeze LEZ Core (F-132 not reproduced on Linux)."
+    evidence: [evidence/2026-12-17/final-wild/f126-lez-150-install-plan-lez-core-081.png, evidence/2026-12-17/final-wild/f113-lez-141-offers-upgrade-150.png, evidence/2026-12-17/final-miner/03-lez-upgrade-dialog.png, evidence/2026-12-17/final-miner/04-lez-upgrade-after.png, evidence/2026-12-17/final-miner/05-lez-1.5.0-installed.png, evidence/2026-12-17/final-miner/11-lez-150-open.png, evidence/2026-12-17/final-miner/12-lez-unlocked.png, evidence/2026-12-17/final-miner/18-F132-try1-30s.png, evidence/2026-12-17/final-miner/22-F132-try2-25s.png, evidence/2026-12-17/final-miner/24-F132-try2-explorer-150s.png, evidence/2026-12-17/final-miner/F132-try1-log.txt, evidence/2026-12-17/final-miner/F132-try2-log.txt]
+  confirmed:
+    checked: not recorded
+    actual: "Node stopped at 16:47:14: the chip kept 'Explorer · Up to date' for 3+ min with no notice, and the newest block stayed at #20729 while the chain reached 20731 (F-131 still present)."
+    evidence: [evidence/2026-12-17/final-miner/13-F131-explorer-node-on.png, evidence/2026-12-17/final-miner/14-F131-node-stopping.png, evidence/2026-12-17/final-miner/15-F131-explorer-20s-after-stop.png, evidence/2026-12-17/final-miner/16-F131-explorer-80s-after-stop.png, evidence/2026-12-17/final-miner/17-F131-explorer-170s-after-stop.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", checks: [understandable]}]
+  br-deposit:
+    checked: not recorded
+    actual: "Starting from the LEZ App's Bridge tab, the Blockchain form and review say 'Named by lez_wallet_ui', and the LEZ App's 'Receive a deposit' says 'blockchain_ui wants to send tokens...' (raw id) (F-134 partly)."
+    evidence: [evidence/2026-12-17/final-miner/30-F134-lez-bridge-tab.png, evidence/2026-12-17/final-miner/31-F134-lez-l1-to-lez.png, evidence/2026-12-17/final-miner/32-F134-lez-to-bc-consent.png, evidence/2026-12-17/final-miner/33-F128-bc-bridge-prefilled.png]
+session: none

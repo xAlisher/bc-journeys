@@ -1,0 +1,44 @@
+# Backfilled 2026-12-22 from the release-candidate recheck report and evidence; what one session saw: LEZ App 1.5.0-rc.2 then rc.3 on macOS, the evening recheck. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j20-lez-transfer-macos-b
+journey: j20-lez-transfer
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "1.5.0-rc.2, then 1.5.0-rc.3 once its macOS build was published at 20:21 UTC", blockchain_ui: "0.4.4-rc.2", lez_explorer_ui: "1.4.3-rc.1", catalog: "the release-candidate catalog"}
+  modules: "lez_core 0.8.1, blockchain_module 0.4.3 (from the report)"
+sources: ["release-candidate recheck report 2026-12-16 (private)", "findings F-112, F-116, F-117, F-126, F-131, F-132, F-133 (private list)", "evidence/2026-12-16/rc2-macos/"]
+note: "Second candidate round the same day. No LEZ funds on this profile, so no send or deposit. The archived LEZ Explorer 1.4.3-rc.1 opened first try with its banner and 'Open LEZ App' (F-116 fixed on macOS). Minor, not filed: the chip said 'SYNCING 67%' while the bar was about 5%. rc_checks were not graded."
+steps:
+  lez-open:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "freeze fixed; scan stall fixed in rc.3; fresh-profile install fixed; wording not fixed"
+    actual: "Four node starts with the LEZ App open: LEZ Core kept answering and unlock worked within 5 s (F-132 fixed). rc.2 still stalled at 13196 of 20015 with 'Response too big'; rc.3 scanned 14421 to 20086 in about 3 min (F-112). A fresh-profile install pulls LEZ Core 0.8.1 from Logos Official and opens (F-126 fixed). Settings still says 'Create new or unlock other wallet' (F-117)."
+    evidence: [evidence/2026-12-16/rc2-macos/p-24-lez-installed.png, evidence/2026-12-16/rc2-macos/p-32-unlocked.png, evidence/2026-12-16/rc2-macos/p-35-settings.png, evidence/2026-12-16/rc2-macos/p-37-F112-sync-stopped.png, evidence/2026-12-16/rc2-macos/p-40-t1-unlocked.png, evidence/2026-12-16/rc2-macos/p-42-t1-node-starting.png, evidence/2026-12-16/rc2-macos/p-47-t2-unlock-3s.png, evidence/2026-12-16/rc2-macos/p-72-t3-unlock-5s.png, evidence/2026-12-16/rc2-macos/p-95-rc3-open.png, evidence/2026-12-16/rc2-macos/p-96-rc3-unlock.png, evidence/2026-12-16/rc2-macos/p-97-rc3-sync.png, evidence/2026-12-16/rc2-macos/f-05-install-rc3.png, evidence/2026-12-16/rc2-macos/f-09-rc3-result.png]
+  confirmed:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "status partly fixed"
+    actual: "'Node catching up' is honest now, but the Explorer says 'Node offline' for about 70 s after Start Node (F-131 partly); the search says 'Connect a sequencer to search...' with the node off or catching up, correct once Online (F-117)."
+    evidence: [evidence/2026-12-16/rc2-macos/p-33-explorer-node-off.png, evidence/2026-12-16/rc2-macos/p-34-explorer-tab-node-off.png, evidence/2026-12-16/rc2-macos/p-44-t1-explorer-after3min.png, evidence/2026-12-16/rc2-macos/p-80-online-explorer.png, evidence/2026-12-16/rc2-macos/p-89-online-explorer-final.png]
+  br-code:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "wording fixed"
+    actual: "The L1 to LEZ panel no longer says deposits take about 10 hours (F-118 fixed)."
+    evidence: [evidence/2026-12-16/rc2-macos/p-36-bridge.png, evidence/2026-12-16/rc2-macos/p-50-lez-bridge-l1lez.png]
+  br-deposit: {status: not_run, note: "No LEZ or L1 funds on this profile; hand-off seen up to the Blockchain form only."}
+  recipient: {status: not_run, note: "Not in this pass's cases."}
+  review: {status: not_run, note: "Not in this pass's cases."}
+  send: {status: not_run, note: "No funds on this profile."}
+  recipient-sees: {status: not_run, note: "Not in this pass's cases."}
+  fa-key: {status: not_run, note: "Not in this pass's cases."}
+  fa-send: {status: not_run, note: "Not in this pass's cases."}
+session: none

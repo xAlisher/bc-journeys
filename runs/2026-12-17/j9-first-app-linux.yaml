@@ -1,0 +1,23 @@
+# Backfilled 2026-12-22 from run notes and evidence; what one session saw: a PR demo, dropping a .lgx onto Package Manager (logos-package-manager-ui#131) on Linux.
+run: 2026-12-17-j9-first-app-linux
+journey: j9-first-app
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [explorer-builder, platform-builder]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: not recorded, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "1280x800 (from the screenshot names)", start_method: not recorded}
+build:
+  basecamp: {version: "0.4.2", file: "experimental build with the Package Manager PR applied (pm-ui fork baf6373)", sha256: not recorded, commit: not recorded}
+  modules: not recorded
+sources: ["run notes (private)", "evidence commit 2a61b2c", "evidence/2026-12-17/drop-lgx/"]
+note: "A PR demo, not a run of the released build: the closest journey step is j9 fa-load (install a local .lgx). The PR's own tests: 91/91 QML. Tested by hand on Linux per the review request; whether that was the headless run behind these screenshots or a separate hand test is not recorded. No check graded."
+steps:
+  fa-load:
+    checked: not recorded
+    actual: "Dragging a .lgx over Package Manager shows a drop overlay; dropping it opens the same confirmation as Install Local Package; a dropped .txt is refused."
+    evidence: [evidence/2026-12-17/drop-lgx/f4-03-drop-overlay-lgx-1280x800.png, evidence/2026-12-17/drop-lgx/f4-05-dropped-txt-refused-1280x800.png, evidence/2026-12-17/drop-lgx/f4-06-dropped-lgx-confirm-1280x800.png]
+    pr: "https://github.com/logos-co/logos-package-manager-ui/pull/131"
+session: none

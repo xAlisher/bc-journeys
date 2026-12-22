@@ -1,0 +1,39 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: LEZ App 1.5.0-rc.1 on macOS. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j20-lez-transfer-macos
+journey: j20-lez-transfer
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: "macOS 26.5.1", arch: arm64, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "1.5.0-rc.1", blockchain_ui: "0.4.4-rc.1", catalog: "blockchain-modules-release"}
+  modules: "lez_core 0.8.0 and 0.8.1 both tried (versions from the report)"
+sources: ["release-candidate test report 2026-12-16 (private)", "findings F-132, F-133 (private list)", "evidence/2026-12-16/rc-macos/"]
+note: "Release-candidate pass on a Basecamp 0.4.2 developer build. The wallet on this profile was unfunded, so Send was checked as a form only, and the deposit request after unlock was not reached (node never Online). rc_checks were not graded."
+steps:
+  lez-open:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "install and layout pass; unlock fails once the node starts (must fix)"
+    actual: "Installed from the catalog; layouts at 1280, 700 and 390 passed. Once the Blockchain node started, lez_core stopped answering (3 times out of 3): every call timed out after 20 s, unlock said 'The wallet module isn't ready yet. Try again in a moment', and an unlocked app showed WALLET NOT SYNCING / EXPLORER NOT RUNNING. Only a Basecamp restart with the node stopped recovered it (F-132)."
+    evidence: [evidence/2026-12-16/rc-macos/d-09-lez-upgrade-dialog.png, evidence/2026-12-16/rc-macos/d-14-lezapp-open.png, evidence/2026-12-16/rc-macos/d-L1-02-unlock-0.8.1.png, evidence/2026-12-16/rc-macos/d-L1-after-lezcore081.png, evidence/2026-12-16/rc-macos/d-L2-1280-Send.png, evidence/2026-12-16/rc-macos/d-L2-700-balance.png, evidence/2026-12-16/rc-macos/d-L2-390-balance.png, evidence/2026-12-16/rc-macos/d-F-lezcore-hang-explorer.png, evidence/2026-12-16/rc-macos/d-F-lezcore-hang-send.png, evidence/2026-12-16/rc-macos/d-R3-02-unlock-node-stopped.png, evidence/2026-12-16/rc-macos/d-R3-03-unlock-no-node.png]
+  send: {status: not_run, note: "Wallet unfunded on this profile; the form only."}
+  confirmed:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "Open Blockchain app pass"
+    actual: "The Explorer's 'Open Blockchain app' works."
+    evidence: [evidence/2026-12-16/rc-macos/d-L5-explorer-1280.png, evidence/2026-12-16/rc-macos/d-L5-03-stopped.png, evidence/2026-12-16/rc-macos/d-R2-explorer-opens-bc.png]
+  br-deposit: {status: not_run, note: "Not reached: the node never got Online in this pass."}
+  recipient: {status: not_run, note: "Not in this pass's cases."}
+  review: {status: not_run, note: "Not in this pass's cases."}
+  recipient-sees: {status: not_run, note: "Not in this pass's cases."}
+  br-code: {status: not_run, note: "Not in this pass's cases."}
+  fa-key: {status: not_run, note: "Not in this pass's cases."}
+  fa-send: {status: not_run, note: "Not in this pass's cases."}
+session: none

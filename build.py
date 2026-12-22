@@ -1166,7 +1166,171 @@ def lint(cfg):
                 age = (today_ - date.fromisoformat(str(s["checked"])[:10])).days
                 if age > STALE_DAYS:
                     warns.append(f"{where}: checked {age} days ago")
-    return errors, warns
+    e2, w2, _ = pipeline_lint(cfg)
+    return errors + e2, warns + w2
+
+
+# ---- personas + rules lint (strict, from 2026-12-22) --------------------------------------------------
+# Every run record, every step with a friction or block check (journeys.yaml) and every finding names the
+# personas it affects: ids from `personas:` at the top of journeys.yaml, or `all`. Every friction or block
+# check in a run record cites rule ids from rules/index.yaml, or `none-fits` with a one-line `none_fits:`
+# reason. `personas_by: agent <date>` marks an agent's proposal that a person hasn't reviewed yet.
+RULES_DIR = HERE / "rules"
+RUNS_STRICT_FROM = "2026-12-22"  # run records dated earlier are exempt (append-only), unless backfilled_on is set
+NONE_FITS = "none-fits"
+FAILING = ("friction", "block")
+
+
+def rule_index():
+    """{id: entry} from rules/index.yaml."""
+    f = RULES_DIR / "index.yaml"
+    d = yaml.safe_load(f.read_text()) if f.exists() else {}
+    return {r["id"]: r for r in (d or {}).get("rules") or []}
+
+
+def persona_ids(cfg):
+    return [p.get("id") for p in cfg.get("personas") or []]
+
+
+def bad_personas(val, known):
+    """None if `val` is a valid personas: value, else why not."""
+    if val == "all" or val == ["all"]:
+        return None
+    if not val:
+        return "no personas: (ids from journeys.yaml personas:, or all)"
+    if not isinstance(val, list):
+        return f"personas must be a list of ids or the word all (got {val!r})"
+    unk = [x for x in val if x not in known]
+    return f"unknown persona(s) {', '.join(map(str, unk))} (known: {', '.join(known)}, or all)" if unk else None
+
+
+def failing_step(s):
+    """A step with a friction or block check on any system: it describes a finding."""
+    return any(v in FAILING for b in [s] + list((s.get("os") or {}).values()) for v in ((b or {}).get("checks") or {}).values())
+
+
+def lint_rules_index(errors, warns):
+    """rules/index.yaml lists every rules/*.md and nothing else; the app-review runbook (git config journeys.runbook,
+    private) maps each U item to the same rule id as the index."""
+    idx = rule_index()
+    files = {p.stem for p in RULES_DIR.glob("UX-*.md")}
+    for x in sorted(files - set(idx)):
+        errors.append(f"rules/{x}.md is not in rules/index.yaml")
+    for x in sorted(set(idx) - files):
+        errors.append(f"rules/index.yaml: {x} has no rules/{x}.md")
+    for rid, r in idx.items():
+        st = r.get("stages")
+        if not (st == "all" or isinstance(st, list) and st):
+            errors.append(f"rules/index.yaml: {rid}: stages must be all or a list of step stages")
+    try:
+        rb = subprocess.run(["git", "config", "--path", "--get", "journeys.runbook"], cwd=HERE,
+                            capture_output=True, text=True).stdout.strip()
+    except OSError:
+        rb = ""
+    if rb and Path(rb).exists():
+        mine = {r["runbook"]: rid for rid, r in idx.items() if r.get("runbook")}
+        theirs = dict(re.findall(r"^\*\*(U\d+) [^*]+\*\* → (UX-[A-Z]+-\d+)", Path(rb).read_text(), re.M))
+        for u in sorted(set(mine) | set(theirs), key=lambda u: int(u[1:])):
+            if mine.get(u) != theirs.get(u):
+                errors.append(f"runbook {u} maps to {theirs.get(u) or 'nothing'}, rules/index.yaml to {mine.get(u) or 'nothing'}")
+
+
+def run_files():
+    """[(path, run date, record or None, load error)] for runs/<date>/*.yaml."""
+    out = []
+    for p in sorted((HERE / "runs").glob("*/*.yaml")):
+        try:
+            out.append((p, p.parent.name, yaml.safe_load(p.read_text()) or {}, None))
+        except yaml.YAMLError as x:
+            out.append((p, p.parent.name, None, str(x).splitlines()[0]))
+    return out
+
+
+def strict_run(day, rec):
+    return str(day) >= RUNS_STRICT_FROM or str((rec or {}).get("backfilled_on") or "") >= RUNS_STRICT_FROM
+
+
+def lint_run(where, rec, known, rules, jids, errors, warns):
+    why = bad_personas(rec.get("personas"), known)
+    if why:
+        errors.append(f"{where}: {why}")
+    if rec.get("journey") not in jids:
+        warns.append(f"{where}: journey {rec.get('journey')!r} is not in journeys.yaml")
+    steps = rec.get("steps")
+    if steps and not isinstance(steps, dict):
+        errors.append(f"{where}: steps must map step ids to results (got a {type(steps).__name__})")
+    for sid, st in (steps if isinstance(steps, dict) else {}).items():
+        if not isinstance(st, dict):
+            continue
+        for field in ("checks", "rc_checks"):
+            cs = st.get(field)
+            if not isinstance(cs, dict):  # "not recorded", or none: nothing to grade
+                continue
+            for c, v in cs.items():
+                val = v.get("value") if isinstance(v, dict) else v
+                if val not in FAILING:
+                    continue
+                ids = v.get("rules") if isinstance(v, dict) and v.get("rules") is not None else st.get("rules")
+                if isinstance(ids, dict):
+                    ids = ids.get(c)
+                here = f"{where} {sid}.{field}.{c} ({val})"
+                if not ids:
+                    errors.append(f"{here}: no rules: (ids from rules/index.yaml, or [{NONE_FITS}] with none_fits: reason)")
+                    continue
+                if not isinstance(ids, list):
+                    ids = [ids]
+                for r in ids:
+                    if r != NONE_FITS and r not in rules:
+                        errors.append(f"{here}: unknown rule {r!r}")
+                if NONE_FITS in ids:
+                    reason = (v.get("none_fits") if isinstance(v, dict) else None) or st.get("none_fits")
+                    if isinstance(reason, dict):
+                        reason = reason.get(c)
+                    if not isinstance(reason, str) or not reason.strip():
+                        errors.append(f"{here}: rules: [{NONE_FITS}] needs a one-line none_fits: reason")
+                    elif len(reason) > REASON_MAX:
+                        warns.append(f"{here}: none_fits reason is {len(reason)} characters (at most {REASON_MAX})")
+
+
+def pipeline_lint(cfg):
+    """Personas on run records and failing steps, rule ids on failing checks, rules index vs files. Returns
+    (errors, warns, info): info counts the agent proposals waiting for review and the exempt records."""
+    errors, warns = [], []
+    known = persona_ids(cfg)
+    rules = rule_index()
+    lint_rules_index(errors, warns)
+    proposed = 0
+    for j in cfg["journeys"]:
+        if j.get("group") == "future":
+            continue
+        for s in j.get("steps") or []:
+            where = f"{j['id']}#{s['id']}"
+            if "personas" in s or failing_step(s):
+                why = bad_personas(s.get("personas"), known)
+                if why:
+                    errors.append(f"{where}: friction/block step: {why}")
+            proposed += bool(s.get("personas_by"))
+    jids = {j["id"] for j in cfg["journeys"]}
+    exempt = 0
+    for p, day, rec, err in run_files():
+        where = str(p.relative_to(HERE))
+        if err:
+            errors.append(f"{where}: not valid YAML: {err}")
+            continue
+        if not strict_run(day, rec):
+            exempt += 1
+            continue
+        lint_run(where, rec, known, rules, jids, errors, warns)
+        proposed += bool(rec.get("personas_by"))
+    return errors, warns, {"proposed": proposed, "exempt": exempt}
+
+
+def pipeline_lines(cfg):
+    errs, ws, info = pipeline_lint(cfg)
+    head = (f"Personas and rules lint: {len(errs)} error(s)" if errs else "Personas and rules lint: pass") + (
+        f"; {info['proposed']} agent-proposed persona assignment(s) to review; "
+        f"{info['exempt']} run record(s) before {RUNS_STRICT_FROM} exempt")
+    return errs, [head] + [f"  - ERROR {x}" for x in errs] + [f"  - warn {x}" for x in ws]
 
 
 def status(cfg, wstate):
@@ -1235,7 +1399,10 @@ def main():
     if "--state" in sys.argv:
         wstate = json.loads(Path(sys.argv[sys.argv.index("--state") + 1]).read_text())
     if "--status" in sys.argv:
-        print(status(cfg, wstate)); return
+        print(status(cfg, wstate))
+        errs, lines = pipeline_lines(cfg)
+        print("\n".join(lines))
+        sys.exit(1 if errs else 0)
     errors, warns = lint(cfg)
     lint_target(cfg, wstate, errors, warns)
     for x in warns: print("warn:", x, file=sys.stderr)

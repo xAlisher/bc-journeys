@@ -1,0 +1,49 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: LEZ Wallet master build as a candidate, on miner. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-15-rc-j20-lez-transfer-linux
+journey: j20-lez-transfer
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "window 1280x800", start_method: not recorded, machine: "miner (funded testnet testbed)"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "master 40c805b (still says 1.4.1, shown as Reinstall)", blockchain_ui: "master 960a19c"}
+  modules: not recorded
+sources: ["release-candidate test report 2026-12-15 (private)", "findings F-112 to F-118 (private list)", "evidence/2026-12-15/rc-apps/"]
+note: "Release-candidate pass of the LEZ Wallet's master build (the 1.5.0 redesign) on a Basecamp 0.4.2 developer build. Verdict in the report: go after a version bump. A private 0.001 send also ran (Sent after about 13 min of proof); whether to an own or another private account is not recorded. The old LEZ Explorer beside the new app: first open timed out (F-116), second open fine. rc_checks were not graded; case_result is the report's own word."
+steps:
+  lez-open:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "L1 unlock pass; L2 tabs and layout friction"
+    actual: "Unlock passed, also after a restart. Tabs at 1280, 700 and 390 fit, with small targets only. The wallet scan stalled at 13212 of 18217 (-32008 Response too big) and the message blamed the LEZ version (F-112)."
+    evidence: [evidence/2026-12-15/rc-apps/rc-L1-master-opens-no-password-sync-stopped.png, evidence/2026-12-15/rc-apps/rc-L1-unlocked-after-restart.png, evidence/2026-12-15/rc-apps/rc-L1-home-open-another-wallet.png, evidence/2026-12-15/rc-apps/rc-lez141-baseline-13212.png, evidence/2026-12-15/rc-apps/rc-L2-1280-balance.png, evidence/2026-12-15/rc-apps/rc-L2-1280-send.png, evidence/2026-12-15/rc-apps/rc-L2-1280-bridge.png, evidence/2026-12-15/rc-apps/rc-L2-1280-explorer.png, evidence/2026-12-15/rc-apps/rc-L2-1280-settings.png, evidence/2026-12-15/rc-apps/rc-L2-settings-create-new-or-unlock.png, evidence/2026-12-15/rc-apps/rc-L2-tabs-700.png, evidence/2026-12-15/rc-apps/rc-L2-tabs-390.png, evidence/2026-12-15/rc-apps/rc-pm-lez-master-reinstall-prompt.png, evidence/2026-12-15/rc-apps/rc-pm-lez-master-reinstall-row.png]
+  send:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "L3 send friction"
+    actual: "A public 0.001 send was included in about 70 s, and a send to a fresh own account was included. Send opened with From on an empty account (0 TestToken available) while others held funds (F-115)."
+    evidence: [evidence/2026-12-15/rc-apps/rc-L3-send-from-empty-account.png, evidence/2026-12-15/rc-apps/rc-L3-public-sent.png, evidence/2026-12-15/rc-apps/rc-L3-public-tx-in-explorer.png, evidence/2026-12-15/rc-apps/rc-L3-14-private-done.png, evidence/2026-12-15/rc-apps/rc-L3-22-unused-result.png, evidence/2026-12-15/rc-apps/rc-L3-23-unused-explorer.png]
+  confirmed:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "L5 Explorer pass"
+    actual: "Explorer pages, search, navigation and the node-offline notice work; the search placeholder copy is off (F-117)."
+    evidence: [evidence/2026-12-15/rc-apps/rc-L5-account-search-nav.png, evidence/2026-12-15/rc-apps/rc-L5-hash-and-no-results.png, evidence/2026-12-15/rc-apps/rc-L5-node-offline.png]
+  br-deposit:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "L4 bridge hand-off pass"
+    actual: "The intent chooser hands over to the Blockchain app's Bridge with To filled in; the withdraw message is honest. The LEZ Wallet's L1 to LEZ panel still says about 10 hours (F-118)."
+    evidence: [evidence/2026-12-15/rc-apps/rc-L4-01-deposit.png, evidence/2026-12-15/rc-apps/rc-L4-02-handoff.png, evidence/2026-12-15/rc-apps/rc-L4-03-bc-bridge.png, evidence/2026-12-15/rc-apps/rc-L6-old-explorer-load-timeout.png, evidence/2026-12-15/rc-apps/rc-L6-old-and-new-explorer-side-by-side.png]
+  recipient: {status: not_run, note: "Not a separate case in this pass."}
+  review: {status: not_run, note: "Not a separate case in this pass."}
+  recipient-sees: {status: not_run, note: "Not a separate case in this pass."}
+  br-code: {status: not_run, note: "Seen only as part of the L4 hand-off."}
+  fa-key: {status: not_run, note: "Not in this pass's cases."}
+  fa-send: {status: not_run, note: "Not in this pass's cases."}
+session: none

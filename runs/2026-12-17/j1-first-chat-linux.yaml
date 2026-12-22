@@ -1,0 +1,31 @@
+# Backfilled 2026-12-22 from the findings recheck notes and evidence; what one session saw: messaging membership and delivery on a fresh Linux profile.
+run: 2026-12-17-j1-first-chat-linux
+journey: j1-first-chat
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [community-member]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "wild (fresh isolated profile); network probes also from sneg"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  modules: "Delivery Demo node: delivery_module 0.4.2 (logos-delivery v0.41.1), rln_module 0.20.3 (from the notes)"
+sources: ["findings F-091, F-139, F-144, F-145 recheck notes 2026-12-17 (private list)", "evidence/2026-12-17/final-wild/"]
+note: "The membership and delivery checks ran in the Delivery Demo app, not Chat, so they stand in for the Chat steps. journeys.yaml was not changed by this session, so no check is graded."
+steps:
+  orientation:
+    checked: not recorded
+    actual: "On a fresh profile Chat 0.4.1 installed with every package signed by Logos (part of the F-091 recheck in 2026-12-17-j0-install-basecamp-linux)."
+    evidence: [evidence/2026-12-17/final-wild/f091-installed-6-signed.png]
+  rln-membership:
+    checked: not recorded
+    actual: "At 16:41 tcp/30304 was refused on all six logos.test fleet nodes from wild and sneg (tcp/30303 open). A fresh Delivery Demo node logged 'discovery not joined (0 peers); falling back to a funded registration' and waits for its payer to be funded (F-144). A fresh RLN LEZ wallet started at the tip and synced at once; an existing wallet's range 13203-13302 is still refused with -32008 'Response is too big' (F-139)."
+    evidence: [evidence/2026-12-17/final-wild/fleet-probe-wild-1217.txt, evidence/2026-12-17/final-wild/fleet-probe-sneg-1217.txt, evidence/2026-12-17/final-wild/f144-f139-rln-log-excerpt.txt, evidence/2026-12-17/final-wild/getblockrange-1217.txt, evidence/2026-12-17/final-wild/lez-blocks-1217.txt]
+    asks: [{url: "https://github.com/logos-co/logos-rln-lez-module/issues/13", checks: [works]}]
+  first-message:
+    checked: not recorded
+    actual: "A fresh Delivery Demo node on logos.test went Connected, PartiallyConnected, Disconnected within 0.3 s of starting, then flipped back to Disconnected each minute; the badge read DISCONNECTED (F-145)."
+    evidence: [evidence/2026-12-17/final-wild/f145-dd-disconnected-20s.png, evidence/2026-12-17/final-wild/f145-dd-disconnected-3min.png]
+session: none

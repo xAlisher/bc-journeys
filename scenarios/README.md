@@ -10,7 +10,9 @@ scenarios/j0-install-basecamp/
   install-app.md                        one file per step of the main path
   upgrading-basecamp--upgrade.md        a branch step: <branch-slug>--<step-id>
 rules/UX-ERR-01.md                      one UX rule per file, cited by ID
+rules/index.yaml                        the one list of rules: which stages each applies to, app-only or not
 runs/2026-12-09/j0-linux.yaml           one run record per journey x platform x session (see runs/README.md)
+tools/brief.py                          the run brief: what a tester loads before running a step
 tools/versions.py                       prints the versions a run record needs, from a Basecamp profile
 ```
 
@@ -25,6 +27,16 @@ tools/versions.py                       prints the versions a run record needs, 
 | Unknowns | One exploratory charter per journey, 30 minutes, with a short session sheet in the run record | Covers what the scripts miss. Someone reads the sheet, or it is noise. |
 | Results (`runs/`) | A run record: scenario@version, the exact build, environment, tester, reviewer, per-step results with evidence and asks | Answers "what exactly was tested on what". |
 | UX rules (`rules/`) | WCAG-style rules: an ID, one testable sentence, how to test, pass, fail and not-applicable examples, "not to be confused with", sources | Reasons cite rules by ID, so each rule shows which steps fail it. |
+
+## Before every run: the brief
+
+`python3 tools/brief.py <journey> <step> --platform <os>` prints, for one step: the personas to play (their
+need and lifecycle stage; the step's own personas, else the journey's), this folder's scenario file, today's
+verdict, the UX rules that apply (rules/index.yaml, by step stage; app-screen rules where the step touches an
+app or the shell; the scenario's own `rules:` first) and, on app steps, a pointer to the app guards. A tester
+(person or agent) loads it first and plays the step as that persona, not as someone who read the source. The
+run record names the `personas:` it played and cites rule ids on every friction or block check
+(runs/README.md, strict lint).
 
 ## Conventions
 

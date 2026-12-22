@@ -1,0 +1,22 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: Basecamp's own behaviour with an app ahead of the catalog, during the macOS candidate pass.
+run: 2026-12-16-j0-install-basecamp-macos
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: "macOS 26.5.1", arch: arm64, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  modules: "LEZ App 1.5.0-rc.1 installed from the candidate catalog"
+sources: ["release-candidate test report 2026-12-16 (private)", "finding F-133 (private list)", "evidence/2026-12-16/rc-macos/"]
+note: "Seen in the same session as 2026-12-16-rc-j20-lez-transfer-macos; recorded here because it is Basecamp's shell, not the candidate app. No check graded; journeys.yaml not changed by it."
+steps:
+  upgrade-apps:
+    checked: not recorded
+    actual: "With LEZ App 1.5.0-rc.1 installed, clicking 'LEZ App' in the Welcome search opened Applications with a modal 'Downgrade LEZ App to v1.4.1 ... The current version will be removed first', primary button Downgrade; the details panel also leads with an orange Downgrade, Open second (F-133)."
+    evidence: [evidence/2026-12-16/rc-macos/d-F-search-open-gives-downgrade.png]
+session: none

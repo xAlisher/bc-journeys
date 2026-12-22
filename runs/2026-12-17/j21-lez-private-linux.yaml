@@ -1,0 +1,23 @@
+# Backfilled 2026-12-22 from the findings recheck notes and evidence; what one session saw: a shielded send in the released LEZ App 1.5.0 on miner.
+run: 2026-12-17-j21-lez-private-linux
+journey: j21-lez-private
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "miner: 1600x900 (Xvfb); wild: not recorded", start_method: not recorded, machines: "miner (Basecamp 0.4.2 dev-portable with the candidates installed, then upgraded to the finals) and wild (stock 0.4.2 dev-portable, fresh isolated profile)"}
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build", sha256: not recorded, commit: not recorded}
+  modules: "miner after the upgrade: blockchain_ui 0.4.4, lez_wallet_ui 1.5.0, lez_explorer_ui 1.4.3-rc.1, blockchain_module 0.4.3, lez_core 0.8.1 (evidence/2026-12-17/final-miner/installed-versions-1217.txt)"
+  catalog: {index: "Logos Official", generated: "2026-12-17T14:20Z (wild)", fetched: not recorded}
+sources: ["finding F-130 recheck notes 2026-12-17 (private list)", "evidence/2026-12-17/final-miner/"]
+note: "Same session as 2026-12-17-j20-lez-transfer-linux; miner only. journeys.yaml was not changed by it, so no check is graded. The Explorer hang is asked in logos-execution-zone-wallet-ui#87, linked on pv-send-private."
+steps:
+  pv-shield:
+    checked: not recorded
+    actual: "A 0.001 shielded send proved for about 17 min (17:07 to 17:25), then Sent. Meanwhile the Explorer account page stayed on 'Loading the account...' for 5+ min with no reason, and the log shows lez_core.get_balance timing out after 20000 ms; it loads fine after the proof (F-130 still present)."
+    evidence: [evidence/2026-12-17/final-miner/40-F130-send-tab.png, evidence/2026-12-17/final-miner/41-F130-shielded-myaccounts.png, evidence/2026-12-17/final-miner/42-F130-shielded-filled.png, evidence/2026-12-17/final-miner/43-F130-send-confirm.png, evidence/2026-12-17/final-miner/44-F130-explorer-account-10s.png, evidence/2026-12-17/final-miner/45-F130-explorer-account-80s.png, evidence/2026-12-17/final-miner/46-F130-explorer-account-later.png, evidence/2026-12-17/final-miner/47-F130-shielded-sent.png, evidence/2026-12-17/final-miner/48-F130-explorer-after-proof.png, evidence/2026-12-17/final-miner/F130-during-proof-log.txt]
+session: none

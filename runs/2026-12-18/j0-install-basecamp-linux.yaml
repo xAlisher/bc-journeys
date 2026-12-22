@@ -1,0 +1,24 @@
+# Backfilled 2026-12-22 from run notes and evidence; what one session saw: the Welcome search screenshots for logos-basecamp#677 re-taken, headless on Linux.
+run: 2026-12-18-j0-install-basecamp-linux
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "headless", start_method: not recorded}
+build:
+  basecamp: {version: not recorded, file: "builds of master and the PR head f24a9480", sha256: not recorded, commit: "f24a9480 (PR)"}
+  modules: not recorded
+  catalog: {index: "live catalog", fetched: not recorded}
+sources: ["run notes (private)", "evidence commit 5e31c52", "evidence/2026-12-18/f168-node-search/"]
+note: "A PR demo, not a run of a released build; the closest journey step is j0 home-screen (findable). New finding F-168 belongs to j4 run-node (findable): a person looking for the Logos node can't find it by that word. No check graded."
+steps:
+  home-screen:
+    checked: not recorded
+    actual: "Before and after screenshots of master and the PR against the live catalog, master re-shot after its icons loaded. Searching 'node' finds the Bitcoin, Monero and Zcash nodes but not the Logos node app, whose catalog text says 'Blockchain UI module...' with no 'node' (F-168), on master and with the PR."
+    evidence: [evidence/2026-12-18/f168-node-search/node-search-master-vs-ranking.png]
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/pull/677", checks: [findable]}]
+session: none

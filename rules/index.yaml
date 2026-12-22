@@ -1,0 +1,37 @@
+# The one list of UX rules a run cites (rules/<id>.md holds each rule). tools/brief.py reads this file to
+# pick the rules that apply to a step; build.py --status checks it against the rule files and the run records.
+#
+#   stages: all, or the journey step stages (journeys.yaml stages:) the rule applies to
+#   app:    true = only on steps that touch an app or the Basecamp shell (a component with catalog packages,
+#           or basecamp); false = any step, the website and docs included
+#   runbook: the item of the app-review runbook (U1-U15) the rule carries, so the runbook can point here
+#
+# A friction or block check in a run record cites ids from this list, or `none-fits` with a one-line reason.
+rules:
+  - {id: UX-DOC-01,  stages: all,       app: false}
+  - {id: UX-ERR-01,  stages: all,       app: false, runbook: U7}
+  - {id: UX-ERR-02,  stages: all,       app: false}
+  - {id: UX-FLOW-01, stages: all,       app: false}
+  - {id: UX-INST-01, stages: [install], app: false}
+  - {id: UX-INST-02, stages: [install], app: false}
+  - {id: UX-INST-03, stages: [install], app: false}
+  - {id: UX-NAV-01,  stages: all,       app: false}
+  - {id: UX-STAT-01, stages: all,       app: false}
+  - {id: UX-WORD-01, stages: all,       app: false}
+  - {id: UX-STAT-02, stages: all,       app: true,  runbook: U1}
+  - {id: UX-STAT-03, stages: all,       app: true,  runbook: U2}
+  - {id: UX-STAT-04, stages: all,       app: true,  runbook: U3}
+  - {id: UX-DEF-01,  stages: all,       app: true,  runbook: U4}
+  - {id: UX-STAT-05, stages: all,       app: true,  runbook: U5}
+  - {id: UX-STAT-06, stages: all,       app: true,  runbook: U6}
+  - {id: UX-WORD-02, stages: all,       app: true,  runbook: U8}
+  - {id: UX-WORD-03, stages: all,       app: true,  runbook: U9}
+  - {id: UX-FLOW-02, stages: all,       app: true,  runbook: U10}
+  - {id: UX-FLOW-03, stages: all,       app: true,  runbook: U11}
+  - {id: UX-LAY-01,  stages: all,       app: true,  runbook: U12}
+  - {id: UX-NAV-02,  stages: all,       app: true,  runbook: U14}
+  - {id: UX-FLOW-04, stages: all,       app: true,  runbook: U15}
+
+# Runbook items with no rule here: U13 (film a flow before calling it done) is a step of building an app,
+# not something a run can check.
+not_rules: {U13: "process step for app builders, not a check"}

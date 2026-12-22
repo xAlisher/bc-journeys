@@ -1,0 +1,23 @@
+# Backfilled 2026-12-22 from the PR draft and run notes; what one session saw: a PR demo, Welcome search ranking (fork, later logos-basecamp#677), headless on Linux.
+run: 2026-12-17-j0-install-basecamp-linux-b
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: "headless", start_method: not recorded}
+build:
+  basecamp: {version: not recorded, file: "inspector builds of master 39056f43 and the fork branch 483001d1", sha256: not recorded, commit: "39056f43 (before), 483001d1 (after)"}
+  modules: not recorded
+  catalog: {index: "live catalog", fetched: not recorded}
+sources: ["PR draft for logos-basecamp#677 (private)", "run notes (private)", "demo clip (private)"]
+note: "A PR demo, not a run of a released build; the closest journey step is j0 home-screen (findable, where #677 is linked). Unit and QML tests: the 7 new tests fail on master (14 passed, 7 failed) and pass with the change (21 passed); unit 58/58, QML 334. No check graded. The screenshots were re-taken on 2026-12-18 (2026-12-18-j0-install-basecamp-linux)."
+steps:
+  home-screen:
+    checked: not recorded
+    actual: "Before, results came in the catalog's order: 'wallet' put Token Lists third and hid Bitcoin Wallet behind '+2', and 'node' put Zcash Wallet ahead of the Node apps. With the change, 'wallet' shows Bitcoin, Ethereum, Monero and Zcash Wallet first."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/pull/677", checks: [findable]}]
+session: none

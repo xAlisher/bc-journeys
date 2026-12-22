@@ -1,0 +1,27 @@
+# Backfilled 2026-12-22 from the RLN demo report; what one session saw: a gifted messaging membership on a fresh Basecamp, then a Chat message, filmed on Linux.
+run: 2026-12-21-j1-first-chat-linux
+journey: j1-first-chat
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [community-member]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machines: "receiver: wild, fresh isolated profile; giver: miner, isolated profile with the community RLN Gifter app"}
+build:
+  basecamp: {version: "0.4.2", file: "dev portable build", sha256: not recorded, commit: not recorded}
+  modules: "rln_module 0.20.3, rln_lez_module 6.3.2, membership allocation module 0.1.3, allocation client 0.3.5; RLN Membership app (rln_ui) 0.5.0, unsigned, merge eda767b; RLN Gifter aa8df69 (from the report)"
+sources: ["RLN demo report 2026-12-22 (private)", "demo film 2026-12-21 (private)", "upstream issue comments 2026-12-21"]
+note: "An RLN demo of our own RLN Membership app 0.5.0, not a run of the released Chat path: free-membership discovery was switched off with RLN_ALLOCATOR_NETWORKS (said on screen) to stand for a failed free membership. Closest steps: rln-membership, rln-fail-fund and first-message. The 'Ask with a prepared ID' path was shown as a labelled design. No check graded."
+steps:
+  rln-membership:
+    checked: not recorded
+    actual: "A damaged gift link was refused locally and an already-claimed one by the gifter ('This gift is used up'); a fresh link went Asked, then Active in about 1.5 min, then 'apps can send now'. register_membership answers pending at once, so the app now says 'Asked. Waiting for the gifter and the chain' instead of 'Granted'. Upstream re-test: a stale sequencer was rewritten at startup and the RLN wallet synced to block 25225, ready in 0.3 s (logos-rln-lez-module#1, closed). logos-rln-module#7 was not a clean pass: the record failed about 45 s later while discovery also ran, so the cause is unclear."
+  rln-fail-fund:
+    checked: not recorded
+    actual: "Without a free membership the app asks for funds (0.1878 TestToken); the pay-yourself steps ran unchanged. After the gift, Mix still needs its own funds (0.1828)."
+  first-message:
+    checked: not recorded
+    actual: "Right after the gift a Chat message was sent and received on the giver's machine, with no restart; a node with no membership failed with 'Unable to send within the delivery window'."
+session: none

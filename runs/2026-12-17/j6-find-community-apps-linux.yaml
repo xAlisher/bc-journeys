@@ -1,0 +1,22 @@
+# Backfilled 2026-12-22 from run notes and a demo film; what one session saw: a PR demo of install links (basecamp:// links that add a repository and install from it) on Linux.
+run: 2026-12-17-j6-find-community-apps-linux
+journey: j6-find-community-apps
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, platform-builder, community-member]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: person, id: "Alisher (Sherali), with an agent building each round", reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: "links handed over by a second launch with --uri, as a browser does"}
+build:
+  basecamp: {version: "0.4.2", file: "fork build of the install-links branch (rounds dlb7, dlb8, dlb9; dlb9 6dc33a77)", sha256: not recorded, commit: "6dc33a77 (dlb9)"}
+  modules: "App Manager with the batch-install change (fork, not published at the time)"
+sources: ["run notes (private)", "demo film 2026-12-17 (private)"]
+note: "A demo of the fork work that became logos-basecamp#676 and logos-app-manager-ui#19, not a run of the released build; the closest journey step is j6 add-install (j5 share-link is the builder's side). Linux only, headless for the agent runs; macOS and Windows not run. No check graded."
+steps:
+  add-install:
+    checked: not recorded
+    actual: "Round dlb7 by hand: a second link while a dialog was open was refused silently, and hovered rows used unreadable grey and red text (F-147, design system). Round dlb8 by hand: 'all good', a second link replaces the first when nothing has started, titles, status column, readable hover and result lines. The dlb9 film (113 s) runs a mock community page: one app, a pack, a replaced link, and an http link refused. In an agent run, App Manager's failure toast showed the raw downloader error (F-143)."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/pull/676", checks: [findable, installs]}, {url: "https://github.com/logos-co/logos-app-manager-ui/pull/19", checks: [installs]}]
+session: none

@@ -1,0 +1,33 @@
+# Backfilled 2026-12-22 from the release-candidate test report and evidence; what one session saw: Blockchain app 0.4.4-rc.1 on Linux. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j4-mine-bridge-linux
+journey: j4-mine-bridge
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: x86_64, display: not recorded, start_method: not recorded, machine: "the funded testnet machine (not named in the report)"}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {blockchain_ui: "0.4.4-rc.1", lez_wallet_ui: "1.5.0-rc.1", catalog: "blockchain-modules-release"}
+  modules: not recorded
+sources: ["release-candidate test report 2026-12-16 (private)", "findings F-125, F-127, F-128, F-129, F-134 (private list)", "evidence/2026-12-16/rc-linux/"]
+note: "Release-candidate pass from the candidate catalog on a Basecamp 0.4.2 developer build. Verdict in the report: Blockchain 0.4.4-rc.1 good to go. Installed via 'Upgrade anyway'; the released 0.4.2 refuses the unsigned candidates, by design (F-127). The candidate catalog also offered blockchain_module 0.5.0-rc.1 as an upgrade (F-125). rc_checks were not graded."
+steps:
+  run-node:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass"
+    actual: "Node start, status, mining and auto-claim passed. After a Basecamp restart the node shows Not started and needs Start (Online in about 10 s). Upgraded at 13:23 while the node had run since 13:17: the app found the node but showed 'Uptime: 6s' (F-129)."
+    evidence: [evidence/2026-12-16/rc-linux/23-bc-rc-dialog.png, evidence/2026-12-16/rc-linux/24-bc-rc-open-node-running.png, evidence/2026-12-16/rc-linux/B4-1280-node-now.png, evidence/2026-12-16/rc-linux/B4-after-restart.png, evidence/2026-12-16/rc-linux/sig-08-search-bc.png, evidence/2026-12-16/rc-linux/sig-09-bc-upgrade-click.png, evidence/2026-12-16/rc-linux/18-pm-bc.png]
+  empowering: {status: not_run, note: "Not in this pass's cases."}
+  stake: {status: not_run, note: "Not in this pass's cases."}
+  bridge:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "pass (Combine pass)"
+    actual: "Bridge L1 to LEZ 0.01, account picked in the LEZ chooser, credited about 2 min after submit. After the deposit the 'Deposit submitted' notice covers the note-limit line and Combine at 1280; at 390 the Amount field and Review bridge are gone and the panel doesn't scroll (F-128). Copy still says 'Install LEZ Wallet from Package Manager' and 'Named by lez_wallet_ui' (F-134)."
+    evidence: [evidence/2026-12-16/rc-linux/B1-combine-1.png, evidence/2026-12-16/rc-linux/B1-over-limit.png, evidence/2026-12-16/rc-linux/B1-until.png, evidence/2026-12-16/rc-linux/B2-bridge-after-combine.png, evidence/2026-12-16/rc-linux/B2-390-bridge.png, evidence/2026-12-16/rc-linux/B2-390-m.png, evidence/2026-12-16/rc-linux/32-bridge-filled.png, evidence/2026-12-16/rc-linux/34-bridge-submitted.png]
+session: none

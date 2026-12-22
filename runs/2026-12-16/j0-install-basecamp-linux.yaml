@@ -1,0 +1,25 @@
+# Backfilled 2026-12-22 from a journeys.yaml commit and the posted issue comment; what one session saw: updating apps on a daily Linux profile.
+run: 2026-12-16-j0-install-basecamp-linux
+journey: j0-install-basecamp
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [evaluator, community-member, private-money, ui-operator]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: not recorded, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, profile: "Alisher's own daily profile"}
+build:
+  basecamp: {version: "0.4.2", file: not recorded, sha256: not recorded, commit: not recorded}
+  modules: not recorded
+sources: ["journeys.yaml commit fee5755", "logos-basecamp#594 comment (2026-12-16)"]
+note: "A recheck of logos-basecamp#594 (update all apps of a repository) on Basecamp 0.4.2. The macOS count in the same comment (eight upgrades after 0.4.1 to 0.4.2) comes from the 2026-12-15 macOS record, not from this session. Which build of 0.4.2 ran on the profile is not recorded."
+steps:
+  upgrade-apps:
+    checked: not recorded
+    checks: {works: friction}
+    rules: [none-fits]
+    none_fits: "No rule covers bulk actions: updating a catalogue's apps takes one dialog and one wait per app."
+    actual: "Updating the official catalogue's apps took around 50 clicks on a daily profile: one app at a time, with a reload and a wait after each."
+    asks: [{url: "https://github.com/logos-co/logos-basecamp/issues/594", checks: [works]}]
+session: none

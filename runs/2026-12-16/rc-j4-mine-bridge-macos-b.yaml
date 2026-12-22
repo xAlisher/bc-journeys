@@ -1,0 +1,33 @@
+# Backfilled 2026-12-22 from the release-candidate recheck report and evidence; what one session saw: Blockchain app 0.4.4-rc.2 on macOS, the evening recheck. RC rule: this record changes nothing in journeys.yaml.
+run: 2026-12-16-rc-j4-mine-bridge-macos-b
+journey: j4-mine-bridge
+backfilled: true
+backfilled_on: 2026-12-22
+scenario: not recorded
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-22
+started: not recorded
+tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
+environment: {os: macos, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: m1}
+build:
+  basecamp: {version: "0.4.2", file: "developer build", sha256: not recorded, commit: not recorded}
+  candidate: {lez_wallet_ui: "1.5.0-rc.2, then 1.5.0-rc.3 once its macOS build was published at 20:21 UTC", blockchain_ui: "0.4.4-rc.2", lez_explorer_ui: "1.4.3-rc.1", catalog: "the release-candidate catalog"}
+  modules: "lez_core 0.8.1, blockchain_module 0.4.3 (from the report)"
+sources: ["release-candidate recheck report 2026-12-16 (private)", "findings F-118, F-119, F-120, F-129, F-134 (private list)", "evidence/2026-12-16/rc2-macos/"]
+note: "Second candidate round the same day. No LEZ funds on this profile, so no deposit was made and F-120 was not tested. rc_checks were not graded."
+steps:
+  run-node:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "uptime not fixed"
+    actual: "After re-attaching to a running node the card showed seconds of uptime for a node up for hours (F-129)."
+    evidence: [evidence/2026-12-16/rc2-macos/p-19-bc-upgrade.png, evidence/2026-12-16/rc2-macos/p-21-bc-done.png, evidence/2026-12-16/rc2-macos/p-53-bc-node.png, evidence/2026-12-16/rc2-macos/p-82-bc-online.png, evidence/2026-12-16/rc2-macos/p-84-F129-reattach.png]
+  empowering: {status: not_run, note: "Not in this pass's cases."}
+  stake: {status: not_run, note: "Not in this pass's cases."}
+  bridge:
+    rc_checks: not recorded
+    checked: not recorded
+    case_result: "form and wording only (no LEZ funds)"
+    actual: "Bridge step 3 says LEZ usually credits within minutes, final after about 10 hours (F-118 fixed). At 390 the From sheet's 9,18 TestToken row shows only the balance and the other names are elided (F-119 not fixed). The form still says 'Named by lez_wallet_ui' (F-134 partly)."
+    evidence: [evidence/2026-12-16/rc2-macos/p-51-handoff.png, evidence/2026-12-16/rc2-macos/p-52-bc-bridge-named.png, evidence/2026-12-16/rc2-macos/p-85-390-wallet.png, evidence/2026-12-16/rc2-macos/p-86-390-transfer.png, evidence/2026-12-16/rc2-macos/p-87-F119-390-from-list.png, evidence/2026-12-16/rc2-macos/p-B-1280-wallet.png, evidence/2026-12-16/rc2-macos/p-B-1280-transfer.png]
+session: none
