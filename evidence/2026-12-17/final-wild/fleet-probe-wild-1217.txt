@@ -1,0 +1,13 @@
+wild 2026-12-17T16:41:17+01:00
+node-01.ac-cn-hongkong-c.logos.test.status.im (47.76.168.186) tcp/30304 refused/timeout
+node-01.ac-cn-hongkong-c.logos.test.status.im (47.76.168.186) tcp/30303 open
+node-01.do-ams3.logos.test.status.im (178.128.140.206) tcp/30304 refused/timeout
+node-01.do-ams3.logos.test.status.im (178.128.140.206) tcp/30303 open
+node-01.gc-us-central1-a.logos.test.status.im (34.70.60.201) tcp/30304 refused/timeout
+node-01.gc-us-central1-a.logos.test.status.im (34.70.60.201) tcp/30303 open
+node-02.ac-cn-hongkong-c.logos.test.status.im (47.76.178.164) tcp/30304 refused/timeout
+node-02.ac-cn-hongkong-c.logos.test.status.im (47.76.178.164) tcp/30303 open
+node-02.do-ams3.logos.test.status.im (129.212.221.44) tcp/30304 refused/timeout
+node-02.do-ams3.logos.test.status.im (129.212.221.44) tcp/30303 open
+node-02.gc-us-central1-a.logos.test.status.im (34.123.182.254) tcp/30304 refused/timeout
+node-02.gc-us-central1-a.logos.test.status.im (34.123.182.254) tcp/30303 open

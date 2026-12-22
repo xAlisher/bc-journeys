@@ -1,0 +1,12 @@
+2026-12-17 16:50:23.838 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 16:50:27.838 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 16:50:31.838 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 16:50:35.838 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 16:50:39.838 Warning: RemoteLogosObject: async callMethod timed out
+2026-12-17 16:50:45.838 Warning: RemoteLogosObject: async callMethod timed out
+---
+[2026-12-17 16:52:50.444] [out] [lez_core] Syncing to block 20734. Blocks to sync: 1
+[2026-12-17 16:52:50.521] [out] [lez_core] Synced to block 20734 in 77.08471ms
+[2026-12-17 16:53:50.411] [out] [lez_core] Syncing to block 20735. Blocks to sync: 1
+[2026-12-17 16:53:50.488] [out] [lez_core] Synced to block 20735 in 76.3869ms
+{"cryptarchia_info":{"lib":"2868e45e8a2b6cf745a3a9e3206bd46b7ca1645ef90c96c90fe3af5a4690864c","lib_slot":5941293,"tip":"c863484c5b165a85728f6e2f342603fbb8617f72

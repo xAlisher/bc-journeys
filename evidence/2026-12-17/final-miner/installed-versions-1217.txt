@@ -1,0 +1,6 @@
+blockchain_ui 0.4.4
+lez_explorer_ui 1.4.3-rc.1
+lez_wallet_ui 1.5.0
+blockchain_module 0.4.3
+lez_core 0.8.1
+"state":"Online"

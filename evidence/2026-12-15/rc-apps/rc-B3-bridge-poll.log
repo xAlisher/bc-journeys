@@ -1,0 +1,9 @@
+10:50:55 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "false Bridge failed / " | Account 6NA7 | 0.001 TestToken
+10:51:26 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.001 TestToken
+10:51:56 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.001 TestToken
+10:52:26 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.001 TestToken
+10:52:57 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.001 TestToken
+10:53:27 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.001 TestToken
+10:53:57 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.001 TestToken
+10:54:28 | "Bridging 0.01 TestToken to 6NA7SBhy…pXJpNa / " | "true Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours. / " | Account 6NA7 | 0.011 TestToken
+CREDITED 10:54:28 deposited=10:51:26

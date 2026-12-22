@@ -1,0 +1,1 @@
+PackageCoordinator: catalog: https://raw.githubusercontent.com/logos-blockchain/blockchain-modules-release/refs/heads/main/logos-repo.json serves 6 packages: lez_wallet_ui 1.5.0-rc.1, blockchain_ui 0.4.4-rc.1, blockchain_module 0.5.0-rc.1, lez_explorer_ui 1.3.0-rc2, lez_core 0.7.1, lez_indexer_module 1.2.0

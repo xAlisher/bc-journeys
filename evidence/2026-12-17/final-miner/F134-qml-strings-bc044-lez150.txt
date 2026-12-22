@@ -1,0 +1,13 @@
+./qml/views/BridgeView.qml:85:        readonly property string targetSource: root.target ? (String(root.target.source || "").length > 0 ? qsTr("Named by %1").arg(root.target.source) : qsTr("Named by the app you picked"))
+./qml/controls/AccountSummary.qml:20:    // The balance's colour; Transfer's picker uses the accent, as the LEZ App does.
+./qml/BlockchainView.qml:116:                bridge.note = qsTr("No installed app can give a LEZ account. Install the LEZ App from Package Manager, then try again.")
+===
+./qml/views/DepositPanel.qml:11:// L1 → LEZ. The bridge is made in the Blockchain app, not here: blockchain.bridge opens it on
+./qml/views/BridgePanel.qml:14:// side opens (blockchain.bridge) with the account picked here.
+./qml/popups/ReceiveDepositDialog.qml:17:    property string requesterName: ""
+./qml/popups/ReceiveDepositDialog.qml:40:        root.requesterName = name
+./qml/popups/ReceiveDepositDialog.qml:86:            text: root.requesterName.length > 0
+./qml/popups/ReceiveDepositDialog.qml:87:                  ? qsTr("%1 wants to send tokens from the Logos Blockchain into LEZ. Choose the account that receives them.").arg(root.requesterName)
+./qml/ExecutionZoneWalletView.qml:372:            if (intent === "blockchain.bridge") {
+./qml/ExecutionZoneWalletView.qml:394:    // recipient (blockchain.bridge, asked by the backend with the account's deposit code). The
+./qml/ExecutionZoneWalletView.qml:509:                    receiveDepositDialog.requesterName = asker

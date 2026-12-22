@@ -1,0 +1,14 @@
+[2026-12-17 17:00:35.793] [info] [logos] [rln_lez_module] lez-rln wallet: <profile>/module_data/rln_lez_module/48e51cc0c23e/wallet-home — no network selected — no wallet_config.json, LEZ_RLN_SEQUENCER unset; rln_module.start selects one from its registry ids
+[2026-12-17 17:00:35.911] [info] [logos] [rln_module] keystore auto-unlock at init: created (0 membership(s))
+[2026-12-17 17:00:49.492] [info] [logos] [rln_lez_module] lez-rln wallet: provisioned for https://testnet.lez.logos.co/ <profile>/module_data/rln_lez_module/48e51cc0c23e/wallet-home (network testnet, from table)
+[2026-12-17 17:00:49.492] [info] [logos] [rln_lez_module] lez-rln wallet: use_network(testnet) -> accepted=true 
+[2026-12-17 17:00:49.492] [info] [logos] [rln_lez_module] lez-rln wallet: no storage at <profile>/module_data/rln_lez_module/48e51cc0c23e/wallet-home/storage.json — creating an empty wallet
+[2026-12-17 17:00:49.492] [info] [logos] [rln_module] membership start: network 'testnet' selected
+[2026-12-17 17:00:49.752] [info] [logos] [rln_lez_module] lez-rln wallet: derived the payer f520581b6c0d85b446e3e3ed3417693f40357f0a0cd61c84169c852782e89763 — it holds nothing until something transfers to it
+[2026-12-17 17:00:49.825] [info] [logos] [rln_lez_module] lez-rln wallet: synced to block 20740
+[2026-12-17 17:00:49.825] [info] [logos] [rln_lez_module] lez-rln wallet: ready (<profile>/module_data/rln_lez_module/48e51cc0c23e/wallet-home)
+[2026-12-17 17:01:10.088] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: a discovered allocator for logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: discovery not joined (0 peers); falling back to a funded registration
+[2026-12-17 17:01:10.673] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: fee reserve 181800000 from the chain's fee quote at height 20740
+[2026-12-17 17:01:10.745] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: waiting for f520581b6c0d85b446e3e3ed3417693f40357f0a0cd61c84169c852782e89763 to hold 187800000 native (6000000 price + 181800000 fee reserve); it holds 0
+[2026-12-17 17:02:12.925] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: a discovered allocator for logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: discovery not joined (0 peers); probing again in 60s
+[2026-12-17 17:03:34.851] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: a discovered allocator for logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: discovery not joined (0 peers); probing again in 60s
