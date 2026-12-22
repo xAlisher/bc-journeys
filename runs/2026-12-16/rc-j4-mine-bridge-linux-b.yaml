@@ -6,6 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [ui-operator, private-money]
 personas_by: agent 2026-12-22
+rc_checks_by: agent 2026-12-22
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "miner (funded testnet wallet)"}
@@ -14,10 +15,12 @@ build:
   candidate: {lez_wallet_ui: "1.5.0-rc.3", blockchain_ui: "0.4.4-rc.2", lez_explorer_ui: "1.4.3-rc.1", catalog: "the release-candidate catalog"}
   modules: "lez_core 0.8.1, blockchain_module 0.4.3 (from the report)"
 sources: ["release-candidate recheck report 2026-12-16 (private)", "findings F-118, F-119, F-120, F-128, F-129, F-134 (private list)", "evidence/2026-12-16/rc2-linux/"]
-note: "Second candidate round the same day, rechecking the first round's findings. rc_checks were not graded."
+note: "Second candidate round the same day, rechecking the first round's findings. rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   run-node:
-    rc_checks: not recorded
+    rc_checks: {findable: unchecked, installs: block, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {installs: [none-fits], understandable: [UX-STAT-05, UX-LAY-01]}
+    none_fits: {installs: "Unsigned candidate under a Logos name: released 0.4.2 refuses it (F-127); signing state, not a UX rule."}
     checked: not recorded
     case_result: "uptime not fixed"
     actual: "After attaching to a node up for hours, the card read 'Uptime: 5s' or '7s', and Mining Rewards briefly 0 (F-129). Minor, not filed: the status title is cut at 390 ('Bootstrappi...')."
@@ -25,7 +28,8 @@ steps:
   empowering: {status: not_run, note: "Not in this pass's cases."}
   stake: {status: not_run, note: "Not in this pass's cases."}
   bridge:
-    rc_checks: not recorded
+    rc_checks: {findable: friction, installs: unchecked, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+    rules: {findable: [UX-LAY-01], understandable: [UX-LAY-01, UX-WORD-01, UX-STAT-05]}
     checked: not recorded
     case_result: "deposit pass; wording fixed; layout partly"
     actual: "L1 to LEZ deposit 0.001 through the LEZ App hand-off, credited about 5 min after submit. The 'Deposit submitted' notice now sits below Review bridge at 1280 and 390 (F-128 fixed); step 3 and the deposit dialog say LEZ usually credits within minutes, final after about 10 hours (F-118 fixed). Not fixed: at 390 some From rows show only a balance (F-119); the note-limit block shows for 0.001 and Review bridge is cut at the panel edge at 1280x800 (F-120); 'Named by lez_wallet_ui' and 'Package Manager' remain (F-134 partly)."

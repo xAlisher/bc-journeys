@@ -6,6 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [private-money]
 personas_by: agent 2026-12-22
+rc_checks_by: agent 2026-12-22
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "miner (funded testnet wallet)"}
@@ -14,10 +15,11 @@ build:
   candidate: {lez_wallet_ui: "1.5.0-rc.3", blockchain_ui: "0.4.4-rc.2", lez_explorer_ui: "1.4.3-rc.1", catalog: "the release-candidate catalog"}
   modules: "lez_core 0.8.1, blockchain_module 0.4.3 (from the report)"
 sources: ["release-candidate recheck report 2026-12-16 (private)", "finding F-130 (private list)", "evidence/2026-12-16/rc2-linux/"]
-note: "Same session as 2026-12-16-rc-j20-lez-transfer-linux-b. The send went to one of the wallet's own accounts (Shielded, My accounts in the evidence). rc_checks were not graded."
+note: "Same session as 2026-12-16-rc-j20-lez-transfer-linux-b. The send went to one of the wallet's own accounts (Shielded, My accounts in the evidence). rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   pv-shield:
-    rc_checks: not recorded
+    rc_checks: {findable: unchecked, installs: unchecked, works: pass, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {understandable: [UX-STAT-03]}
     checked: not recorded
     case_result: "pass; Explorer hang during the proof not fixed"
     actual: "Shielded send 0.001: proved in about 16 min, then Sent; fee about 0.005. During the proof the Explorer account page sat on 'Loading the account...' for 80+ s and searches did nothing, with no reason shown (F-130)."
