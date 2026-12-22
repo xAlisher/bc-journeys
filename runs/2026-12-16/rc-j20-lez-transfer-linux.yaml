@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: x86_64, display: not recorded, start_method: not recorded, machine: "the funded testnet machine (not named in the report)"}
@@ -20,7 +20,8 @@ steps:
   lez-open:
     rc_checks: {findable: unchecked, installs: block, works: pass, understandable: unchecked, documented: unchecked, leads-on: unchecked}
     rules: {installs: [none-fits]}
-    none_fits: {installs: "Unsigned candidate (F-127), and a fresh profile can't resolve lez_core across repositories (F-126); no UX rule."}
+    none_fits: {installs: "A fresh profile can't install: lez_core resolves within one repository only (F-126); no UX rule covers it."}
+    note: "RC build unsigned by design; installed with the developer build. On an upgraded profile the install went through; a fresh profile can't install (F-126)."
     checked: not recorded
     case_result: "pass on an upgraded profile; fresh profile cannot install"
     actual: "Installed via 'Upgrade anyway'. Wallet, accounts and password were kept across the upgrade and the Explorer config migrated; the backend survived a restart; unlock and the 1280/700/390 layouts passed. On a fresh profile the app is NOT AVAILABLE: it needs LEZ Core 0.8.0 or newer and the candidate catalog has 0.7.1; dependencies resolve within one repository (F-126)."

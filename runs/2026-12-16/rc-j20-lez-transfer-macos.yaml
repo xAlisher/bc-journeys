@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: macos, version: "macOS 26.5.1", arch: arm64, display: not recorded, start_method: not recorded, machine: m1}
@@ -18,9 +18,10 @@ sources: ["release-candidate test report 2026-12-16 (private)", "findings F-132,
 note: "Release-candidate pass on a Basecamp 0.4.2 developer build. The wallet on this profile was unfunded, so Send was checked as a form only, and the deposit request after unlock was not reached (node never Online). rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   lez-open:
-    rc_checks: {findable: unchecked, installs: block, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [none-fits], works: [none-fits], understandable: [UX-ERR-02]}
-    none_fits: {installs: "Unsigned candidate under a Logos name: released 0.4.2 refuses it (F-127); signing state, not a UX rule.", works: "lez_core stops answering once the node starts (F-132), so unlock fails: a defect, not a UX rule."}
+    rc_checks: {findable: unchecked, installs: pass, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {works: [none-fits], understandable: [UX-ERR-02]}
+    none_fits: {works: "lez_core stops answering once the node starts (F-132), so unlock fails: a defect, not a UX rule."}
+    note: "RC build unsigned by design; installed with the developer build."
     checked: not recorded
     case_result: "install and layout pass; unlock fails once the node starts (must fix)"
     actual: "Installed from the catalog; layouts at 1280, 700 and 390 passed. Once the Blockchain node started, lez_core stopped answering (3 times out of 3): every call timed out after 20 s, unlock said 'The wallet module isn't ready yet. Try again in a moment', and an unlocked app showed WALLET NOT SYNCING / EXPLORER NOT RUNNING. Only a Basecamp restart with the node stopped recovered it (F-132)."

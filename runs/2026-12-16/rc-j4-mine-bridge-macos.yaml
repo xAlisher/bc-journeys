@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [ui-operator, private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: macos, version: "macOS 26.5.1", arch: arm64, display: not recorded, start_method: not recorded, machine: m1}
@@ -18,9 +18,10 @@ sources: ["release-candidate test report 2026-12-16 (private)", "finding F-134 (
 note: "Release-candidate pass on a Basecamp 0.4.2 developer build. The bridge couldn't run: after a restart the node needed about an hour before Online. Combine was not run. rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   run-node:
-    rc_checks: {findable: unchecked, installs: block, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [none-fits], works: [none-fits]}
-    none_fits: {installs: "Unsigned candidate under a Logos name: released 0.4.2 refuses it (F-127); signing state, not a UX rule.", works: "After a restart the node needs about an hour before Online: protocol behaviour, no UX rule covers it."}
+    rc_checks: {findable: unchecked, installs: pass, works: friction, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+    rules: {works: [none-fits]}
+    none_fits: {works: "After a restart the node needs about an hour before Online: protocol behaviour, no UX rule covers it."}
+    note: "RC build unsigned by design; installed with the developer build."
     checked: not recorded
     case_result: "pass"
     actual: "Node start, status, mining and auto-claim passed. After a restart the node needs about an hour, which blocked the bridge case."

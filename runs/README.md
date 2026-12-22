@@ -97,8 +97,17 @@ Records dated before 2026-12-22 are exempt: run records are append-only, so they
 and never change journeys.yaml. Each step that ran gets `rc_checks:` (the six checks on the candidate, written by
 the reviewer from the record's `actual` text); the board's RC view grades a step from `rc_checks` only, never from
 its words. A step the candidate couldn't run (modules held out of it, no hardware, out of scope) stays
-`status: not_run` with the reason in `note`. A package refused because its latest version isn't signed is the
-candidate as a person gets it: grade `installs: block`.
+`status: not_run` with the reason in `note`.
+
+Release-candidate app and module builds in a candidate catalog are unsigned test builds by design, installed with
+the developer (dev-portable) Basecamp. Unsigned is never a "not signed" blocker for them: grade `installs` on what
+happened (pass when the install went through on the developer build, block or friction only for a real failure,
+such as a dependency that won't resolve or a dialog that misleads), and record the signing state in the step's
+`note` ("RC build unsigned by design; installed with the developer build"), not in a grade.
+
+App and module candidates (records with `build.candidate`) share one RC view, `apps-<Basecamp version>`, over all
+their rounds. A round is the run date plus the file's suffix after the system (`-b` is round 2 that day); each
+step and system shows the newest round that ran it, and its sheet lists the other rounds.
 
 ## Paused runs (calendar waits)
 

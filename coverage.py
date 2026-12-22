@@ -49,7 +49,7 @@ def rc_cells(j, o, target, rc):
         r = rc["cells"].get(f'{j["id"]}/{c["id"]}/{o}')
         c = dict(c, stale=False, rcv=rc["v"])
         if r and r["k"] == "ran":
-            c.update(st=r["st"], ran=True, mark=r.get("mark"), checked=r["checked"][:16].replace("T", " "), ver=rc["v"], behind=None)
+            c.update(st=r["st"], ran=True, mark=r.get("mark"), checked=r["checked"][:16].replace("T", " "), ver=r.get("round") if rc["v"].startswith("apps-") else rc["v"], behind=None)
             if r.get("mark"):
                 c["was"] = WORD[r["rel"]]
         else:
@@ -254,7 +254,7 @@ def main():
     vsw = rcblocks = ""
     if rcm:
         vsw = (f'<select class="vsw" id="vsel" aria-label="Basecamp version shown"><option value="">{e(target)}</option>'
-               + "".join(f'<option value="{e(rc["v"])}">{e(rc["v"])}</option>' for rc, *_ in rcm) + '</select>')
+               + "".join(f'<option value="{e(rc["v"])}">{e(rc["label"])}</option>' for rc, *_ in rcm) + '</select>')
         for rc, h, b, _t in rcm:
             n = rc["count"]
             ung = f', {n["ungraded"]} ran without a grade' if n["ungraded"] else ""

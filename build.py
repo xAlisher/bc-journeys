@@ -253,19 +253,44 @@ CHECK_ORDER = {"block": 0, "friction": 1, "pass": 2}           # unchecked compa
 
 
 def rc_label(v):
-    """0.4.2-rc.2 -> rc.2: the short name in the summary line."""
+    """0.4.2-rc.2 -> rc.2, apps-0.4.2 -> app RCs: the short name in the summary line and the version switch."""
+    if v.startswith("apps-"):
+        return "app RCs"
     return v.split("-", 1)[1] if "-" in v else v
 
 
+RC_OTHER = ("round", "cand", "k", "st", "checks", "result", "note", "record")  # a cell's other rounds, newest first
+
+
+def rc_round(path, rec):
+    """(run date, round on that date, candidate): a record's place among the candidate rounds. Rounds on one day
+    are told apart by the file's suffix after the system (rc-j4-mine-bridge-linux-b.yaml is round 2), so the
+    newest round wins by date and round, never by filename sort."""
+    day = Path(path).parent.name
+    tail = Path(path).stem.split(f'-{rec["environment"]["os"]}', 1)[-1].lstrip("-")
+    n = 1 + (ord(tail[0]) - ord("a") if len(tail) == 1 and tail.isalpha() else 0)
+    cand = (rec.get("build") or {}).get("candidate")
+    if isinstance(cand, dict):
+        cand = ", ".join(f"{k} {str(x).split()[0].rstrip(',')}" for k, x in cand.items() if k != "catalog")
+    return day, n, str(cand or "")
+
+
 def rc_records():
-    """{version: [(path, record)]}: the release-candidate run records, oldest first."""
-    out = {}
+    """{view key: [(path, record)]}: the release-candidate run records, oldest round first. A Basecamp candidate
+    (build.basecamp.version 0.4.2-rc.2) is keyed by its version; app and module candidates tried on a Basecamp
+    build (build.candidate) by apps-<that Basecamp version>, one view over all their rounds."""
+    out = []
     for p in sorted(HERE.glob(RC_GLOB)):
         r = yaml.safe_load(p.read_text()) or {}
         v = str(((r.get("build") or {}).get("basecamp") or {}).get("version") or "")
         if v and r.get("journey") and (r.get("environment") or {}).get("os") in OSES:
-            out.setdefault(v, []).append((p.relative_to(HERE).as_posix(), r))
-    return out
+            rel = p.relative_to(HERE).as_posix()
+            key = f"apps-{v}" if isinstance((r.get("build") or {}).get("candidate"), dict) else v
+            out.append((rc_round(rel, r)[:2], key, rel, r))
+    res = {}
+    for _, key, rel, r in sorted(out, key=lambda x: (x[0], x[2])):
+        res.setdefault(key, []).append((rel, r))
+    return res
 
 
 def _field(st, prefix):
@@ -302,11 +327,20 @@ def rc_views(cfg):
     out = []
     for v, recs in sorted(rc_records().items()):
         jm = {j["id"]: j for j in today(cfg)}
-        cells, files = {}, {}
+        cells, files, rounds = {}, {}, {}
         for path, rec in recs:
             j, o = jm.get(rec["journey"]), rec["environment"]["os"]
             if not j:
                 continue
+            day, rn, cand = rc_round(path, rec)
+            rlabel = f"{day} round {rn}" if v.startswith("apps-") else ""   # a Basecamp candidate is named by its version
+            if rlabel:
+                rd = rounds.setdefault(rlabel, {"round": rlabel, "date": day, "n": rn, "cands": [], "records": []})
+                rd["records"].append(path)
+                if cand and cand not in rd["cands"]:
+                    rd["cands"].append(cand)
+            else:
+                cand = ""
             for sid, st in (rec.get("steps") or {}).items():
                 s = next((x for x in j["steps"] if x["id"] == sid), None)
                 if s is None or not isinstance(st, dict):
@@ -316,14 +350,24 @@ def rc_views(cfg):
                 kind, checks = rc_read(st)
                 c = {"k": kind, "rel": rel, "result": _field(st, "result_"), "note": str(st.get("note") or ""),
                      "actual": str(st.get("actual") or ""), "checked": str(st.get("checked") or ""),
-                     "evidence": st.get("evidence") or [], "record": path}
+                     "evidence": st.get("evidence") or [], "record": path, "round": rlabel, "cand": cand}
                 if kind == "ran":
                     c["checks"], c["st"] = checks, step_status(checks)
                     m = rc_mark(rv.get("checks") or {}, rel, checks)
                     if m:
                         c["mark"] = m
-                cells[f'{j["id"]}/{sid}/{o}'] = c
-                files.setdefault(f'{j["id"]}/{o}', path)
+                key = f'{j["id"]}/{sid}/{o}'
+                prev = cells.get(key)  # records come oldest round first
+                if prev and (c["k"] != "not_run" or prev["k"] == "not_run"):
+                    # the newer round takes the cell; the one it replaces joins the other rounds
+                    c["others"] = [{x: prev.get(x) for x in RC_OTHER}] + prev.get("others", [])
+                    cells[key] = c
+                elif prev:
+                    # a newer round that didn't run the step doesn't hide an older round that did
+                    prev["others"] = [{x: c.get(x) for x in RC_OTHER}] + prev.get("others", [])
+                else:
+                    cells[key] = c
+                files[f'{j["id"]}/{o}'] = path
         n = {"fixed": 0, "regressed": 0, "not_run": 0, "same": 0, "ungraded": 0, "steps": 0}
         jst, jran = {}, {}
         for j in today(cfg):
@@ -354,7 +398,8 @@ def rc_views(cfg):
                             jran[j["id"]].append(o)
                 jst.setdefault(j["id"], {})[o] = worst_ or "unknown"
         out.append({"v": v, "label": rc_label(v), "released": released, "cells": cells, "records": files,
-                    "jstatus": jst, "jran": jran, "count": n})
+                    "jstatus": jst, "jran": jran, "count": n,
+                    "rounds": sorted(rounds.values(), key=lambda r: (r["date"], r["n"]), reverse=True)})
     return out
 
 

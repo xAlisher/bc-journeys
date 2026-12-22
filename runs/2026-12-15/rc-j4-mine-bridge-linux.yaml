@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [ui-operator, private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: not recorded, display: "window 1280x800", start_method: not recorded, machine: "miner (funded testnet testbed)"}
@@ -18,9 +18,9 @@ sources: ["release-candidate test report 2026-12-15 (private)", "findings F-113 
 note: "Release-candidate pass of the Blockchain app's master build before its release, on a Basecamp 0.4.2 developer build. Verdict in the report: no-go as built (F-113: the build carries the released version number, so Package Manager offers it as a downgrade; F-114 below). rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence; case_result is the report's own word per case."
 steps:
   run-node:
-    rc_checks: {findable: unchecked, installs: block, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [UX-INST-03, none-fits], works: [UX-INST-03], understandable: [UX-STAT-05, UX-ERR-02]}
-    none_fits: {installs: "Master build is unsigned and carries the released version, so it is offered as a downgrade or reinstall (F-113)."}
+    rc_checks: {findable: unchecked, installs: friction, works: block, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {installs: [UX-INST-03], works: [UX-INST-03], understandable: [UX-STAT-05, UX-ERR-02]}
+    note: "RC build unsigned by design; installed with the developer build. The dialog offered the master build as a Downgrade to v0.4.2 (F-113)."
     checked: not recorded
     case_result: "fail (B4, node across update and restart)"
     actual: "After the app updated while the node ran, it said Not started, and Start Node ended in an 'already running' error (F-114). Not started after a Basecamp restart reproduced (#135); the prolonged bootstrap lasted 61 min (#136). Once Online: earning, auto-claim on."

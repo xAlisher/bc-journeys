@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: not recorded, display: "window 1280x800", start_method: not recorded, machine: "miner (funded testnet testbed)"}
@@ -18,9 +18,10 @@ sources: ["release-candidate test report 2026-12-15 (private)", "findings F-112 
 note: "Release-candidate pass of the LEZ Wallet's master build (the 1.5.0 redesign) on a Basecamp 0.4.2 developer build. Verdict in the report: go after a version bump. A private 0.001 send also ran (Sent after about 13 min of proof); whether to an own or another private account is not recorded. The old LEZ Explorer beside the new app: first open timed out (F-116), second open fine. rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence; case_result is the report's own word."
 steps:
   lez-open:
-    rc_checks: {findable: unchecked, installs: block, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [none-fits], works: [none-fits], understandable: [UX-ERR-02, UX-LAY-01]}
-    none_fits: {installs: "Master build is unsigned and carries the released version, so it is offered as a downgrade or reinstall (F-113).", works: "The wallet scan stops when the sequencer refuses a block range (F-112): a defect, not a UX rule."}
+    rc_checks: {findable: unchecked, installs: friction, works: friction, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {installs: [UX-INST-03], works: [none-fits], understandable: [UX-ERR-02, UX-LAY-01]}
+    none_fits: {works: "The wallet scan stops when the sequencer refuses a block range (F-112): a defect, not a UX rule."}
+    note: "RC build unsigned by design; installed with the developer build. The dialog offered the master build as a Reinstall of v1.4.1 (F-113)."
     checked: not recorded
     case_result: "L1 unlock pass; L2 tabs and layout friction"
     actual: "Unlock passed, also after a restart. Tabs at 1280, 700 and 390 fit, with small targets only. The wallet scan stalled at 13212 of 18217 (-32008 Response too big) and the message blamed the LEZ version (F-112)."

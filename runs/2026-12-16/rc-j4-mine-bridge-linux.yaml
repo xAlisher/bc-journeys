@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [ui-operator, private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: x86_64, display: not recorded, start_method: not recorded, machine: "the funded testnet machine (not named in the report)"}
@@ -18,9 +18,9 @@ sources: ["release-candidate test report 2026-12-16 (private)", "findings F-125,
 note: "Release-candidate pass from the candidate catalog on a Basecamp 0.4.2 developer build. Verdict in the report: Blockchain 0.4.4-rc.1 good to go. Installed via 'Upgrade anyway'; the released 0.4.2 refuses the unsigned candidates, by design (F-127). The candidate catalog also offered blockchain_module 0.5.0-rc.1 as an upgrade (F-125). rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   run-node:
-    rc_checks: {findable: unchecked, installs: block, works: pass, understandable: friction, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [none-fits], understandable: [UX-STAT-05]}
-    none_fits: {installs: "Unsigned candidate under a Logos name: released 0.4.2 refuses it (F-127); signing state, not a UX rule."}
+    rc_checks: {findable: unchecked, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {understandable: [UX-STAT-05]}
+    note: "RC build unsigned by design; installed with the developer build."
     checked: not recorded
     case_result: "pass"
     actual: "Node start, status, mining and auto-claim passed. After a Basecamp restart the node shows Not started and needs Start (Online in about 10 s). Upgraded at 13:23 while the node had run since 13:17: the app found the node but showed 'Uptime: 6s' (F-129)."

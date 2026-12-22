@@ -885,7 +885,8 @@ function viewR(j, s, os) {
   const rc = {o, c: r.c, ran: r.ran, faded: all ? !DESK.some(x => rcOn(j, s, x).ran) : !r.ran,
     mark: marks.includes("down") ? "down" : marks.includes("up") ? "up" : null};
   if (!r.ran) return {...v, rc};
-  return {...v, status: r.st, checks: r.c.checks, checked: r.c.checked, version: RCV.v, evidence: r.c.evidence || [], notRun: false, rc};
+  const ck = /^\d{4}-\d\d-\d\d/.test(r.c.checked || "") ? r.c.checked : null;   // "not recorded" is no date
+  return {...v, status: r.st, checks: r.c.checks, checked: ck, version: r.c.round || RCV.v, evidence: r.c.evidence || [], notRun: false, rc};
 }
 const jRanOn = j => !RCV || (RCV.jran[j.id] || []).some(o => S.os === "all" || o === S.os);
 const MOTTO = (document.getElementById("motto") || {}).textContent || "";
@@ -894,7 +895,8 @@ function rcSummaryHTML() {
   const tip = `Per step and system: ${n.steps} steps on Linux, macOS and Windows (side paths included; Not available steps count only where the candidate ran them). ` +
     `Fixed or regressed: the six checks the candidate's run record gives (rc_checks), against ${RCV.released}: regressed when any check is worse, fixed when the step is better and none is worse. Not run: no graded result on ${RCV.v}; the step's sheet says why (modules held out of the candidate, no hardware, out of the pass's scope).`;
   return `<span class="rcs" title="${esc(tip)}">${esc(RCV.label)} vs ${esc(RCV.released)}: ${n.fixed} fixed, ${n.regressed} regressed, ${n.not_run} not run</span>` +
-    (n.ungraded ? `<span class="rcx" title="${esc(`Run on ${RCV.v}, but the run record gives no grade for them; their colour is from ${RCV.released}. ${n.same} more ran with the same grade as on ${RCV.released}.`)}"> · ${n.ungraded} ran, not graded</span>` : "");
+    (n.ungraded ? `<span class="rcx" title="${esc(`Run on ${RCV.v}, but the run record gives no grade for them; their colour is from ${RCV.released}. ${n.same} more ran with the same grade as on ${RCV.released}.`)}"> · ${n.ungraded} ran, not graded</span>` : "") +
+    ((RCV.rounds || []).length > 1 ? `<span class="rcx" title="${esc(RCV.rounds.map(r => `${r.round}: ${r.cands.join("; ") || "no candidate recorded"} (${r.records.length} records)`).join("\n"))}"> · ${RCV.rounds.length} rounds, newest shown: ${RCV.rounds.map(r => esc(r.round)).join(", ")}</span>` : "");
 }
 function tgtHTML() {
   const t = document.getElementById("tgt"); if (!t || !TARGET) return;
@@ -903,7 +905,7 @@ function tgtHTML() {
   t.title = "";
   t.innerHTML = ` · <select id="vsel" aria-label="Basecamp version shown" title="Basecamp ${esc(TARGET)} is the release the board checks against; the others are release candidates, from their run records">${
     [{v: TARGET, label: TARGET}, ...RCS.map(r => ({v: r.v, label: r.label}))]   // a candidate as "rc.2": short enough to keep the title on one line
-      .map(x => `<option value="${esc(x.v)}" title="Basecamp ${esc(x.v)}"${(RCV ? RCV.v : TARGET) === x.v ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</select>`;
+      .map(x => `<option value="${esc(x.v)}" title="${esc(x.v.startsWith("apps-") ? "App and module candidates on Basecamp " + x.v.slice(5) : "Basecamp " + x.v)}"${(RCV ? RCV.v : TARGET) === x.v ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</select>`;
   const m = document.getElementById("motto"); if (m) { if (RCV) m.innerHTML = rcSummaryHTML(); else m.textContent = MOTTO; }
 }
 function setV(v) {
@@ -1713,15 +1715,18 @@ function rcBlock(j, s, v) {
   let h;
   const CO = {block: 0, friction: 1, pass: 2}, rch = old.checks || {};
   const worse = r.ran ? D.checks.filter(k => (CO[c.checks[k]] ?? 9) < (CO[rch[k]] ?? -1)) : [];
-  if (r.ran) h = `<p><b>On ${esc(RCV.v)}</b>, ${esc(on)}: ${esc(WORD[c.st])}.${c.result ? ` The run notes: &ldquo;${sent(c.result)}&rdquo;.` : ""}${r.mark ? ` <span class="rcmi rc-${r.mark}">${r.mark === "up" ? "&#9650; Fixed" : "&#9660; Regressed"}</span>: ${
+  const onV = c && c.round ? `${c.round}${c.cand ? " (" + c.cand + ")" : ""}` : RCV.v;   // app candidates: the round shown
+  if (r.ran) h = `<p><b>On ${esc(onV)}</b>, ${esc(on)}: ${esc(WORD[c.st])}.${c.result ? ` The run notes: &ldquo;${sent(c.result)}&rdquo;.` : ""}${r.mark ? ` <span class="rcmi rc-${r.mark}">${r.mark === "up" ? "&#9650; Fixed" : "&#9660; Regressed"}</span>: ${
     worse.length ? worse.map(k => `${esc(k)} ${esc(CHECKV[c.checks[k]])}, ${esc(CHECKV[rch[k]])} on ${esc(rel)}`).join("; ") : `${esc(WORD[relSt])} on ${esc(rel)}`}.` : ""}</p>`;
-  else if (c && c.k === "ungraded") h = `<p><b>Ran on ${esc(RCV.v)}</b>, ${esc(on)}, with no grade recorded${c.result ? ": " + sent(c.result) : ""}. ${from}</p>`;
-  else h = `<p><b>Not run on ${esc(RCV.v)}</b>, ${esc(on)}${c && c.note ? ": " + sent(c.note) : ""}. ${from}</p>`;
+  else if (c && c.k === "ungraded") h = `<p><b>Ran on ${esc(onV)}</b>, ${esc(on)}, with no grade recorded${c.result ? ": " + sent(c.result) : ""}. ${from}</p>`;
+  else h = `<p><b>Not run on ${esc(onV)}</b>, ${esc(on)}${c && c.note ? ": " + sent(c.note) : ""}. ${from}</p>`;
   if (c && c.actual) h += `<p class="rca">${md(c.actual)}</p>`;
   const ev = (c && c.evidence) || [];
   if (ev.length) h += `<div class="pm">${ev.map(u => `<a href="${esc(u)}" data-lb="${esc(u)}" data-cap="${esc(s.name + " on " + RCV.v)}"><img src="${esc(u)}" alt="Screenshot: ${esc(s.name)} on ${esc(RCV.v)}" loading="lazy" onerror="this.parentNode.classList.add('broken')"></a>`).join("")}</div>`;
   const rec = c ? c.record : RCV.records[`${j.id}/${r.o}`];
   if (rec) h += `<p class="rcl">${c && c.checked ? `Checked ${esc(c.checked)} · ` : ""}<a href="${esc(rec)}">Run record</a></p>`;
+  const oth = (c && c.others) || [];   // the other rounds of this step on this system, newest first
+  if (oth.length) h += `<p class="rcl">Other rounds: ${oth.map(x => `${esc(x.round)}: ${x.k === "ran" ? esc(WORD[x.st] || x.st) : x.k === "not_run" ? "not run" : "no grade"} (<a href="${esc(x.record)}" title="${esc(x.cand || "")}">record</a>)`).join(" · ")}</p>`;
   return `<div class="rcb">${h}</div>`;
 }
 /* which check(s) an issue would turn green: the ask's `checks:` in journeys.yaml */

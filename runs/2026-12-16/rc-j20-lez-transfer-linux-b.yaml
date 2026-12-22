@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "miner (funded testnet wallet)"}
@@ -18,9 +18,9 @@ sources: ["release-candidate recheck report 2026-12-16 (private)", "findings F-1
 note: "Second candidate round the same day. The archived LEZ Explorer 1.4.3-rc.1 opened beside the app; starting it still kept LEZ Core busy about 1.5 min (F-116 partly). The shielded send is in 2026-12-16-rc-j21-lez-private-linux-b. rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   lez-open:
-    rc_checks: {findable: unchecked, installs: block, works: pass, understandable: friction, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [none-fits], understandable: [UX-WORD-01]}
-    none_fits: {installs: "Unsigned candidate under a Logos name: released 0.4.2 refuses it (F-127); signing state, not a UX rule."}
+    rc_checks: {findable: unchecked, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {understandable: [UX-WORD-01]}
+    note: "RC build unsigned by design; installed with the developer build."
     checked: not recorded
     case_result: "scan stall fixed; fresh-profile install fixed; wording not fixed"
     actual: "The wallet scan ran 13212 to 20002 in about 2 min, no stall (F-112 fixed). On a fresh profile the install pulls LEZ Core 0.8.1 from Logos Official and the app opens (F-126 fixed). The LEZ Core freeze seen on macOS in the first round (F-132) did not reproduce on Linux. Settings still says 'Create new or unlock other wallet' (F-117)."

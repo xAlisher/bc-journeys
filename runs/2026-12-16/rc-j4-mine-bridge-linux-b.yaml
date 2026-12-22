@@ -6,7 +6,7 @@ backfilled_on: 2026-12-22
 scenario: not recorded
 personas: [ui-operator, private-money]
 personas_by: agent 2026-12-22
-rc_checks_by: agent 2026-12-22
+rc_checks_by: "agent 2026-12-22 (re-graded: unsigned rule)"
 started: not recorded
 tester: {kind: agent, id: not recorded, reviewed_by: not recorded, reviewed_on: not recorded}
 environment: {os: linux, version: not recorded, arch: not recorded, display: not recorded, start_method: not recorded, machine: "miner (funded testnet wallet)"}
@@ -18,9 +18,9 @@ sources: ["release-candidate recheck report 2026-12-16 (private)", "findings F-1
 note: "Second candidate round the same day, rechecking the first round's findings. rc_checks graded by an agent on 2026-12-22 from each step's actual, case_result and evidence."
 steps:
   run-node:
-    rc_checks: {findable: unchecked, installs: block, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
-    rules: {installs: [none-fits], understandable: [UX-STAT-05, UX-LAY-01]}
-    none_fits: {installs: "Unsigned candidate under a Logos name: released 0.4.2 refuses it (F-127); signing state, not a UX rule."}
+    rc_checks: {findable: unchecked, installs: pass, works: unchecked, understandable: friction, documented: unchecked, leads-on: unchecked}
+    rules: {understandable: [UX-STAT-05, UX-LAY-01]}
+    note: "RC build unsigned by design; installed with the developer build."
     checked: not recorded
     case_result: "uptime not fixed"
     actual: "After attaching to a node up for hours, the card read 'Uptime: 5s' or '7s', and Mining Rewards briefly 0 (F-129). Minor, not filed: the status title is cut at 390 ('Bootstrappi...')."
