@@ -1,0 +1,99 @@
+# Run record: j17 Send Zcash, Linux (miner testbed), Basecamp 0.4.2 with Zcash Wallet 0.2.2 and Zcash Zebra Node 0.2.2 from the catalog, testnet only.
+run: 2026-12-23-j17-send-zcash-linux
+journey: j17-send-zcash
+backfilled: false
+scenario: none
+brief: "tools/brief.py j17-send-zcash <step> --platform linux"
+personas: [private-money]
+personas_by: agent 2026-12-23
+started: "2026-12-23T19:14+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-009)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-009 (pipeline proposal, 2026-12-23), after j20/j21/j22/j3/j13 in the same session and on the same Basecamp instance. journeys.yaml not changed by this record: the checks are the proposed verdicts for review. Testnet only: the wallet was switched to testnet before anything else."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and profile, reused as it ran (see the j20 record); Zcash apps installed into it from the catalog during this run"
+  start_method: "systemd user unit (running since 2026-12-23 02:01)"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Not the release AppImage (same tag, built to be driven headless). Wallet restored from the Linux test wallet of 2026-12-10 (funded then from a testnet faucet); the password and phrase were typed from files, never shown."
+  modules: "apps zcash_wallet_ui 0.2.2, zebrad_ui 0.2.2; core zcash_wallet_core_module 0.2.2, zcash_wallet_backend 0.2.2, zcash_node_module 0.2.2, zebrad_module 0.2.2, zakurad_module 0.1.0, tor_module 0.2.2 (read by tools/versions.py at 2026-12-23T20:40+01:00)"
+steps:
+  zec-install:
+    checked: "2026-12-23T19:16+01:00"
+    checks:
+      findable: {value: friction, rules: [UX-NAV-01], actual: "Not on the first page of the catalog grid; found on page 3 of Wallet (typing 'zcash' into search did not reach the field in this headless run, so search was not judged)."}
+      installs: {value: friction, rules: [UX-WORD-01], actual: "Installs with its dependencies; the two ticked 'Optional Packages' ('Zcash Zaku…', 'Zcash Zebr…') are node engines, not the Zcash Zebra Node app the wallet later asks for (F-186)."}
+      works: {value: pass}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "Optional rows are cut off and read as the node app (F-186); the catalog description is still developer text (F-040)."}
+      documented: {value: unchecked}
+      leads-on: {value: pass, actual: "Zcash Wallet appears in the sidebar."}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-01-03-wallet-p3.png, evidence/2026-12-23/j17-linux/j17-lin-02-04-zec-wallet-install-dialog.png, evidence/2026-12-23/j17-linux/j17-lin-03-07-after-150s.png]
+  zec-source:
+    checked: "2026-12-23T19:20+01:00"
+    checks:
+      findable: {value: friction, rules: [UX-DEF-01], actual: "The wallet opens on mainnet; testnet is in the small network picker at the top right (F-038). Switched before anything else."}
+      works: {value: pass, actual: "Node dialog: public sources over the Tor that comes with Logos by default; saved as is."}
+      understandable: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-04-11-zec-wallet-open.png, evidence/2026-12-23/j17-linux/j17-lin-05-12-network-picker.png, evidence/2026-12-23/j17-linux/j17-lin-06-13-testnet.png, evidence/2026-12-23/j17-linux/j17-lin-07-14-node-dialog.png]
+  zec-wallet:
+    checked: "2026-12-23T20:00+01:00"
+    checks:
+      findable: {value: pass, actual: "Restore: 24 word boxes, birthday height, 'Scanning starts at block 4,700,000'."}
+      works: {value: pass, actual: "Restored and scanned 19:36 to 20:00 (24 min); balance 0.9999 ZEC on testnet."}
+      understandable: {value: friction, rules: [UX-STAT-03, UX-WORD-03], actual: "Scan estimate grew (5 min at 2%, 12 min at 48%) and the line read 'block —'; the wallet list then says 'from block 4,470,000' although 4,700,000 was entered (F-088). 'SERVERS DEGRADED' with a raw 'Last sync error: https://…:443 … tor: …' line and no next step (F-040)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-08-16-restore.png, evidence/2026-12-23/j17-linux/j17-lin-09-18-after-restore.png, evidence/2026-12-23/j17-linux/j17-lin-10-19-home-scanned.png, evidence/2026-12-23/j17-linux/j17-lin-20-32-settings.png]
+  zec-receive:
+    checked: "2026-12-23T20:01+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Shielded unified address (utest1…) with copy; used as the recipient for a send to self."}
+      understandable: {value: pass}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-11-20-receive.png]
+  zec-shield:
+    status: not_run
+    reason: "the test funds were already shielded; no transparent funds to shield"
+  zec-send:
+    checked: "2026-12-23T20:03+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: friction, rules: [UX-ERR-01], actual: "First Review failed after about 80 s with 'the wallet did not answer' and no Retry (F-185); pressing Review again built the review."}
+      understandable: {value: friction, rules: [UX-ERR-02], actual: "The failure names no cause or next step (F-185). The review is clear: fee 0.00002, 'Spent from' the shielded pool, change, expiry block."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-12-22-send-filled.png, evidence/2026-12-23/j17-linux/j17-lin-13-26-prepare-wallet-did-not-answer.png, evidence/2026-12-23/j17-linux/j17-lin-15-27-retry.png, evidence/2026-12-23/j17-linux/j17-lin-14-24-review-ready.png]
+  zec-approve:
+    checked: "2026-12-23T20:05+01:00"
+    checks:
+      works: {value: pass, actual: "Password approve; accepted, tx 33bc904e74…f5dd4b4f via a public testnet server."}
+      understandable: {value: friction, rules: [UX-STAT-03], actual: "The review shows 'Approve within 23 s', a short countdown for typing a password; nothing says what happens when it runs out."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-16-28-approve.png, evidence/2026-12-23/j17-linux/j17-lin-17-29-after-approve.png, evidence/2026-12-23/j17-linux/j17-lin-18-30-sent.png]
+  zec-done:
+    checked: "2026-12-23T20:42+01:00"
+    checks:
+      works: {value: pass, actual: "Activity: 'Sent … pending · expires in 116 blocks' at 20:06; confirmed by 20:42, balance 0.99988 (only the fee left the wallet)."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "A send to the wallet's own address shows as 'Sent −0.00002 ZEC' (the fee) with no 'to yourself' label (F-090). Right after the send the form says '0.001 ZEC is available' with no word on the pending change."}
+      leads-on: {value: pass, actual: "Each row has Details and the transaction id."}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-19-31-activity.png, evidence/2026-12-23/j17-linux/j17-lin-30-47-reopened-0.99988.png, evidence/2026-12-23/j17-linux/j17-lin-31-48-activity-confirmed.png]
+  zec-node:
+    checked: "2026-12-23T20:36+01:00"
+    checks:
+      findable: {value: friction, rules: [UX-WORD-01], actual: "Wallet > Node > Your own node > 'Open Zcash Zebra Node…' asks 'Install an app for this? zebrad_ui can handle this…' (the module id, not the app's name) although 'Zebra' was ticked at install (F-186)."}
+      installs: {value: friction, rules: [UX-FLOW-02], actual: "Installs signed by Logos, then lands on Applications, not back in the wallet (F-186)."}
+      works: {value: unchecked, actual: "Not judged: testnet, 36 peers, height 393,600 after 27 min 40 s (about 8% of a chain past 4,777,000); stopped from its own Stop button at the 45 min cap of this run. Cache 2.0 GB."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "Shows 'Height 393,600 / 3,542,712 · 11.1%'; the testnet tip is past 4,777,000, so the % and 'blocks behind' are too low (F-083, still there in 0.2.2)."}
+      leads-on: {value: pass, actual: "'Nothing. The wallet reaches the node over Logos IPC.' and Start/Stop are clear."}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-21-34-own-node.png, evidence/2026-12-23/j17-linux/j17-lin-22-35-open-zebra.png, evidence/2026-12-23/j17-linux/j17-lin-23-36-zebra-install-confirm.png, evidence/2026-12-23/j17-linux/j17-lin-24-38-zebra-app.png, evidence/2026-12-23/j17-linux/j17-lin-25-39-zebra-1min.png, evidence/2026-12-23/j17-linux/j17-lin-26-40-zebra-check.png, evidence/2026-12-23/j17-linux/j17-lin-27-41-zebra-28min.png, evidence/2026-12-23/j17-linux/j17-lin-28-42-zebra-stopped.png]
+  zec-node-pick:
+    checked: "2026-12-23T20:40+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: unchecked, actual: "Not judged: the own node was far from the tip."}
+      understandable: {value: friction, rules: [UX-LAY-01], actual: "With the node stopped the sheet says plainly 'It cannot sync until it is'. Going back to public sources: the 'Public sources' choice sits below the fold of the Node sheet, with only a thin scroll bar."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j17-linux/j17-lin-29-45-node-sheet-public-below-fold.png]

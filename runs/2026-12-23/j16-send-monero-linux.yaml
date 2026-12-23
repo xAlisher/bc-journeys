@@ -1,0 +1,88 @@
+# Run record: j16 Send Monero, Linux (miner testbed), Basecamp 0.4.2 with Monero Wallet 0.2.1 and Monero Node 0.2.1 from the catalog, stagenet only.
+run: 2026-12-23-j16-send-monero-linux
+journey: j16-send-monero
+backfilled: false
+scenario: none
+brief: "tools/brief.py j16-send-monero <step> --platform linux"
+personas: [private-money]
+personas_by: agent 2026-12-23
+started: "2026-12-23T20:09+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-010)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-010 (pipeline proposal, 2026-12-23), after j17 in the same session and on the same Basecamp instance; the Zcash node was stopped before the Monero node started. journeys.yaml not changed by this record: the checks are the proposed verdicts for review. Stagenet only."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and profile, reused as it ran (see the j20 record); Monero apps installed into it from the catalog during this run"
+  start_method: "systemd user unit (running since 2026-12-23 02:01)"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Not the release AppImage (same tag, built to be driven headless). Wallet restored from the Linux stagenet test wallet of 2026-12-09 (restore height 2,267,500); phrase and password typed from files, never shown. It held 0.00039538 XMR, so the send was 0.0001 XMR to its own address."
+  modules: "apps monero_wallet_ui 0.2.1, monerod_ui 0.2.1; core monero_wallet_core_module 0.2.2, monero_wallet_backend 0.2.1, monero_node_module 0.2.1, monerod_module 0.2.2 (monerod 0.18.5.5), tor_module 0.2.2 (read by tools/versions.py at 2026-12-23T20:40+01:00)"
+steps:
+  xmr-install:
+    checked: "2026-12-23T20:09+01:00"
+    checks:
+      findable: {value: pass}
+      installs: {value: friction, rules: [UX-WORD-01], actual: "Installs with its dependencies and a ticked optional 'Monero Node (local)' (monerod_module); that is the node engine, and the Monero Node app is still asked for later (same pattern as F-186)."}
+      works: {value: pass}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "The catalog description is still developer text (F-040)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-01-02-monero-wallet-details.png, evidence/2026-12-23/j16-linux/j16-lin-02-03-install-dialog.png]
+  xmr-connect:
+    checked: "2026-12-23T20:12+01:00"
+    checks:
+      findable: {value: pass, actual: "Opens on 'Connect to stagenet', with a recommended choice."}
+      works: {value: pass, actual: "Use recommended: 'STAGENET · OVER TOR'."}
+      understandable: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-03-04-open.png, evidence/2026-12-23/j16-linux/j16-lin-04-05-after-recommended.png]
+  xmr-wallet:
+    checked: "2026-12-23T20:16+01:00"
+    checks:
+      findable: {value: pass, actual: "Add wallet: Create (the phrase is 'shown once for you to write down'), Restore from a recovery phrase, Restore from keys."}
+      works: {value: pass, actual: "Restored at 20:15; caught up in about 1 min; 0.00039538 XMR."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "While catching up at 37% the balance card already said '0.0 XMR · All of it is available'; the restore height is still a raw block number (F-072)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-05-06-add-wallet.png, evidence/2026-12-23/j16-linux/j16-lin-06-07-restore-form-empty.png, evidence/2026-12-23/j16-linux/j16-lin-07-08-after-restore.png, evidence/2026-12-23/j16-linux/j16-lin-08-09-synced.png]
+  xmr-receive:
+    checked: "2026-12-23T20:17+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Main address (stagenet, starts with 5), QR, copy, request an amount, Manage addresses."}
+      understandable: {value: pass, actual: "Says a reused address links payments and offers new addresses."}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-09-10-receive.png]
+  xmr-send:
+    checked: "2026-12-23T20:20+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "0.0001 XMR to own address; 'Preparing your payment…' about 40 s, then Confirm with amount, fee 0.00004412, total; sent, tx f17c4f1dde8ddd17352…792ad31c3c9a."}
+      understandable: {value: pass, actual: "Under the recipient: 'This is one of your own addresses: the money comes back to this wallet, less the fee.' The confirm says 'Your own address' and that it goes out over Tor (12-09 had no such warning)."}
+      leads-on: {value: pass, actual: "'View in Activity' and the transaction id with copy."}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-10-12-send-filled.png, evidence/2026-12-23/j16-linux/j16-lin-11-13-review.png, evidence/2026-12-23/j16-linux/j16-lin-12-14-review-2.png, evidence/2026-12-23/j16-linux/j16-lin-13-15-sent.png]
+  xmr-done:
+    checked: "2026-12-23T20:45+01:00"
+    checks:
+      works: {value: pass, actual: "Activity: 'Sent −0.0001 · Pending, not in a block yet' at 20:20; by 20:45 'To yourself −0.00004412 XMR fee · Confirming · 7 of 10'; Balance 0.00035126, 'Money you just received can be spent after 10 confirmations, about 20 minutes.'"}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "The pending row says 'Sent −0.0001 XMR' and only after mining turns into 'To yourself … fee'."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-14-16-activity.png, evidence/2026-12-23/j16-linux/j16-lin-31-37-activity-later.png, evidence/2026-12-23/j16-linux/j16-lin-29-35-balance-own-node.png]
+  xmr-node:
+    checked: "2026-12-23T20:38+01:00"
+    checks:
+      findable: {value: friction, rules: [UX-WORD-01], actual: "Network sheet > Your own node > In Logos 'STOPPED' > Open Monero Node… asks 'Install an app for this? monerod_ui can handle this…' (module id, not the app name), although the node was ticked at install."}
+      installs: {value: friction, rules: [UX-STAT-05], actual: "Installs over storage ('Finding peers…'); during the download the details switch from 'Signed by Logos' to 'Couldn't check who signed it'. Lands on Applications, not back in the wallet."}
+      works: {value: unchecked, actual: "Not judged: stagenet, 4 out / 0 in peers, height 24,701 of 2,278,732 after 4 min; 132,071 of 2,278,740 (5.7%), 12 out / 0 in peers, 1.6 GB after 29 min 58 s, so a full sync takes hours. Stopped from its own Stop button at 21:08 (this run's cap) and the wallet set back to public sources."}
+      understandable: {value: friction, rules: [UX-STAT-06], actual: "Settings show Peers and Rate as -1 (F-081). Back in the wallet the sheet says 'RUNNING' and, in red, 'The Monero node app is not installed.' (F-188)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-15-17-settings.png, evidence/2026-12-23/j16-linux/j16-lin-16-19-network-sheet.png, evidence/2026-12-23/j16-linux/j16-lin-17-20-own-node.png, evidence/2026-12-23/j16-linux/j16-lin-18-21-open-node.png, evidence/2026-12-23/j16-linux/j16-lin-19-22-install-confirm.png, evidence/2026-12-23/j16-linux/j16-lin-20-23-after-install.png, evidence/2026-12-23/j16-linux/j16-lin-21-25-node-app.png, evidence/2026-12-23/j16-linux/j16-lin-22-26-node-1min.png, evidence/2026-12-23/j16-linux/j16-lin-23-27-node-5min.png, evidence/2026-12-23/j16-linux/j16-lin-32-38-node-30min.png, evidence/2026-12-23/j16-linux/j16-lin-33-39-node-stopped.png]
+  xmr-node-pick:
+    checked: "2026-12-23T20:47+01:00"
+    checks:
+      findable: {value: pass, actual: "Close the wallet, tap the network chip (the open wallet's Settings say so)."}
+      works: {value: friction, rules: [UX-STAT-05], actual: "Wallet opened on its own node at 33,560 of 2,278,733: chip 'STAGENET · SYNCING 100%', 'Block 2278726 of 33560 (100%)', balance and Send shown as current (F-187)."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "'Local node · height 33560 / 2278733 · syncing' is right (part of F-079 now answered), but sits next to the false 100% (F-187). The own-node choice was lost after the install detour (F-188)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j16-linux/j16-lin-24-28-wallet-own-node.png, evidence/2026-12-23/j16-linux/j16-lin-25-29-own-running.png, evidence/2026-12-23/j16-linux/j16-lin-26-30-open-again.png, evidence/2026-12-23/j16-linux/j16-lin-27-32-after-done.png, evidence/2026-12-23/j16-linux/j16-lin-28-34-open-own-node.png, evidence/2026-12-23/j16-linux/j16-lin-29-35-balance-own-node.png, evidence/2026-12-23/j16-linux/j16-lin-30-36-send-own-node.png]
