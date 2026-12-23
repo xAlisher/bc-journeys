@@ -1,0 +1,25 @@
+# 2026-12-23 19:19 khidr (Omarchy 4.6.0, Arch-based), Basecamp 0.4.2 AppImage, Metrics 0.1.1 + openmetrics 0.1.3, Blockchain 0.4.4
+## Basecamp process environment (paths shortened)
+LD_LIBRARY_PATH=<appimage mount>/usr/lib
+## system curl, plain
+curl 8.23.0 (x86_64-pc-linux-gnu) libcurl/8.23.0 OpenSSL/4.1.1 zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.2
+## system curl with the AppImage's LD_LIBRARY_PATH (what the Metrics app runs)
+/usr/bin/curl: symbol lookup error: /usr/bin/curl: undefined symbol: curl_multi_notify_enable, version CURL_OPENSSL_4
+## libcurl the AppImage bundles
+libcurl.so.4
+libcurl.so.4.8.0
+## exporter http://127.0.0.1:9464/metrics: series per module
+     58 module="blockchain_module"
+    433 module="storage_module"
+## blockchain_module consensus gauges (names)
+consensus_blocks_imported_total_total
+consensus_block_transactions_total_total
+consensus_connections
+consensus_current_epoch
+consensus_current_slot
+consensus_finalized_height
+consensus_forks_count
+consensus_peers_connected
+consensus_tip_height
+## listener
+LISTEN 0      4096                                  0.0.0.0:9464       0.0.0.0:*

@@ -5594,13 +5594,13 @@ journeys:
         personas: [explorer-builder, contributor]
         personas_by: agent 2026-12-22
         components: [blockchain, storage, delivery]
-        version: "0.4.1"
-        checked: "2026-12-09T16:12+01:00"
+        version: "0.4.2"
+        checked: "2026-12-23T19:21+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
-          understandable: "When the Blockchain node crashed (its port was taken), the app kept saying 'Status unavailable, retrying' with no reason."
-        notes: "Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics. A Blockchain node started with Quick start on a computer where another node already held its ports crashed at once ('Failed to listen on …udp/3000'), and the app kept showing 'Bootstrapping…' and 'Status unavailable, retrying in 10s'. No issue found yet; draft filing kept with the run. Scenario j19.mx-node@1 (draft)."
-        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png, evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png, evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png]
+          understandable: "With UDP 3000 taken the node stops and the app now says Error, but its message is a follow-on error from inside the node, not 'port in use'."
+        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, Arch-based) with Blockchain app 0.4.4 and Metrics 0.1.1 (openmetrics 0.1.3, now signed by Logos): the exporter at 127.0.0.1:9464 lists blockchain_module (58 series: tip height, slot, epoch, peers, finalized height) alongside storage_module, so the Blockchain node now reports, which it did not on 12-09. Prometheus and Grafana never started (next step), so the summary and dashboards were not reached. With UDP 3000 held by another program, Start Node turned the card red at once: 'Error: Failed to subscribe to blocks: Failed to establish connection to chain-service: channel closed while receiving NewBlockSubscribe'; the cause, 'Failed to listen on /ip4/0.0.0.0/udp/3000/quic-v1', is only in the log. Before: Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics. A Blockchain node started with Quick start on a computer where another node already held its ports crashed at once ('Failed to listen on …udp/3000'), and the app kept showing 'Bootstrapping…' and 'Status unavailable, retrying in 10s'. No issue found yet; draft filing kept with the run. Scenario j19.mx-node@1 (draft)."
+        evidence: [evidence/2026-12-23/j19-linux/j19-lin-03-exporter-and-curl-env.txt, evidence/2026-12-23/j19-linux/j19-lin-04-port-taken-node-error-not-the-cause.png, evidence/2026-12-23/j19-linux/j19-lin-02-metrics-stack-failed-curl-symbol.png, evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png, evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png]
         os:
           macos:
             version: "0.4.1"
@@ -5631,13 +5631,14 @@ journeys:
         notes: "Not run on 12-09: the guide needs root, a public IPv4 address and about an hour of sync, and the test computer's own node holds the ports. The page is marked for Testnet v0.4.0."
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T21:00+01:00"
-            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            version: "0.4.2"
+            checked: "2026-12-23T19:36+01:00"
+            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: friction, leads-on: pass}
             reasons:
-              installs: "The guide needs root (a system user, runuser, sudo); run as a normal user with its own HOME it worked the same."
-            notes: "Followed Run a Logos node with Blockchain, Storage, and Delivery (Testnet v0.4.0), steps 3 to 8, with logosctl 0.4.0 as a normal user with its own HOME and no systemd; ports moved (P2P 3010, API 8081, Blend 3410, Delivery 30313 and 9010) because this computer's own node holds the defaults. Packages installed by root hash in about 1 min; the Blockchain module started and was at height 15722 a minute later; Storage and Delivery (v0.41.0) started at the first try. Scenario j19.mx-cli-run@1 (draft)."
-            evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-01-cli-run.txt]
+              installs: "The guide needs root (a system user, runuser, sudo), and installing the four pinned packages took about 12 minutes, fetched over HTTPS after Storage skipped them."
+              documented: "The page is still headed Testnet v0.4.0 while its steps install Blockchain module 0.4.4 (with logosctl 0.4.0, still the latest), so it reads as out of date."
+            notes: "**Checked 2026-12-23** with the live guide (now pinning blockchain_module 0.4.4, storage_module 3.2.0, delivery_module 0.4.2, libp2p_module 1.1.2), steps 1 to 5, as a normal user with its own HOME, daemon started detached: both checksums matched, all packages installed by root hash (status ok, about 12 min; delivery also brought the RLN modules), generate_user_config wrote user_config.yaml and keystore.yaml readable by everyone until the guide's chmod 600, start returned success, and get_cryptarchia_info read Bootstrapping at height 1826 after 45 s and 2212 a minute later. Storage and Delivery (steps 6 to 8) were not repeated; Delivery needs a public IPv4 address. Before: Followed Run a Logos node with Blockchain, Storage, and Delivery (Testnet v0.4.0), steps 3 to 8, with logosctl 0.4.0 as a normal user with its own HOME and no systemd; ports moved (P2P 3010, API 8081, Blend 3410, Delivery 30313 and 9010) because this computer's own node holds the defaults. Packages installed by root hash in about 1 min; the Blockchain module started and was at height 15722 a minute later; Storage and Delivery (v0.41.0) started at the first try. Scenario j19.mx-cli-run@1 (draft)."
+            evidence: [evidence/2026-12-23/j19-linux/j19-lin-05-cli-run.txt, evidence/2026-12-09/j19-node-health/j19-lin-l-01-cli-run.txt]
           windows:
             version: "0.4.1"
             checked: "2026-12-09T21:12+01:00"
@@ -5718,26 +5719,29 @@ journeys:
         personas: [explorer-builder, contributor]
         personas_by: agent 2026-12-22
         components: [metrics]
-        version: "0.4.1"
-        checked: "2026-12-09T16:05+01:00"
+        version: "0.4.2"
+        checked: "2026-12-23T19:18+01:00"
         checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         reasons:
-          installs: "Unsigned, so it asks 'Install anyway', and its catalog icon is a crossed-out placeholder."
-        notes: "Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2). It came through Logos Storage ('Finding peers…') and installed in about 1.5 min, on two profiles. Scenario j19.mx-install@1 (draft)."
-        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png, evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png, evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png]
+          installs: "Its catalog and sidebar icon is still a crossed-out placeholder (it is now signed, so no 'Install anyway')."
+        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) during the node-metrics re-check: Applications › Monitoring lists Metrics 0.1.1, 'Signed by Logos', bringing openmetrics 0.1.3; installed in about 1 minute with no extra prompt. Before: Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2). It came through Logos Storage ('Finding peers…') and installed in about 1.5 min, on two profiles. Scenario j19.mx-install@1 (draft)."
+        evidence: [evidence/2026-12-23/j19-linux/j19-lin-01-metrics-0.1.1-signed.png, evidence/2026-12-09/j19-node-health/j19-lin-c02-monitoring-category.png, evidence/2026-12-09/j19-node-health/j19-lin-c04-install-dialog.png, evidence/2026-12-09/j19-node-health/j19-lin-c05-installed.png]
       - id: mx-download
         stage: first-app
         name: Let it fetch Prometheus and Grafana on first open
         personas: [explorer-builder, contributor]
         personas_by: agent 2026-12-22
         components: [metrics]
-        version: "0.4.1"
-        checked: "2026-12-09T16:06+01:00"
-        checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        version: "0.4.2"
+        checked: "2026-12-23T19:19+01:00"
+        checks: {findable: pass, installs: friction, works: block, understandable: friction, documented: unchecked, leads-on: block}
         reasons:
           installs: "Prometheus and Grafana are downloaded and run without a checksum check."
-        notes: "First open shows Exporter › Prometheus › Grafana with 'Downloading Grafana 13.3.2 (… MB, first run only)'; all three were running about 1 min later (Prometheus 3.16.0). Scenario j19.mx-download@1 (draft)."
-        evidence: [evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png]
+          works: "On an Arch-based Linux the download fails at once: the system curl it runs loads the AppImage's bundled libcurl (symbol lookup error); Try again does the same."
+          understandable: "The error is the raw linker message, with nothing a person can do about it."
+          leads-on: "Prometheus and Grafana never start, so there are no dashboards."
+        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released AppImage, Linux: Omarchy 4.6.0, Arch-based, curl 8.23) with Metrics 0.1.1: first open showed Exporter done, then 'Metrics stack failed: Downloading Prometheus failed: /usr/bin/curl: symbol lookup error: /usr/bin/curl: undefined symbol: curl_multi_notify_enable, version CURL_OPENSSL_4'. Basecamp's AppImage sets LD_LIBRARY_PATH to its own libraries (with libcurl 4.8.0) and the app's curl inherits it; plain curl on the same computer works. The 12-09 pass was on another Linux. Before: First open shows Exporter › Prometheus › Grafana with 'Downloading Grafana 13.3.2 (… MB, first run only)'; all three were running about 1 min later (Prometheus 3.16.0). Scenario j19.mx-download@1 (draft)."
+        evidence: [evidence/2026-12-23/j19-linux/j19-lin-02-metrics-stack-failed-curl-symbol.png, evidence/2026-12-23/j19-linux/j19-lin-03-exporter-and-curl-env.txt, evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png]
         asks:
           - {url: "https://github.com/logos-co/openmetrics-ui/issues/3", label: "Metrics: Prometheus and Grafana downloaded without a checksum", checks: [installs]}
         os:

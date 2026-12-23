@@ -1,0 +1,8 @@
+# 2026-12-23 khidr (Omarchy 4.6.0), docs.logos.co/run-a-node read live 19:25, steps 1-5, as a normal user with its own HOME (no root, no system user), daemon started detached
+## Step 1: logosctl 0.4.0 archive and AppImage sha256 matched the guide (OK, OK), 7 s
+## Step 3: logosctl package install of blockchain_module 0.4.4, storage_module 3.2.0, delivery_module 0.4.2 (+ rln_module 0.20.3, rln_lez_module 6.3.2, membership_allocation_client_module 0.3.5), libp2p_module 1.1.2 by root hash: status ok, 732 s in all (Storage fetches skipped: 'the storage network is logos.test' for logos.dev CIDs, HTTPS used)
+## Step 5: generate_user_config: success; both files were written -rw-r--r-- (seen at 19:35, before the guide's chmod); after chmod 600:
+  -rw------- user_config.yaml
+  -rw------- keystore.yaml
+## get_cryptarchia_info at 19:36:22
+{"mode":"Bootstrapping","height":2212,"slot":80105}
