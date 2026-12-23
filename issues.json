@@ -494,7 +494,7 @@
  "logos-co/logos-basecamp#630": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "Intents: remember the provider choice; toast on every automatic switch"
  },
  "logos-co/logos-basecamp#632": {

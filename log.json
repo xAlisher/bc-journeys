@@ -1,5 +1,41 @@
 [
  {
+  "id": "issue-logos-basecamp-630-merged",
+  "date": "2026-12-23",
+  "time": "14:52",
+  "kind": "issue",
+  "title": "logos-basecamp#630 merged",
+  "body": "Merged: \"Intents: remember the provider choice; toast on every automatic switch\". Opened on 2026-12-09.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-link-pick"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-choose"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-remember"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-auto"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/630",
+    "label": "logos-basecamp#630"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
   "id": "issue-logos-basecamp-680-filed",
   "date": "2026-12-21",
   "time": "14:16",
@@ -6118,7 +6154,7 @@
   "time": "06:02",
   "kind": "issue",
   "title": "logos-basecamp#630 opened",
-  "body": "PR opened: \"Intents: remember the provider choice; toast on every automatic switch\". Still open.",
+  "body": "PR opened: \"Intents: remember the provider choice; toast on every automatic switch\". Merged.",
   "scope": [
    {
     "journey": "j18-app-requests",
@@ -6146,7 +6182,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "merged"
  },
  {
   "id": "issue-logos-chat-398-opened",
