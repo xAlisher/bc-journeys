@@ -1,0 +1,9 @@
+# basecamp.log lines for the three links handed over on 2026-12-23 (Basecamp 0.4.2, LEZ App 1.5.0 installed)
+# link-1: basecamp://app/lez_wallet_ui (18:25); link-2: basecamp://intent/lez.choose_deposit_account?p=<amount, purpose> (18:35); link-3: basecamp://intent/lez.transfer?p=<to, amount, purpose> (18:36)
+LinkRequestCoordinator: dispatching link request link-1 for intent basecamp.apps.launch
+LinkRequestCoordinator: link-2 waits for the catalog for intent lez.choose_deposit_account
+LinkRequestCoordinator: dispatching link request link-2 for intent lez.choose_deposit_account
+LinkRequestCoordinator: link-2 failed — not_declared
+LinkRequestCoordinator: link-3 waits for the catalog for intent lez.transfer
+LinkRequestCoordinator: dispatching link request link-3 for intent lez.transfer
+LinkRequestCoordinator: link-3 failed — not_declared

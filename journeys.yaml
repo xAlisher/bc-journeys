@@ -2772,13 +2772,13 @@ journeys:
         asks: []
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T20:35+01:00"
+            version: "0.4.2"
+            checked: "2026-12-23T18:27+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
             reasons:
               documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
-            notes: "Checked with LEZ Wallet, which needs a wallet before it can be used. The LEZ Wallet link, clicked again after the install, lands on the wallet's own start screen, 'Set up your wallet', and its four steps (Setup, Network, Password, Keys) end with Open Wallet once the person confirms the recovery phrase is saved. Chat has no setup step: its link lands in the chat list, with 'Add your name' and the connection status."
-            evidence: [evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
+            notes: "Checked with LEZ Wallet, which needs a wallet before it can be used. The LEZ Wallet link, clicked again after the install, lands on the wallet's own start screen, 'Set up your wallet', and its four steps (Setup, Network, Password, Keys) end with Open Wallet once the person confirms the recovery phrase is saved. Chat has no setup step: its link lands in the chat list, with 'Add your name' and the connection status. **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0 from the catalog, installed but not set up: basecamp://app/lez_wallet_ui lands on the app's own start screen (Set up your wallet, or Explore the chain); the same four steps end with Open wallet and the Accounts tab, a public and a private account ready."
+            evidence: [evidence/2026-12-23/j7-linux/j7-lin-01-app-link-lands-in-lez-app-start.png, evidence/2026-12-23/j7-linux/j7-lin-02-setup-ends-in-wallet.png, evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
             asks: []
           windows:
             version: "0.4.1"
@@ -2845,17 +2845,17 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [works]}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T20:35+01:00"
+            version: "0.4.2"
+            checked: "2026-12-23T18:36+01:00"
             checks: {findable: block, installs: pass, works: block, understandable: block, documented: friction, leads-on: block}
             reasons:
               findable: "No app in the official catalog accepts a request from a link: none marks an intent as reachable from the web."
-              works: "A donation link to the Ethereum Wallet (basecamp://intent/evm.transactions.send) is refused; the wallet never opens."
+              works: "Request links to LEZ App 1.5.0 (lez.choose_deposit_account) and to a payment intent no app provides are both refused; no app opens."
               understandable: "Basecamp comes to the front and shows nothing: no message that the link was refused or why."
               documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
               leads-on: "Nothing offers a way on; the person is left where Basecamp was."
-            notes: "Checked on a 0.4.1 profile with the Ethereum Wallet installed, a Sepolia account unlocked and funded. The link carried a Sepolia send of 0.001 ETH with a purpose and one call (the wallet's documented request shape). Basecamp waited for the catalog, then the log says 'link-1 failed - not_declared', and nothing appeared on screen. The Ethereum Wallet provides evm.transactions.send but without \"web\": true, and no package in the official index (2026-12-09) sets it."
-            evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
+            notes: "Checked on a 0.4.1 profile with the Ethereum Wallet installed, a Sepolia account unlocked and funded. The link carried a Sepolia send of 0.001 ETH with a purpose and one call (the wallet's documented request shape). Basecamp waited for the catalog, then the log says 'link-1 failed - not_declared', and nothing appeared on screen. The Ethereum Wallet provides evm.transactions.send but without \"web\": true, and no package in the official index (2026-12-09) sets it. **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0 installed and set up: a link to its only intent, lez.choose_deposit_account, with an amount and a purpose, and a link to lez.transfer (no app provides it) both logged 'failed — not_declared' after the catalog read, and nothing showed on screen. LEZ App 1.5.0 provides lez.choose_deposit_account without \"web\": true, and the official index of 2026-12-23 has no provides entry with it."
+            evidence: [evidence/2026-12-23/j7-linux/j7-lin-04-request-link-nothing-shown.png, evidence/2026-12-23/j7-linux/j7-lin-03-request-links-refused-log.txt, evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
             asks:
               - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [findable, works]}
           macos:
@@ -2884,14 +2884,14 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "A first payment to a never-used LEZ account fails", checks: [works]}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T20:35+01:00"
+            version: "0.4.2"
+            checked: "2026-12-23T18:36+01:00"
             checks: {findable: block, installs: pass, works: block, understandable: unchecked, documented: friction, leads-on: unchecked}
             reasons:
-              findable: "No link-started request reaches an app on 0.4.1, so there is no request to check and confirm."
+              findable: "No link-started request reaches an app on 0.4.2, so there is no request to check and confirm."
               works: "The donation link is refused before any app opens (see the step before)."
               documented: "docs.logos.co has no page about basecamp:// links: what a link does and what it needs."
-            notes: "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1."
+            notes: "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1 and, checked 2026-12-23, on 0.4.2 with LEZ App 1.5.0."
             evidence: [evidence/2026-12-09/j7-open-link/j7-lin-l-01-donate-link-nothing-shown.png]
             asks:
               - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/62", label: "A payment request from a link opens Send prefilled", checks: [findable, works]}
