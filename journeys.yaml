@@ -1556,28 +1556,45 @@ journeys:
         stage: keys
         name: Write down the recovery phrase when you create the wallet
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
-        version: "0.4.1"
-        checked: "2026-12-09T20:35+01:00"
-        checks: {findable: pass, installs: unchecked, works: pass, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved."
-        evidence: [evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers"
+        personas: [private-money]
+        personas_by: agent 2026-12-23
+        version: "0.4.2"
+        checked: "2026-12-23T18:26+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: block}
+        reasons:
+          leads-on: "The screen calls the words 'the only way to recover this wallet', but no screen in the app takes them back."
+        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before Open wallet; the guide describes the same. Before: **Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved."
+        evidence: [evidence/2026-12-23/j7-linux/j7-lin-02-setup-ends-in-wallet.png, evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
       - id: rw-install
         stage: install
         name: Install Basecamp and the LEZ Wallet on the new machine
         components: [basecamp, lez]
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run for this journey. Installing Basecamp is its own journey (Install Basecamp)."
+        version: "0.4.2"
+        checked: "2026-12-23T19:04+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        evidence: [evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png, evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png]
+        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
       - id: rw-restore
         stage: keys
         name: Restore the wallet from its recovery phrase
         components: [lez, docs]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
-        checked: null
-        checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers"
+        personas: [private-money]
+        personas_by: agent 2026-12-23
+        version: "0.4.2"
+        checked: "2026-12-23T19:13+01:00"
+        checks: {findable: block, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
+        reasons:
+          findable: "Set up your wallet offers Create a new wallet or I already have a wallet (old files); nothing takes a recovery phrase."
+          works: "LEZ App 1.5.0 cannot restore a wallet from its recovery phrase."
+          understandable: "The existing-wallet screen says 'Your recovery phrase stays where it is', which doesn't tell someone holding only the phrase that it can't be used here."
+          documented: "The guide says phrase recovery isn't supported in the app but doesn't point to the command-line restore."
+          leads-on: "With only the phrase, the person can't get past setup without starting a new, empty wallet."
+        evidence: [evidence/2026-12-23/j23-linux/j23-lin-03-existing-wallet-asks-files-no-phrase.png]
         notes:
-          - "Not run on a released build yet. LEZ Wallet 1.4.1 (catalog) offers Create a new wallet or I already have a wallet, which points at the wallet's storage and config files; its released package has no field for a recovery phrase."
+          - "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0 on a fresh profile: I already have a wallet asks for the storage file, the config file and the wallet password, with the line 'Your recovery phrase stays where it is: opening a wallet never shows it again.' There is no field for the phrase, so a test phrase was not entered. The guide, read live the same day, still says recovering from the recovery phrase is not yet supported in the app."
+          - "Before: Not run on a released build yet. LEZ Wallet 1.4.1 (catalog) offers Create a new wallet or I already have a wallet, which points at the wallet's storage and config files; its released package has no field for a recovery phrase."
           - "The LEZ Wallet guide, read live on 2026-12-15, says recovering a wallet from its recovery phrase is not yet supported. The command-line wallet has `wallet restore-keys`, which restores only the accounts generated from the phrase."
       - id: rw-accounts
         stage: keys
@@ -1585,7 +1602,7 @@ journeys:
         components: [lez]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not reached. Private balances come back only once the wallet's private scan catches up (see Move funds to a private account)."
+        notes: "Not reached on 2026-12-23 (LEZ App 1.5.0 has no restore from the phrase). Private balances come back only once the wallet's private scan catches up (see Move funds to a private account)."
 
   - id: j24-node-keys
     personas: [ui-operator]
