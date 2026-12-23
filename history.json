@@ -2681,6 +2681,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-23",
+   "status": "red",
+   "version": "0.4.2"
   }
  ],
  "j19-node-health/mx-download/macos": [
@@ -3045,6 +3050,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-23",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j23-restore-wallet/rw-phrase": [
@@ -3052,6 +3062,11 @@
    "date": "2026-12-09",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-23",
+   "status": "red",
+   "version": "0.4.2"
   }
  ],
  "j23-restore-wallet/rw-restore": [
@@ -3059,6 +3074,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-23",
+   "status": "red",
+   "version": "0.4.2"
   }
  ],
  "j24-node-keys/nk-backup": [
@@ -3066,6 +3086,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-23",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j24-node-keys/nk-notice": [
@@ -3080,6 +3105,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-23",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j24-node-keys/nk-same-keys": [
@@ -3087,6 +3117,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-23",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j3-sequence-lez/seq-bridge-stake": [

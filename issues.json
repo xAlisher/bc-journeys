@@ -49,6 +49,11 @@
   "listed": true,
   "title": "LGX package format and bundling reference"
  },
+ "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Run the LEZ App and initiate native token transfers"
+ },
  "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers": {
   "kind": "docs",
   "listed": false,
@@ -650,12 +655,6 @@
   "labels": [],
   "state": "closed",
   "title": "LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in"
- },
- "logos-co/logos-docs#797": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited"
  },
  "logos-co/logos-eth-wallet-ui#49": {
   "kind": "issue",

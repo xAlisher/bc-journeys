@@ -36,6 +36,529 @@
   "state": "merged"
  },
  {
+  "id": "status-j19-node-health-mx-download-linux-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Let it fetch Prometheus and Grafana on first open (Linux): Friction → Blocked",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.2. Blocked on works, leads-on. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j23-restore-wallet-rw-install-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp and the LEZ Wallet on the new machine: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-install",
+    "label": "Install Basecamp and the LEZ Wallet on the new machine"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j23-restore-wallet-rw-phrase-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Write down the recovery phrase when you create the wallet: Partly checked → Blocked",
+  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.2. Blocked on leads-on.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-phrase",
+    "label": "Write down the recovery phrase when you create the wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j23-restore-wallet-rw-restore-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Restore the wallet from its recovery phrase: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2. Blocked on findable, works, leads-on. Friction on understandable, documented.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-restore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-restore",
+    "label": "Restore the wallet from its recovery phrase"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j24-node-keys-nk-backup-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Download keystore.yaml from Settings › Back up your keys: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on documented, leads-on.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-backup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-backup",
+    "label": "Download keystore.yaml from Settings › Back up your keys"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j24-node-keys-nk-restore-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Start the node from your files on a fresh profile: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on works, documented.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-restore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-restore",
+    "label": "Start the node from your files on a fresh profile"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j24-node-keys-nk-same-keys-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "See the node back with the same stake and rewards: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-same-keys"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-same-keys",
+    "label": "See the node back with the same stake and rewards"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-rln-fail-fund-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fund the node's own payer account",
+  "body": "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads).",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-fail-fund",
+    "label": "Fund the node's own payer account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j1-linux/j1-lin-01-chat-online-while-payer-unfunded.png",
+   "evidence/2026-12-23/j1-linux/j1-lin-02-lez-app-initial-key-cli-only.png",
+   "evidence/2026-12-23/j1-linux/j1-lin-04-membership-log-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-phrase-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Write down the recovery phrase when you create the wallet",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before O.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-phrase",
+    "label": "Write down the recovery phrase when you create the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j7-linux/j7-lin-02-setup-ends-in-wallet.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-install-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Basecamp and the LEZ Wallet on the new machine",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-install",
+    "label": "Install Basecamp and the LEZ Wallet on the new machine"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png",
+   "evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-restore-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Restore the wallet from its recovery phrase",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) with LEZ App 1.5.0 on a fresh profile: I already have a wallet asks for the storage file, the config file and the wallet password, with the line 'Your recovery phrase stays where it is: opening a wallet never .",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-restore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-restore",
+    "label": "Restore the wallet from its recovery phrase"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j23-linux/j23-lin-03-existing-wallet-asks-files-no-phrase.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j24-node-keys-nk-notice-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the \"Back up your keys\" notice",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, fresh profile) with Blockchain app 0.4.4 from the catalog: right after Quick start the Node tab shows the same notice, pointing to Settings > Back up your keys.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-notice",
+    "label": "See the \"Back up your keys\" notice"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j24-linux/j24-lin-01-back-up-your-keys-notice.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j24-node-keys-nk-backup-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download keystore.yaml from Settings › Back up your keys",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) with Blockchain app 0.4.4: Settings > Back up your keys shows the keystore's path and Download keystore.yaml, which opens a save dialog.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-backup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-backup",
+    "label": "Download keystore.yaml from Settings › Back up your keys"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j24-linux/j24-lin-02-settings-back-up-your-keys.png",
+   "evidence/2026-12-23/j24-linux/j24-lin-03-node-keys-before.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j24-node-keys-nk-restore-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start the node from your files on a fresh profile",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) with Blockchain app 0.4.4 on a fresh profile, the old profile's node folder moved away to stand for a new machine: Advanced > Use an existing config ('e.g.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-restore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-restore",
+    "label": "Start the node from your files on a fresh profile"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j24-linux/j24-lin-04-new-profile-use-existing-config.png",
+   "evidence/2026-12-23/j24-linux/j24-lin-07-restored-node-reads-keys-in-place.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j24-node-keys-nk-same-keys-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the node back with the same stake and rewards",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) with Blockchain app 0.4.4: the restored node shows the same Peer ID and the same BlendZk, LeaderFunding, PoWClaim and SdpFunding keys as before the backup.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-same-keys"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j24-node-keys.html#nk-same-keys",
+    "label": "See the node back with the same stake and rewards"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j24-linux/j24-lin-05-restored-node-same-peer-id-notice-again.png",
+   "evidence/2026-12-23/j24-linux/j24-lin-06-restored-node-same-keys.png",
+   "evidence/2026-12-23/j24-linux/j24-lin-03-node-keys-before.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-setup-linux-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Set the app up (an account or a wallet) (Linux)",
+  "body": "Checked with LEZ Wallet, which needs a wallet before it can be used.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-setup",
+    "label": "Set the app up (an account or a wallet)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j7-linux/j7-lin-01-app-link-lands-in-lez-app-start.png",
+   "evidence/2026-12-23/j7-linux/j7-lin-02-setup-ends-in-wallet.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-prefilled-linux-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The app opens with the request filled in (a donation, say) (Linux)",
+  "body": "Checked on a 0.4.1 profile with the Ethereum Wallet installed, a Sepolia account unlocked and funded.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-prefilled",
+    "label": "The app opens with the request filled in (a donation, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j7-linux/j7-lin-04-request-link-nothing-shown.png",
+   "evidence/2026-12-23/j7-linux/j7-lin-03-request-links-refused-log.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-node-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Have your node running",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, Arch-based) with Blockchain app 0.4.4 and Metrics 0.1.1 (openmetrics 0.1.3, now signed by Logos): the exporter at 127.0.0.1:9464 lists blockchain_module (58 series: tip height, slot, epoch, peers, finalized he.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-node",
+    "label": "Have your node running"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j19-linux/j19-lin-03-exporter-and-curl-env.txt",
+   "evidence/2026-12-23/j19-linux/j19-lin-04-port-taken-node-error-not-the-cause.png",
+   "evidence/2026-12-23/j19-linux/j19-lin-02-metrics-stack-failed-curl-symbol.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-cli-run-linux-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Run a node from the command line (Linux)",
+  "body": "Checked 2026-12-23 with the live guide (now pinning blockchain_module 0.4.4, storage_module 3.2.0, delivery_module 0.4.2, libp2p_module 1.1.2), steps 1 to 5, as a normal user with its own HOME, daemon started detached: both checksums matched, all packages installed by r.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-run"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-cli-run",
+    "label": "Run a node from the command line"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j19-linux/j19-lin-05-cli-run.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-install-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Metrics app",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) during the node-metrics re-check: Applications › Monitoring lists Metrics 0.1.1, 'Signed by Logos', bringing openmetrics 0.1.3; installed in about 1 minute with no extra prompt.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-install",
+    "label": "Install the Metrics app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j19-linux/j19-lin-01-metrics-0.1.1-signed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j19-node-health-mx-download-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Let it fetch Prometheus and Grafana on first open",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released AppImage, Linux: Omarchy 4.6.0, Arch-based, curl 8.23) with Metrics 0.1.1: first open showed Exporter done, then 'Metrics stack failed: Downloading Prometheus failed: /usr/bin/curl: symbol lookup error: /usr/bin/curl: undef.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j19-node-health.html#mx-download",
+    "label": "Let it fetch Prometheus and Grafana on first open"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j19-linux/j19-lin-02-metrics-stack-failed-curl-symbol.png",
+   "evidence/2026-12-23/j19-linux/j19-lin-03-exporter-and-curl-env.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-basecamp-680-filed",
   "date": "2026-12-21",
   "time": "14:16",
@@ -380,30 +903,6 @@
   "state": "merged"
  },
  {
-  "id": "issue-logos-docs-797-closed",
-  "date": "2026-12-16",
-  "time": "01:56",
-  "kind": "issue",
-  "title": "logos-docs#797 closed",
-  "body": "Closed: \"RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited\". Filed on 2026-12-15.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-fail-fund"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/797",
-    "label": "logos-docs#797"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-docs-793-closed",
   "date": "2026-12-15",
   "time": "19:20",
@@ -550,30 +1049,6 @@
   "source": "github",
   "public_ok": true,
   "state": "merged"
- },
- {
-  "id": "issue-logos-docs-797-filed",
-  "date": "2026-12-15",
-  "time": "14:35",
-  "kind": "issue",
-  "title": "logos-docs#797 filed",
-  "body": "Filed: \"RLN membership guide: the bridge route uses the deposit metadata from before key rotation, so the deposit is never credited\". Closed.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-fail-fund"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/797",
-    "label": "logos-docs#797"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-659-filed",
@@ -3009,7 +3484,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: See the \"Back up your keys\" notice",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with the catalog's Blockchain app 0.4.3, during the Mine tokens and bridge them to LEZ run: the Node tab showed 'Back up your keys: Your keystore has not been saved anywhere else.",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, fresh profile) with Blockchain app 0.4.4 from the catalog: right after Quick start the Node tab shows the same notice, pointing to Settings > Back up your keys.",
   "scope": [
    {
     "journey": "j24-node-keys",
@@ -3034,7 +3509,7 @@
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. Steps checked on it since: 24, in 7 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Back up and restore node keys.",
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 38, in 10 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 3 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -3093,6 +3568,10 @@
     "step": "orientation"
    },
    {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   },
+   {
     "journey": "j4-mine-bridge",
     "step": "run-node"
    },
@@ -3129,8 +3608,60 @@
     "step": "wd-open"
    },
    {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   },
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   },
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-restore"
+   },
+   {
     "journey": "j24-node-keys",
     "step": "nk-notice"
+   },
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-backup"
+   },
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-restore"
+   },
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-same-keys"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-setup"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-prefilled"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-confirm"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-node"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-install"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   },
+   {
+    "journey": "j19-node-health",
+    "step": "mx-cli-run"
    }
   ],
   "links": [
@@ -5786,10 +6317,6 @@
   "scope": [
    {
     "journey": "j1-first-chat",
-    "step": "rln-fail-fund"
-   },
-   {
-    "journey": "j1-first-chat",
     "step": "rln-fail-register"
    }
   ],
@@ -8334,7 +8861,7 @@
   "time": null,
   "kind": "status",
   "title": "Let it fetch Prometheus and Grafana on first open: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Blocked on works, leads-on. Friction on installs, understandable.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -11692,7 +12219,7 @@
   "time": null,
   "kind": "status",
   "title": "Run a node from the command line (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, documented.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -11807,7 +12334,7 @@
   "time": null,
   "kind": "status",
   "title": "Let it fetch Prometheus and Grafana on first open (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -14564,7 +15091,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Write down the recovery phrase when you create the wallet",
-  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved.",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before O.",
   "scope": [
    {
     "journey": "j23-restore-wallet",
@@ -16165,7 +16692,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Check it and confirm (Linux)",
-  "body": "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1..",
+  "body": "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1 and, checked 2026-12-23, on 0.4.2 with LEZ App 1.5.0..",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -19524,7 +20051,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Have your node running",
-  "body": "Storage runs with Basecamp, and installing Chat brings a Delivery node: both showed in Metrics.",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, Arch-based) with Blockchain app 0.4.4 and Metrics 0.1.1 (openmetrics 0.1.3, now signed by Logos): the exporter at 127.0.0.1:9464 lists blockchain_module (58 series: tip height, slot, epoch, peers, finalized he.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -19539,7 +20066,6 @@
   ],
   "media": [
    "evidence/2026-12-09/j19-node-health/j19-lin-a28-summary-with-delivery.png",
-   "evidence/2026-12-09/j19-node-health/j19-lin-c19-node-bootstrapping.png",
    "evidence/2026-12-09/j19-node-health/j19-lin-c20-node-panicked-ui-retrying.png"
   ],
   "source": "yaml",
@@ -19602,7 +20128,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Run a node from the command line (Linux)",
-  "body": "Followed Run a Logos node with Blockchain, Storage, and Delivery (Testnet v0.4.0), steps 3 to 8, with logosctl 0.4.0 as a normal user with its own HOME and no systemd; ports moved (P2P 3010, API 8081, Blend 3410, Delivery 30313 and 9010) because this computer's own node.",
+  "body": "Checked 2026-12-23 with the live guide (now pinning blockchain_module 0.4.4, storage_module 3.2.0, delivery_module 0.4.2, libp2p_module 1.1.2), steps 1 to 5, as a normal user with its own HOME, daemon started detached: both checksums matched, all packages installed by r.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -19677,7 +20203,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Install the Metrics app",
-  "body": "Applications › Monitoring lists Metrics 0.1.0 (with openmetrics 0.1.2).",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) during the node-metrics re-check: Applications › Monitoring lists Metrics 0.1.1, 'Signed by Logos', bringing openmetrics 0.1.3; installed in about 1 minute with no extra prompt.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -19731,7 +20257,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Let it fetch Prometheus and Grafana on first open",
-  "body": "First open shows Exporter › Prometheus › Grafana with 'Downloading Grafana 13.3.2 (… MB, first run only)'; all three were running about 1 min later (Prometheus 3.16.0).",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released AppImage, Linux: Omarchy 4.6.0, Arch-based, curl 8.23) with Metrics 0.1.1: first open showed Exporter done, then 'Metrics stack failed: Downloading Prometheus failed: /usr/bin/curl: symbol lookup error: /usr/bin/curl: undef.",
   "scope": [
    {
     "journey": "j19-node-health",
@@ -20472,10 +20998,6 @@
   "scope": [
    {
     "journey": "j1-first-chat",
-    "step": "rln-fail-fund"
-   },
-   {
-    "journey": "j1-first-chat",
     "step": "rln-fail-register"
    }
   ],
@@ -20542,7 +21064,7 @@
   "time": null,
   "kind": "status",
   "title": "Fund the node's own payer account: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -20565,7 +21087,7 @@
   "time": null,
   "kind": "status",
   "title": "Fund the node's own payer account (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works, leads-on. Friction on findable, understandable.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -23366,6 +23888,10 @@
    {
     "journey": "j1-first-chat",
     "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
    }
   ],
   "links": [
