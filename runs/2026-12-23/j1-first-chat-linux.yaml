@@ -1,0 +1,128 @@
+# Run record: j1 RLN fallback (fund the payer) on Linux, Basecamp 0.4.2 released build, proposal P-011.
+run: 2026-12-23-j1-first-chat-linux
+journey: j1-first-chat
+backfilled: false
+scenario: none
+brief:
+- tools/brief.py j1-first-chat rln-fail-fund --platform linux
+- tools/brief.py j1-first-chat rln-fail-register --platform linux
+personas:
+- community-member
+personas_by: agent 2026-12-23
+started: 2026-12-23T18:05+01:00
+finished: 2026-12-23T18:35+01:00
+tester:
+  kind: agent
+  id: overnight khidr lane (proposal P-011)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr
+  arch: x86_64
+  display: private headless sway 1280x800
+  isolation: fresh profile with its own HOME and XDG folders; the computer's own Basecamp untouched
+  start_method: terminal (AppImage, extract-and-run)
+  driver: screen-position clicks (virtual pointer), wtype for keys, screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-23T16:21:47Z'
+    fetched: 2026-12-23T18:05+01:00
+  versions: "# Read by tools/versions.py at 2026-12-23T18:33+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on this profile\
+    \ (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-23 18:05:04\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \nmodules:\n  blockchain_module: {version: \"0.4.4\", type: \"core\", name: \"Blockchain Module\", root_hash: \"c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241\"\
+    , source: \"logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj\"}\n  chat_module: {version: \"0.4.1\", type: \"core\", name: \"Chat Module\", root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\"\
+    , source: \"logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"}\n  delivery_module: {version: \"0.4.2\", type: \"core\", name: \"Delivery Module\", root_hash:\
+    \ \"e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e\", source: \"logos:logos.test:zDvZRwzkz1a78g71EB6PfUEuX2FVZaKZFTr34bgZv95VJCMahLct\"}\n  lez_core: {version:\
+    \ \"0.8.1\", type: \"core\", name: \"LEZ Core Module\", root_hash: \"7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c\", source: \"logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn\"\
+    }\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash: \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\", source: \"\
+    logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module: {version: \"0.3.5\", type: \"core\", root_hash: \"868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089\"\
+    , source: \"logos:logos.test:zDvZRwzm8FEh1Kd8Dfussc2N5fnMAAtu6YyHsXw6pBbg4JfsV1Sx\"}\n  rln_lez_module: {version: \"6.3.2\", type: \"core\", name: \"RLN LEZ Module\", root_hash:\
+    \ \"977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb\", source: \"logos:logos.test:zDvZRwzm5z8eHptAUj4DNBRJjCoFpGV4StQZ8SLWfm6Vtbxgtck8\"}\n  rln_module: {version:\
+    \ \"0.20.3\", type: \"core\", name: \"RLN Module\", root_hash: \"9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a\", source: \"logos:logos.test:zDvZRwzm4twjYVHToL15P7K9mdsMixinKDB5oixRReBqdKwtWoz2\"\
+    }\napps:\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\", source: \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"\
+    }\n  lez_wallet_ui: {version: \"1.5.0\", type: \"ui_qml\", name: \"LEZ App\", root_hash: \"3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b\", source: \"logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t\"\
+    }\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog:  # the first catalog read logged in the newest log\n  url: \"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json\"\
+    \n  packages: 77\n  logged_after: \"2026-12-23 18:06:22\"  # time of the last timestamped log line before it\n"
+note: 'The free messaging membership did not come at first: the node fell back to a funded registration at 18:18 and logged ''waiting for <payer> to hold 187800000 native'' from 18:23.
+  An allocator then registered a membership (Active at 18:30:59, about 15 min after Chat opened), so the fallback ended before any funding. The fund step was judged on what the shipped
+  apps offer during that window; no funded LEZ account exists on this machine, so no transfer was made and rln-fail-register was not reached.'
+steps:
+  rln-fail-fund:
+    scenario: none
+    checked: 2026-12-23T18:33+01:00
+    readiness:
+      preconditions_met: true
+      note: node in the funded-registration fallback 18:18-18:31 (log)
+    task:
+      result: failed
+      minutes: 15
+      dead_ends: 2
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        - UX-STAT-06
+        actual: Nothing in Chat or the LEZ App shows that the node waits for its payer to be funded, or the payer's address or initial key; only the log and a wallet file name it.
+      installs:
+        value: pass
+        actual: Chat 0.4.1 and LEZ App 1.5.0 installed from the catalog, signed, with their modules (about 10 and 8 min).
+      works:
+        value: block
+        rules:
+        - UX-FLOW-01
+        actual: LEZ App 1.5.0's Send takes an address; its own account page says a never-used account can be paid from elsewhere only with the command-line wallet (--to-initial-key).
+      understandable:
+        value: friction
+        rules:
+        - UX-STAT-05
+        - UX-STAT-06
+        actual: Chat said 'Online · logos.test' the whole time the node had no membership and was waiting for funds.
+      documented:
+        value: pass
+        actual: The live RLN guide (Steps 4-5) reads the payer from the log or payer.json, gets its initial key with the wallet CLI, and builds the deposit code in the 01 00 00 layout
+          LEZ accepts.
+      leads-on:
+        value: block
+        rules:
+        - UX-FLOW-01
+        actual: A person without the command-line wallet has no way to fund the payer from Basecamp; the step ends only if an allocator grants a membership later.
+    evidence:
+    - evidence/2026-12-23/j1-linux/j1-lin-01-chat-online-while-payer-unfunded.png
+    - evidence/2026-12-23/j1-linux/j1-lin-02-lez-app-initial-key-cli-only.png
+    - evidence/2026-12-23/j1-linux/j1-lin-03-lez-send-to-payer-address.png
+    - evidence/2026-12-23/j1-linux/j1-lin-04-membership-log-excerpt.txt
+    deviations: 'No funded sender on khidr: Send to the payer''s address stopped at ''More than this account holds (0 TestToken)'', before the recipient check, so the old refusal text
+      was not seen live. works rests on the app''s own words on the account page and on the shipped v1.5.0 source (Send''s To takes an address or private keys).'
+    asks:
+    - url: https://github.com/logos-blockchain/logos-execution-zone/issues/1197
+      checks:
+      - works
+      - leads-on
+    - url: https://github.com/logos-co/logos-delivery-module/issues/193
+      checks:
+      - understandable
+  rln-fail-register:
+    status: not_run
+    note: 'Not reached: the payer was never funded; an allocator granted the membership at 18:30:59 instead.'
+  rln-membership:
+    checked: 2026-12-23T18:31+01:00
+    note: Context only, not graded (not in the approved proposal).
+    actual: 'On a fresh node the allocator answered after about 15 min (discovery: no allocator yet with 2 to 41 peers, then a registry-wide membership at rate 600); Chat showed Online
+      from about 18:24 throughout.'
+session: none

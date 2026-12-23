@@ -1,0 +1,14 @@
+MainContainer: Added plugin dock to WorkspaceArea: "Chat" (module: "chat_ui" )
+[2026-12-23 18:16:35.541] [info] [logos] [rln_lez_module] lez-rln wallet: derived the payer 516afaceb9d8ff12054907daf300074936f3205a61768e7dca8f96adce66dd04 — it holds nothing until something transfers to it
+[2026-12-23 18:16:41.347] [info] [logos] [chat_module] INFO: chat_module::actions: delivery is online
+[2026-12-23 18:17:02.649] [info] [logos] [chat_module] INFO: chat_module::actions: delivery is online
+[2026-12-23 18:17:03.252] [info] [logos] [chat_module] INFO: chat_module::actions: delivery is online
+[2026-12-23 18:17:04.354] [info] [logos] [chat_module] INFO: chat_module::actions: delivery is online
+[2026-12-23 18:17:12.607] [info] [logos] [chat_module] INFO: chat_module::actions: delivery is online
+[2026-12-23 18:18:20.106] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: a discovered allocator for logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: discovery: no allocator yet (2 peers); falling back to a funded registration
+[2026-12-23 18:20:04.278] [info] [logos] [rln_module] provision logos:testnet:2756ac22cb2497e09aed09b7a9ff73d433b70218c9d0226291a1650ac23ea185: a discovered allocator for logos:testnet:2756ac22cb2497e09aed09b7a9ff73d433b70218c9d0226291a1650ac23ea185: discovery: no allocator yet (41 peers); falling back to a funded registration
+[2026-12-23 18:23:33.221] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: waiting for 516afaceb9d8ff12054907daf300074936f3205a61768e7dca8f96adce66dd04 to hold 187800000 native (6000000 price + 181800000 fee reserve); it holds 0
+[2026-12-23 18:23:33.221] [info] [logos] [rln_module] provision logos:testnet:2756ac22cb2497e09aed09b7a9ff73d433b70218c9d0226291a1650ac23ea185: waiting for 516afaceb9d8ff12054907daf300074936f3205a61768e7dca8f96adce66dd04 to hold 182800000 native (1000000 price + 181800000 fee reserve); it holds 0
+[2026-12-23 18:30:59.116] [info] [logos] [rln_module] membership poller: 227ea635d89a4243b4a143e9340a4b06e70c4e167433ee5c36c0abf6a3d86189 confirmed Active at leaf Some(193)
+[2026-12-23 18:31:20.569] [info] [logos] [rln_module] provision logos:testnet:e72240617cdefc92c4f7ec302bbc0127e74ea426ec5680fcea4ba3058071c834: an allocator registered a registry-wide membership at rate 600
+[2026-12-23 18:32:11.326] [info] [logos] [rln_module] membership delegated (unconfirmed): 16Uiu2HAm38vMPTfoq3coz88EgwE1FRz3kjM4gGDGokQLMXVaJ5V4: registration submitted (tx 31123a310031cb0c3126125d2159cbefe28cbe1e9b75710841f87d06abde9aa6) but not on chain within 150s; it may still land; 227ea635d89a4243b4a143e9340a4b06e70c4e16743
