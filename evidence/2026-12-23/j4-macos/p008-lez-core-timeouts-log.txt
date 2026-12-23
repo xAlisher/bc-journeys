@@ -1,0 +1,38 @@
+# LEZ App 1.5.0 log on m1, 19:29-19:41 2026-12-23: lez_core sync lines and the wallet backend's call timeouts (paths removed).
+[2026-12-23 19:29:04.976] [out] [lez_core] Syncing to block 27855. Blocks to sync: 1
+[2026-12-23 19:29:05.068] [out] [lez_core] Synced to block 27855 in 91.533083ms
+[2026-12-23 19:29:52.827] [out] [lez_core] Syncing to block 27856. Blocks to sync: 1
+[2026-12-23 19:29:52.915] [out] [lez_core] Synced to block 27856 in 88.515ms
+[2026-12-23 19:36:19.905] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:36:24.905] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:36:24.905] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_last_synced_block: remote call failed: "call to 'lez_core.get_last_synced_block' timed out after 20000ms"
+[2026-12-23 19:36:41.902] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:36:44.902] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:36:44.902] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_current_block_height: remote call failed: "call to 'lez_core.get_current_block_height' timed out after 20000ms"
+[2026-12-23 19:37:03.900] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:37:04.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:37:04.901] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+[2026-12-23 19:37:24.900] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:37:24.900] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+[2026-12-23 19:37:25.900] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:37:47.900] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:37:54.900] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:37:54.900] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_last_synced_block: remote call failed: "call to 'lez_core.get_last_synced_block' timed out after 20000ms"
+[2026-12-23 19:38:09.900] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:38:14.899] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:38:14.899] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_current_block_height: remote call failed: "call to 'lez_core.get_current_block_height' timed out after 20000ms"
+[2026-12-23 19:38:31.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:38:34.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:38:34.901] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+[2026-12-23 19:38:53.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:38:54.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:38:54.901] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+[2026-12-23 19:38:54.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: callRemoteMethod timed out
+[2026-12-23 19:38:54.901] [warning] [logos] [lez_wallet_ui_backend] Warning: LezCore::get_balance: remote call failed: "call to 'lez_core.get_balance' timed out after 20000ms"
+[2026-12-23 19:39:15.901] [warning] [logos] [lez_wallet_ui_backend] Warning: RemoteLogosObject: async callMethod timed out
+[2026-12-23 19:39:16.910] [out] [lez_core] Syncing to block 27857. Blocks to sync: 1
+[2026-12-23 19:39:16.996] [out] [lez_core] Synced to block 27857 in 85.311334ms
+[2026-12-23 19:40:34.969] [out] [lez_core] Syncing to block 27858. Blocks to sync: 1
+[2026-12-23 19:40:35.054] [out] [lez_core] Synced to block 27858 in 85.105834ms
+[2026-12-23 19:40:49.970] [out] [lez_core] Syncing to block 27859. Blocks to sync: 1
+[2026-12-23 19:40:50.053] [out] [lez_core] Synced to block 27859 in 82.72725ms

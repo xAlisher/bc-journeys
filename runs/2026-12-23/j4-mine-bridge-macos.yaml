@@ -1,0 +1,268 @@
+# Run record: j4 Mine tokens and bridge them to LEZ on macOS, Basecamp 0.4.2 released build, Blockchain app 0.4.4 and LEZ App 1.5.0 upgraded in place, proposal P-008.
+run: 2026-12-23-j4-mine-bridge-macos
+journey: j4-mine-bridge
+backfilled: false
+scenario: j4@1 (draft)
+brief:
+- tools/brief.py j4-mine-bridge run-node --platform macos
+- tools/brief.py j4-mine-bridge empowering --platform macos
+- tools/brief.py j4-mine-bridge stake --platform macos
+- tools/brief.py j4-mine-bridge bridge --platform macos
+personas:
+- ui-operator
+- private-money
+personas_by: agent 2026-12-23
+started: 2026-12-23T18:08+01:00
+finished: 2026-12-23T19:45+01:00
+tester:
+  kind: agent
+  id: overnight m1 lane (proposal P-008)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: macos
+  version: macOS 26.5.1 (25F80), machine m1
+  arch: arm64 (Apple M1)
+  display: 1600x900 window on the Mac's own screen, kept awake with caffeinate
+  region: Spain (decimal comma)
+  isolation: "the Mac's own Basecamp profile, last opened by 0.4.1 on 2026-12-16, carried over (backed up outside the profile first, digests checked before the run). Two older test Basecamps (0.4.1, their own test profiles) were stopped with SIGTERM before the run so only one Basecamp ran."
+  start_method: terminal (the app's binary, default profile)
+  driver: screen-position clicks and keys (CGEvent), screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp.app 0.4.2 for macOS, notarized, Developer ID Logos Collective Association (2N8RKYXBZ7)
+    sha256: not recorded
+    commit: 12e3506
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: not recorded
+    fetched: 2026-12-23T18:10+01:00
+  versions_before: |
+    # Read by tools/versions.py at 2026-12-23T18:05+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.1"
+      build: "portable build"
+      started: "2026-12-16 21:45:54"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "eb28eda096c3759eb34ab0d22556370bc8986360"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "cd3a5049cdad60b15ce189ea4300661b083d639d"
+        logos-storage-module: "bded2b231ca5ad57ddb2dc68e0d085f078f3752b"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        logos-app-manager-ui: "84d5546c8b8f34ba37e1d4087e6373e81450154e"
+        logos-design-system: "3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a"
+        basecamp-installer-common: "2d471bfa94e1f4a82e48cb4f568c627563c8942e"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261211_103142.log", version: "0.4.1", started: "2026-12-11 10:31:42"}
+        - {log: "logs/basecamp_20261215_093356.log", version: "0.4.1", started: "2026-12-15 09:33:56"}
+        - {log: "logs/basecamp_20261216_131630.log", version: "0.4.1", started: "2026-12-16 13:16:30"}
+        - {log: "logs/basecamp_20261216_141402.log", version: "0.4.1", started: "2026-12-16 14:14:02"}
+        - {log: "logs/basecamp.log", version: "0.4.1", started: "2026-12-16 21:45:54"}
+    modules:
+      blockchain_module: {version: "0.4.2", type: "core", name: "Blockchain Module", root_hash: "47725aa0782f093cce4b6736aa630f1178e228d39af776efca4ed5b19ac91539", source: "logos:logos.test:zDvZRwzm54Z2AR8AUMCqYSrZTpbE54B2F9HdqmBAVsvQe1onmdzh"}
+      lez_core: {version: "0.8.0", type: "core", name: "LEZ Core Module", root_hash: "52c320d772dfa7543c753f94ceb0d40018116a491e2d7bb95e493bf81af2f6a5", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx"}
+    apps:
+      blockchain_ui: {version: "0.4.2", type: "ui_qml", name: "Blockchain", root_hash: "e19806b5ce120cc1e6e2a70a00ccf75cc5b751728e6534129bac945d08799721", source: "logos:logos.test:zDvZRwzmBm42LnZLKUZrXSTneen1tfXgW9FCB5GtDFHNcYF2x9JF"}
+      lez_wallet_ui: {version: "1.4.0", type: "ui_qml", name: "LEZ Wallet", root_hash: "8dd51c8322dad2eff7f27c042eb3b575129deaeab133605c4e3b2a00d8afcc88", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx"}
+    catalog: "not recorded"
+    # (only the j4 modules kept; the full output lists local install paths)
+  versions_after: |
+    # Read by tools/versions.py at 2026-12-23T19:34+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-23 18:25:33"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261216_131630.log", version: "0.4.1", started: "2026-12-16 13:16:30"}
+        - {log: "logs/basecamp_20261216_141402.log", version: "0.4.1", started: "2026-12-16 14:14:02"}
+        - {log: "logs/basecamp_20261216_214554.log", version: "0.4.1", started: "2026-12-16 21:45:54"}
+        - {log: "logs/basecamp_20261223_180519.log", version: "0.4.2", started: "2026-12-23 18:05:19"}
+        - {log: "logs/basecamp_20261223_180831.4.log", version: "not recorded", started: "2026-12-23 18:25:08"}
+        - {log: "logs/basecamp_20261223_180831.3.log", version: "not recorded", started: "2026-12-23 18:25:13"}
+        - {log: "logs/basecamp_20261223_180831.2.log", version: "not recorded", started: "2026-12-23 18:25:20"}
+        - {log: "logs/basecamp_20261223_180831.1.log", version: "not recorded", started: "2026-12-23 18:25:27"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-23 18:25:33"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.4/blockchain_ui-0.4.4.lgx"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t"}
+    catalog: "not recorded"
+    # (only the j4 modules kept; the full output lists local install paths)
+steps:
+  run-node:
+    scenario: j4@1 V2 (carried-over profile, apps upgraded in place)
+    checked: 2026-12-23T19:27+01:00
+    readiness:
+      preconditions_met: true
+      note: the profile's node was stopped when Basecamp last closed, so the app opened on Not started
+    task:
+      result: completed
+      minutes: 67
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: friction
+        rules:
+        - UX-INST-03
+        - UX-WORD-01
+        actual: "Applications offered Blockchain 0.4.2 to 0.4.4 and LEZ App 1.4.0 to 1.5.0, both signed by Logos, each installed in about 4 minutes. The Blockchain dialog says 'The current version will be removed first'; its Details panel says '1 out of 1 required package dependencies have become outdated' while listing two upgrades. The card is 'LEZ App' but its dialog says 'Upgrade LEZ Wallet'."
+      works:
+        value: friction
+        rules:
+        - UX-STAT-03
+        actual: "Start Node 18:19:29; it caught up 13 days (about 1.1M slots) by 18:26 with 125 peers, then stayed 'Bootstrapping… Syncing with the chain' at the tip until Online at 19:26:02, an hour after it had caught up."
+      understandable:
+        value: friction
+        rules:
+        - UX-STAT-05
+        - UX-WORD-01
+        actual: "While bootstrapping the Mining tab showed Ready, Awaiting payout and Mining Rewards as 0 and 'No claims recorded yet' for a node with 1009 claims. Once Online the header read 'Uptime: 1m 14s' for a node process up 67 minutes. The mining button still says Fund."
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    actual: "Online at 19:26 showing Chain ID 0.3.1; the progress track ticks Started, Online, Funded, Aged, Proposing."
+    evidence:
+    - evidence/2026-12-23/j4-macos/p008-05-blockchain-upgrade-removes-first.png
+    - evidence/2026-12-23/j4-macos/p008-07-blockchain-044-installed.png
+    - evidence/2026-12-23/j4-macos/p008-09-lez-app-upgrade-dialog-says-lez-wallet.png
+    - evidence/2026-12-23/j4-macos/p008-13-mining-zeros-while-bootstrapping.png
+    - evidence/2026-12-23/j4-macos/p008-15-at-tip-still-bootstrapping.png
+    - evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png
+    asks:
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", checks: [works, understandable]}
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", checks: [understandable]}
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", checks: [understandable]}
+  empowering:
+    scenario: j4@1 V2 (long-mined node, mining started for the run, cap 60 min)
+    checked: 2026-12-23T19:33+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 6
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+        actual: "Fund at 19:27:04 (the button turned into Stop Mining at once); 2 tickets were claimable at 19:29:40. Both were claimed by hand at 19:31 and 19:32, 0,016371102 TestToken each, shown in History as 'FINALIZES IN ~8 HOUR(S)'. Mining stopped at 19:33:20."
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: "Before the tickets, the Node tab said Ready to Claim 5 while the Mining tab said Ready to claim 0. After two claims Awaiting payout read 3 ('1 sent · 2 settling'). With auto-claim off at its threshold, a clear banner said 'Nothing is claiming these tickets' and how to fix it."
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    actual: "Auto-claim had switched itself off: PoWClaim 'THRESHOLD REACHED 9,19 TestToken / 2 TestToken'. Manual claim offers all six node accounts with none picked."
+    deviations: "The first manual claim went to LeaderFunding instead of PoWClaim: the test driver clicked one row high in the account list. The second went to PoWClaim. Both accounts belong to the same node."
+    evidence:
+    - evidence/2026-12-23/j4-macos/p008-21-mining-ready-0-vs-node-5.png
+    - evidence/2026-12-23/j4-macos/p008-34-nothing-is-claiming-banner.png
+    - evidence/2026-12-23/j4-macos/p008-37-claim-submitted.png
+    - evidence/2026-12-23/j4-macos/p008-41-claims-finalize-8h.png
+    asks:
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", checks: [understandable]}
+  stake:
+    scenario: j4@1 V1 (long-funded node)
+    checked: 2026-12-23T19:27+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: "The run-a-node guide says tokens take 'up to two epochs (3.5 hours)' to become eligible; an epoch is about 3.5 days."
+      leads-on:
+        value: pass
+    actual: "Once Online the node showed Proposing with Earning next; Total stake 9,189624468 TestToken in 978 notes; Earned 0 'None claimed · 5 waiting'; Epoch 21."
+    evidence:
+    - evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png
+  bridge:
+    scenario: j4@1 V2 (released Bridge form, the node's own funds)
+    checked: 2026-12-23T19:41+01:00
+    readiness:
+      preconditions_met: true
+      note: LEZ App unlocked, wallet synced; public Account sqYK at 0 TestToken before
+    task:
+      result: completed
+      minutes: 14
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+        actual: "Confirm & bridge 19:29:44; 'Deposit submitted' by 19:30:49; Account sqYK showed 0,01 TestToken by 19:41:13, about 11 minutes after the confirm."
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        - UX-NAV-02
+        - UX-ERR-02
+        actual: "While the deposit was on its way the LEZ App blamed the sequencer for three minutes when its own lez_core was not answering. Choose LEZ account asks 'Use this app? Blockchain wants to lez.choose_deposit_account' (the raw request name), and that dialog ignores Esc; Esc does close the review panel. Typed with a dot on this decimal-comma Mac, 0.01 was kept and reviewed as 0,01. The review and the result now say LEZ 'usually credits it within minutes; it's final after about 10 hours'. The form says up to 7,2974683 in one transfer because the balance is in 978 small notes, with Combine notes next to it."
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    actual: "0.01 TestToken from PoWClaim to Account sqYK (sqYKFS…MDaJ, picked in the LEZ App's 'Receive a deposit'); Confirm & bridge at 19:29:44; 'Deposit submitted' with tx e6ae138aed5950e2d7e3fd299517e36e04183230c41a208a17e0dea43760739c by 19:30:49. From 19:36 to 19:39 the LEZ App said 'Can't reach the sequencer at https://testnet.lez.logos.co/. Balances may be out of date.' with Wallet not syncing and Explorer not running, while its log showed lez_core calls timing out and the sequencer answered requests from this Mac; lez_core caught up at 19:39:16 and Account sqYK read 0,01 TestToken by 19:41:13."
+    evidence:
+    - evidence/2026-12-23/j4-macos/p008-18-lez-before-0.png
+    - evidence/2026-12-23/j4-macos/p008-25-consent-raw-request-name.png
+    - evidence/2026-12-23/j4-macos/p008-26-consent-ignores-esc.png
+    - evidence/2026-12-23/j4-macos/p008-27-lez-receive-a-deposit.png
+    - evidence/2026-12-23/j4-macos/p008-28-to-filled-32-note-cap.png
+    - evidence/2026-12-23/j4-macos/p008-29-amount-dot-kept.png
+    - evidence/2026-12-23/j4-macos/p008-30-review-within-minutes.png
+    - evidence/2026-12-23/j4-macos/p008-31-review-closes-on-esc.png
+    - evidence/2026-12-23/j4-macos/p008-33-deposit-submitted.png
+    - evidence/2026-12-23/j4-macos/p008-43-lez-0-after-3-min.png
+    - evidence/2026-12-23/j4-macos/p008-44-cant-reach-sequencer-while-lez-core-busy.png
+    - evidence/2026-12-23/j4-macos/p008-lez-core-timeouts-log.txt
+    - evidence/2026-12-23/j4-macos/p008-46-lez-credited-0-01.png
+    deviations: "LEZ to L1 (Withdraw) not tried in this run."
+session: none
