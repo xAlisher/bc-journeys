@@ -1,0 +1,194 @@
+# Run record: j24 Back up and restore node keys on Linux, Basecamp 0.4.2 released build, Blockchain app 0.4.4, proposal P-006.
+run: 2026-12-23-j24-node-keys-linux
+journey: j24-node-keys
+backfilled: false
+scenario: none
+brief:
+- tools/brief.py j24-node-keys nk-notice --platform linux
+- tools/brief.py j24-node-keys nk-backup --platform linux
+- tools/brief.py j24-node-keys nk-restore --platform linux
+- tools/brief.py j24-node-keys nk-same-keys --platform linux
+personas:
+- ui-operator
+personas_by: agent 2026-12-23
+started: 2026-12-23T18:38+01:00
+finished: 2026-12-23T18:57+01:00
+tester:
+  kind: agent
+  id: overnight khidr lane (proposal P-006)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr
+  arch: x86_64
+  display: private headless sway 1280x800
+  isolation: 'backup side: the P-011 run''s fresh profile, reused (own HOME); restore side: a second fresh profile with its own HOME standing for a new machine, the first profile stopped
+    and its node folder moved away during the restore; the computer''s own Basecamp untouched'
+  start_method: terminal (AppImage, extract-and-run)
+  driver: screen-position clicks (virtual pointer), wtype for keys, screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-23T16:21:47Z'
+    fetched: 2026-12-23T18:05+01:00
+  versions_backup_profile: "# Read by tools/versions.py at 2026-12-23T18:57+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on\
+    \ this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"not recorded\"\n  build: \"not recorded\"\n  started: \"2026-12-23 18:42:51\"\n  log: \"\
+    logs/basecamp.log\"\n  commits: \"not recorded\"\n  opened_by:  # every log in the profile, oldest first: the versions that opened it\n    - {log: \"logs/basecamp_20261223_180504.4.log\"\
+    , version: \"not recorded\", started: \"2026-12-23 18:41:28\"}\n    - {log: \"logs/basecamp_20261223_180504.3.log\", version: \"not recorded\", started: \"2026-12-23 18:41:49\"}\n\
+    \    - {log: \"logs/basecamp_20261223_180504.2.log\", version: \"not recorded\", started: \"2026-12-23 18:42:10\"}\n    - {log: \"logs/basecamp_20261223_180504.1.log\", version:\
+    \ \"not recorded\", started: \"2026-12-23 18:42:31\"}\n    - {log: \"logs/basecamp.log\", version: \"not recorded\", started: \"2026-12-23 18:42:51\"}\nmodules:\n  blockchain_module:\
+    \ {version: \"0.4.4\", type: \"core\", name: \"Blockchain Module\", root_hash: \"c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241\", source: \"logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj\"\
+    }\n  chat_module: {version: \"0.4.1\", type: \"core\", name: \"Chat Module\", root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\", source: \"logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"\
+    }\n  delivery_module: {version: \"0.4.2\", type: \"core\", name: \"Delivery Module\", root_hash: \"e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e\", source: \"\
+    logos:logos.test:zDvZRwzkz1a78g71EB6PfUEuX2FVZaKZFTr34bgZv95VJCMahLct\"}\n  lez_core: {version: \"0.8.1\", type: \"core\", name: \"LEZ Core Module\", root_hash: \"7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c\"\
+    , source: \"logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn\"}\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash:\
+    \ \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\", source: \"logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module:\
+    \ {version: \"0.3.5\", type: \"core\", root_hash: \"868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089\", source: \"logos:logos.test:zDvZRwzm8FEh1Kd8Dfussc2N5fnMAAtu6YyHsXw6pBbg4JfsV1Sx\"\
+    }\n  rln_lez_module: {version: \"6.3.2\", type: \"core\", name: \"RLN LEZ Module\", root_hash: \"977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb\", source: \"logos:logos.test:zDvZRwzm5z8eHptAUj4DNBRJjCoFpGV4StQZ8SLWfm6Vtbxgtck8\"\
+    }\n  rln_module: {version: \"0.20.3\", type: \"core\", name: \"RLN Module\", root_hash: \"9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a\", source: \"logos:logos.test:zDvZRwzm4twjYVHToL15P7K9mdsMixinKDB5oixRReBqdKwtWoz2\"\
+    }\napps:\n  blockchain_ui: {version: \"0.4.4\", type: \"ui_qml\", name: \"Blockchain\", root_hash: \"353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f\", source: \"\
+    logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy\"}\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\"\
+    , source: \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"}\n  lez_wallet_ui: {version: \"1.5.0\", type: \"ui_qml\", name: \"LEZ App\", root_hash: \"3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b\"\
+    , source: \"logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t\"}\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog: \"not recorded\"\
+    \n"
+  versions_restore_profile: "# Read by tools/versions.py at 2026-12-23T18:57+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran\
+    \ on this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"not recorded\"\n  build: \"not recorded\"\n  started: \"2026-12-23 18:57:42\"\n  log:\
+    \ \"logs/basecamp_20261223_184328.log\"\n  commits: \"not recorded\"\n  opened_by:  # every log in the profile, oldest first: the versions that opened it\n    - {log: \"logs/basecamp_20261223_184328.4.log\"\
+    , version: \"not recorded\", started: \"2026-12-23 18:57:06\"}\n    - {log: \"logs/basecamp_20261223_184328.3.log\", version: \"not recorded\", started: \"2026-12-23 18:57:19\"}\n\
+    \    - {log: \"logs/basecamp_20261223_184328.1.log\", version: \"not recorded\", started: \"2026-12-23 18:57:27\"}\n    - {log: \"logs/basecamp.log\", version: \"not recorded\",\
+    \ started: \"2026-12-23 18:57:34\"}\n    - {log: \"logs/basecamp_20261223_184328.log\", version: \"not recorded\", started: \"2026-12-23 18:57:42\"}\nmodules:\n  blockchain_module:\
+    \ {version: \"0.4.4\", type: \"core\", name: \"Blockchain Module\", root_hash: \"c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241\", source: \"logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj\"\
+    }\napps:\n  blockchain_ui: {version: \"0.4.4\", type: \"ui_qml\", name: \"Blockchain\", root_hash: \"353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f\", source: \"\
+    logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy\"}\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog: \"not recorded\"\n"
+steps:
+  nk-notice:
+    scenario: none
+    checked: 2026-12-23T18:40+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    actual: Right after Quick start the Node tab showed 'Back up your keys … Settings → Back up your keys has the download.'
+    evidence:
+    - evidence/2026-12-23/j24-linux/j24-lin-01-back-up-your-keys-notice.png
+  nk-backup:
+    scenario: none
+    checked: 2026-12-23T18:42+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: failed
+      minutes: 4
+      dead_ends: 3
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: unchecked
+        actual: 'not recorded: the save dialog could not be driven in the test session'
+      understandable:
+        value: pass
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: The guide says to download keystore.yaml only; it never says a restore also needs the user config beside it.
+      leads-on:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: The card saves keystore.yaml alone, but the only restore path needs the user config too.
+    evidence:
+    - evidence/2026-12-23/j24-linux/j24-lin-02-settings-back-up-your-keys.png
+    - evidence/2026-12-23/j24-linux/j24-lin-03-node-keys-before.png
+    deviations: Download keystore.yaml opened a separate 'Save a copy of your keystore' window; single clicks reached it but typed keys and double-clicks did not, so the save was cancelled
+      and the keystore and user config were copied by hand (the paths Settings shows), as a person without a working dialog would.
+  nk-restore:
+    scenario: none
+    checked: 2026-12-23T18:50+01:00
+    readiness:
+      preconditions_met: true
+      note: fresh profile; old node folder moved away so its paths do not exist, as on a new machine
+    task:
+      result: completed
+      minutes: 2
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: friction
+        rules:
+        - none-fits
+        none_fits: the restored config silently writes node data to the old profile path
+        actual: The node started from the files, but the user config's absolute state and log paths made it recreate and use the old profile's folder.
+      understandable:
+        value: pass
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: The guide's restore line asks for a user config but not which files to keep or that the keystore must sit beside it.
+      leads-on:
+        value: pass
+    evidence:
+    - evidence/2026-12-23/j24-linux/j24-lin-04-new-profile-use-existing-config.png
+    - evidence/2026-12-23/j24-linux/j24-lin-07-restored-node-reads-keys-in-place.png
+  nk-same-keys:
+    scenario: none
+    checked: 2026-12-23T18:56+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 7
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-STAT-05
+        - UX-STAT-06
+        actual: The restored node at once said 'Your keystore has not been saved anywhere else'.
+      documented:
+        value: unchecked
+      leads-on:
+        value: pass
+    actual: Same Peer ID and the same BlendZk, LeaderFunding, PoWClaim and SdpFunding keys as before. No stake or rewards on this node, so only the keys could be compared. The window
+      ignored clicks from about 18:50 to 18:56 during the first catch-up.
+    evidence:
+    - evidence/2026-12-23/j24-linux/j24-lin-05-restored-node-same-peer-id-notice-again.png
+    - evidence/2026-12-23/j24-linux/j24-lin-06-restored-node-same-keys.png
+    - evidence/2026-12-23/j24-linux/j24-lin-08-window-not-responding-during-sync.png
+session: none
