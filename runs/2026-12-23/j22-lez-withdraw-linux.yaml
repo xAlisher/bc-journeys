@@ -1,0 +1,51 @@
+# Run record: j22 Withdraw from LEZ to L1, Linux (miner testbed), Basecamp 0.4.2 with LEZ App 1.5.0 from the catalog.
+run: 2026-12-23-j22-lez-withdraw-linux
+journey: j22-lez-withdraw
+backfilled: false
+scenario: none
+brief: "tools/brief.py j22-lez-withdraw <step> --platform linux (wd-open, wd-fill, wd-review, wd-arrive)"
+personas: [private-money]
+personas_by: agent 2026-12-23
+started: "2026-12-23T18:16+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-005)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-005 (pipeline proposal, 2026-12-23), in the same session as 2026-12-23-j20-lez-transfer-linux. journeys.yaml not changed by this record: the checks are the proposed verdicts for review."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and profile, reused as it ran (see the j20 record)"
+  start_method: "systemd user unit (running since 2026-12-23 02:01)"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Not the release AppImage (same tag, built to be driven headless)."
+  modules: "lez_wallet_ui 1.5.0, lez_core 0.8.1, blockchain_ui 0.4.4, blockchain_module 0.4.4 (versions in the j20 record)"
+steps:
+  wd-open:
+    checked: "2026-12-23T18:16+01:00"
+    checks:
+      findable: {value: pass, actual: "Bridge tab, LEZ → L1 is the first side."}
+      installs: {value: pass}
+      works: {value: block, rules: [UX-FLOW-01], actual: "A notice 'LEZ doesn't allow withdrawals yet on this version.' and the whole form (From, To, Choose in Blockchain app, Amount, Bridge) disabled."}
+      understandable: {value: pass, actual: "Says plainly that withdrawals are off and why the form is grey, before anything is typed or charged (the 1.4.0 review showed a raw 'Guest panicked' revert)."}
+      documented: {value: pass, actual: "The live LEZ App guide (1.5.0) says LEZ v0.4.1, which the testnet runs, doesn't allow withdrawals, and quotes the same notice."}
+      leads-on: {value: block, rules: [UX-FLOW-01], actual: "No date or link for when withdrawals come; the journey ends here."}
+    evidence: [evidence/2026-12-23/j22-linux/j22-lin-01-lez-to-l1-withdrawals-off.png]
+  wd-fill:
+    checked: "2026-12-23T18:16+01:00"
+    checks:
+      findable: {value: pass, actual: "To: 'Recipient's Logos Blockchain public key (hex)' or Choose in Blockchain app; Amount."}
+      works: {value: block, rules: [UX-FLOW-01], actual: "Every field disabled (checked: Choose in Blockchain app and Bridge enabled = false)."}
+      understandable: {value: pass}
+      documented: {value: pass}
+    evidence: [evidence/2026-12-23/j22-linux/j22-lin-01-lez-to-l1-withdrawals-off.png]
+  wd-review:
+    checked: "2026-12-23T18:16+01:00"
+    checks:
+      works: {value: block, rules: [UX-FLOW-01], actual: "Not reachable: the form is disabled, so there is no review and nothing is charged."}
+      understandable: {value: pass}
+  wd-arrive:
+    checked: "2026-12-23T18:16+01:00"
+    actual: "Not reached: withdrawals are off on the testnet's LEZ (v0.4.1)."
+session: none

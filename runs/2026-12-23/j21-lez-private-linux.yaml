@@ -1,0 +1,56 @@
+# Run record: j21 Move funds to a private account, Linux (miner testbed), Basecamp 0.4.2 with LEZ App 1.5.0 from the catalog.
+run: 2026-12-23-j21-lez-private-linux
+journey: j21-lez-private
+backfilled: false
+scenario: none
+brief: "tools/brief.py j21-lez-private <step> --platform linux (pv-shield, pv-balance, pv-send-private, pv-unshield)"
+personas: [private-money]
+personas_by: agent 2026-12-23
+started: "2026-12-23T18:20+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-012)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-012, same session and instance as 2026-12-23-j20-lez-transfer-linux. The node was in its prolonged bootstrap until 19:09 (the explorer said 'Node catching up'); the wallet itself synced. pv-send-private went to another private account in the same wallet (My accounts), not someone else's keys. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and profile, reused (see the j20 record)"
+  start_method: "systemd user unit (running since 2026-12-23 02:01)"
+  driver: "QML inspector; amounts and addresses typed from files"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Not the release AppImage (same tag, built to be driven headless)."
+  modules: "lez_wallet_ui 1.5.0, lez_core 0.8.1, lez_explorer_ui 1.4.3, blockchain_module 0.4.4 (versions in the j20 record)"
+steps:
+  pv-shield:
+    checked: "2026-12-23T18:35+01:00"
+    checks:
+      findable: {value: pass, actual: "Send has Public / Private / Shielded / Deshielded, each with a one-line meaning ('Public to private ...'); My accounts lists the wallet's private accounts."}
+      works: {value: friction, rules: [UX-WORD-03], actual: "0.001 from public 8n5C to private EzYG at 18:21:51; 'Generating proof… m:ss. It can take several minutes.' with a 'Wallet · Proving…' chip; Sent about 12-13 min later (tx 5759b2ed3a96003a1acbf52326c3655ddb2530b1421193b5505534cbecbd7f44). 8n5C went down by 0.001 only; the fee (≈0.00518) came out of private Account 3och, which the form never named, while the review showed it against 8n5C ('Balance after ≈ 0.09480984'). F-173."}
+      understandable: {value: friction, rules: [UX-STAT-03], actual: "Better than 12-09 (17 min behind one spinner): the button counts elapsed time and says it can take several minutes. Still no estimate for a 12-16 min wait, and the fee payer is wrong on the review (F-173)."}
+      leads-on: {value: friction, rules: [UX-STAT-05], actual: "Sent notice > View in explorer: 'Not in a block yet' while the node was catching up (as F-171)."}
+    evidence: [evidence/2026-12-23/j21-linux/j21-lin-01-send-shielded.png, evidence/2026-12-23/j21-linux/j21-lin-02-my-private-accounts.png, evidence/2026-12-23/j21-linux/j21-lin-03-shield-filled-fee.png, evidence/2026-12-23/j21-linux/j21-lin-04-shield-proving-1m.png, evidence/2026-12-23/j21-linux/j21-lin-05-shield-proving-10m.png, evidence/2026-12-23/j21-linux/j21-lin-06-shield-sent.png, evidence/2026-12-23/j21-linux/j21-lin-07-shield-explorer-not-in-block.png, evidence/2026-12-23/j21-linux/j21-lin-00-private-3och-before.png, evidence/2026-12-23/j21-linux/j21-lin-10-private-3och-paid-fee.png]
+  pv-balance:
+    checked: "2026-12-23T18:40+01:00"
+    checks:
+      works: {value: pass, actual: "Without Refresh, Accounts showed EzYG 0.003 -> 0.004 and 8n5C 0.100990864 -> 0.099990864 between 18:37:59 and 18:39:47, about 5 min after Sent. The 12-14 stuck private scan didn't recur."}
+      understandable: {value: friction, rules: [UX-WORD-03], actual: "Private 3och went down by the fee (0.359481564 -> 0.35430054) with nothing saying why (F-173)."}
+    evidence: [evidence/2026-12-23/j21-linux/j21-lin-08-accounts-right-after-shield.png, evidence/2026-12-23/j21-linux/j21-lin-09-accounts-after-shield-credit.png]
+  pv-send-private:
+    checked: "2026-12-23T19:15+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Private 0.001 from 3och to private 3p1q (My accounts), sent 18:43:40, proof about 16 min, tx 6c4459fceb25aea3b3bf5680a203cf3bbede3642f4e8a5a5fb1a71b88ed5bfee. 3och's available dropped at once to 0.348126822 (0.001 + 0.00517 fee, the From account paid here); 3p1q showed 0.001 by 19:15 without Refresh."}
+      understandable: {value: pass, actual: "'Private to private. Nothing about it is visible on chain: not who, not how much.' Fee, total, balance after, the held amount, and that change under 0.001 goes to the block producer."}
+      leads-on: {value: friction, rules: [UX-STAT-05], actual: "View in explorer: 'Not in a block yet' while the node was catching up (F-171)."}
+    evidence: [evidence/2026-12-23/j21-linux/j21-lin-11-private-my-accounts.png, evidence/2026-12-23/j21-linux/j21-lin-12-private-filled-fee.png, evidence/2026-12-23/j21-linux/j21-lin-13-private-proving.png, evidence/2026-12-23/j21-linux/j21-lin-14-private-sent.png, evidence/2026-12-23/j21-linux/j21-lin-20-accounts-1915.png]
+  pv-unshield:
+    checked: "2026-12-23T19:48+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Sent 19:12 after an 11 min proof; FjTM 0.064977604 -> 0.065977604 and 3och down by 0.001 + 0.00518 fee by 19:48, without Refresh (not seen at 19:15)."}
+      understandable: {value: pass, actual: "'Private to public. The amount arriving at the public account is visible; who sent it isn't.'"}
+      leads-on: {value: friction, rules: [UX-STAT-05], actual: "View in explorer right after: 'Starting the Explorer…' and 'Not in a block yet' (F-171)."}
+    actual: "Deshielded: 'Private to public. The amount arriving at the public account is visible; who sent it isn't.' From 3och, To FjTM (pasted address), 0.001; fee ≈ 0.00517832, total, balance after. Sent 19:01:30, proof about 11 min, tx a52eaee096b71d78f8c3dda13a420d499e9e86c74e741a4f8c3ed415e06fb30e; explorer 'Starting the Explorer…' / 'Not in a block yet' just after the node came online. FjTM not credited yet at 19:15."
+    evidence: [evidence/2026-12-23/j21-linux/j21-lin-15-deshielded-empty.png, evidence/2026-12-23/j21-linux/j21-lin-16-deshield-filled-fee.png, evidence/2026-12-23/j21-linux/j21-lin-17-deshield-proving.png, evidence/2026-12-23/j21-linux/j21-lin-18-deshield-sent.png, evidence/2026-12-23/j21-linux/j21-lin-19-deshield-explorer-starting.png, evidence/2026-12-23/j21-linux/j21-lin-21-fjtm-credited-1948.png]
+session: none

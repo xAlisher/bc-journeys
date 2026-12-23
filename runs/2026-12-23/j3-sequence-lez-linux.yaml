@@ -1,0 +1,56 @@
+# Run record: j3 Earn by sequencing LEZ, Linux (miner testbed), Basecamp 0.4.2 with Blockchain 0.4.4 and LEZ App 1.5.0 from the catalog.
+run: 2026-12-23-j3-sequence-lez-linux
+journey: j3-sequence-lez
+backfilled: false
+scenario: "j3@1 (draft), variant V1 (public testnet, Linux)"
+brief: "tools/brief.py j3-sequence-lez <step> --platform linux (seq-hold-stake, seq-bridge-stake, seq-run, seq-join, seq-earn)"
+personas: [ui-operator]
+personas_by: agent 2026-12-23
+started: "2026-12-23T18:30+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-007)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-007, same session as the j20/j22 records. The testbed holds about 6.8 TestToken on L1, below the 25 TestToken minimum stake, and no sequencer was built (the public testnet's joining config is still unpublished), so steps 3-5 are a re-read of the live guide and the blocking issues, as on 2026-12-09. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and profile, reused (see the j20 record)"
+  start_method: "systemd user unit (running since 2026-12-23 02:01); node started from the app at 18:07"
+  driver: "QML inspector; the guide read as served on 2026-12-23"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Not the release AppImage (same tag, built to be driven headless)."
+  modules: "blockchain_module 0.4.4 (upgraded in the j20 session), blockchain_ui 0.4.4, lez_wallet_ui 1.5.0, lez_core 0.8.1"
+  docs: {url: "https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer", fetched: "2026-12-23T18:30+01:00"}
+steps:
+  seq-hold-stake:
+    scenario: j3.seq-hold-stake@1 (draft)
+    checked: "2026-12-23T18:33+01:00"
+    checks:
+      findable: {value: friction, rules: [UX-FLOW-01], actual: "Blockchain 0.4.4's Mining tab (Tickets, Auto-claim, Manual claim, History) and Wallet say nothing about the 25 TestToken sequencer minimum; only the guide's channel config has it (25000000000)."}
+      works: {value: friction, rules: [UX-STAT-01], actual: "PoWClaim holds 6.83 TestToken after weeks; Auto-claim reads 'Available once the node is online' during the hour-long prolonged bootstrap after a start (#136 still in 0.4.4)."}
+      understandable: {value: friction, rules: [UX-FLOW-01], actual: "Nothing ties mining to the stake an operator needs."}
+    evidence: [evidence/2026-12-23/j3-linux/j3-lin-01-mining-tab-044-catching-up.png, evidence/2026-12-23/j3-linux/j3-lin-02-wallet-accounts-6.8-testtoken.png]
+  seq-bridge-stake:
+    scenario: j3.seq-bridge-stake@1 (draft)
+    checked: "2026-12-23T18:30+01:00"
+    actual: "Not run with a stake (below the minimum). The bridge itself was run the same evening as j20 br-deposit (LEZ App Bridge > L1 → LEZ hands the account to the Blockchain app's Bridge). The guide still wants the stake in the sequencer CLI wallet's stake-funding-account, which the LEZ App doesn't hold, so the app path doesn't lead to the stake."
+  seq-run:
+    scenario: j3.seq-run@1 (draft)
+    checked: "2026-12-23T18:30+01:00"
+    checks:
+      documented: {value: friction, rules: [UX-DOC-01], actual: "Unchanged since 12-09: 'accurate for Testnet v0.3.2', git checkout v0.3.2, CHANNEL_ID 0101…01 (logos-docs#679 open), while the testnet runs LEZ v0.4.1."}
+    asks: [{url: "https://github.com/logos-co/logos-docs/issues/679", checks: [documented]}]
+  seq-join:
+    scenario: j3.seq-join@1 (draft)
+    checked: "2026-12-23T18:30+01:00"
+    checks:
+      works: {value: block, rules: [UX-DOC-01], actual: "Still: 'The joining sequencer config for the public testnet isn't published ... Ask the LEZ team' (logos-execution-zone#1183 open, last update 12-02). No LEZ release after v0.4.1."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "The guide sends people to a chat for the config."}
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", checks: [works]}]
+  seq-earn:
+    scenario: j3.seq-earn@1 (draft)
+    checked: "2026-12-23T18:30+01:00"
+    checks:
+      documented: {value: friction, rules: [UX-DOC-01], actual: "Unchanged: the ownership account holds the stake and receives producer rewards; no amount per turn, how often turns come, or how to see earnings; unstake request then an exit delay."}
+session: none

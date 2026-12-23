@@ -1,0 +1,62 @@
+# Run record: j13 Create and swap tokens on LEZ, Linux (miner testbed), Basecamp 0.4.2 with LEZ App 1.5.0, Logos DEX App 0.3.2 and Token 0.1.2 in the catalog.
+run: 2026-12-23-j13-lez-tokens-linux
+journey: j13-lez-tokens
+backfilled: false
+scenario: "j13@1 (draft)"
+brief: "tools/brief.py j13-lez-tokens <step> --platform linux (lt-start, pv-keys, pv-send, pv-receive, lt-install .. lt-position)"
+personas: [explorer-builder, private-money]
+personas_by: agent 2026-12-23
+started: "2026-12-23T18:40+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-001)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-001, triggered by lez-programs#494 (LEZ v0.4.x upgrade branch, merged 2026-12-17). The catalog's DEX App 0.3.2 / amm_module 0.3.2 (12-11) and Token 0.1.2 / token_module 0.1.2 (12-14) predate #494 and still pin lez_core 0.4.3 (catalog index generated 2026-12-23T16:21Z), so #494 hasn't shipped in an app and no step changes on it. Both install dialogs were opened and cancelled: installing would downgrade lez_core 0.8.1 to 0.4.3 and break the LEZ App the testbed uses for the other runs (the 2026-12-18 record shows what happens when you go on). journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and profile, reused (see the j20 record)"
+  start_method: "systemd user unit (running since 2026-12-23 02:01)"
+  driver: "QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Not the release AppImage (same tag, built to be driven headless). Install not completed on purpose (see note)."
+  modules: "lez_wallet_ui 1.5.0, lez_core 0.8.1; offered: amm_ui 0.3.2, amm_module 0.3.2, token_ui 0.1.2, token_module 0.1.2"
+  catalog: {index: "official catalog, generated 2026-12-23T16:21Z", fetched: "2026-12-23T18:40+01:00"}
+steps:
+  lt-start:
+    checked: "2026-12-23T18:42+01:00"
+    checks:
+      works: {value: pass, actual: "LEZ accounts hold TestToken (public FjTM 0.065, 8n5C 0.1; private 3och 0.35), from the j20/j21 runs the same evening."}
+  pv-keys:
+    checked: "2026-12-23T18:43+01:00"
+    actual: "Run in the app the same evening: Send > Private > My accounts lists the wallet's private accounts by name and short key (see 2026-12-23-j21-lez-private-linux). The j13 branch is written for the command line; not re-graded here."
+  pv-send:
+    checked: "2026-12-23T18:43+01:00"
+    actual: "Private 0.001 from Account 3och to Account 3p1q in the LEZ App, proof about 16 minutes (j21 record)."
+  pv-receive:
+    checked: "2026-12-23T18:59+01:00"
+    actual: "See the j21 record."
+  lt-install:
+    checked: "2026-12-23T19:00+01:00"
+    checks:
+      findable: {value: pass, actual: "Package Manager lists Logos DEX App 0.3.2 and, under Token, Token 0.1.2 with INSTALL."}
+      installs: {value: block, rules: [UX-INST-03], actual: "Both install dialogs say 'Downgrade lez_core (Logos Official) v0.8.1 → v0.4.3' with a green tick, and list LEZ Core Module and LEZ App as 'will be temporarily unloaded'. Nothing says the LEZ App stops working after the downgrade (it does: 2026-12-18 record). Unchanged since 12-09 on DEX 0.3.1/0.3.2 and Token 0.1.1/0.1.2."}
+      understandable: {value: friction, rules: [UX-INST-03], actual: "'Temporarily unloaded' and a green tick read as safe; the downgrade's effect on the LEZ App isn't named."}
+    evidence: [evidence/2026-12-23/j13-linux/j13-lin-01-pm-dex-0.3.2.png, evidence/2026-12-23/j13-linux/j13-lin-02-dex-install-downgrades-lez-core.png, evidence/2026-12-23/j13-linux/j13-lin-03-pm-token-0.1.2.png, evidence/2026-12-23/j13-linux/j13-lin-04-token-install-downgrades-lez-core.png]
+    asks: [{url: "https://github.com/logos-co/logos-package-manager-ui/issues/124", checks: [installs, understandable]}]
+  lt-connect:
+    checked: "2026-12-23T19:00+01:00"
+    actual: "Not reached: install not completed (see lt-install)."
+  lt-create:
+    checked: "2026-12-23T19:00+01:00"
+    actual: "Not reached."
+  lt-pool:
+    checked: "2026-12-23T19:00+01:00"
+    actual: "Not reached."
+  lt-swap:
+    checked: "2026-12-23T19:00+01:00"
+    actual: "Not reached."
+  lt-position:
+    checked: "2026-12-23T19:00+01:00"
+    actual: "Not reached."
+session: none

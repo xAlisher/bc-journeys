@@ -1,0 +1,177 @@
+# Run record: j20 Transfer funds on LEZ, Linux (miner testbed), Basecamp 0.4.2 with the catalog's Blockchain 0.4.4 and LEZ App 1.5.0.
+run: 2026-12-23-j20-lez-transfer-linux
+journey: j20-lez-transfer
+backfilled: false
+scenario: none
+brief: "tools/brief.py j20-lez-transfer <step> --platform linux (each step: lez-open, recipient, review, send, confirmed, recipient-sees, br-code, br-deposit, fa-key, fa-send)"
+personas: [private-money]
+personas_by: agent 2026-12-23
+started: "2026-12-23T18:00+01:00"
+tester: {kind: agent, id: "overnight miner lane (P-004)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved run P-004 (pipeline proposal, 2026-12-23). journeys.yaml not changed by this record: the checks below are the proposed verdicts for review."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x900, xcb, software GL"
+  isolation: "the always-on testbed instance and its own profile (funded L1 node, LEZ wallet), reused as it was running; no second Basecamp started. A radio station's Basecamp 0.3.2 with its own data folder ran beside it, untouched."
+  start_method: "systemd user unit (already running since 2026-12-23 02:01)"
+  driver: "QML inspector (objectName clicks, screenshots); the wallet password typed from its file, never shown"
+build:
+  basecamp: {version: "0.4.2", file: "dev-portable build with the QML inspector, from tag 0.4.2", sha256: not recorded, commit: "12e35064e0342d8be94341efe8768a4fcddb9f19", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2"}
+  deviation: "Not the release AppImage: the same tag built dev-portable so it can be driven headless. Apps and modules are the catalog's signed releases."
+  upgraded_in_run: "Package Manager > Installed > UPGRADE (signed by Logos): blockchain_module 0.4.3 -> 0.4.4 (about 3.5 min, 144 MB), lez_explorer_ui 1.4.3-rc.1 -> 1.4.3."
+  modules: "blockchain_module 0.4.4, lez_core 0.8.1; apps blockchain_ui 0.4.4, lez_wallet_ui 1.5.0, lez_explorer_ui 1.4.3 (tools/versions.py output: versions below)"
+  versions: |
+    # Read at the end of the session (19:48), after the P-009 Zcash installs; the LEZ/Blockchain versions are the ones this run used. The newest logs are size rotations of the same process (PID running since 02:01), so their version reads "not recorded".
+    # Read by tools/versions.py at 2026-12-23T19:48+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-23 19:27:55"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261222_233725.log", version: "0.4.2", started: "2026-12-22 23:37:25"}
+        - {log: "logs/basecamp_20261223_005055.log", version: "0.4.2", started: "2026-12-23 00:50:55"}
+        - {log: "logs/basecamp_20261223_005439.log", version: "0.4.2", started: "2026-12-23 00:54:39"}
+        - {log: "logs/basecamp_20261223_015725.log", version: "0.4.2", started: "2026-12-23 01:57:25"}
+        - {log: "logs/basecamp_20261223_020106.3.log", version: "0.4.2", started: "2026-12-23 02:01:06"}
+        - {log: "logs/basecamp_20261223_020106.2.log", version: "not recorded", started: "2026-12-23 18:08:27"}
+        - {log: "logs/basecamp_20261223_020106.1.log", version: "not recorded", started: "2026-12-23 18:08:36"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-23 19:27:55"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      tor_module: {version: "0.2.2", type: "core", name: "Tor", root_hash: "00cb63e87342f5cfb8dc314fc1d238f6465ca15db660c61b4ff808d35572c625", source: "logos:logos.test:zDvZRwzm9oUh5LPePFm43v7nJaYn4K7QK3dmXA8u4fm5Ek3Y77uR"}
+      zakurad_module: {version: "0.1.0", type: "core", name: "Zcash Zakura Node (local)", root_hash: "b9544d44f17767f946334625927b27bb2b6035ed3e89e37d8a00cfc19e721f35", source: "logos:logos.test:zDvZRwzmA8ccyVhat6XZFqXReFLf2Z5wwnhi2PyikwLm3yhLx2Zd"}
+      zcash_node_module: {version: "0.2.2", type: "core", name: "Zcash Node Servers", root_hash: "aabc56d8cfb0534fdd278dd6b875b557c71b9fdfe59054d809a9b8e614f11825", source: "logos:logos.test:zDvZRwzkweVovP8oZ2Z1gHqob9cj6EGLjPog4PVMhJFpua8sDC9F"}
+      zcash_wallet_backend: {version: "0.2.2", type: "core", name: "Zcash Wallet Backend", root_hash: "e4823cfb22946e66553fa0427cd9bb77c3524d6a0363b092f92c073f9b9c726e", source: "logos:logos.test:zDvZRwzm2WCm2etCdxgGzr9zxUmjc2fPUUXrj5QqvtbceH8yVv7a"}
+      zcash_wallet_core_module: {version: "0.2.2", type: "core", name: "Zcash Wallet Core", root_hash: "b24645f549d7e93402ffc762e0adfdacf5e86ebdfbc64cdb3173cd9b9ac5dca0", source: "logos:logos.test:zDvZRwzm7jaLEaW1ZtGRX8rXfVVmfGoimvNDdW5SmKs2CV2aGGb8"}
+      zebrad_module: {version: "0.2.2", type: "core", name: "Zcash Zebra Node (local)", root_hash: "a3504eddff5714c3bd4c69cde9d1828d8af92ea5deb89b156adc4ec7196b71f2", source: "logos:logos.test:zDvZRwzm5rnicaAgArsKRWVivnhBQg6q7efUgbBRaqdaEz1Fi7PL"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy"}
+      lez_explorer_ui: {version: "1.4.3", type: "ui_qml", name: "LEZ Explorer (archived)", root_hash: "892eb7e4a1b1713623b152d2f01513ac6b5a76956bee93f7cde304d8c6540815", source: "logos:logos.test:zDvZRwzm5PH7RKC4BRYLHBKkUFZKQGxXCmKFcZyq3myrrkjuoGyr"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.5.0/lez_wallet_ui-1.5.0.lgx"}
+      zcash_wallet_ui: {version: "0.2.2", type: "ui_qml", name: "Zcash Wallet", root_hash: "6fa749ab8938f63bc984b4dc6445bd847c12822db7e740aef263a34925aebfd2", source: "logos:logos.test:zDvZRwzm4uuZfXea6wSHw2TPwVB4zgsWX3K4tSSkVEBVVN1crwjQ"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "da4456cbceae0a75e5d0c9fd5c9284471b4cfab3bb13dbfa83a054136988030d"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "3eadc6e3beb24f5f6187bbedcdf943ea78e14c994406af30eae8e588b2f517c3"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "0c596722daff66d0c583237af602c7429a384767027f52e48b0c66129c1935b2"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "ab25e715968d2f170d5e43b99ef23c5f7dc08ef2908b435fed2b2c773866cd49"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/Khushboo-dev-cpp/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 4
+      logged_after: "2026-12-23 19:34:48"  # time of the last timestamped log line before it
+  catalog: {index: "Logos Official", fetched: "2026-12-23T18:03+01:00"}
+steps:
+  lez-open:
+    checked: "2026-12-23T18:10+01:00"
+    readiness: {preconditions_met: true}
+    task: {result: completed, minutes: 2, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      installs: {value: pass, actual: "LEZ App 1.5.0 already installed from the catalog, signed by Logos."}
+      works: {value: pass, actual: "Unlocked; the private scan ran 27641 -> 27793 in about a minute and the chip turned WALLET · SYNCED. Six public and twelve private accounts with balances."}
+      understandable: {value: pass, actual: "While scanning, balances showed a dash, not 0, under 'Scanning blocks: private accounts and balances may be missing until it finishes.' The -32008 stop of 12-14 (#77) did not recur."}
+      documented: {value: pass, actual: "The live guide (now at lez/get-started/run-lez-app-initiate-native-token-transfers, 'describes version 1.5.0') matches. The docs link in journeys.yaml points at the old page path, which serves an empty page."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-04-lez-syncing-balances-dash.png, evidence/2026-12-23/j20-linux/j20-lin-05-lez-synced-balances.png]
+  recipient:
+    checked: "2026-12-23T18:11+01:00"
+    task: {result: completed, minutes: 1, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "To takes a pasted address (44 characters) or My accounts."}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-09-send-public-filled-fee.png]
+    deviations: "The recipient is another account of the same wallet (FjTMPs…bj9e), not someone else's: the testbed has one wallet."
+  review:
+    checked: "2026-12-23T18:11+01:00"
+    task: {result: completed-with-workaround, minutes: 2, dead_ends: 1}
+    checks:
+      findable: {value: pass, actual: "Network fee Low / Market / Fast, then the estimate inline: ≈ 0.000004432, Total, Balance after, and how much is held while it's sent."}
+      works: {value: friction, rules: [UX-DEF-01], actual: "From picked as FjTM; switching the type to Private and back moved From to 8n5C (#86 still in 1.5.0). Later, after a new public account was created, From silently moved to 8idK (0 TestToken), the account at the old list position (F-170)."}
+      understandable: {value: pass, actual: "Fee, total, balance after and the held amount in TestToken, before Send."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-06-send-from-fjtm-picked.png, evidence/2026-12-23/j20-linux/j20-lin-07-send-type-private.png, evidence/2026-12-23/j20-linux/j20-lin-08-send-back-public-from-moved.png, evidence/2026-12-23/j20-linux/j20-lin-09-send-public-filled-fee.png, evidence/2026-12-23/j20-linux/j20-lin-22-send-from-shifted-to-8idk.png, evidence/2026-12-23/j20-linux/j20-lin-23-send-from-list-index-shift.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/86", checks: [works]}]
+  send:
+    checked: "2026-12-23T18:11:57+01:00"
+    task: {result: completed, minutes: 0, dead_ends: 0}
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "0.001 TestToken 8n5C5b…xE18 -> FjTMPs…bj9e: 'Sent' within 2 s, tx e5e38e6484055ebc25dd6ff6a2a1daf4a0195073fad1c2c25ca75ce12b4dd158."}
+      understandable: {value: pass, actual: "Sent notice: 'It appears in the Explorer in a couple of minutes, once a block includes it', the short tx with copy, View in explorer."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-10-send-public-sent-tx.png]
+  confirmed:
+    checked: "2026-12-23T18:12+01:00"
+    checks:
+      findable: {value: pass, actual: "View in explorer opens the transaction."}
+      works: {value: friction, rules: [UX-STAT-05], actual: "With the Blockchain node in its prolonged bootstrap, the Explorer said 'Not in a block yet ... Checking again every 5 s' under 'The Blockchain node is catching up', while the balances on Accounts had already moved (F-171)."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "The headline states as fact what it can't check yet; the guide says so, the screen doesn't."}
+      documented: {value: pass, actual: "The guide: until EXPLORER · UP TO DATE a transfer already in a block can show 'Not in a block yet'."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-11-explorer-not-in-block-node-catching-up.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", checks: [works, understandable]}]
+  recipient-sees:
+    checked: "2026-12-23T18:14:34+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Within 2.5 min, without Refresh: sender 0.101995296 -> 0.100990864 (amount + the estimated fee exactly), recipient 0.063977604 -> 0.064977604."}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-12-accounts-after-send.png]
+    deviations: "Recipient in the same wallet."
+  br-code:
+    checked: "2026-12-23T18:16+01:00"
+    checks:
+      findable: {value: pass, actual: "Bridge > L1 → LEZ: 1. Choose the account to receive it; 2. 'Bridge in Blockchain app: it opens with this account as the recipient'. No deposit code to copy any more: the app hands the account over."}
+      works: {value: pass}
+      understandable: {value: pass, actual: "Says tokens arrive public and how to make them private, and that LEZ usually credits within minutes, final after about 10 hours."}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-15-bridge-l1-to-lez.png]
+    note: "The step's name (copy the deposit code) no longer matches the app: the code is passed for you."
+  br-deposit:
+    checked: "2026-12-23T19:48+01:00"
+    checks:
+      findable: {value: pass, actual: "LEZ App Bridge > L1 → LEZ > Bridge in Blockchain app hands the account over (after the F-172 re-pick)."}
+      works: {value: friction, rules: [UX-STAT-06], actual: "From disabled for an hour after a node start though at the tip (#136); then 0.01 from PoWClaim, submitted 19:14, Account 7EEf showed 0.01 TestToken by 19:36 without Refresh."}
+      understandable: {value: friction, rules: [UX-FLOW-03], actual: "Review and notice are plain ('credits within minutes; final after about 10 hours; can't be undone'), but the form stays armed after submit (F-180) and the notice gives only a short tx id."}
+      leads-on: {value: pass, actual: "The credited account shows on LEZ App Accounts with no extra step."}
+    actual: "New public account 7EEf. 'Bridge in Blockchain app' stayed grey with no reason for 2+ min (F-172); re-picking the account enabled it. Use this app? (LEZ App wants to blockchain.bridge, Signed by Logos) > Open: the Blockchain app's Bridge opened with To = Account 7EEf, 'Named by lez_wallet_ui. LEZ channel found on this network.' From stayed disabled ('The node is still catching up') until the node left its prolonged bootstrap at 19:09, 62 min after the 18:07 start, though it was at the tip within minutes (#136). Then From lists the L1 accounts with balances; PoWClaim, 0.01; the form says 'Up to 6.378516275 TestToken in one transfer: this balance is in 269 small notes, and a transfer spends at most 32' with Combine notes. Review: From, Amount, To LEZ account 'Account 7EEf (Named by lez_wallet_ui)', Deposit code, Channel 0404…04, 'LEZ usually credits the tokens within minutes; the deposit is final after about 10 hours. A deposit can't be undone.' Confirm & bridge at 19:14: 'Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours.' tx 4b3a30d3…a27c3e. The form keeps 0.01 and Review bridge stays enabled after it (a second click would send a second deposit; F-180)."
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-13-new-public-account-7eef.png, evidence/2026-12-23/j20-linux/j20-lin-16-bridge-fresh-account-button-grey.png, evidence/2026-12-23/j20-linux/j20-lin-19-bridge-button-enabled-after-reselect.png, evidence/2026-12-23/j20-linux/j20-lin-20-intent-consent-blockchain-bridge.png, evidence/2026-12-23/j20-linux/j20-lin-21-bc-bridge-prefilled-7eef.png, evidence/2026-12-23/j20-linux/j20-lin-17-bc-node-bootstrapping.png, evidence/2026-12-23/j20-linux/j20-lin-26-bc-bridge-online-from-enabled.png, evidence/2026-12-23/j20-linux/j20-lin-27-bridge-from-accounts.png, evidence/2026-12-23/j20-linux/j20-lin-28-bridge-filled-notes-cap.png, evidence/2026-12-23/j20-linux/j20-lin-29-bridge-review.png, evidence/2026-12-23/j20-linux/j20-lin-30-deposit-submitted.png, evidence/2026-12-23/j20-linux/j20-lin-31-7eef-credited-0.01.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", checks: [works]}]
+  fa-key:
+    checked: "2026-12-23T18:20+01:00"
+    checks:
+      findable: {value: pass, actual: "Click the account: its page shows Address, QR and, until it first receives, 'Initial key' with copy, and how others can use it."}
+      works: {value: pass}
+      understandable: {value: pass, actual: "'This account hasn't received anything yet. Your other accounts in this wallet can send to it as it is. From anywhere else: bridge in from the Blockchain app, or share this key with a sender using the LEZ command-line wallet (--to-initial-key).'"}
+      documented: {value: pass, actual: "The guide describes the Initial key on the account page."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-25-account-page-initial-key.png]
+  fa-send:
+    checked: "2026-12-23T18:19+01:00"
+    checks:
+      findable: {value: block, rules: [UX-FLOW-01], actual: "Send takes only an address; there is no way to send to an initial key in the app. The guide and the app both point to the command-line wallet."}
+      works: {value: block, rules: [UX-FLOW-01], actual: "Public 0.001 to sqYKFS…DaJ (never used, another wallet): Send stays disabled under 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' Nothing is charged."}
+      understandable: {value: pass, actual: "Plain reason, says what to do; replaces the raw revert text of 1.4.0."}
+      documented: {value: pass}
+      leads-on: {value: friction, rules: [UX-FLOW-01], actual: "'Ask for their initial key', but there's nowhere in the app to use it."}
+    evidence: [evidence/2026-12-23/j20-linux/j20-lin-24-send-fresh-recipient-refused.png]
+session: none
