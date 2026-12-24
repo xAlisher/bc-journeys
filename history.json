@@ -3300,6 +3300,11 @@
    "date": "2026-12-09",
    "status": "green",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-23",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j5-publish-app/package": [

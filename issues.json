@@ -54,11 +54,6 @@
   "listed": true,
   "title": "Run the LEZ App and initiate native token transfers"
  },
- "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers": {
-  "kind": "docs",
-  "listed": false,
-  "title": null
- },
  "https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer": {
   "kind": "docs",
   "listed": true,
@@ -210,12 +205,6 @@
   "labels": [],
   "state": "closed",
   "title": "After an app update with the node still running, the app shows Not started and Start Node fails: \"The node is already running\""
- },
- "logos-blockchain/logos-blockchain-ui#140": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "Amount fields on a decimal-comma system silently drop a typed \".\": 0.01 becomes 001 (1 TestToken)"
  },
  "logos-blockchain/logos-blockchain-ui#149": {
   "kind": "issue",

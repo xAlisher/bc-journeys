@@ -277,6 +277,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j4-mine-bridge-stake-macos-1",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "status",
+  "title": "Stake (automatic, no user action) (macOS): Works → Friction",
+  "body": "Status changed from Works to Friction, checked against version 0.4.2. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "check-j1-first-chat-rln-fail-fund-2026-12-23",
   "date": "2026-12-23",
   "time": null,
@@ -299,6 +322,151 @@
    "evidence/2026-12-23/j1-linux/j1-lin-01-chat-online-while-payer-unfunded.png",
    "evidence/2026-12-23/j1-linux/j1-lin-02-lez-app-initial-key-cli-only.png",
    "evidence/2026-12-23/j1-linux/j1-lin-04-membership-log-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-run-node-macos-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Run a Logos Blockchain node (Quick start) (macOS)",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build, Apple silicon, the Mac's own profile carried over from 0.4.1) with Blockchain app 0.4.4 and LEZ App 1.5.0, both upgraded in place from Applications, signed by Logos, about 4 minutes each.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j4-macos/p008-05-blockchain-upgrade-removes-first.png",
+   "evidence/2026-12-23/j4-macos/p008-07-blockchain-044-installed.png",
+   "evidence/2026-12-23/j4-macos/p008-09-lez-app-upgrade-dialog-says-lez-wallet.png",
+   "evidence/2026-12-23/j4-macos/p008-13-mining-zeros-while-bootstrapping.png",
+   "evidence/2026-12-23/j4-macos/p008-15-at-tip-still-bootstrapping.png",
+   "evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-empowering-macos-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn test tokens (Empowering claim) (macOS)",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build, the Mac's own long-mined node) with Blockchain app 0.4.4, mining started for the run.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "empowering"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#empowering",
+    "label": "Earn test tokens (Empowering claim)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j4-macos/p008-21-mining-ready-0-vs-node-5.png",
+   "evidence/2026-12-23/j4-macos/p008-34-nothing-is-claiming-banner.png",
+   "evidence/2026-12-23/j4-macos/p008-37-claim-submitted.png",
+   "evidence/2026-12-23/j4-macos/p008-41-claims-finalize-8h.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-stake-macos-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Stake (automatic, no user action) (macOS)",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build) with Blockchain app 0.4.4, on the Mac's long-funded node: once Online it showed Proposing with Earning next; Total stake 9,189624468 TestToken in 978 notes; Earned 0, 'None claimed · 5 waiting'; Epoch 21.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#stake",
+    "label": "Stake (automatic, no user action)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-bridge-macos-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Bridge to LEZ and back (macOS)",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build, a Mac set to Spain, decimal comma) with Blockchain app 0.4.4 and LEZ App 1.5.0 from the catalog, upgraded in place: 0.01 TestToken from PoWClaim to Account sqYK (sqYKFS…MDaJ, picked in the LEZ App's 'Recei.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#bridge",
+    "label": "Bridge to LEZ and back"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j4-macos/p008-18-lez-before-0.png",
+   "evidence/2026-12-23/j4-macos/p008-25-consent-raw-request-name.png",
+   "evidence/2026-12-23/j4-macos/p008-26-consent-ignores-esc.png",
+   "evidence/2026-12-23/j4-macos/p008-27-lez-receive-a-deposit.png",
+   "evidence/2026-12-23/j4-macos/p008-28-to-filled-32-note-cap.png",
+   "evidence/2026-12-23/j4-macos/p008-29-amount-dot-kept.png",
+   "evidence/2026-12-23/j4-macos/p008-30-review-within-minutes.png",
+   "evidence/2026-12-23/j4-macos/p008-31-review-closes-on-esc.png",
+   "evidence/2026-12-23/j4-macos/p008-33-deposit-submitted.png",
+   "evidence/2026-12-23/j4-macos/p008-43-lez-0-after-3-min.png",
+   "evidence/2026-12-23/j4-macos/p008-44-cant-reach-sequencer-while-lez-core-busy.png",
+   "evidence/2026-12-23/j4-macos/p008-lez-core-timeouts-log.txt",
+   "evidence/2026-12-23/j4-macos/p008-46-lez-credited-0-01.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j22-lez-withdraw-wd-open-2026-12-23",
+  "date": "2026-12-23",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open Bridge › LEZ to L1 in the LEZ Wallet",
+  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
+    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-23/j22-linux/j22-lin-01-lez-to-l1-withdrawals-off.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -1007,30 +1175,6 @@
   "state": "closed"
  },
  {
-  "id": "issue-logos-blockchain-ui-140-closed",
-  "date": "2026-12-15",
-  "time": "19:03",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#140 closed",
-  "body": "Closed: \"Amount fields on a decimal-comma system silently drop a typed '.': 0.01 becomes 001 (1 TestToken)\". Filed on 2026-12-15.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/140",
-    "label": "logos-blockchain-ui#140"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-basecamp-656-merged",
   "date": "2026-12-15",
   "time": "18:24",
@@ -1153,30 +1297,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-blockchain-ui-140-filed",
-  "date": "2026-12-15",
-  "time": "12:53",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#140 filed",
-  "body": "Filed: \"Amount fields on a decimal-comma system silently drop a typed '.': 0.01 becomes 001 (1 TestToken)\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "bridge"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/140",
-    "label": "logos-blockchain-ui#140"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-execution-zone-wallet-ui-78-opened",
@@ -1644,7 +1764,7 @@
   "time": null,
   "kind": "status",
   "title": "Bridge to LEZ and back (macOS): Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on understandable, documented.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on understandable.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -2423,7 +2543,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Bridge to LEZ and back (macOS)",
-  "body": "Rechecked 2026-12-15 on Basecamp 0.4.2 (the notarized Logos-signed macOS build, Apple silicon, fresh isolated profile) with the catalog's Blockchain app 0.4.3 and LEZ Wallet 1.4.1, both installed from Applications and signed by Logos (blockchain_module 0.4.3 and lez_cor.",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build, a Mac set to Spain, decimal comma) with Blockchain app 0.4.4 and LEZ App 1.5.0 from the catalog, upgraded in place: 0.01 TestToken from PoWClaim to Account sqYK (sqYKFS…MDaJ, picked in the LEZ App's 'Recei.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -2437,6 +2557,7 @@
    }
   ],
   "media": [
+   "evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png",
    "evidence/2026-12-15/j4-macos/j4-mac-01-blockchain-043-signed.png",
    "evidence/2026-12-15/j4-macos/j4-mac-05-lez-wallet-141-signed.png",
    "evidence/2026-12-15/j4-macos/j4-mac-03-downloading-couldnt-check-signer.png",
@@ -2446,7 +2567,6 @@
    "evidence/2026-12-15/j4-macos/j4-mac-14-choose-lez-account-asks-lez-wallet.png",
    "evidence/2026-12-15/j4-macos/j4-mac-15-lez-wallet-receive-a-deposit.png",
    "evidence/2026-12-15/j4-macos/j4-mac-16-to-filled-by-lez-wallet.png",
-   "evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png",
    "evidence/2026-12-15/j4-macos/j4-mac-18-amount-comma-accepted.png",
    "evidence/2026-12-15/j4-macos/j4-mac-19-review-about-10-hours.png",
    "evidence/2026-12-15/j4-macos/j4-mac-20-step-1-of-2.png",
@@ -13058,7 +13178,7 @@
   "time": null,
   "kind": "status",
   "title": "Earn test tokens (Empowering claim) (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -13081,7 +13201,7 @@
   "time": null,
   "kind": "status",
   "title": "Run a Logos Blockchain node (Quick start) (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, works, understandable.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -15014,7 +15134,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Run a Logos Blockchain node (Quick start) (macOS)",
-  "body": "Main profile with a synced node.",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build, Apple silicon, the Mac's own profile carried over from 0.4.1) with Blockchain app 0.4.4 and LEZ App 1.5.0, both upgraded in place from Applications, signed by Logos, about 4 minutes each.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -15028,8 +15148,7 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j4-macos/j4-mac-01-not-started-after-restart.png",
-   "evidence/2026-12-09/j4-macos/j4-mac-02-online.png"
+   "evidence/2026-12-09/j4-macos/j4-mac-01-not-started-after-restart.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -15040,7 +15159,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Earn test tokens (Empowering claim) (macOS)",
-  "body": "The Mining tab is as on Linux: PoWClaim holds 9.19 TestToken from 1009 claims of about 0.002, auto-claim off at its 2 TestToken threshold.",
+  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (the notarized macOS build, the Mac's own long-mined node) with Blockchain app 0.4.4, mining started for the run.",
   "scope": [
    {
     "journey": "j4-mine-bridge",
@@ -15054,10 +15173,7 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/j4-macos/j4-mac-03-mining-tab.png",
-   "evidence/2026-12-09/j4-macos/j4-mac-04-upgrade-dialog.png",
-   "evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png",
-   "evidence/2026-12-09/j4-macos/j4-mac-06-node-stopped-after-upgrade.png"
+   "evidence/2026-12-09/j4-macos/j4-mac-03-mining-tab.png"
   ],
   "source": "yaml",
   "public_ok": true

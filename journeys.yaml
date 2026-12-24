@@ -1130,14 +1130,23 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", label: "Uptime counts from when the app attached, not from when the node started", checks: [understandable]}
         os:
           macos:
-            version: "0.4.1"
-            checked: "2026-12-09T16:13+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            version: "0.4.2"
+            checked: "2026-12-23T19:27+01:00"
+            checks: {findable: pass, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              understandable: "The mining button says Fund (Blockchain app 0.4.2), not Start mining; pressing it starts mining at once."
-            notes: "Main profile with a synced node. After each Basecamp restart the node reads Not started until Start Node is pressed; it was Online in under 45 s."
-            evidence: [evidence/2026-12-09/j4-macos/j4-mac-01-not-started-after-restart.png, evidence/2026-12-09/j4-macos/j4-mac-02-online.png]
+              installs: "The LEZ App's upgrade dialog says Upgrade LEZ Wallet; Blockchain's says '1 out of 1' dependencies outdated while listing two."
+              works: "A node 13 days offline caught up in about 7 minutes, then said Bootstrapping at the tip for an hour before Online."
+              understandable: "While bootstrapping, Mining shows 0 and 'No claims recorded yet' for a node with 1009 claims; Uptime counts from Online."
+            notes:
+              - "**Checked 2026-12-23 on Basecamp 0.4.2** (the notarized macOS build, Apple silicon, the Mac's own profile carried over from 0.4.1) with Blockchain app 0.4.4 and LEZ App 1.5.0, both upgraded in place from Applications, signed by Logos, about 4 minutes each. The node was stopped when Basecamp last closed, so the app opened on Not started."
+              - "**Installs, friction:** the Blockchain upgrade dialog says 'The current version will be removed first'; its Details panel says '1 out of 1 required package dependencies have become outdated' while listing two upgrades. The card says LEZ App, its dialog 'Upgrade LEZ Wallet'."
+              - "**Works, friction:** Start Node at 18:19; it caught up 13 days (about 1.1 million slots) by 18:26 with 125 peers, then stayed 'Bootstrapping… Syncing with the chain' at the tip until Online at 19:26, an hour after it had caught up (the prolonged bootstrap period). Online showed Chain ID 0.3.1 and the track ticked Started, Online, Funded, Aged, Proposing."
+              - "**Understandable, friction:** while bootstrapping, the Mining tab showed Ready, Awaiting payout and Mining Rewards as 0 and 'No claims recorded yet' for a node with 1009 claims. Once Online the header read 'Uptime: 1m 14s' for a node process up 67 minutes. The mining button still says Fund."
+              - "Before: **Checked 2026-12-09 on Basecamp 0.4.1**, main profile with a synced node: after each Basecamp restart the node read Not started until Start Node was pressed; it was Online in under 45 s."
+            evidence: [evidence/2026-12-23/j4-macos/p008-05-blockchain-upgrade-removes-first.png, evidence/2026-12-23/j4-macos/p008-07-blockchain-044-installed.png, evidence/2026-12-23/j4-macos/p008-09-lez-app-upgrade-dialog-says-lez-wallet.png, evidence/2026-12-23/j4-macos/p008-13-mining-zeros-while-bootstrapping.png, evidence/2026-12-23/j4-macos/p008-15-at-tip-still-bootstrapping.png, evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png, evidence/2026-12-09/j4-macos/j4-mac-01-not-started-after-restart.png]
             asks:
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "An hour at the tip after time offline: say it is the prolonged bootstrap period, with time left", checks: [works, understandable]}
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", label: "Uptime counts from when the app attached, not from when the node started", checks: [understandable]}
               - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
       - id: empowering
         stage: network
@@ -1166,21 +1175,26 @@ journeys:
           - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
         os:
           macos:
-            version: "0.4.1"
-            checked: "2026-12-09T16:16+01:00"
-            checks: {findable: pass, installs: friction, works: pass, understandable: pass, documented: pass, leads-on: friction}
+            version: "0.4.2"
+            checked: "2026-12-23T19:33+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              installs: "Updating Blockchain 0.4.1 to 0.4.2 while it runs stops the node without saying so; Start Node is needed again."
-              leads-on: "Each claim is its own tiny note and one transfer spends at most 32 notes, so a mined balance can't move in one go."
-            notes: "The Mining tab is as on Linux: PoWClaim holds 9.19 TestToken from 1009 claims of about 0.002, auto-claim off at its 2 TestToken threshold. The 0.4.2 update came over Logos Storage ('Finding peers...', about 80 s). Its dialog says signed by Logos, but during the download the Details panel reads 'Not signed: nobody vouches for it'."
-            evidence: [evidence/2026-12-09/j4-macos/j4-mac-03-mining-tab.png, evidence/2026-12-09/j4-macos/j4-mac-04-upgrade-dialog.png, evidence/2026-12-09/j4-macos/j4-mac-05-upgrade-downloading-not-signed.png, evidence/2026-12-09/j4-macos/j4-mac-06-node-stopped-after-upgrade.png]
+              understandable: "The Node tab said Ready to Claim 5 while the Mining tab said Ready to claim 0, on the same node."
+            notes:
+              - "**Checked 2026-12-23 on Basecamp 0.4.2** (the notarized macOS build, the Mac's own long-mined node) with Blockchain app 0.4.4, mining started for the run."
+              - "**Works, pass:** Fund at 19:27 (the button turned into Stop Mining at once); 2 tickets were claimable at 19:29. Auto-claim had switched itself off at its threshold (PoWClaim 'THRESHOLD REACHED 9,19 TestToken / 2 TestToken'), and a clear banner said 'Nothing is claiming these tickets' and how to fix it. Both were claimed by hand at 19:31 and 19:32, 0,016371102 TestToken each, shown in History as 'FINALIZES IN ~8 HOUR(S)'. Mining stopped at 19:33. Manual claim offers all six node accounts with none picked."
+              - "**Understandable, friction:** before the tickets, the Node tab said Ready to Claim 5 while the Mining tab said Ready to claim 0. After two claims Awaiting payout read 3 ('1 sent · 2 settling')."
+              - "**Leads on, pass:** the Bridge form says how much fits in one transfer (978 small notes, at most 32 per transfer) and offers Combine notes next to it (see Bridge to LEZ and back)."
+              - "Before: **Checked 2026-12-09 on Basecamp 0.4.1**: updating Blockchain 0.4.1 to 0.4.2 while it ran stopped the node without saying so."
+            evidence: [evidence/2026-12-23/j4-macos/p008-21-mining-ready-0-vs-node-5.png, evidence/2026-12-23/j4-macos/p008-34-nothing-is-claiming-banner.png, evidence/2026-12-23/j4-macos/p008-37-claim-submitted.png, evidence/2026-12-23/j4-macos/p008-41-claims-finalize-8h.png, evidence/2026-12-09/j4-macos/j4-mac-03-mining-tab.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/605", label: "Package Manager: warn before updating an app that is open (Blockchain update stops the node)", checks: [installs]}
-              - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4344", label: "Mined balances outgrow what one transfer can spend", checks: [leads-on]}
+              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/122", label: "Ready to Claim means vouchers on one tab, tickets on another", checks: [understandable]}
 
       - id: stake
         stage: network
         name: Stake (automatic, no user action)
+        personas: [ui-operator, private-money]
+        personas_by: agent 2026-12-24
         components: [blockchain]
         version: "0.4.2"
         checked: "2026-12-14T13:18+01:00"
@@ -1192,9 +1206,15 @@ journeys:
         os:
           macos:
             version: "0.4.2"
-            checked: "2026-12-15T15:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-            notes: "Checked by hand by Alisher on Basecamp 0.4.2 (macOS): staking happens on its own, as on Linux."
+            checked: "2026-12-23T19:27+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            reasons:
+              documented: "The run-a-node guide says tokens become eligible in 'up to two epochs (3.5 hours)'; an epoch is about 3.5 days."
+            notes:
+              - "**Checked 2026-12-23 on Basecamp 0.4.2** (the notarized macOS build) with Blockchain app 0.4.4, on the Mac's long-funded node: once Online it showed Proposing with Earning next; Total stake 9,189624468 TestToken in 978 notes; Earned 0, 'None claimed · 5 waiting'; Epoch 21."
+              - "**Documented, friction:** the run-a-node guide says tokens take 'up to two epochs (3.5 hours)' to become eligible; on this testnet an epoch is 300000 slots, about 3.5 days."
+              - "Before: checked by hand by Alisher on Basecamp 0.4.2 (macOS) on 2026-12-15: staking happens on its own, as on Linux."
+            evidence: [evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png]
             asks: []
       - id: bridge
         stage: value
@@ -1225,25 +1245,18 @@ journeys:
         os:
           macos:
             version: "0.4.2"
-            checked: "2026-12-15T13:44+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            checked: "2026-12-23T19:41+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              understandable: "The review and the result say LEZ gets the deposit after finality, about 10 hours; LEZ credited it in about 6.5 minutes. On a Mac set to a decimal-comma region, typing 0.01 drops the dot and reads 001, 'More than this account holds'."
-              documented: "The bridge guide still describes only the Channel Deposit wizard and metadata built with the CLI, not the new Bridge forms."
+              understandable: "The LEZ App blamed the sequencer for 3 minutes while its own lez_core was busy; the request dialog shows a raw name, ignores Esc."
             notes:
-              - "**Rechecked 2026-12-15 on Basecamp 0.4.2** (the notarized Logos-signed macOS build, Apple silicon, fresh isolated profile) with the catalog's Blockchain app 0.4.3 and LEZ Wallet 1.4.1, both installed from Applications and signed by Logos (blockchain_module 0.4.3 and lez_core 0.8.1 came along as dependencies). Quick start; a fresh LEZ wallet; the L1 account funded with 0.05 TestToken from another node."
-              - "**Findable, pass:** the Blockchain app's Wallet has a Bridge section next to Transfer and Channel Deposit (From, To: Choose LEZ account, Amount, Review bridge). The LEZ Wallet's Bridge tab has LEZ to L1 and L1 to LEZ; L1 to LEZ shows the account's Deposit code and the Channel, each with a copy button, and says to paste the code, never the address."
-              - "**Installs, pass:** both apps show 'Signed by Logos' on their card and in the install dialog, with their dependencies listed. While downloading, the Details panel says 'Couldn't check who signed it' (graded on j0 upgrade-apps)."
-              - "**Understandable, friction:** Choose LEZ account asks 'Use this app? Blockchain wants to lez.choose_deposit_account' (LEZ Wallet, signed by Logos), then the LEZ Wallet's 'Receive a deposit' picker; the account fills To ('Named by the app you picked. LEZ channel found on this network'). The review shows the deposit code (6nfUaCwd…NaUBPz) and the channel, and says it reaches LEZ 'after the deposit is final, about 10 hours'. The form follows the Mac's region (0,05 TestToken available): typed with a dot, 0.01 became 001 and 'More than this account holds'; 0,01 worked, and the review then wrote it as 0.01. At 1600x900 the 'Step 1 of 2' progress text was in view."
-              - "**Works, pass:** 0.01 TestToken from PoWClaim to 9QVpzd…f9aH, confirmed 13:38:04; the deposit (tx e149185af2f73e8c0fbae908e65917e21f9c5420251cf4a285490e654ae77a30) was in a block the node received at 13:38:40, and the app said 'Deposit submitted. It reaches LEZ after finality (about 10 h)' by 13:40. The fresh LEZ account went from 0 to 0,01 TestToken by 13:44:36, about 6.5 minutes after the confirm."
-              - "**Leads on, pass:** after Refresh the LEZ Wallet lists Account 9QVp at 0,01 TestToken, a brand-new account started by the deposit alone (no initial key sent)."
-              - "**Documented, friction:** the bridge guide (Testnet v0.4.0, fetched 2026-12-15) covers the Channel Deposit wizard and building the metadata with the wallet CLI and python; it doesn't mention the Bridge section or the LEZ Wallet's deposit code."
-              - "Waits on a fresh profile: the Bridge form is greyed out ('The node is still catching up') from Quick start at 12:11 until Online at 13:35, first sync then the hour of prolonged bootstrap (see Run a node). Not rerun: LEZ to L1 (Withdraw), refused at fee review on 2026-12-09."
-            evidence: [evidence/2026-12-15/j4-macos/j4-mac-01-blockchain-043-signed.png, evidence/2026-12-15/j4-macos/j4-mac-05-lez-wallet-141-signed.png, evidence/2026-12-15/j4-macos/j4-mac-03-downloading-couldnt-check-signer.png, evidence/2026-12-15/j4-macos/j4-mac-08-wallet-has-bridge-section.png, evidence/2026-12-15/j4-macos/j4-mac-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-15/j4-macos/j4-mac-12-bridge-greyed-prolonged-bootstrap.png, evidence/2026-12-15/j4-macos/j4-mac-14-choose-lez-account-asks-lez-wallet.png, evidence/2026-12-15/j4-macos/j4-mac-15-lez-wallet-receive-a-deposit.png, evidence/2026-12-15/j4-macos/j4-mac-16-to-filled-by-lez-wallet.png, evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png, evidence/2026-12-15/j4-macos/j4-mac-18-amount-comma-accepted.png, evidence/2026-12-15/j4-macos/j4-mac-19-review-about-10-hours.png, evidence/2026-12-15/j4-macos/j4-mac-20-step-1-of-2.png, evidence/2026-12-15/j4-macos/j4-mac-21-deposit-submitted-tx.png, evidence/2026-12-15/j4-macos/j4-mac-09-lez-balance-before-0.png, evidence/2026-12-15/j4-macos/j4-mac-23-lez-credited-6-minutes.png]
-            asks:
-              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/137", label: "Say LEZ usually credits within minutes (merged, waits on a release)", checks: [understandable]}
-              - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/140", label: "Decimal-comma systems: a typed . is dropped, 0.01 becomes 1", checks: [understandable]}
-              - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
+              - "**Checked 2026-12-23 on Basecamp 0.4.2** (the notarized macOS build, a Mac set to Spain, decimal comma) with Blockchain app 0.4.4 and LEZ App 1.5.0 from the catalog, upgraded in place: 0.01 TestToken from PoWClaim to Account sqYK (sqYKFS…MDaJ, picked in the LEZ App's 'Receive a deposit'). Confirm & bridge at 19:29:44; 'Deposit submitted' with tx e6ae138aed5950e2d7e3fd299517e36e04183230c41a208a17e0dea43760739c by 19:30:49; Account sqYK showed 0,01 TestToken by 19:41:13, about 11 minutes after the confirm."
+              - "**Fixed since 2026-12-15 (seen in Blockchain app 0.4.4):** typed with a dot on this decimal-comma Mac, 0.01 was kept and reviewed as 0,01 (logos-blockchain-ui#140). The review and the result now say LEZ 'usually credits it within minutes; it's final after about 10 hours' (logos-blockchain-ui#137). The form says up to 7,2974683 in one transfer because the balance is in 978 small notes, with Combine notes next to it."
+              - "**Understandable, friction:** Choose LEZ account still asks 'Use this app? Blockchain wants to lez.choose_deposit_account' (the raw request name), and that dialog ignores Esc; Esc does close the review panel. From 19:36 to 19:39 the LEZ App said 'Can't reach the sequencer at https://testnet.lez.logos.co/. Balances may be out of date.' while its log showed lez_core calls timing out and the sequencer answered requests from this Mac; lez_core caught up at 19:39."
+              - "**Documented, pass:** the bridge guide, live on 2026-12-23, describes the Bridge form, starting from the LEZ App's Bridge in Blockchain app, and that the LEZ usually credits within minutes (logos-docs#792)."
+              - "Before: **Rechecked 2026-12-15 on Basecamp 0.4.2** (notarized macOS build, fresh isolated profile) with Blockchain app 0.4.3 and LEZ Wallet 1.4.1: 0.01 TestToken from PoWClaim to a fresh account 9QVpzd…f9aH, credited about 6.5 minutes after the confirm (tx e149185af2f73e8c0fbae908e65917e21f9c5420251cf4a285490e654ae77a30), a brand-new account started by the deposit alone. Then, typed with a dot on the decimal-comma Mac, 0.01 became 001; the review said LEZ gets it after finality, about 10 hours; the bridge guide described only the Channel Deposit wizard. The Bridge form was greyed out from Quick start until Online, first sync then the hour of prolonged bootstrap."
+            evidence: [evidence/2026-12-23/j4-macos/p008-18-lez-before-0.png, evidence/2026-12-23/j4-macos/p008-25-consent-raw-request-name.png, evidence/2026-12-23/j4-macos/p008-26-consent-ignores-esc.png, evidence/2026-12-23/j4-macos/p008-27-lez-receive-a-deposit.png, evidence/2026-12-23/j4-macos/p008-28-to-filled-32-note-cap.png, evidence/2026-12-23/j4-macos/p008-29-amount-dot-kept.png, evidence/2026-12-23/j4-macos/p008-30-review-within-minutes.png, evidence/2026-12-23/j4-macos/p008-31-review-closes-on-esc.png, evidence/2026-12-23/j4-macos/p008-33-deposit-submitted.png, evidence/2026-12-23/j4-macos/p008-43-lez-0-after-3-min.png, evidence/2026-12-23/j4-macos/p008-44-cant-reach-sequencer-while-lez-core-busy.png, evidence/2026-12-23/j4-macos/p008-lez-core-timeouts-log.txt, evidence/2026-12-23/j4-macos/p008-46-lez-credited-0-01.png, evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png, evidence/2026-12-15/j4-macos/j4-mac-01-blockchain-043-signed.png, evidence/2026-12-15/j4-macos/j4-mac-05-lez-wallet-141-signed.png, evidence/2026-12-15/j4-macos/j4-mac-03-downloading-couldnt-check-signer.png, evidence/2026-12-15/j4-macos/j4-mac-08-wallet-has-bridge-section.png, evidence/2026-12-15/j4-macos/j4-mac-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-15/j4-macos/j4-mac-12-bridge-greyed-prolonged-bootstrap.png, evidence/2026-12-15/j4-macos/j4-mac-14-choose-lez-account-asks-lez-wallet.png, evidence/2026-12-15/j4-macos/j4-mac-15-lez-wallet-receive-a-deposit.png, evidence/2026-12-15/j4-macos/j4-mac-16-to-filled-by-lez-wallet.png, evidence/2026-12-15/j4-macos/j4-mac-17-amount-dot-dropped-001.png, evidence/2026-12-15/j4-macos/j4-mac-18-amount-comma-accepted.png, evidence/2026-12-15/j4-macos/j4-mac-19-review-about-10-hours.png, evidence/2026-12-15/j4-macos/j4-mac-20-step-1-of-2.png, evidence/2026-12-15/j4-macos/j4-mac-21-deposit-submitted-tx.png, evidence/2026-12-15/j4-macos/j4-mac-09-lez-balance-before-0.png, evidence/2026-12-15/j4-macos/j4-mac-23-lez-credited-6-minutes.png]
+            asks: []
   - id: j20-lez-transfer
     personas: [private-money]
     lifecycle: regular-use
@@ -1281,7 +1294,7 @@ journeys:
         personas: [private-money]
         personas_by: agent 2026-12-22
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers"
         version: "0.4.2"
         checked: "2026-12-14T13:29+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
@@ -1292,6 +1305,7 @@ journeys:
           - "**Works, pass:** after Refresh the Accounts panel lists each public account with its balance (8n5C5b…xE18 0.45, FjTMPs…bj9e 0.667000308 TestToken), with Send and Bridge beside it."
           - "**Understandable, friction:** the private-account scan stopped at 13153 of 17103 blocks with no message (the sequencer refused a block range as too big, -32008), so the panel keeps saying accounts and balances may be missing. Public balances still updated."
           - "**Documented, pass:** the LEZ Wallet guide (Testnet v0.4.0, written for 1.4.0) describes the Accounts panel, the sync and Refresh as the app shows them."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: after unlock the private scan caught up in about a minute (WALLET · SYNCED), and balances showed a dash, not 0, while it scanned. The scan stop of 2026-12-14 (-32008, wallet-ui#77) did not recur. The guide has moved to lez/get-started/run-lez-app-initiate-native-token-transfers and describes 1.5.0. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
         evidence: [evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png, evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/77", label: "Account scan stops for good on -32008, with no message or retry", checks: [understandable]}
@@ -1299,20 +1313,23 @@ journeys:
         stage: value
         name: Enter the recipient's account ID
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#send-a-public-transfer"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes:
           - "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Public takes From, then To: 'Recipient account ID', or Use owned account to pick one of your own."
           - "An account that has received before takes a plain send to its address. One that never has needs its initial key: see the branch. Your own never-used account is the exception: the wallet holds its key (the command-line guide says the same)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: To takes a pasted address (44 characters) or My accounts. The recipient was another account of the same wallet. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
       - id: review
         stage: value
         name: Enter the amount and review the fee
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#send-a-public-transfer"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#send-a-public-transfer"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on a released build yet for a recipient already on LEZ. With Review the fee before sending on (the default), Send opens Review fee: estimated fee, gas limit, maximum fee, lowest accepted maximum fee and tip, as seen in LEZ Wallet 1.4.0 on 2026-12-09 for a fresh recipient (see the branch)."
+        notes:
+          - "Not run on a released build yet for a recipient already on LEZ. With Review the fee before sending on (the default), Send opens Review fee: estimated fee, gas limit, maximum fee, lowest accepted maximum fee and tip, as seen in LEZ Wallet 1.4.0 on 2026-12-09 for a fresh recipient (see the branch)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Network fee Low, Market or Fast, then the estimate, total, balance after and the amount held while it's sent, all before Send. From still moved when the type was switched to Private and back (wallet-ui#86 is still in 1.5.0), and after a new public account was created From silently moved to the account at the old list position, which held 0. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/86", label: "Send: switching the transfer type and back drops the chosen From account", checks: [works]}
       - id: send
@@ -1321,15 +1338,19 @@ journeys:
         components: [lez]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on a released build yet. A public send to an account already on LEZ went through on unreleased builds (LEZ app master, 2026-12-15); that can't set a status here."
+        notes:
+          - "Not run on a released build yet. A public send to an account already on LEZ went through on unreleased builds (LEZ app master, 2026-12-15); that can't set a status here."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: 0.001 TestToken from 8n5C5b…xE18 to FjTMPs…bj9e: 'Sent' within 2 s, tx e5e38e6484055ebc25dd6ff6a2a1daf4a0195073fad1c2c25ca75ce12b4dd158; the notice says it appears in the Explorer in a couple of minutes, once a block includes it. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
       - id: confirmed
         stage: value
         name: See the transfer confirmed
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#verify-l1-finalisation"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#find-the-transfer-in-the-explorer"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on a released build yet. The guide says a result line reads 'Success. Tx:' with the hash, and the LEZ explorer shows the transaction about an hour later."
+        notes:
+          - "Not run on a released build yet. The guide says a result line reads 'Success. Tx:' with the hash, and the LEZ explorer shows the transaction about an hour later."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: View in explorer opened the transaction but said 'Not in a block yet … Checking again every 5 s' under 'The Blockchain node is catching up', while Accounts already showed the new balances (wallet-ui#87). The guide says so; the screen doesn't. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", label: "Explorer says 'Up to date' / 'No results' / 'Account not found' when it couldn't check", checks: [understandable]}
       - id: recipient-sees
@@ -1339,7 +1360,9 @@ journeys:
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         continues_in: j13-lez-tokens
-        notes: "Not run for a transfer on a released build yet. On 2026-12-14 (LEZ Wallet 1.4.1, Linux) a bridge deposit showed in the receiving wallet after Refresh, about 8 minutes after it was sent (Mine tokens and bridge them to LEZ)."
+        notes:
+          - "Not run for a transfer on a released build yet. On 2026-12-14 (LEZ Wallet 1.4.1, Linux) a bridge deposit showed in the receiving wallet after Refresh, about 8 minutes after it was sent (Mine tokens and bridge them to LEZ)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: both balances moved within 2.5 minutes without Refresh: the sender by the amount plus the estimated fee, the recipient by 0.001. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
       - id: br-code
         branch: "Fresh account: bridge in from L1"
         stage: value
@@ -1358,6 +1381,7 @@ journeys:
           - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog."
           - "**Works, pass:** Bridge › L1 to LEZ picks an account (Receive into) and shows its Deposit code and the Channel, each with a copy button, also for Account 6NA7, which held 0 TestToken. It says to paste the code into the deposit's metadata, never the address. The Blockchain app's Choose LEZ account fills the same code by asking the LEZ Wallet."
           - "**Documented, friction:** the bridge guide, read live on 2026-12-15, still has you read the initial key with the CLI and encode the metadata yourself."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge › L1 → LEZ no longer shows a deposit code to copy: you choose the receiving account and 'Bridge in Blockchain app' opens the Blockchain app's Bridge with it filled in. It says tokens arrive public and that LEZ usually credits within minutes, final after about 10 hours. The step's name (copy the deposit code) no longer matches the app; the live bridge guide describes this path (logos-docs#792). Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
         evidence: [evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
         asks:
           - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
@@ -1369,7 +1393,9 @@ journeys:
         docs: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "The bridge itself is checked in Mine tokens and bridge them to LEZ › Bridge to LEZ and back: on 2026-12-14 (Blockchain app 0.4.3, LEZ Wallet 1.4.1) it credited an account that already held tokens. A deposit that starts a never-used account hasn't been run on a released build."
+        notes:
+          - "The bridge itself is checked in Mine tokens and bridge them to LEZ › Bridge to LEZ and back: on 2026-12-14 (Blockchain app 0.4.3, LEZ Wallet 1.4.1) it credited an account that already held tokens. A deposit that starts a never-used account hasn't been run on a released build."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: a deposit to a new public account (7EEf) worked. 'Bridge in Blockchain app' stayed grey with no reason for over 2 minutes until the account was picked again; 'Use this app? LEZ App wants to blockchain.bridge' › Open filled To; From stayed disabled through the node's hour of prolonged bootstrap (logos-blockchain-ui#136). 0.01 from PoWClaim, submitted 19:14 (tx 4b3a30d3…a27c3e), showed in Account 7EEf by 19:36 without Refresh. After the submit the form keeps the amount and Review bridge stays enabled, so a second click would send a second deposit. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
       - id: fa-key
         branch: "Fresh account: send to its initial key"
         stage: value
@@ -1387,6 +1413,7 @@ journeys:
         notes:
           - "**Findable, block:** LEZ Wallet 1.4.1 (catalog, Linux, 2026-12-14) shows each account's address and, under Bridge › L1 to LEZ, its deposit code; neither its screens nor its released package mention an initial key. Only the command-line wallet prints it (`wallet account new public`)."
           - "**Documented, friction (read live 2026-12-15):** the command-line transfer guide says to send to an unused account with `--to-initial-key`; the LEZ Wallet guide's Fund the account says to have another testnet user send to the account ID, or bridge."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: an unused account's page now shows its Initial key with copy and says the wallet's other accounts can send to it as it is, while senders elsewhere need the command-line wallet (--to-initial-key) or a bridge in. The live LEZ App guide describes the Initial key (logos-docs#793). Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
         evidence: [evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't take or show the initial key", checks: [findable]}
@@ -1408,6 +1435,7 @@ journeys:
         notes:
           - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed): a public send from a funded account to sqYKFS…DaJ, a never-used account in another wallet. Review fee showed 'This transaction would revert: Program violated execution rules: A delivery named Actor { account_id: sqYKFS…, … }, whose account is declared public but not admitted', and Send stayed greyed out unless Send anyway (the fee is still charged) was ticked."
           - "LEZ Wallet 1.4.1 (catalog, 2026-12-14) has the same To field, read from its released package. The working path is the command-line wallet: `wallet auth-transfer send --to-initial-key`. On unreleased builds (LEZ app master) the refusal is worded plainly ('This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.'), but Send still can't take a key."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Send still takes only an address. To a never-used account in another wallet it stays disabled under 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.', a plain reason in place of 1.4.0's raw revert; nothing is charged, and nowhere in the app takes the key. Run record: runs/2026-12-23/j20-lez-transfer-linux.yaml."
         evidence: [evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't pass the initial key", checks: [findable, works]}
@@ -1433,7 +1461,7 @@ journeys:
         personas: [private-money]
         personas_by: agent 2026-12-22
         components: [lez, docs]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
         version: "0.4.1"
         checked: "2026-12-09T16:30+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
@@ -1444,6 +1472,7 @@ journeys:
         notes:
           - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Create and swap tokens on LEZ run: Send › Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group of the same wallet (npk 9696c8…, vpk 490861…) pasted as JSON."
           - "Review fee: estimated 0.00559978, reserved 0.00884354. Proof started 16:13, Success at about 16:30, tx 61fcce0ef1736b8b24b3456beb7d7c6308a378486215cb7c1edafd85faad13c3; the sequencer's receipt says success."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Shielded 0.001 from public 8n5C to private EzYG: 'Generating proof… m:ss. It can take several minutes.' counts the elapsed time; Sent about 12 to 13 minutes later (tx 5759b2ed3a96003a1acbf52326c3655ddb2530b1421193b5505534cbecbd7f44). The fee came out of private Account 3och, which the form never named, while the review showed it against 8n5C. View in explorer said 'Not in a block yet' while the node caught up. Run record: runs/2026-12-23/j21-lez-private-linux.yaml."
         evidence: [evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png, evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png, evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png, evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png]
       - id: pv-balance
         stage: value
@@ -1460,6 +1489,7 @@ journeys:
         notes:
           - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run: the Accounts panel showed 'Syncing 13153 / 17103' all session under 'Private accounts are found by scanning blocks. Accounts and balances may be missing until this finishes.' The log says the sequencer refused a block range as too big (-32008)."
           - "Earlier, on 2026-12-09 (LEZ Wallet 1.4.0, Basecamp 0.4.1): after the shield above, Refresh and a full sync (wallet and sequencer both at block 11112), the private account 3EHAum…kxqs under npk 9696c8… still showed 0 TestToken."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: without Refresh the private balance moved about 5 minutes after Sent; the stuck private scan of 2026-12-14 did not recur. Private Account 3och went down by the fee with nothing saying why. Run record: runs/2026-12-23/j21-lez-private-linux.yaml."
         evidence: [evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png, evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/77", label: "Private scan stops for good on -32008, with no message or retry", checks: [works, understandable]}
@@ -1470,17 +1500,21 @@ journeys:
         docs: "https://docs.logos.co/lez/transfer-tokens/transfer-lez-tokens-between-public-private-states"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Private sends from one of your private accounts to the recipient's public keys pasted as JSON (nullifier_public_key and viewing_public_key). The shielded send to someone's published keys was run in Create and swap tokens on LEZ › Send privately, where the recipient never received it."
+        notes:
+          - "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Private sends from one of your private accounts to the recipient's public keys pasted as JSON (nullifier_public_key and viewing_public_key). The shielded send to someone's published keys was run in Create and swap tokens on LEZ › Send privately, where the recipient never received it."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Private 0.001 from 3och to private 3p1q of the same wallet (My accounts), proof about 16 minutes (tx 6c4459fceb25aea3b3bf5680a203cf3bbede3642f4e8a5a5fb1a71b88ed5bfee); 3p1q showed it about 30 minutes after sending, without Refresh. The form says plainly that nothing about a private to private transfer is visible on chain. Run record: runs/2026-12-23/j21-lez-private-linux.yaml."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", label: "Explorer hangs on 'Loading the account...' while a proof runs", checks: [understandable]}
       - id: pv-unshield
         stage: value
         name: Unshield back to a public account
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Deshielded sends from a private account to a public account ID, or one of your own with Use owned account."
+        notes:
+          - "Not run on a released build yet. In LEZ Wallet 1.4.1 (catalog) Send › Deshielded sends from a private account to a public account ID, or one of your own with Use owned account."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Deshielded 0.001 from 3och to public FjTM, proof about 11 minutes (tx a52eaee096b71d78f8c3dda13a420d499e9e86c74e741a4f8c3ed415e06fb30e); FjTM was credited by 19:48 without Refresh. Right after sending, the explorer said 'Starting the Explorer…' and 'Not in a block yet'. Run record: runs/2026-12-23/j21-lez-private-linux.yaml."
 
   - id: j22-lez-withdraw
     personas: [private-money]
@@ -1491,28 +1525,33 @@ journeys:
     apps: [lez_wallet_ui]
     value: "TestToken moved from your LEZ account back to the Logos Blockchain (L1), spendable there."
     why: >-
-      The way back from Mine tokens and bridge them to LEZ: the LEZ Wallet's Bridge › LEZ to L1 sends from a
-      public LEZ account to a Logos Blockchain public key. LEZ v0.4.1, which the testnet runs, has
-      withdrawals turned off.
+      The way back from Mine tokens and bridge them to LEZ: the LEZ App's Bridge › LEZ to L1 sends from a
+      public LEZ account to a Logos Blockchain public key. Withdrawals are turned off on purpose for now:
+      LEZ v0.4.1, which the testnet runs, doesn't allow them, and LEZ App 1.5.0 greys out the form and says
+      so. This journey is a known limitation until LEZ allows withdrawals again, not a bug waiting on a fix.
     steps:
       - id: wd-open
         stage: value
         name: Open Bridge › LEZ to L1 in the LEZ Wallet
         components: [lez]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#withdraw-tokens-to-the-l1"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#withdraw-tokens-to-the-l1"
         version: "0.4.2"
         checked: "2026-12-14T13:29+01:00"
         checks: {findable: pass, installs: pass, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ. Only the L1 → LEZ side was used that day."
-        evidence: [evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
+        notes:
+          - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ. Only the L1 → LEZ side was used that day."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 from the catalog: Bridge opens on LEZ → L1, which says 'LEZ doesn't allow withdrawals yet on this version.' above a disabled form, before anything is typed or charged: withdrawals are turned off in LEZ App 1.5.0 on purpose. The live LEZ App guide (describes 1.5.0) says LEZ v0.4.1, which the testnet runs, doesn't allow withdrawals, and quotes the same notice. No date is given for when they come back. Run record: runs/2026-12-23/j22-lez-withdraw-linux.yaml."
+        evidence: [evidence/2026-12-23/j22-linux/j22-lin-01-lez-to-l1-withdrawals-off.png, evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png]
       - id: wd-fill
         stage: value
         name: Enter the L1 public key and the amount
         components: [lez, blockchain]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#withdraw-tokens-to-the-l1"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#withdraw-tokens-to-the-l1"
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not run on 1.4.1 yet. In LEZ Wallet 1.4.0 (2026-12-09) the form asked for a 'Bedrock (L1) public key' as hex. Version 1.4.1 (catalog) labels it 'To (Logos Blockchain public key)' and adds Choose in Blockchain app; the guide still describes the 1.4.0 form."
+        notes:
+          - "Not run on 1.4.1 yet. In LEZ Wallet 1.4.0 (2026-12-09) the form asked for a 'Bedrock (L1) public key' as hex. Version 1.4.1 (catalog) labels it 'To (Logos Blockchain public key)' and adds Choose in Blockchain app; the guide still describes the 1.4.0 form."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 from the catalog: To reads 'Recipient's Logos Blockchain public key (hex)' with Choose in Blockchain app, then Amount; every field is disabled while withdrawals are off on purpose (see the step before). Run record: runs/2026-12-23/j22-lez-withdraw-linux.yaml."
       - id: wd-review
         stage: value
         name: Review the fee and withdraw
@@ -1523,21 +1562,22 @@ journeys:
         checked: "2026-12-09T16:08+01:00"
         checks: {findable: pass, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         reasons:
-          works: "Review fee says it would revert: 'Withdraws are disabled in the current version of LEZ'. Send stays greyed out."
+          works: "Withdrawals are turned off on purpose: LEZ v0.4.1 on the testnet doesn't allow them, so there is nothing to review or send."
         notes:
           - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Mine tokens and bridge them to LEZ run: Withdraw 0.01 TestToken from 8n5C5b…xE18 to PoWClaim's key. Review fee (estimated fee 0.080005152) said 'This transaction would revert: Failed to execute program: Guest panicked: Withdraws are disabled in the current version of LEZ'; Send stayed greyed out unless Send anyway (the fee is still charged) was ticked. Cancelled."
           - "The LEZ Wallet guide, read live on 2026-12-15, says the same: withdrawals are disabled in LEZ v0.4.1, which the testnet runs."
           - "**Next release (master, read 2026-12-15, not released):** the unified LEZ app greys out the LEZ to L1 form and Send, with the notice 'LEZ doesn't allow withdrawals yet on this version.' (logos-execution-zone-wallet-ui#76). Re-check once it ships."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 from the catalog: the form is disabled, so there is no review and nothing is charged. That is the intended state while LEZ doesn't allow withdrawals, a deliberate limitation rather than a bug; the step turns green once a LEZ release allows withdrawals again. Run record: runs/2026-12-23/j22-lez-withdraw-linux.yaml."
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-028-withdraw-fee.png]
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone/pull/1136", label: "Re-enable withdrawals with PUTXO-aware bridging (draft)", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/pull/1136", label: "Where withdrawals come back: PUTXO-aware bridging (draft)", checks: [works]}
       - id: wd-arrive
         stage: value
         name: See the tokens arrive on L1
         components: [blockchain]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not reached: withdrawals are disabled on the testnet's LEZ."
+        notes: "Not reached: withdrawals are turned off on purpose on the testnet's LEZ (v0.4.1). Not reached on 2026-12-23 either (LEZ App 1.5.0, dev build of Basecamp 0.4.2)."
 
   - id: j23-restore-wallet
     personas: [private-money]
@@ -1853,6 +1893,7 @@ journeys:
         notes:
           - "**Rechecked 2026-12-09** on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2. The Mining tab's auto-claim targets default to the PoWClaim account up to 2 TestToken; a No cap switch per target is new, and this testbed's target shows \"6.7 TestToken, no cap\". The public testnet's minimum sequencer stake is 25000000000 (25 TestToken), per the sequencer guide; nothing in the app mentions it."
           - "This testbed holds 6.69 TestToken on PoWClaim after weeks of light mining, in notes of about 0.002 each; one transfer spends at most 32 notes."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: the Mining tab and Wallet still say nothing about the 25 TestToken sequencer minimum. The testbed node holds 6.83 TestToken after weeks of mining, and Auto-claim reads 'Available once the node is online' through the hour of prolonged bootstrap (logos-blockchain-ui#136). Run record: runs/2026-12-23/j3-sequence-lez-linux.yaml."
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-014-mining.png, evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png]
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/116", label: "Mining cap as a share of stake + schedule", checks: [works]}
@@ -1888,6 +1929,7 @@ journeys:
         notes:
           - "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0: a deposit of 5 notes was credited to a LEZ public account in under 25 minutes. The bridge guide (v0.4.0) now describes the Channel Deposit wizard and the metadata."
           - "The stake must land in a public LEZ account the sequencer's CLI wallet controls (the guide's stake-funding-account), not the Basecamp LEZ Wallet's."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: not run with a stake (below the minimum). The LEZ App's Bridge › L1 → LEZ now hands the account to the Blockchain app's Bridge, but the guide wants the stake in the sequencer command-line wallet's stake-funding account, which the LEZ App doesn't hold. Run record: runs/2026-12-23/j3-sequence-lez-linux.yaml."
         evidence: [evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
@@ -1925,6 +1967,7 @@ journeys:
         notes:
           - "**Rechecked 2026-12-09:** the guide 'Run a decentralised LEZ sequencer' still says it is accurate for Testnet v0.3.2, checks out v0.3.2 and sets CHANNEL_ID 0101…01; Testnet endpoints lists 0.4 (current) with LEZ v0.4.1 and channel 0404…04."
           - "lez_core 0.8.0 (installed with the LEZ Wallet) lists setup_sequencer and start_sequencer methods in its interface, so a sequencer could run as a Basecamp module; no app uses them yet."
+          - "**Re-read 2026-12-23:** the guide still says 'accurate for Testnet v0.3.2', checks out v0.3.2 and uses CHANNEL_ID 0101…01 (logos-docs#679 open), while the testnet runs LEZ v0.4.1. Run record: runs/2026-12-23/j3-sequence-lez-linux.yaml."
         docs: https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer
         asks:
           - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel", checks: [documented]}
@@ -1953,7 +1996,9 @@ journeys:
         reasons:
           works: "The public testnet's joining config isn't published, and every node must agree on it, so it can't be guessed."
           documented: "The guide says the joining config isn't published yet and to ask the LEZ team for it."
-        notes: "**Rechecked 2026-12-09:** logos-execution-zone#1183 is still open and the guide still says the joining config for the public testnet isn't published with the release and to ask the LEZ team. With it, submit_stake stakes the key and accreditation is automatic; invalid or misplaced blocks burn the whole stake, being offline doesn't."
+        notes:
+          - "**Rechecked 2026-12-09:** logos-execution-zone#1183 is still open and the guide still says the joining config for the public testnet isn't published with the release and to ask the LEZ team. With it, submit_stake stakes the key and accreditation is automatic; invalid or misplaced blocks burn the whole stake, being offline doesn't."
+          - "**Re-read 2026-12-23:** the joining sequencer config for the public testnet still isn't published (logos-execution-zone#1183 open); no LEZ release after v0.4.1. Run record: runs/2026-12-23/j3-sequence-lez-linux.yaml."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config", checks: [works, documented]}
         os:
@@ -4242,7 +4287,7 @@ journeys:
           - "**Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1: Send, Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group (npk 9696c8…, vpk 490861…) pasted as JSON. Deviation: the keys belong to the same wallet, not to someone else."
           - "Review fee: estimated 0.00559978, reserved 0.00884354. Proof started 16:13, Success at about 16:30, tx 61fcce0ef1736b8b24b3456beb7d7c6308a378486215cb7c1edafd85faad13c3; the sequencer's receipt says success."
         evidence: [evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png, evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png, evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png, evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png, evidence/2026-12-09/j13-lez-tokens/c-052-accounts-top.png]
-        docs: "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
+        docs: "https://docs.logos.co/lez/get-started/run-lez-app-initiate-native-token-transfers#try-private-shielded-and-deshielded-transfers"
       - id: pv-receive
         branch: "Send privately"
         stage: value
@@ -4276,7 +4321,9 @@ journeys:
           installs: "Installing the DEX App downgrades LEZ Core from 0.8.0 to 0.4.3, after which the installed LEZ Wallet refuses to load."
           understandable: "The dialog lists the downgrade among its changes but doesn't say it breaks the LEZ Wallet."
           leads-on: "With LEZ Core at 0.4.3 the LEZ Wallet can't run beside the DEX and Token apps."
-        notes: "Logos DEX App 0.3.1 (Amm category) and Token 0.1.1 (Token category) both install from the catalog, unsigned. The DEX App's dialog lists lez_core 0.8.0 → 0.4.3. After it, LEZ Wallet 1.4.0 shows 'Incompatible Dependencies … requires >=0.8.0, found 0.4.3'. Both new apps open. No issue found yet; draft filing kept with the run. Scenario j13.lt-install@1 (draft)."
+        notes:
+          - "Logos DEX App 0.3.1 (Amm category) and Token 0.1.1 (Token category) both install from the catalog, unsigned. The DEX App's dialog lists lez_core 0.8.0 → 0.4.3. After it, LEZ Wallet 1.4.0 shows 'Incompatible Dependencies … requires >=0.8.0, found 0.4.3'. Both new apps open. No issue found yet; draft filing kept with the run. Scenario j13.lt-install@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: the catalog's DEX App 0.3.2 and Token 0.1.2 still pin lez_core 0.4.3. Both install dialogs say 'Downgrade lez_core v0.8.1 → v0.4.3' with a green tick and list the LEZ App as 'temporarily unloaded', without saying it stops working after the downgrade; both were cancelled. lez-programs#494 (merged 2026-12-17) is not in a catalog app yet. Run record: runs/2026-12-23/j13-lez-tokens-linux.yaml."
         evidence: [evidence/2026-12-09/j13-lez-tokens/j13-lin-c37-dex-install-downgrades-lez-core.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c39-lez-wallet-incompatible.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c41-token-install-dialog.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c42-token-create-definition.png, evidence/2026-12-09/j13-lez-tokens/j13-lin-c43-dex-trade.png]
         asks:
           - {url: "https://github.com/logos-blockchain/lez-programs/pull/494", label: "Upgrade the token and DEX programs, modules and apps to LEZ v0.4.x", checks: [installs, leads-on]}
@@ -4879,7 +4926,9 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "The app description is developer text ('password crosses as a SLOT argument only, never as a property')."
-        notes: "Monero Wallet 0.2.0 in the Wallet category; Monero Node is ticked by default in the dialog; about 60 s. Scenario j16.xmr-install@1 (draft)."
+        notes:
+          - "Monero Wallet 0.2.0 in the Wallet category; Monero Node is ticked by default in the dialog; about 60 s. Scenario j16.xmr-install@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: installs with its dependencies and a ticked optional 'Monero Node (local)', the node engine; the Monero Node app is still asked for later. The catalog description is still developer text. Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-01-wallet-category.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-02-detail.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-04-installed.png]
       - id: xmr-connect
         stage: network
@@ -4888,7 +4937,9 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-09T16:31+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest). Create waits for 'Set up Node for stagenet'; Node defaults to Public sources, a node picked for you and the recommended privacy routing; reachable in about 20 s. Scenario j16.xmr-connect@1 (draft)."
+        notes:
+          - "Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest). Create waits for 'Set up Node for stagenet'; Node defaults to Public sources, a node picked for you and the recommended privacy routing; reachable in about 20 s. Scenario j16.xmr-connect@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: opens on 'Connect to stagenet' with a recommended choice. Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png]
         os:
           macos:
@@ -4916,7 +4967,9 @@ journeys:
               installs: "Unsigned, so it asks 'Install anyway'."
               works: "Not judged here: 0 peers in 15 min on this network, every seed handshake dropped; cause unknown."
               understandable: "Settings show Peers out/in and Rate up/down as -1 with nothing saying what -1 means."
-            notes: "Linux, 12-10: Monero Node is in Applications > Wallet; installed in about 15 s; opens stopped on stagenet, not pruned, with -1 in Peers and Rate. Start at 15:17: the status line said 'Height 1 · Waiting for peers · 0 out · 0 in' for 15 minutes, and a Restart didn't change it; the node log showed every seed peer dropping the handshake. Another stagenet node on the same internet connection (the m1 test Mac) was synced, so the cause may be this network; works is not judged. Scenario j16.xmr-node@2 (draft)."
+            notes:
+              - "Linux, 12-10: Monero Node is in Applications > Wallet; installed in about 15 s; opens stopped on stagenet, not pruned, with -1 in Peers and Rate. Start at 15:17: the status line said 'Height 1 · Waiting for peers · 0 out · 0 in' for 15 minutes, and a Restart didn't change it; the node log showed every seed peer dropping the handshake. Another stagenet node on the same internet connection (the m1 test Mac) was synced, so the cause may be this network; works is not judged. Scenario j16.xmr-node@2 (draft)."
+              - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: Open Monero Node… asks 'Install an app for this? monerod_ui can handle this…' (the module id) although the node was ticked at install; during the download the details switch from 'Signed by Logos' to 'Couldn't check who signed it', and it lands on Applications, not the wallet. Sync reached 5.7% of stagenet in 30 minutes, so works was not judged. Peers and Rate show -1; back in the wallet the sheet says RUNNING and, in red, 'The Monero node app is not installed.' Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
             evidence: ["evidence/2026-12-10/j16-send-monero/j16-lin-o01-monero-node-details.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o02-node-defaults-minus1.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o03-waiting-for-peers-11min.png"]
             asks:
           macos:
@@ -4958,7 +5011,9 @@ journeys:
             reasons:
               works: "Not judged: the own node never found peers on this network (see the node step)."
               understandable: "With the node at height 1 and no peers, the wallet says 'Syncing 1 / 1 (100%)' and shows 0 XMR."
-            notes: "Linux, 12-10: 'Set up Node for stagenet' > Your own node (MOST PRIVATE) > In Logos shows 'Node on this device: running, Address http://127.0.0.1:38081'; saved. The restored test wallet (restore height 2267500) then showed 'Syncing 1 / 1 (100%) · local node 13ms' and 'syncing · 100%' with 0 XMR, while the node sat at height 1 with no peers. Nothing said the node itself had not synced. Scenario j16.xmr-node-pick@2 (draft)."
+            notes:
+              - "Linux, 12-10: 'Set up Node for stagenet' > Your own node (MOST PRIVATE) > In Logos shows 'Node on this device: running, Address http://127.0.0.1:38081'; saved. The restored test wallet (restore height 2267500) then showed 'Syncing 1 / 1 (100%) · local node 13ms' and 'syncing · 100%' with 0 XMR, while the node sat at height 1 with no peers. Nothing said the node itself had not synced. Scenario j16.xmr-node-pick@2 (draft)."
+              - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: the wallet opened on its own node at height 33,560 of 2,278,733, but the chip said 'SYNCING 100%' and balance and Send showed as current; the line 'Local node · height 33560 / 2278733 · syncing' is right. The own-node choice was lost after the install detour. Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
             evidence: ["evidence/2026-12-10/j16-send-monero/j16-lin-o04-wallet-own-node-in-logos.png", "evidence/2026-12-10/j16-send-monero/j16-lin-o05-wallet-100pct-node-at-height-1.png"]
             asks:
           macos:
@@ -4988,7 +5043,9 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "The seed isn't shown at creation; the person is told to find it later under Settings › Show seed & keys."
-        notes: "Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft)."
+        notes:
+          - "Name, label and password twice. Synced to 100% in about 1.5 min, with progress shown. The seed is kept outside the repository. Scenario j16.xmr-wallet@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: restored from a recovery phrase and caught up in about 1 minute. While catching up at 37% the balance card already said '0.0 XMR · All of it is available'; the restore height is still a raw block number. Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png, evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png]
         os:
           windows:
@@ -5014,7 +5071,9 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-09T16:32+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses. Scenario j16.xmr-receive@1 (draft)."
+        notes:
+          - "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses. Scenario j16.xmr-receive@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: main address, QR, copy and request an amount; it says a reused address links payments and offers new addresses. Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png]
         os:
           windows:
@@ -5040,7 +5099,9 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "The review reads 'Status: previewed' and 'Confirm and broadcast', with no warning that the address is the wallet's own."
-        notes: "0.0005 stagenet XMR showed, unlocked. Send: address, amount, fee level, Review: amount, fee 0.00003034 XMR, total. Sent 0.0002 to the wallet's own address; no password was asked for an open wallet. Scenario j16.xmr-send@1 (draft)."
+        notes:
+          - "0.0005 stagenet XMR showed, unlocked. Send: address, amount, fee level, Review: amount, fee 0.00003034 XMR, total. Sent 0.0002 to the wallet's own address; no password was asked for an open wallet. Scenario j16.xmr-send@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: 0.0001 XMR to its own address: about 40 s of 'Preparing your payment…', then Confirm with amount, fee 0.00004412 and total. Under the recipient: 'This is one of your own addresses: the money comes back to this wallet, less the fee.' Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png, evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png]
         os:
           windows:
@@ -5069,7 +5130,9 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-09T18:51+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min. Transaction 9f218199c9ef43166db1da6cd05f2051ac114614468049bef20f1b9539988a9d. Scenario j16.xmr-done@1 (draft)."
+        notes:
+          - "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min. Transaction 9f218199c9ef43166db1da6cd05f2051ac114614468049bef20f1b9539988a9d. Scenario j16.xmr-done@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Monero Wallet from the catalog, stagenet: the pending row says 'Sent −0.0001 XMR' and only after mining turns into 'To yourself … fee'; the balance says money just received can be spent after 10 confirmations, about 20 minutes. Run record: runs/2026-12-23/j16-send-monero-linux.yaml."
         evidence: [evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png]
         os:
           windows:
@@ -5134,7 +5197,9 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "The description is developer text ('Passwords and keys cross as SLOT arguments and return values only, never as properties')."
-        notes: "Zcash Wallet 0.2.0 sits in the last row of the Wallet category (393.1 MB listed). The Zebra node is ticked by default in the dialog; about 70 s. Scenario j17.zec-install@1 (draft)."
+        notes:
+          - "Zcash Wallet 0.2.0 sits in the last row of the Wallet category (393.1 MB listed). The Zebra node is ticked by default in the dialog; about 70 s. Scenario j17.zec-install@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: found on page 3 of Wallet in the catalog. The two ticked optional packages are node engines, not the Zebra Node app the wallet asks for later, and their rows are cut off. The catalog description is still developer text. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-02-scrolled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-03-detail.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-06-installed.png]
       - id: zec-source
         stage: network
@@ -5147,7 +5212,9 @@ journeys:
         checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
         reasons:
           findable: "The wallet opens on mainnet; testnet is in a small picker at the top right."
-        notes: "Picker: mainnet, testnet. For testnet the Node dialog defaults to Public sources and servers picked for you, with the recommended privacy routing; saved. Scenario j17.zec-source@1 (draft)."
+        notes:
+          - "Picker: mainnet, testnet. For testnet the Node dialog defaults to Public sources and servers picked for you, with the recommended privacy routing; saved. Scenario j17.zec-source@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: the wallet still opens on mainnet; testnet is in the small network picker at the top right. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png]
         os:
           macos:
@@ -5178,7 +5245,9 @@ journeys:
               installs: "Unsigned, so it asks 'Install anyway'."
               works: "Not judged: 9% (height 313,200) after 33 min, so a full testnet sync takes days; stopped for machine load."
               understandable: "The node's network height read 3.67M falling to 3.46M while the chain was past 4,721,871, so its % and 'blocks behind' are off."
-            notes: "Linux, 12-10: Zcash Zebra Node is in Applications > Wallet, on the last row (scroll); installed in about 30 s. It opens stopped on testnet with 25 initial peers and nothing opened to other programs; no prune setting. Start at 15:11: 39 peers and height 7,200 within 46 s, about 9k blocks a minute at first, height 313,200 (9%) at 33 min with 1.6 GB on disk. Its status line read 'Height 7,200 / 3,671,828 · 3,664,628 blocks behind'; the second figure is an estimate that fell to 3,464,586, while the Zcash Wallet on the same node said '4,687,521 blocks behind'. Node stopped from the app at 15:44. Scenario j17.zec-node@2 (draft)."
+            notes:
+              - "Linux, 12-10: Zcash Zebra Node is in Applications > Wallet, on the last row (scroll); installed in about 30 s. It opens stopped on testnet with 25 initial peers and nothing opened to other programs; no prune setting. Start at 15:11: 39 peers and height 7,200 within 46 s, about 9k blocks a minute at first, height 313,200 (9%) at 33 min with 1.6 GB on disk. Its status line read 'Height 7,200 / 3,671,828 · 3,664,628 blocks behind'; the second figure is an estimate that fell to 3,464,586, while the Zcash Wallet on the same node said '4,687,521 blocks behind'. Node stopped from the app at 15:44. Scenario j17.zec-node@2 (draft)."
+              - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: Open Zcash Zebra Node… asks to install 'zebrad_ui' (the module id) though Zebra was ticked at install; it installs signed by Logos and lands on Applications. Height 393,600 after 28 minutes, so works was not judged; the app shows 11.1% against a tip of 3,542,712 while the testnet is past 4,777,000. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
             evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o01-zebra-node-details.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o02-zebra-opens-stopped-testnet.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o03-zebra-first-blocks.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o04-zebra-tip-3626026.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o05-zebra-9pct-33min.png"]
             asks:
           macos:
@@ -5209,7 +5278,9 @@ journeys:
             reasons:
               works: "Not judged: the own node was millions of blocks from the tip; a full testnet sync takes days."
               understandable: "Two tips on one screen, 'height 47,200 of 3,618,346' and '4,687,521 blocks behind'; the scan says 'under a minute left'."
-            notes: "Linux, 12-10: Zcash Wallet > testnet > Open Node > Your own node (MOST PRIVATE) > In Logos: 'Running · height 26,000 of 3,639,574 · 40 peers. Still syncing: the wallet sees the chain only as far as your node has it.' Saved and restored the test wallet. Home said 'Your node is still syncing, 4,687,521 blocks behind. Until it catches up, the wallet can't see newer blocks', next to 'Scanning · block — of 34,400 (0%) · under a minute left' and a 'Servers degraded' badge. Settings shows the node line and 'On the same chain as zec.rocks testnet, 4,687,521 blocks behind it'; changing the source needs Close wallet first. Scenario j17.zec-node-pick@2 (draft)."
+            notes:
+              - "Linux, 12-10: Zcash Wallet > testnet > Open Node > Your own node (MOST PRIVATE) > In Logos: 'Running · height 26,000 of 3,639,574 · 40 peers. Still syncing: the wallet sees the chain only as far as your node has it.' Saved and restored the test wallet. Home said 'Your node is still syncing, 4,687,521 blocks behind. Until it catches up, the wallet can't see newer blocks', next to 'Scanning · block — of 34,400 (0%) · under a minute left' and a 'Servers degraded' badge. Settings shows the node line and 'On the same chain as zec.rocks testnet, 4,687,521 blocks behind it'; changing the source needs Close wallet first. Scenario j17.zec-node-pick@2 (draft)."
+              - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: with the node stopped the sheet says plainly it cannot sync until it is; going back, the Public sources choice sits below the fold of the Node sheet with only a thin scroll bar. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
             evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o06-wallet-own-node-in-logos.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o07-wallet-node-behind-4687521.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o08-settings-two-tip-figures.png"]
             asks:
       - id: zec-wallet
@@ -5223,7 +5294,9 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "The phrase isn't shown at creation, and a 'SERVERS DEGRADED' badge appears with no explanation."
-        notes: "Name and password twice; created in seconds from the current block (4,718,715). The 24-word phrase shows under Settings after the password, with Hide; kept outside the repository. Scenario j17.zec-wallet@1 (draft)."
+        notes:
+          - "Name and password twice; created in seconds from the current block (4,718,715). The 24-word phrase shows under Settings after the password, with Hide; kept outside the repository. Scenario j17.zec-wallet@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: restore scanned for 24 minutes to 0.9999 ZEC. The estimate grew while scanning, the wallet list then says 'from block 4,470,000' though 4,700,000 was entered, and 'SERVERS DEGRADED' shows a raw last-sync error with no next step. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: [evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png, evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png]
         os:
           macos:
@@ -5247,7 +5320,9 @@ journeys:
         reasons:
           understandable: "The shielded address is cut in the middle on screen; only copy or the QR gives all of it."
           leads-on: "The testnet faucet refuses the Transparent address ('We cannot send to that kind of address yet'); only the shielded one got funds."
-        notes: "Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, 'must be shielded before they can be spent'. 12-10: 1 TAZ from a testnet faucet to the unified address arrived shielded (block 4,721,871, tx 34591831da...4e7f9); the faucet refused the transparent address. Scenario j17.zec-receive@1 (draft)."
+        notes:
+          - "Shielded tab: a unified address with QR and copy. Transparent tab: tmLnHnBJL3zXzh9YWNkjDK7cmzxCofDvQKJ, 'must be shielded before they can be spent'. 12-10: 1 TAZ from a testnet faucet to the unified address arrived shielded (block 4,721,871, tx 34591831da...4e7f9); the faucet refused the transparent address. Scenario j17.zec-receive@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: shielded unified address (utest1…) with copy. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: ["evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png", "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png"]
         asks:
         os:
@@ -5274,7 +5349,9 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-10T16:00+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "Linux, 12-10, public sources, wallet scanned to the tip (1 ZEC spendable). Send says 'Send spends your shielded balance only: 1 ZEC is available'; the recipient field marks a unified address SHIELDED. Sent 0.001 ZEC to the wallet's own unified address. Review send: a Prepare, Review, Sign and send, Sent strip; IRONWOOD recipient, fee 0.0001 ZEC, spent from Ironwood 1 ZEC, change 0.9989 ZEC to Ironwood, expiry block, 'Approve within 116 s, or review it again.' Fields were filled through the inspector, as typed keys did not reach them. Scenario j17.zec-send@1 (draft)."
+        notes:
+          - "Linux, 12-10, public sources, wallet scanned to the tip (1 ZEC spendable). Send says 'Send spends your shielded balance only: 1 ZEC is available'; the recipient field marks a unified address SHIELDED. Sent 0.001 ZEC to the wallet's own unified address. Review send: a Prepare, Review, Sign and send, Sent strip; IRONWOOD recipient, fee 0.0001 ZEC, spent from Ironwood 1 ZEC, change 0.9989 ZEC to Ironwood, expiry block, 'Approve within 116 s, or review it again.' Fields were filled through the inspector, as typed keys did not reach them. Scenario j17.zec-send@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: the first Review failed after about 80 s with 'the wallet did not answer' and no Retry; pressing Review again built it. The review is clear: fee 0.00002, spent from the shielded pool, change, expiry block. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o10-scan-done-1-zec.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o11-send-form.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o12-review.png"]
         asks:
       - id: zec-approve
@@ -5284,7 +5361,9 @@ journeys:
         version: "0.4.1"
         checked: "2026-12-10T16:00+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
-        notes: "Linux, 12-10: Approve opens 'Approve with your password: Send 0.001 ZEC, plus a 0.0001 ZEC fee.' with one password field. Approved 16:00:55; the strip showed 'Signing...' for about 45 s, then 'Accepted', the short tx id with a copy button and the server it went to (16:01:43), and a 'Sent. It shows in Activity once mined.' toast. Tx c6c44980b6f673652a28867f88af8f6b5c3185662a967a581bce1e605c92349f. Scenario j17.zec-approve@1 (draft)."
+        notes:
+          - "Linux, 12-10: Approve opens 'Approve with your password: Send 0.001 ZEC, plus a 0.0001 ZEC fee.' with one password field. Approved 16:00:55; the strip showed 'Signing...' for about 45 s, then 'Accepted', the short tx id with a copy button and the server it went to (16:01:43), and a 'Sent. It shows in Activity once mined.' toast. Tx c6c44980b6f673652a28867f88af8f6b5c3185662a967a581bce1e605c92349f. Scenario j17.zec-approve@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: password approve went through (tx 33bc904e74…f5dd4b4f); the review shows 'Approve within 23 s' with nothing saying what happens when it runs out. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o13-approve-password.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o14-accepted.png"]
         asks:
       - id: zec-done
@@ -5299,7 +5378,9 @@ journeys:
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
         reasons:
           understandable: "A send of 0.001 to your own address shows in Activity as 'Sent -0.0001 ZEC' with no 'to yourself' label."
-        notes: "Linux, 12-10: Activity listed it at once as 'pending, expires in 117 blocks', then '2 conf' at 16:03 (about 2 min). Home went from '0 ZEC + 0.9999 ZEC pending' to '0.9989 ZEC + 0.001 ZEC pending'. The receive shows under a Migration 'Orchard to Ironwood' group. A raw 'Last sync error' line from one server stayed on Home while the badge said SERVERS OK. Scenario j17.zec-done@1 (draft)."
+        notes:
+          - "Linux, 12-10: Activity listed it at once as 'pending, expires in 117 blocks', then '2 conf' at 16:03 (about 2 min). Home went from '0 ZEC + 0.9999 ZEC pending' to '0.9989 ZEC + 0.001 ZEC pending'. The receive shows under a Migration 'Orchard to Ironwood' group. A raw 'Last sync error' line from one server stayed on Home while the badge said SERVERS OK. Scenario j17.zec-done@1 (draft)."
+          - "**Seen 2026-12-23 on a dev build of Basecamp 0.4.2** (miner testbed, built from the 0.4.2 tag with a test inspector; not a release build, so the grades here stay: recheck on the release build) with Zcash Wallet from the catalog, testnet: confirmed by 20:42 and only the fee left the wallet, but a send to its own address shows as 'Sent −0.00002 ZEC' with no 'to yourself' label, and right after the send the form gives the available amount without the pending change. Run record: runs/2026-12-23/j17-send-zcash-linux.yaml."
         evidence: ["evidence/2026-12-10/j17-send-zcash/j17-lin-o15-activity-2-conf.png", "evidence/2026-12-10/j17-send-zcash/j17-lin-o16-home-after.png"]
         asks:
   # ---- Requests between apps, and the operator's view --------------------------------------------
