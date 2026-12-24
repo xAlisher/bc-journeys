@@ -1,0 +1,114 @@
+# Run record: j2 Store and share files, step storage-start, Linux (khidr), released Basecamp 0.4.2 AppImage: an old Storage folder in the home folder on another filesystem than the profile (storage-module#127 recheck), then Storage 3.2.0 from the catalog.
+run: 2026-12-24-j2-store-share-linux
+journey: j2-store-share
+backfilled: false
+scenario: j2@1 (draft)
+brief:
+- tools/brief.py j2-store-share storage-start --platform linux
+personas:
+- explorer-builder
+personas_by: agent 2026-12-24
+started: 2026-12-24T18:26+01:00
+tester:
+  kind: agent
+  id: "khidr lane, approved rechecks 2026-12-24"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine khidr"
+  arch: x86_64
+  display: "private headless sway 1280x800 (Wayland), never the machine's own screen"
+  isolation: "one fresh test profile (XDG folders under a lab folder on btrfs, HOME on tmpfs), no other Basecamp running on the machine at the start (inventory 18:26); the machine's own Basecamp and its folder were not touched"
+  start_method: "the released AppImage started with its own HOME and XDG folders; restarted twice with SIGTERM (18:48 after a crash, 19:32)"
+  driver: "virtual pointer clicks (hover first) and virtual keyboard; screenshots; no QML inspector in the release. Some buttons needed a second click: driver quirks, not findings."
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)"
+    sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  catalog:
+    index: "Logos Official (https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json, 77 packages at 19:35)"
+    generated: "2026-12-24T16:21:20Z"
+    fetched: "2026-12-24T18:31+01:00"
+  versions: |
+    # Basecamp 0.4.2 (Settings > Dashboard: Version 0.4.2, Portable build, logos-basecamp 12e35064). Its version line is "not recorded" here because the node's block log rotated the start log away.
+    # Read by tools/versions.py at 2026-12-24T19:29+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-24 19:29:40"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261224_183035.3.log", version: "not recorded", started: "2026-12-24 18:39:35"}
+        - {log: "logs/basecamp_20261224_183035.2.log", version: "not recorded", started: "2026-12-24 18:47:21"}
+        - {log: "logs/basecamp_20261224_183035.1.log", version: "not recorded", started: "2026-12-24 18:47:40"}
+        - {log: "logs/basecamp_20261224_183035.log", version: "not recorded", started: "2026-12-24 18:48:00"}
+        - {log: "logs/basecamp_20261224_184858.4.log", version: "not recorded", started: "2026-12-24 19:27:14"}
+        - {log: "logs/basecamp_20261224_184858.3.log", version: "not recorded", started: "2026-12-24 19:28:07"}
+        - {log: "logs/basecamp_20261224_184858.2.log", version: "not recorded", started: "2026-12-24 19:28:52"}
+        - {log: "logs/basecamp_20261224_184858.1.log", version: "not recorded", started: "2026-12-24 19:29:14"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-24 19:29:40"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      storage_module: {version: "3.2.0", type: "core", name: "Storage Module", root_hash: "0d84acdf2195967cec8af2892a4f9a5ccf60f5fb39fb9862cc02ce94e50c6bf0", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.2.0/storage_module-3.2.0.lgx"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t"}
+      storage_ui: {version: "3.2.0", type: "ui_qml", name: "Storage", root_hash: "c0fe3e2d0f7aa039e065e5b7aea26258f270dddb938a536efedd75eea942ae36", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.2.0/storage_ui-3.2.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "da4456cbceae0a75e5d0c9fd5c9284471b4cfab3bb13dbfa83a054136988030d"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "3eadc6e3beb24f5f6187bbedcdf943ea78e14c994406af30eae8e588b2f517c3"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "0c596722daff66d0c583237af602c7429a384767027f52e48b0c66129c1935b2"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "ab25e715968d2f170d5e43b99ef23c5f7dc08ef2908b435fed2b2c773866cd49"}
+    catalog: "not recorded"
+steps:
+  storage-start:
+    scenario: j2.storage-start@1 V3 (an old .logos_storage folder in the home folder on a different filesystem than the profile)
+    checked: 2026-12-24T18:56+01:00
+    readiness:
+      preconditions_met: true
+      note: "The old folder was made by hand before the first start: a config-version 3 config.json and a marker file in data/, in HOME on tmpfs, while the profile is on btrfs. A first try with a hand-made version 4 config (no network) migrated the data but could not start ('--nat=auto requires --bootstrap-node'); that was the setup's fault and was redone with version 3, which is what Storage 3.0.x wrote."
+    task:
+      result: completed
+      minutes: 4
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+        actual: "Applications, Storage category: Storage 3.2.0."
+      installs:
+        value: pass
+        actual: "One confirmation; the dialog names the storage_module 3.1.1 to 3.2.0 upgrade and that Storage Module is unloaded meanwhile. Installed 18:53:29 to 18:54:20."
+      works:
+        value: pass
+        actual: "At Basecamp's first start (18:30:31) the bundled storage_module 3.1.1 copied data/ into the profile (module_data/storage_module/.../data, marker file intact), wrote config version 6 with network logos.test and removed the old folder. No 'Invalid cross-device link'. Open, Guided, pick the Downloads folder, Continue: the Storage view shows the node running with Stop and an upload box."
+      understandable:
+        value: pass
+        actual: "No error to read; the node card says 'Not reachable' with a help icon (NAT), which is true on this network."
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: "The live guide 'Run a Storage Node from Basecamp' (step 6) still says the active configuration is saved to ${HOME}/.logos_storage/config.json; it is now in the Basecamp profile (F-190)."
+      leads-on:
+        value: pass
+    actual: "storage-module#127 (cross-device migration) confirmed fixed on the release: Basecamp 0.4.2's bundled storage_module 3.1.1 moved the old folder across filesystems."
+    evidence:
+    - evidence/2026-12-24/j2-linux/j2-lin-01-storage-in-applications.png
+    - evidence/2026-12-24/j2-linux/j2-lin-02-install-dialog-module-upgrade.png
+    - evidence/2026-12-24/j2-linux/j2-lin-03-storage-running-after-migration.png
+    deviations: "The old folder was synthetic (hand-made config and marker file), not one left by a real Storage 3.0.x run."
+    asks:
+    - {url: "https://docs.logos.co/storage/get-started/run-storage-node-from-basecamp", checks: [documented]}
+session: none

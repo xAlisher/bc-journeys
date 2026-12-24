@@ -1,0 +1,110 @@
+# Run record: j18 Answer a request from another app, step ir-start, Linux (khidr), released Basecamp 0.4.2 AppImage with the catalog's Blockchain 0.4.4 and LEZ App 1.5.0 (blockchain-ui#121 recheck).
+run: 2026-12-24-j18-app-requests-linux
+journey: j18-app-requests
+backfilled: false
+scenario: j18@1 (draft)
+brief:
+- tools/brief.py j18-app-requests ir-start --platform linux
+personas:
+- explorer-builder
+- private-money
+personas_by: agent 2026-12-24
+started: 2026-12-24T19:05+01:00
+tester:
+  kind: agent
+  id: "khidr lane, approved rechecks 2026-12-24"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine khidr"
+  arch: x86_64
+  display: "private headless sway 1280x800 (Wayland), never the machine's own screen"
+  isolation: "one fresh test profile (XDG folders under a lab folder on btrfs, HOME on tmpfs), no other Basecamp running on the machine at the start (inventory 18:26); the machine's own Basecamp and its folder were not touched"
+  start_method: "the released AppImage started with its own HOME and XDG folders; restarted twice with SIGTERM (18:48 after a crash, 19:32)"
+  driver: "virtual pointer clicks (hover first) and virtual keyboard; screenshots; no QML inspector in the release. Some buttons needed a second click: driver quirks, not findings."
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)"
+    sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  catalog:
+    index: "Logos Official (https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json, 77 packages at 19:35)"
+    generated: "2026-12-24T16:21:20Z"
+    fetched: "2026-12-24T18:31+01:00"
+  versions: |
+    # Basecamp 0.4.2 (Settings > Dashboard: Version 0.4.2, Portable build, logos-basecamp 12e35064). Its version line is "not recorded" here because the node's block log rotated the start log away.
+    # Read by tools/versions.py at 2026-12-24T19:29+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-24 19:29:40"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261224_183035.3.log", version: "not recorded", started: "2026-12-24 18:39:35"}
+        - {log: "logs/basecamp_20261224_183035.2.log", version: "not recorded", started: "2026-12-24 18:47:21"}
+        - {log: "logs/basecamp_20261224_183035.1.log", version: "not recorded", started: "2026-12-24 18:47:40"}
+        - {log: "logs/basecamp_20261224_183035.log", version: "not recorded", started: "2026-12-24 18:48:00"}
+        - {log: "logs/basecamp_20261224_184858.4.log", version: "not recorded", started: "2026-12-24 19:27:14"}
+        - {log: "logs/basecamp_20261224_184858.3.log", version: "not recorded", started: "2026-12-24 19:28:07"}
+        - {log: "logs/basecamp_20261224_184858.2.log", version: "not recorded", started: "2026-12-24 19:28:52"}
+        - {log: "logs/basecamp_20261224_184858.1.log", version: "not recorded", started: "2026-12-24 19:29:14"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-24 19:29:40"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      storage_module: {version: "3.2.0", type: "core", name: "Storage Module", root_hash: "0d84acdf2195967cec8af2892a4f9a5ccf60f5fb39fb9862cc02ce94e50c6bf0", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.2.0/storage_module-3.2.0.lgx"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t"}
+      storage_ui: {version: "3.2.0", type: "ui_qml", name: "Storage", root_hash: "c0fe3e2d0f7aa039e065e5b7aea26258f270dddb938a536efedd75eea942ae36", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.2.0/storage_ui-3.2.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "da4456cbceae0a75e5d0c9fd5c9284471b4cfab3bb13dbfa83a054136988030d"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "3eadc6e3beb24f5f6187bbedcdf943ea78e14c994406af30eae8e588b2f517c3"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "0c596722daff66d0c583237af602c7429a384767027f52e48b0c66129c1935b2"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "ab25e715968d2f170d5e43b99ef23c5f7dc08ef2908b435fed2b2c773866cd49"}
+    catalog: "not recorded"
+steps:
+  ir-start:
+    scenario: j18.ir-start@1 V1 (catalog apps)
+    checked: 2026-12-24T19:35+01:00
+    readiness:
+      preconditions_met: true
+      note: "LEZ App 1.5.0 set up with a new testnet wallet (public Account 3MQT, 0 TestToken); Blockchain 0.4.4 node Bootstrapping."
+    task:
+      result: completed
+      minutes: 4
+      dead_ends: 1
+    checks:
+      findable:
+        value: pass
+        actual: "LEZ App > Bridge > L1 → LEZ: '2. Bridge from the Blockchain app: it opens with this account as the recipient' and a 'Bridge in Blockchain app' button. The Blockchain app's Wallet > Bridge has 'Choose LEZ account' (off while the node catches up)."
+      works:
+        value: friction
+        rules:
+        - UX-STAT-02
+        actual: "After a clean Basecamp start, Bridge in Blockchain app showed 'Use this app?' at once; Open switched to Blockchain > Wallet > Bridge with To = Account 3MQT filled in. Earlier the same day, after the Blockchain app had been updated in the running Basecamp, the same button did nothing: no dialog, no note, three clicks (F-196, seen once)."
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: "The consent reads 'LEZ App wants to blockchain.bridge.' (a raw request id) and the filled form says 'Named by lez_wallet_ui.' (a package id) (F-134)."
+      leads-on:
+        value: pass
+        actual: "The request reaches the chooser and lands on the filled Bridge form."
+    actual: "blockchain-ui#121's request flow is in the release apps (Blockchain 0.4.4, LEZ App 1.5.0); confirmed from the LEZ side. 'Choose LEZ account' from the Blockchain side could not be pressed while the node was catching up (it was checked on a funded node in the 2026-12-24 j20 Linux run and the 2026-12-23 j4 macOS run)."
+    evidence:
+    - evidence/2026-12-24/j18-linux/j18-lin-01-bridge-in-no-response-after-update.png
+    - evidence/2026-12-24/j18-linux/j18-lin-02-consent-after-restart.png
+    - evidence/2026-12-24/j18-linux/j18-lin-03-bc-bridge-prefilled.png
+    deviations: "documented not rechecked. Basecamp restarted (SIGTERM) at 19:32 between the failed and the working try."
+session: none

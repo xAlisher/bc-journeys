@@ -1,0 +1,126 @@
+# Run record: j4 Mine tokens and bridge them to LEZ on Linux (khidr), released Basecamp 0.4.2 AppImage; Blockchain app 0.4.3 installed from the catalog, then updated in place to 0.4.4 with the node running (blockchain-ui#135/#139 recheck). Bridge waits for the node to come online and earn funds.
+run: 2026-12-24-j4-mine-bridge-linux
+journey: j4-mine-bridge
+backfilled: false
+scenario: j4@1 (draft)
+brief:
+- tools/brief.py j4-mine-bridge run-node --platform linux
+- tools/brief.py j4-mine-bridge bridge --platform linux
+personas:
+- ui-operator
+- private-money
+personas_by: agent 2026-12-24
+started: 2026-12-24T18:26+01:00
+tester:
+  kind: agent
+  id: "khidr lane, approved rechecks 2026-12-24"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine khidr"
+  arch: x86_64
+  display: "private headless sway 1280x800 (Wayland), never the machine's own screen"
+  isolation: "one fresh test profile (XDG folders under a lab folder on btrfs, HOME on tmpfs), no other Basecamp running on the machine at the start (inventory 18:26); the machine's own Basecamp and its folder were not touched"
+  start_method: "the released AppImage started with its own HOME and XDG folders; restarted twice with SIGTERM (18:48 after a crash, 19:32)"
+  driver: "virtual pointer clicks (hover first) and virtual keyboard; screenshots; no QML inspector in the release. Some buttons needed a second click: driver quirks, not findings."
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)"
+    sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  catalog:
+    index: "Logos Official (https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json, 77 packages at 19:35)"
+    generated: "2026-12-24T16:21:20Z"
+    fetched: "2026-12-24T18:31+01:00"
+  versions: |
+    # Basecamp 0.4.2 (Settings > Dashboard: Version 0.4.2, Portable build, logos-basecamp 12e35064). Its version line is "not recorded" here because the node's block log rotated the start log away.
+    # Read by tools/versions.py at 2026-12-24T19:29+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-24 19:29:40"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261224_183035.3.log", version: "not recorded", started: "2026-12-24 18:39:35"}
+        - {log: "logs/basecamp_20261224_183035.2.log", version: "not recorded", started: "2026-12-24 18:47:21"}
+        - {log: "logs/basecamp_20261224_183035.1.log", version: "not recorded", started: "2026-12-24 18:47:40"}
+        - {log: "logs/basecamp_20261224_183035.log", version: "not recorded", started: "2026-12-24 18:48:00"}
+        - {log: "logs/basecamp_20261224_184858.4.log", version: "not recorded", started: "2026-12-24 19:27:14"}
+        - {log: "logs/basecamp_20261224_184858.3.log", version: "not recorded", started: "2026-12-24 19:28:07"}
+        - {log: "logs/basecamp_20261224_184858.2.log", version: "not recorded", started: "2026-12-24 19:28:52"}
+        - {log: "logs/basecamp_20261224_184858.1.log", version: "not recorded", started: "2026-12-24 19:29:14"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-24 19:29:40"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      storage_module: {version: "3.2.0", type: "core", name: "Storage Module", root_hash: "0d84acdf2195967cec8af2892a4f9a5ccf60f5fb39fb9862cc02ce94e50c6bf0", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.2.0/storage_module-3.2.0.lgx"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t"}
+      storage_ui: {version: "3.2.0", type: "ui_qml", name: "Storage", root_hash: "c0fe3e2d0f7aa039e065e5b7aea26258f270dddb938a536efedd75eea942ae36", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.2.0/storage_ui-3.2.0.lgx"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "da4456cbceae0a75e5d0c9fd5c9284471b4cfab3bb13dbfa83a054136988030d"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "3eadc6e3beb24f5f6187bbedcdf943ea78e14c994406af30eae8e588b2f517c3"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "0c596722daff66d0c583237af602c7429a384767027f52e48b0c66129c1935b2"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "ab25e715968d2f170d5e43b99ef23c5f7dc08ef2908b435fed2b2c773866cd49"}
+    catalog: "not recorded"
+steps:
+  run-node:
+    scenario: j4.run-node@1 (fresh profile; Blockchain 0.4.3 picked in Package Manager's version list, so a real catalog update to 0.4.4 could be made with the node running)
+    checked: 2026-12-24T19:35+01:00
+    readiness:
+      preconditions_met: true
+      note: "Older versions installed on purpose: blockchain_module 0.4.3, then Blockchain 0.4.3, both from the catalog, signed by Logos."
+    task:
+      result: completed
+      minutes: 15
+      dead_ends: 0
+    checks:
+      works:
+        value: friction
+        rules:
+        - UX-INST-03
+        - UX-STAT-03
+        actual: "Quick start started the node at 18:38:40. Applications then offered Blockchain 0.4.3 to 0.4.4 with blockchain_module 0.4.3 to 0.4.4; the dialog says the running modules 'keep working with the new version once it lands'. Confirmed 18:39:47: the node stopped at once and stayed stopped; the 0.4.4 app opened on 'Not started' with Start Node (F-191). A UI-only update (0.4.3 to 0.4.4, module already 0.4.4) at 18:51:07 kept the node process and its height climbing, and the new app opened attached: 'Bootstrapping… Syncing with the chain', Stop Node, live tiles (the #139 fix works). The node was still Bootstrapping 45 minutes after its start (19:34, slot 2.4M of 6.58M)."
+      understandable:
+        value: friction
+        rules:
+        - UX-INST-03
+        - UX-WORD-01
+        actual: "The update dialog promises the node keeps working, then it stops (F-191). The mining button still says Fund."
+    actual: "#139 (UI-only update with the node running) confirmed fixed on Blockchain 0.4.4. #135's update case is not fixed when the update also swaps blockchain_module: the node stops (the restart case is tracked in logos-basecamp#275)."
+    evidence:
+    - evidence/2026-12-24/j4-linux/j4-lin-01-quick-start.png
+    - evidence/2026-12-24/j4-linux/j4-lin-02-upgrade-dialog-keeps-working.png
+    - evidence/2026-12-24/j4-linux/j4-lin-03-after-upgrade-not-started.png
+    - evidence/2026-12-24/j4-linux/j4-lin-04-ui-only-update-dialog.png
+    - evidence/2026-12-24/j4-linux/j4-lin-05-ui-only-update-attached.png
+    - evidence/2026-12-24/j4-linux/j4-lin-06-bootstrapping-40min.png
+    deviations: "findable, installs, documented and leads-on not rechecked (Applications' empty-list wait was not looked for: apps were installed from Package Manager). Downgrading the Blockchain app to 0.4.3 with the node running on module 0.4.4, done only to set up the UI-only update, crashed Basecamp when the app was opened (SIGSEGV in Qt Remote Objects onRowsRemoved, 18:48:15); a downgrade is not a user path, so not graded. Basecamp was restarted at 19:32 for the j18 recheck, and the node started again at 19:33:38."
+    asks:
+    - {url: "https://github.com/logos-co/logos-basecamp/issues/275", checks: [works, understandable]}
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", checks: [works]}
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", checks: [understandable]}
+  bridge:
+    scenario: j4.bridge@1 (released Bridge form; the node's own funds)
+    status: waiting
+    resume_after: 2026-12-25T10:00+01:00
+    resume_check: "Node Online and PoWClaim funded on this profile; then Bridge 0.01 from Blockchain > Wallet > Bridge, read the review and result wording (#137) and time the LEZ credit."
+    readiness:
+      preconditions_met: false
+      note: "The node was still Bootstrapping (fresh profile, started 18:49 and again 19:33), so it has no funds; Blockchain > Wallet > Bridge says 'The node is still catching up' with From and Choose LEZ account off."
+    actual: "Seen so far: the LEZ App 1.5.0 Bridge tab (L1 → LEZ) reads 'Wait for it to arrive: LEZ usually credits it within minutes. The deposit is final on the Logos Blockchain after about 10 hours.' (wallet-ui#78 wording shipped)."
+    evidence:
+    - evidence/2026-12-24/j4-linux/j4-lin-07-bridge-waits-for-catch-up.png
+    - evidence/2026-12-24/j4-linux/j4-lin-08-lez-bridge-in-wording.png
+session: none

@@ -1,0 +1,60 @@
+# Run record: j5 Publish an app, docs re-read for macOS (sign, publish-repo): the live page "Publish your app in your own catalogue" (logos-docs#702) read on 2026-12-24, no app run.
+run: 2026-12-24-j5-publish-app-macos
+journey: j5-publish-app
+backfilled: false
+scenario: j5@1 (draft)
+brief:
+- tools/brief.py j5-publish-app sign --platform macos
+- tools/brief.py j5-publish-app publish-repo --platform macos
+personas:
+- explorer-builder
+personas_by: agent 2026-12-24
+started: 2026-12-24T18:34+01:00
+tester:
+  kind: agent
+  id: "docs re-read, approved rechecks 2026-12-24"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: macos
+  version: "not recorded (docs read only, from a Linux machine)"
+  arch: not recorded
+  display: not recorded
+  isolation: "none: docs.logos.co pages read as published (page and its .md, llms.txt, llms-full.txt)"
+  start_method: "web fetch, body checked (GitBook answers 200 for missing pages)"
+  driver: none
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "not run"
+    sha256: "not recorded"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  docs:
+    page: "https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue"
+    read: "2026-12-24T18:34+01:00"
+steps:
+  sign:
+    checked: 2026-12-24T18:40+01:00
+    task: {result: completed-with-docs, minutes: 10, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "The page is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps. The LGX reference does not link it."
+      documented:
+        value: pass
+        actual: "Same page as Linux; Nix runs on macOS, and lgx merge names a darwin build."
+    actual: "logos-docs#702 confirmed on the live docs."
+    evidence: ["https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue.md"]
+  publish-repo:
+    checked: 2026-12-24T18:40+01:00
+    task: {result: completed-with-docs, minutes: 10, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "The page is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps. The LGX reference does not link it."
+      documented:
+        value: pass
+        actual: "The page covers publishing to your own catalogue end to end and says to build on each platform and merge (prerequisites, step 2, troubleshooting)."
+    evidence: ["https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue.md"]
+    deviations: "installs and understandable (the catalog's own behaviour) not rechecked: docs only."
+session: none

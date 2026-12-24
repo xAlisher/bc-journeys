@@ -1,0 +1,59 @@
+# Run record: j5 Publish an app, docs re-read for Linux (sign, publish-repo): the live page "Publish your app in your own catalogue" (logos-docs#702) read on 2026-12-24, no app run; its Settings labels checked in the released Basecamp 0.4.2 on khidr.
+run: 2026-12-24-j5-publish-app-linux
+journey: j5-publish-app
+backfilled: false
+scenario: j5@1 (draft)
+brief:
+- tools/brief.py j5-publish-app sign --platform linux
+- tools/brief.py j5-publish-app publish-repo --platform linux
+personas:
+- explorer-builder
+personas_by: agent 2026-12-24
+started: 2026-12-24T18:34+01:00
+tester:
+  kind: agent
+  id: "docs re-read, approved rechecks 2026-12-24"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: "not recorded (docs read only, from a Linux machine)"
+  arch: not recorded
+  display: not recorded
+  isolation: "none: docs.logos.co pages read as published (page and its .md, llms.txt, llms-full.txt)"
+  start_method: "web fetch, body checked (GitBook answers 200 for missing pages)"
+  driver: none
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released), Settings only"
+    sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  docs:
+    page: "https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue"
+    read: "2026-12-24T18:34+01:00"
+steps:
+  sign:
+    checked: 2026-12-24T18:40+01:00
+    task: {result: completed-with-docs, minutes: 10, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "The page is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps. The LGX reference does not link it."
+      documented:
+        value: pass
+        actual: "Steps 1-2: build lgx from logos-package, lgx keygen (key files and did:jwk identifier named), copy the package out of the read-only build output, merge per-platform builds before signing, lgx sign with publisher name and URL, lgx verify."
+    actual: "logos-docs#702 confirmed on the live docs."
+    evidence: ["https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue.md"]
+  publish-repo:
+    checked: 2026-12-24T19:33+01:00
+    task: {result: completed-with-docs, minutes: 10, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "The page is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps. The LGX reference does not link it."
+      documented:
+        value: pass
+        actual: "Steps 3-6: GitHub release asset, index.json with logos-modules-release-tool's index.py, logos-repo.json, then Package Manager > Manage Repositories > Settings > Package Repositories and Trust & install. The labels match Basecamp 0.4.2 (Settings sections 'Package Repositories' and 'Trusted Publishers'). Troubleshooting covers a package with no variant for the system (package-manager-ui#125) and an unreachable catalogue."
+    evidence: ["https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue.md", evidence/2026-12-24/j5-linux/j5-lin-01-settings-package-repositories-label.png]
+session: none

@@ -1,0 +1,64 @@
+# Run record: j5 Publish an app, docs re-read for Windows (sign, publish-repo): the live page "Publish your app in your own catalogue" (logos-docs#702) read on 2026-12-24, no app run.
+run: 2026-12-24-j5-publish-app-windows
+journey: j5-publish-app
+backfilled: false
+scenario: j5@1 (draft)
+brief:
+- tools/brief.py j5-publish-app sign --platform windows
+- tools/brief.py j5-publish-app publish-repo --platform windows
+personas:
+- explorer-builder
+personas_by: agent 2026-12-24
+started: 2026-12-24T18:34+01:00
+tester:
+  kind: agent
+  id: "docs re-read, approved rechecks 2026-12-24"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: windows
+  version: "not recorded (docs read only, from a Linux machine)"
+  arch: not recorded
+  display: not recorded
+  isolation: "none: docs.logos.co pages read as published (page and its .md, llms.txt, llms-full.txt)"
+  start_method: "web fetch, body checked (GitBook answers 200 for missing pages)"
+  driver: none
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "not run"
+    sha256: "not recorded"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  docs:
+    page: "https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue"
+    read: "2026-12-24T18:34+01:00"
+steps:
+  sign:
+    checked: 2026-12-24T18:40+01:00
+    task: {result: completed-with-docs, minutes: 10, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "The page is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps. The LGX reference does not link it."
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: "Every step runs lgx built with Nix ('Nix with flakes enabled' is a prerequisite); the page never says that on Windows this means WSL2 (the 2026-12-09 Windows run used WSL2 with Ubuntu), and the merge example names only Linux and macOS builds."
+    actual: "logos-docs#702 confirmed on the live docs; the Windows route is the gap left."
+    evidence: ["https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue.md"]
+  publish-repo:
+    checked: 2026-12-24T18:40+01:00
+    task: {result: completed-with-docs, minutes: 10, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "The page is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps. The LGX reference does not link it."
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: "Same Nix/WSL2 gap as sign (index.py and the release steps are fine on any system)."
+    evidence: ["https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue.md"]
+    deviations: "installs, works and understandable (the catalog on Windows) not rechecked: docs only."
+session: none
