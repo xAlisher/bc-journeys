@@ -1,5 +1,57 @@
 [
  {
+  "id": "issue-logos-delivery-module-183-closed",
+  "date": "2026-12-24",
+  "time": "12:51",
+  "kind": "issue",
+  "title": "logos-delivery-module#183 closed",
+  "body": "Closed: \"Proposal: Include Mix inside delivery_module with Edge and Core modes\". Filed on 2026-10-29.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-delivery-module/issues/183",
+    "label": "logos-delivery-module#183"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
+  "id": "issue-logos-delivery-module-193-closed",
+  "date": "2026-12-24",
+  "time": "12:47",
+  "kind": "issue",
+  "title": "logos-delivery-module#193 closed",
+  "body": "Closed: \"Provision Relay and Mix memberships at start and report readiness\". Filed on 2026-11-18.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-delivery-module/issues/193",
+    "label": "logos-delivery-module#193"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-docs-702-closed",
   "date": "2026-12-24",
   "time": "00:25",
@@ -23911,7 +23963,7 @@
   "time": "08:54",
   "kind": "issue",
   "title": "logos-delivery-module#193 filed",
-  "body": "Filed: \"Provision Relay and Mix memberships at start and report readiness\". Still open.",
+  "body": "Filed: \"Provision Relay and Mix memberships at start and report readiness\". Closed.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -23931,7 +23983,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-delivery-module-183-filed",
@@ -23939,7 +23991,7 @@
   "time": "13:22",
   "kind": "issue",
   "title": "logos-delivery-module#183 filed",
-  "body": "Filed: \"Proposal: Include Mix inside delivery_module with Edge and Core modes\". Still open.",
+  "body": "Filed: \"Proposal: Include Mix inside delivery_module with Edge and Core modes\". Closed.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -23955,7 +24007,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-basecamp-523-opened",

@@ -583,13 +583,13 @@
  "logos-co/logos-delivery-module#183": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Proposal: Include Mix inside delivery_module with Edge and Core modes"
  },
  "logos-co/logos-delivery-module#193": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Provision Relay and Mix memberships at start and report readiness"
  },
  "logos-co/logos-docs#656": {
