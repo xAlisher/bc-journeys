@@ -635,7 +635,7 @@
   "labels": [
    "type:journey"
   ],
-  "state": "open",
+  "state": "closed",
   "title": "[Journey] Publish your app in your own repository"
  },
  "logos-co/logos-docs#775": {

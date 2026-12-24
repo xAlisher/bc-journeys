@@ -1,5 +1,33 @@
 [
  {
+  "id": "issue-logos-docs-702-closed",
+  "date": "2026-12-24",
+  "time": "00:25",
+  "kind": "issue",
+  "title": "logos-docs#702 closed",
+  "body": "Closed: \"[Journey] Publish your app in your own repository\". Filed on 2026-12-10.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   },
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/issues/702",
+    "label": "logos-docs#702"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-basecamp-630-merged",
   "date": "2026-12-23",
   "time": "14:52",
@@ -4064,7 +4092,7 @@
   "time": "15:00",
   "kind": "issue",
   "title": "logos-docs#702 filed",
-  "body": "Filed: \"[Journey] Publish your app in your own repository\". Still open.",
+  "body": "Filed: \"[Journey] Publish your app in your own repository\". Closed.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -4084,7 +4112,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-package-manager-ui-126-filed",
