@@ -1209,13 +1209,14 @@ journeys:
             checked: "2026-12-23T19:27+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
             reasons:
-              documented: "The run-a-node guide says tokens become eligible in 'up to two epochs (3.5 hours)'; an epoch is about 3.5 days."
+              documented: "The Basecamp node guide says tokens become eligible in 'up to two epochs (3.5 hours)'; an epoch is about 3.5 days."
             notes:
               - "**Checked 2026-12-23 on Basecamp 0.4.2** (the notarized macOS build) with Blockchain app 0.4.4, on the Mac's long-funded node: once Online it showed Proposing with Earning next; Total stake 9,189624468 TestToken in 978 notes; Earned 0, 'None claimed · 5 waiting'; Epoch 21."
-              - "**Documented, friction:** the run-a-node guide says tokens take 'up to two epochs (3.5 hours)' to become eligible; on this testnet an epoch is 300000 slots, about 3.5 days."
+              - "**Documented, friction:** the Basecamp node guide (Run a Logos Blockchain node from Basecamp) says tokens take 'up to two epochs (3.5 hours)' to become eligible; on this testnet an epoch is 300000 slots, about 3.5 days. The CLI node guide says 'after 3.5 hours'."
               - "Before: checked by hand by Alisher on Basecamp 0.4.2 (macOS) on 2026-12-15: staking happens on its own, as on Linux."
             evidence: [evidence/2026-12-23/j4-macos/p008-19-node-online-uptime-from-online.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/pull/864", label: "Node guides: new stake takes up to two epochs, about seven days, not 3.5 hours", checks: [documented]}
       - id: bridge
         stage: value
         name: Bridge to LEZ and back
