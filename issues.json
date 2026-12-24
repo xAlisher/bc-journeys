@@ -633,7 +633,7 @@
  "logos-co/logos-docs#864": {
   "kind": "pr",
   "labels": [],
-  "state": "open",
+  "state": "merged",
   "title": "docs(blockchain): correct how long new stake takes to become eligible"
  },
  "logos-co/logos-eth-wallet-ui#49": {

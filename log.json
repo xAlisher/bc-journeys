@@ -1,5 +1,57 @@
 [
  {
+  "id": "issue-logos-docs-864-merged",
+  "date": "2026-12-24",
+  "time": "19:15",
+  "kind": "issue",
+  "title": "logos-docs#864 merged",
+  "body": "Merged: \"docs(blockchain): correct how long new stake takes to become eligible\". Opened on 2026-12-24.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/864",
+    "label": "logos-docs#864"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
+ },
+ {
+  "id": "issue-logos-execution-zone-wallet-ui-89-filed",
+  "date": "2026-12-24",
+  "time": "17:12",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#89 filed",
+  "body": "Filed: \"Send: the review names the From account as the fee payer, but a private account pays\". Still open.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/89",
+    "label": "logos-execution-zone-wallet-ui#89"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-delivery-module-183-closed",
   "date": "2026-12-24",
   "time": "12:51",
@@ -50,6 +102,30 @@
   "source": "github",
   "public_ok": true,
   "state": "closed"
+ },
+ {
+  "id": "issue-logos-docs-864-opened",
+  "date": "2026-12-24",
+  "time": "11:43",
+  "kind": "issue",
+  "title": "logos-docs#864 opened",
+  "body": "PR opened: \"docs(blockchain): correct how long new stake takes to become eligible\". Merged.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/864",
+    "label": "logos-docs#864"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "merged"
  },
  {
   "id": "status-j18-app-requests-ir-start-2",
@@ -24811,6 +24887,30 @@
    {
     "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/37",
     "label": "logos-execution-zone-wallet-ui#37"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-275-filed",
+  "date": "2026-07-20",
+  "time": "15:59",
+  "kind": "issue",
+  "title": "logos-basecamp#275 filed",
+  "body": "Filed: \"Feature: let core modules declare autostart / auto-resume: run a module independent of UI plugins and tabs\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/275",
+    "label": "logos-basecamp#275"
    }
   ],
   "media": [],
