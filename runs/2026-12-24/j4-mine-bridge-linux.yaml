@@ -115,7 +115,7 @@ steps:
     scenario: j4.bridge@1 (released Bridge form; the node's own funds)
     status: waiting
     resume_after: 2026-12-25T10:00+01:00
-    resume_check: "Node Online and PoWClaim funded on this profile; then Bridge 0.01 from Blockchain > Wallet > Bridge, read the review and result wording (#137) and time the LEZ credit."
+    resume_check: "Needs a Linux node that is Online and funded (this test profile was removed at 19:41, so a fresh profile restarts the bootstrap; or a funded testbed). Then Bridge 0.01 from Blockchain > Wallet > Bridge, read the review and result wording (#137) and time the LEZ credit."
     readiness:
       preconditions_met: false
       note: "The node was still Bootstrapping (fresh profile, started 18:49 and again 19:33), so it has no funds; Blockchain > Wallet > Bridge says 'The node is still catching up' with From and Choose LEZ account off."
