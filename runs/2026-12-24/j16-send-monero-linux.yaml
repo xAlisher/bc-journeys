@@ -1,0 +1,76 @@
+# Run record: j16 Send Monero, Linux (miner testbed), released Basecamp 0.4.2 AppImage with Monero Wallet 0.2.1 and Monero Node 0.2.1 from the catalog, stagenet only.
+run: 2026-12-24-j16-send-monero-linux
+journey: j16-send-monero
+backfilled: false
+scenario: none
+brief: "tools/brief.py j16-send-monero <step> --platform linux; re-run of 2026-12-23-j16-send-monero-linux on the released build"
+personas: [private-money]
+personas_by: agent 2026-12-24
+started: "2026-12-24T18:28+01:00"
+tester: {kind: agent, id: "miner lane re-run on release 0.4.2 (P-010)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved re-run of P-010 on the released 0.4.2 AppImage (2026-12-24), same session as the LEZ and Zcash runs of this date. The apps were installed and the stagenet wallet restored on 12-23, so xmr-install and the restore were not re-run; the wallet was opened with its password, typed from a file. Stagenet only. The Monero node (xmr-node, xmr-node-pick) was not re-run: the Zcash node had the one-node slot until 19:28 and the 12-23 result stands. New: a premature 'No wallets on this network yet' on open (F-193). journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile, opened by the released AppImage (see the j20 record of this date)"
+  start_method: "systemd user unit running the release AppImage since 2026-12-24 18:04"
+  driver: "real X input on Xvfb (xdotool) and screenshots; no QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  modules: "apps monero_wallet_ui 0.2.1, monerod_ui 0.2.1; core monero_wallet_core_module 0.2.2, monero_wallet_backend 0.2.1, monero_node_module 0.2.1, monerod_module 0.2.2, tor_module 0.2.2 (versions in the j20 record of this date)"
+steps:
+  xmr-install:
+    checked: "2026-12-24T18:28+01:00"
+    actual: "Not re-run: installed from the catalog on 2026-12-23 (see that record); same versions."
+  xmr-connect:
+    checked: "2026-12-24T18:28+01:00"
+    checks:
+      findable: {value: pass, actual: "The network sheet shows stagenet with public sources (the 12-23 choice, remembered)."}
+      works: {value: pass}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "On open, for about 5 s, the chip read '—' and the page said 'No wallets on this network yet. Add one to start.', then the chip turned STAGENET and the existing wallet appeared (F-193)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j16-linux/j16-rel-01-open-no-wallets-yet.png, evidence/2026-12-24/j16-linux/j16-rel-02-after-5s-stagenet-wallet.png, evidence/2026-12-24/j16-linux/j16-rel-03-network-sheet.png]
+    compared_with_2026-12-23: "12-23 started with the connect choice (first open); today's premature empty state is new (F-193)."
+  xmr-wallet:
+    checked: "2026-12-24T18:30+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Opened with the password; 0.00035126 XMR, then connected."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "Right after opening, the Balance card said '0.00035126 XMR · All of it is available' while the chip still said it was connecting (as on 12-23 during catching up; F-193)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j16-linux/j16-rel-04-opened-balance-while-connecting.png]
+    compared_with_2026-12-23: "Restore not re-run; the balance-before-sync pattern repeats."
+  xmr-receive:
+    checked: "2026-12-24T18:31+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Main address 55Go32KXj2…ERHRifgbJ1 with QR and copy."}
+      understandable: {value: pass}
+    evidence: [evidence/2026-12-24/j16-linux/j16-rel-05-receive.png]
+    compared_with_2026-12-23: "Same."
+  xmr-send:
+    checked: "2026-12-24T18:33+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "0.0001 XMR to the own address; review prepared within 45 s: To 'Your own address', fee 0.00004402, total 0.00014402; sent 18:33:04, tx ce84e6845e6f2332238…9295855faa440b69dd0f94fb93daa5f."}
+      understandable: {value: pass, actual: "'This is one of your own addresses: the money comes back to this wallet, less the fee.'"}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j16-linux/j16-rel-06-send-own-address-notice.png, evidence/2026-12-24/j16-linux/j16-rel-07-review.png, evidence/2026-12-24/j16-linux/j16-rel-08-sent.png]
+    compared_with_2026-12-23: "Same."
+  xmr-done:
+    checked: "2026-12-24T18:47+01:00"
+    checks:
+      works: {value: pass, actual: "Activity 'Sent · Pending, not in a block yet −0.0001 XMR' right after; by 18:46 'To yourself −0.00004402 XMR fee · Confirmed' (mined 18:33:59); Balance 0.00030724, 'All of it is available' (only the fee left)."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "The pending row says 'Sent −0.0001 XMR' and only after mining becomes 'To yourself … fee'."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j16-linux/j16-rel-09-activity-pending.png, evidence/2026-12-24/j16-linux/j16-rel-10-activity-to-yourself-confirmed.png, evidence/2026-12-24/j16-linux/j16-rel-11-balance-after.png]
+    compared_with_2026-12-23: "Same."
+  xmr-node:
+    checked: "2026-12-24T19:30+01:00"
+    actual: "Not re-run (one node at a time; the Zcash node ran to its cap). 12-23's result stands: works unchecked, F-081, F-188."
+  xmr-node-pick:
+    checked: "2026-12-24T19:30+01:00"
+    actual: "Not re-run; 12-23's result stands (F-187)."
+session: none

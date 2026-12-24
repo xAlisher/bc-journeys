@@ -1,0 +1,60 @@
+# Run record: j21 Move funds to a private account, Linux (miner testbed), released Basecamp 0.4.2 AppImage with LEZ App 1.5.0 from the catalog.
+run: 2026-12-24-j21-lez-private-linux
+journey: j21-lez-private
+backfilled: false
+scenario: none
+brief: "tools/brief.py j21-lez-private <step> --platform linux (pv-shield, pv-balance, pv-send-private, pv-unshield); re-run of 2026-12-23-j21-lez-private-linux on the released build"
+personas: [private-money]
+personas_by: agent 2026-12-24
+started: "2026-12-24T18:24+01:00"
+tester: {kind: agent, id: "miner lane re-run on release 0.4.2 (P-012)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved re-run of P-012 on the released 0.4.2 AppImage (2026-12-24), same session as 2026-12-24-j20-lez-transfer-linux. The Blockchain node and the Explorer were up to date the whole time (12-23: catching up until 19:09). The three proofs ran one after another (about 13-16 min each) while Zcash and Monero runs shared the CPU. F-173 (fee paid by a private account the form never names) repeats on the released build. New: the private send's recipient was still not credited 33 min after Sent and the Explorer finds nothing for its hash, though the sender was debited (open at the end of the run). journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile, opened by the released AppImage (see the j20 record of this date)"
+  start_method: "systemd user unit running the release AppImage since 2026-12-24 18:04"
+  driver: "real X input on Xvfb (xdotool) and screenshots; no QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  modules: "lez_wallet_ui 1.5.0, lez_core 0.8.1, blockchain_module 0.4.4 (versions in the j20 record of this date)"
+steps:
+  pv-shield:
+    checked: "2026-12-24T18:40+01:00"
+    checks:
+      findable: {value: pass, actual: "Send > Shielded ('Public to private. The amount leaving your public account is visible; who gets it isn't.'); My accounts lists the private accounts."}
+      works: {value: friction, rules: [UX-WORD-03], actual: "0.001 from public 8n5C to private EzYG, Send at 18:25:03; 'Generating proof… m:ss. It can take several minutes.' with a WALLET · PROVING chip; Sent between 18:37 and 18:39 (about 13-14 min), tx a5120e5955…ba6dad5c. The review put fee ≈ 0.005181024 and 'Balance after ≈ 0.092805408' on 8n5C, but 8n5C went down by 0.001 only (0.098986432 -> 0.097986432) and private 3och, named nowhere, paid 0.005182714 (0.341947382 -> 0.336764668). F-173 repeats."}
+      understandable: {value: friction, rules: [UX-STAT-03], actual: "The button counts elapsed time; no estimate for a 13 min wait; the fee payer on the review is wrong (F-173)."}
+      leads-on: {value: pass, actual: "Sent notice with tx and View in explorer; after Send, To is kept and Amount resets."}
+    evidence: [evidence/2026-12-24/j21-linux/j21-rel-01-private-before.png, evidence/2026-12-24/j21-linux/j21-rel-02-my-private-accounts.png, evidence/2026-12-24/j21-linux/j21-rel-03-shield-filled-fee.png, evidence/2026-12-24/j21-linux/j21-rel-04-shield-proving.png, evidence/2026-12-24/j21-linux/j21-rel-05-shield-sent-tx.png, evidence/2026-12-24/j21-linux/j21-rel-12-after-shield-8n5c-amount-only.png, evidence/2026-12-24/j21-linux/j21-rel-13-after-shield-3och-paid-fee.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/89", checks: [works, understandable]}]
+    compared_with_2026-12-23: "Same proof time and the same wrong fee payer (F-173) on the released build. leads-on goes friction -> pass: the Explorer was up to date today (F-171 not in play)."
+  pv-balance:
+    checked: "2026-12-24T19:02+01:00"
+    checks:
+      works: {value: pass, actual: "Without Refresh, EzYG 0.004 -> 0.005 and 8n5C -0.001, seen by 19:02 (not yet at 18:47, about 8 min after Sent; 12-23 about 5 min)."}
+      understandable: {value: friction, rules: [UX-WORD-03], actual: "Private 3och went down by the fee with nothing saying why (F-173)."}
+    evidence: [evidence/2026-12-24/j21-linux/j21-rel-12-after-shield-8n5c-amount-only.png, evidence/2026-12-24/j21-linux/j21-rel-13-after-shield-3och-paid-fee.png]
+    compared_with_2026-12-23: "Same; the credit showed a few minutes later than on 12-23 (the next proof was running)."
+  pv-send-private:
+    checked: "2026-12-24T19:30+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: friction, rules: [UX-STAT-05], actual: "Private 0.001 from 3och to private 3p1q (My accounts), Send at 18:40:44, fee ≈ 0.006298198; Sent at about 18:56 (proof about 16 min), tx 9d8bcc45c5f6f200ce5fb03653db71a1139948863a4e64919b2b59ed6b9700bd. 3och dropped by 0.00729999 (amount + fee) by 19:11, but 3p1q still showed 0.001 (no credit) at 19:13 and 19:29, 33 min after Sent; 12-23 credited 3p1q about 16 min after Sent."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "'Private to private. Nothing about it is visible on chain' and the fee lines are clear. But View in explorer went from 'Not in a block yet … Checking again every 5 s' to 'Not in a block yet, or doesn't exist' with Check again, and searching the full hash at 19:12 gave 'No results', while the sender's balance already shows it spent. Nothing tells the person whether the payment went through."}
+      leads-on: {value: friction, rules: [UX-STAT-05], actual: "While a proof runs, Explorer search does nothing: Enter left the previous page in place (two tries at 18:47 and 19:01); after the proof the same search ran at once (#87)."}
+    evidence: [evidence/2026-12-24/j21-linux/j21-rel-06-private-filled.png, evidence/2026-12-24/j21-linux/j21-rel-07-private-proving.png, evidence/2026-12-24/j21-linux/j21-rel-08-private-sent.png, evidence/2026-12-24/j21-linux/j21-rel-09-private-explorer-not-in-block.png, evidence/2026-12-24/j21-linux/j21-rel-14-private-tx-not-in-block-or-doesnt-exist.png, evidence/2026-12-24/j21-linux/j21-rel-11-explorer-search-no-change-while-proving.png, evidence/2026-12-24/j21-linux/j21-rel-15-explorer-search-ignored-while-proving.png, evidence/2026-12-24/j21-linux/j21-rel-19-3p1q-not-credited-1929.png, evidence/2026-12-24/j21-linux/j21-rel-20-3och-debited-1930.png]
+    asks: [{url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/87", checks: [leads-on]}]
+    compared_with_2026-12-23: "works goes pass -> friction: on 12-23 3och dropped at once and 3p1q was credited in about 16 min; today 3och dropped only after the proof and 3p1q had no credit 33 min after Sent, with the Explorer not finding the transaction (finding F-195). leads-on: the 12-23 friction was the catching-up node; today it is search being ignored during the next proof (#87)."
+  pv-unshield:
+    checked: "2026-12-24T19:13+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Deshielded 0.001 from 3och to public FjTM, Send at 18:58:19 (fee ≈ 0.00517832), Sent by 19:11 (about 13 min); View in explorer showed the transaction in a block at once (6ba64871f11925bcc636ceb92f3b5a08fff2862e81cdb8b096c9ce10616e8876, PRIVACY-PRESERVING, 7 private actions); FjTM 0.066977604 -> 0.067977604 by 19:13 without Refresh. 3och not yet down for it at 19:30 (12-23: after 36 min)."}
+      understandable: {value: pass, actual: "'Private to public. The amount arriving at the public account is visible; who sent it isn't.'"}
+      leads-on: {value: pass, actual: "View in explorer opened the confirmed transaction."}
+    evidence: [evidence/2026-12-24/j21-linux/j21-rel-10-deshield-filled.png, evidence/2026-12-24/j21-linux/j21-rel-16-deshield-proving.png, evidence/2026-12-24/j21-linux/j21-rel-17-deshield-sent.png, evidence/2026-12-24/j21-linux/j21-rel-18-deshield-explorer-in-block.png]
+    compared_with_2026-12-23: "leads-on goes friction -> pass (Explorer up to date; 12-23 'Starting the Explorer…' then 'Not in a block yet'). Credit faster (2 min vs over 3 min)."
+session: none

@@ -1,0 +1,53 @@
+# Run record: j22 Withdraw from LEZ to L1, Linux (miner testbed), released Basecamp 0.4.2 AppImage with LEZ App 1.5.0 from the catalog.
+run: 2026-12-24-j22-lez-withdraw-linux
+journey: j22-lez-withdraw
+backfilled: false
+scenario: none
+brief: "tools/brief.py j22-lez-withdraw <step> --platform linux (wd-open, wd-fill, wd-review, wd-arrive); re-run of 2026-12-23-j22-lez-withdraw-linux on the released build"
+personas: [private-money]
+personas_by: agent 2026-12-24
+started: "2026-12-24T18:22+01:00"
+tester: {kind: agent, id: "miner lane re-run on release 0.4.2 (P-005)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved re-run of P-005 on the released 0.4.2 AppImage (2026-12-24), same session as 2026-12-24-j20-lez-transfer-linux. LEZ to L1 withdrawal is turned off in LEZ App 1.5.0 on purpose, matching the testnet's LEZ v0.4.1: recorded as a deliberate limitation, not a bug, and no ask is attached. Compared with 2026-12-23 (dev-portable inspector build of the same tag): no difference. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile (funded L1 node, LEZ wallet), now opened by the released AppImage; reused as it was running, no second Basecamp started. A radio station's Basecamp 0.3.2 with its own data folder ran beside it, untouched."
+  start_method: "systemd user unit (release AppImage, running since 2026-12-24 18:04)"
+  driver: "real X input on Xvfb (xdotool clicks and keys) and screenshots; no QML inspector in the release"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2"}
+  modules: "lez_wallet_ui 1.5.0, lez_core 0.8.1, blockchain_ui 0.4.4, blockchain_module 0.4.4 (tools/versions.py output in the j20 record of this date)"
+steps:
+  wd-open:
+    checked: "2026-12-24T18:22+01:00"
+    checks:
+      findable: {value: pass, actual: "Bridge tab, LEZ → L1 is the first side."}
+      installs: {value: pass}
+      works: {value: block, rules: [UX-FLOW-01], actual: "Notice 'LEZ doesn't allow withdrawals yet on this version.'; From, To, Choose in Blockchain app, Amount and Bridge all disabled. Deliberate: withdrawals are off in LEZ App 1.5.0 because the testnet's LEZ v0.4.1 doesn't allow them."}
+      understandable: {value: pass, actual: "Says plainly that withdrawals are off before anything is typed or charged."}
+      documented: {value: pass, actual: "The live LEZ App guide (1.5.0) says LEZ v0.4.1 doesn't allow withdrawals (as on 12-23)."}
+      leads-on: {value: block, rules: [UX-FLOW-01], actual: "No date or link for when withdrawals come; the journey ends here by design for this release."}
+    evidence: [evidence/2026-12-24/j22-linux/j22-rel-01-lez-to-l1-withdrawals-off.png]
+    compared_with_2026-12-23: "Same notice, same disabled form; nothing differs on the released build."
+  wd-fill:
+    checked: "2026-12-24T18:22+01:00"
+    checks:
+      findable: {value: pass, actual: "To: 'Recipient's Logos Blockchain public key (hex)' or Choose in Blockchain app; Amount; '0.020995304 TestToken available' for the default From."}
+      works: {value: block, rules: [UX-FLOW-01], actual: "Every field drawn disabled (deliberate limitation, see wd-open)."}
+      understandable: {value: pass}
+      documented: {value: pass}
+    evidence: [evidence/2026-12-24/j22-linux/j22-rel-01-lez-to-l1-withdrawals-off.png]
+    compared_with_2026-12-23: "Same."
+  wd-review:
+    checked: "2026-12-24T18:22+01:00"
+    checks:
+      works: {value: block, rules: [UX-FLOW-01], actual: "Not reachable: the form is disabled, so there is no review and nothing is charged (fails closed before any fee)."}
+      understandable: {value: pass}
+    compared_with_2026-12-23: "Same."
+  wd-arrive:
+    checked: "2026-12-24T18:22+01:00"
+    actual: "Not reached: withdrawals are off in LEZ App 1.5.0 by design (testnet LEZ v0.4.1)."
+session: none

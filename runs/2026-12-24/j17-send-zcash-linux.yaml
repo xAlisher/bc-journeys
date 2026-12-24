@@ -1,0 +1,93 @@
+# Run record: j17 Send Zcash, Linux (miner testbed), released Basecamp 0.4.2 AppImage with Zcash Wallet 0.2.2 and Zcash Zebra Node 0.2.2 from the catalog, testnet only.
+run: 2026-12-24-j17-send-zcash-linux
+journey: j17-send-zcash
+backfilled: false
+scenario: none
+brief: "tools/brief.py j17-send-zcash <step> --platform linux; re-run of 2026-12-23-j17-send-zcash-linux on the released build"
+personas: [private-money]
+personas_by: agent 2026-12-24
+started: "2026-12-24T18:29+01:00"
+tester: {kind: agent, id: "miner lane re-run on release 0.4.2 (P-009)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved re-run of P-009 on the released 0.4.2 AppImage (2026-12-24), same session as the LEZ runs of this date (a LEZ proof shared the CPU during the send). The apps were installed on 12-23 and the wallet restored then, so zec-install and the restore were not re-run; the wallet was opened with its password, typed from a file. Testnet only. Differences from 12-23: Review built on the first try (F-185 not seen), and the review now says 'Approve within 30 s, or review it again.' Repeats: F-040, F-083, F-090. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile, opened by the released AppImage (see the j20 record of this date); one node at a time"
+  start_method: "systemd user unit running the release AppImage since 2026-12-24 18:04"
+  driver: "real X input on Xvfb (xdotool) and screenshots; no QML inspector"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  modules: "apps zcash_wallet_ui 0.2.2, zebrad_ui 0.2.2; core zcash_wallet_core_module 0.2.2, zcash_wallet_backend 0.2.2, zcash_node_module 0.2.2, zebrad_module 0.2.2, zakurad_module 0.1.0, tor_module 0.2.2 (versions in the j20 record of this date)"
+steps:
+  zec-install:
+    checked: "2026-12-24T18:29+01:00"
+    actual: "Not re-run: installed from the catalog on 2026-12-23 (see that record); same versions."
+  zec-source:
+    checked: "2026-12-24T18:29+01:00"
+    checks:
+      findable: {value: pass, actual: "Opened on testnet, the network remembered from 12-23 (so the first-open default of F-038 couldn't be judged)."}
+      works: {value: pass}
+      understandable: {value: pass}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-01-open-testnet.png]
+    compared_with_2026-12-23: "Not comparable for the default (remembered choice)."
+  zec-wallet:
+    checked: "2026-12-24T18:31+01:00"
+    checks:
+      findable: {value: pass, actual: "Wallet list: zec-lanef 'from block 4470000'; password dialog."}
+      works: {value: pass, actual: "Opened; while scanning it showed 0 ZEC + 0.99988 pending, then 'Synced to block 4780394' with 0.99988 ZEC spendable."}
+      understandable: {value: friction, rules: [UX-WORD-03], actual: "SERVERS DEGRADED with a raw 'Last sync error: https://…:443: code: 'The service is currently unavailable' … timed out' line and no next step (F-040); the list still says 'from block 4470000' (F-088)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-02-home-synced-servers-degraded.png]
+    compared_with_2026-12-23: "Restore not re-run; the open took seconds. The raw error line repeats."
+  zec-receive:
+    checked: "2026-12-24T18:33+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "Shielded unified address (utest1v6r3kryjwc0dda…kcxrsxeq) with copy; used as the recipient."}
+      understandable: {value: pass}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-03-receive.png]
+    compared_with_2026-12-23: "Same."
+  zec-shield:
+    checked: "2026-12-24T18:33+01:00"
+    actual: "Not needed: the funds are already shielded (as on 12-23)."
+  zec-send:
+    checked: "2026-12-24T18:34+01:00"
+    checks:
+      findable: {value: pass}
+      works: {value: pass, actual: "0.001 ZEC to the wallet's own address; Review built within 90 s on the first try: fee 0.00002, Spent from Ironwood 0.99888, Change 0.99786, Expires block 4780516."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "No note that the recipient is this wallet's own address (the Monero Wallet says so); otherwise the review is clear."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-04-send-filled.png, evidence/2026-12-24/j17-linux/j17-rel-05-review-expiry.png]
+    compared_with_2026-12-23: "works goes friction -> pass: F-185 (first Review fails with 'the wallet did not answer') not reproduced."
+  zec-approve:
+    checked: "2026-12-24T18:38+01:00"
+    checks:
+      works: {value: pass, actual: "'Approve with your password' at 18:36:34; ACCEPTED, tx c847667857…d79fd74c, via a public testnet server by 18:38:01."}
+      understandable: {value: friction, rules: [UX-STAT-03], actual: "The review now says 'Approve within 30 s, or review it again.' (better than 12-23's bare 23 s). After approving, 'Proving and signing … This takes a few seconds.' stayed for over 40 s (about 85 s to accepted; a LEZ proof was using the CPU)."}
+      leads-on: {value: pass}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-06-approve-password.png, evidence/2026-12-24/j17-linux/j17-rel-07-proving-signing.png, evidence/2026-12-24/j17-linux/j17-rel-08-sent-accepted.png]
+    compared_with_2026-12-23: "The countdown now says what to do when it runs out; the 'few seconds' wording is new friction under load."
+  zec-done:
+    checked: "2026-12-24T18:58+01:00"
+    checks:
+      works: {value: pass, actual: "Activity: 'Sent −0.001 ZEC · fee 0.00002 ZEC pending · expires in 117 blocks', then 'Sent −0.00002 ZEC confirmed' (mined 18:37:19) by 18:58; Home 0.99986 ZEC spendable (only the fee left)."}
+      understandable: {value: friction, rules: [UX-WORD-01], actual: "A send to the own address shows as 'Sent −0.00002 ZEC' with no 'to yourself' label (F-090), although the same list labels a 10 Dec row '0.001 ZEC to yourself · fee 0.0001 ZEC'."}
+      leads-on: {value: pass, actual: "Each row has Details and the transaction id."}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-09-activity-pending.png, evidence/2026-12-24/j17-linux/j17-rel-10-activity-confirmed-no-yourself-label.png, evidence/2026-12-24/j17-linux/j17-rel-11-home-after.png]
+    compared_with_2026-12-23: "Same (confirmed within 21 min; 12-23 by 36 min). F-090 repeats."
+  zec-node:
+    checked: "2026-12-24T19:28+01:00"
+    checks:
+      findable: {value: pass, actual: "Zcash Zebra Node app in the sidebar (installed 12-23); the install detour of 12-23 (F-186) was not re-run."}
+      works: {value: unchecked, actual: "Not judged: testnet, started 18:38:40, resumed from 12-23's 393,600; 402,400 at 1 min, 506,800 at 8 min, 1,023,200 at 43 min (35 peers). Stopped from its own Stop button at 19:28 (this run's 45 min cap; about 49 min uptime)."}
+      understandable: {value: friction, rules: [UX-STAT-05], actual: "Shows 'Height 1023200 / 3716012 · 27.5%'; the wallet reports the testnet tip past 4,780,000, and the node's own target grew from 3,549,681 to 3,716,012 during the run, so % and 'blocks behind' are too low (F-083)."}
+      leads-on: {value: pass, actual: "'Nothing. The wallet reaches the node over Logos IPC.'; Start/Stop clear."}
+    evidence: [evidence/2026-12-24/j17-linux/j17-rel-12-zebra-app.png, evidence/2026-12-24/j17-linux/j17-rel-13-zebra-1min.png, evidence/2026-12-24/j17-linux/j17-rel-14-zebra-8min.png, evidence/2026-12-24/j17-linux/j17-rel-15-zebra-43min-cap.png, evidence/2026-12-24/j17-linux/j17-rel-16-zebra-stopped.png]
+    compared_with_2026-12-23: "Same; F-083 repeats. About 630k blocks in 43 min today (12-23: 393k in 28 min)."
+  zec-node-pick:
+    checked: "2026-12-24T19:28+01:00"
+    actual: "Not re-run: the own node is far from the tip (27.5% by its own count), so picking it would not be judged; 12-23's result stands."
+session: none

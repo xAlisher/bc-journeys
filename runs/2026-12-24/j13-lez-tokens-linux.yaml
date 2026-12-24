@@ -1,0 +1,63 @@
+# Run record: j13 Create and swap tokens on LEZ, Linux (miner testbed), released Basecamp 0.4.2 AppImage with LEZ App 1.5.0; Logos DEX App 0.3.2 and Token 0.1.2 in the catalog.
+run: 2026-12-24-j13-lez-tokens-linux
+journey: j13-lez-tokens
+backfilled: false
+scenario: "j13@1 (draft)"
+brief: "tools/brief.py j13-lez-tokens <step> --platform linux (lt-start, pv-keys, pv-send, pv-receive, lt-install .. lt-position); re-run of 2026-12-23-j13-lez-tokens-linux on the released build"
+personas: [explorer-builder, private-money]
+personas_by: agent 2026-12-24
+started: "2026-12-24T18:27+01:00"
+tester: {kind: agent, id: "miner lane re-run on release 0.4.2 (P-001)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Approved re-run of P-001 on the released 0.4.2 AppImage (2026-12-24). The catalog still offers Logos DEX App 0.3.2 / amm_module 0.3.2 and Token 0.1.2 / token_module 0.1.2, which pin lez_core 0.4.3. Both install dialogs were opened and cancelled on purpose: installing would downgrade lez_core 0.8.1 to 0.4.3 and break the LEZ App the testbed uses (F-001). After Cancel, lez_core's installed manifest still read 0.8.1. A j21 proof was running in the LEZ App when the dialogs were open (the dialog lists LEZ App among the modules it would unload), so Cancel was pressed at once. Compared with 2026-12-23 (dev-portable build of the same tag): identical dialogs. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile, now opened by the released AppImage (see the j20 record of this date)"
+  start_method: "systemd user unit (release AppImage, running since 2026-12-24 18:04)"
+  driver: "real X input on Xvfb (xdotool) and screenshots"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+  deviation: "Install not completed on purpose (testbed guard, F-001)."
+  modules: "lez_wallet_ui 1.5.0, lez_core 0.8.1 (versions in the j20 record of this date); offered: amm_ui 0.3.2, amm_module 0.3.2, token_ui 0.1.2, token_module 0.1.2 (Package Manager, Logos Official)"
+steps:
+  lt-start:
+    checked: "2026-12-24T18:27+01:00"
+    checks:
+      works: {value: pass, actual: "LEZ accounts hold TestToken (public 8n5C 0.099, FjTM 0.067; private 3och 0.342) on the released build, from the j20/j21 runs of the same evening."}
+    compared_with_2026-12-23: "Same."
+  pv-keys:
+    checked: "2026-12-24T18:40+01:00"
+    actual: "Run in the app the same evening: Send > Private > My accounts lists the wallet's private accounts by name and short key (see 2026-12-24-j21-lez-private-linux). The j13 branch is written for the command line; not re-graded here."
+  pv-send:
+    checked: "2026-12-24T18:40+01:00"
+    actual: "Private 0.001 from Account 3och to Account 3p1q in the LEZ App (j21 record of this date)."
+  pv-receive:
+    checked: "2026-12-24T18:40+01:00"
+    actual: "See the j21 record of this date."
+  lt-install:
+    checked: "2026-12-24T18:27+01:00"
+    checks:
+      findable: {value: pass, actual: "Package Manager > All > Amm lists Logos DEX Core and Logos DEX App 0.3.2 (11 Dec 2026); Token lists token_module and Token 0.1.2 (14 Dec 2026), each with INSTALL."}
+      installs: {value: block, rules: [UX-INST-03], actual: "Both dialogs ('Install Package?', signed by Logos) say 'Downgrade lez_core (Logos Official) v0.8.1 → v0.4.3' with a green tick, plus 'Install amm_module v0.3.2' / 'token_module v0.1.2', and list LEZ Core Module and LEZ App under 'Currently running (will be temporarily unloaded)'. Nothing says the LEZ App stops working after the downgrade. Cancelled both; lez_core stayed 0.8.1."}
+      understandable: {value: friction, rules: [UX-INST-03], actual: "'Temporarily unloaded' and a green tick read as safe; the downgrade's effect on the LEZ App isn't named. A proof running in the LEZ App isn't mentioned either."}
+    evidence: [evidence/2026-12-24/j13-linux/j13-rel-01-pm-amm-dex-0.3.2.png, evidence/2026-12-24/j13-linux/j13-rel-02-dex-install-downgrades-lez-core.png, evidence/2026-12-24/j13-linux/j13-rel-03-pm-token-0.1.2.png, evidence/2026-12-24/j13-linux/j13-rel-04-token-install-downgrades-lez-core.png]
+    asks: [{url: "https://github.com/logos-co/logos-package-manager-ui/issues/124", checks: [installs, understandable]}]
+    compared_with_2026-12-23: "Identical dialogs and versions."
+  lt-connect:
+    checked: "2026-12-24T18:28+01:00"
+    actual: "Not reached: install not completed (see lt-install)."
+  lt-create:
+    checked: "2026-12-24T18:28+01:00"
+    actual: "Not reached."
+  lt-pool:
+    checked: "2026-12-24T18:28+01:00"
+    actual: "Not reached."
+  lt-swap:
+    checked: "2026-12-24T18:28+01:00"
+    actual: "Not reached."
+  lt-position:
+    checked: "2026-12-24T18:28+01:00"
+    actual: "Not reached."
+session: none
