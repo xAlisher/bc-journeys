@@ -52,17 +52,519 @@
   "state": "closed"
  },
  {
-  "id": "issue-logos-docs-702-closed",
+  "id": "status-j18-app-requests-ir-start-2",
   "date": "2026-12-24",
-  "time": "00:25",
-  "kind": "issue",
-  "title": "logos-docs#702 closed",
-  "body": "Closed: \"[Journey] Publish your app in your own repository\". Filed on 2026-12-10.",
+  "time": null,
+  "kind": "status",
+  "title": "Do something that needs another app (bridging to LEZ, say): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on works, understandable, documented.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-connect-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Connect to a node, the recommended one or one you choose (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-connect",
+    "label": "Connect to a node, the recommended one or one you choose"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-done-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "See it in activity (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
+    "label": "See it in activity"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j16-send-monero-xmr-send-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send and review it (Linux): Friction → Partly checked",
+  "body": "Status changed from Friction to Partly checked, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
+    "label": "Fill in Send and review it"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-approve-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Approve it with the wallet password (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-approve",
+    "label": "Approve it with the wallet password"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j17-send-zcash-zec-send-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Fill in Send and review the fee and anything made public (Linux): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-send",
+    "label": "Fill in Send and review the fee and anything made public"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j2-store-share-storage-start-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Storage starts (Linux): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on documented.",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-br-code-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Choose the account to bridge into: Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-code"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#br-code",
+    "label": "Choose the account to bridge into"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-br-deposit-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Bridge from L1 into that account: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-deposit"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#br-deposit",
+    "label": "Bridge from L1 into that account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-confirmed-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "See the transfer confirmed: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "confirmed"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#confirmed",
+    "label": "See the transfer confirmed"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-fa-key-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Get the account's initial key from its owner: Blocked → Partly checked",
+  "body": "Status changed from Blocked to Partly checked, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "fa-key"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#fa-key",
+    "label": "Get the account's initial key from its owner"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-lez-open-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Open the LEZ Wallet and see your balance: Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "lez-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#lez-open",
+    "label": "Open the LEZ Wallet and see your balance"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-recipient-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Enter the recipient's account ID: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "recipient"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#recipient",
+    "label": "Enter the recipient's account ID"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-recipient-sees-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "The recipient sees the tokens in their wallet: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "recipient-sees"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#recipient-sees",
+    "label": "The recipient sees the tokens in their wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-review-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Enter the amount and review the fee: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on works.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#review",
+    "label": "Enter the amount and review the fee"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j20-lez-transfer-send-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Send: Not checked → Works",
+  "body": "Status changed from Not checked to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#send",
+    "label": "Send"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j21-lez-private-pv-balance-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "See the private balance (the private scan catches up): Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
+    "label": "See the private balance (the private scan catches up)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j21-lez-private-pv-send-private-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Send privately to someone else's private account: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on works, understandable, leads-on.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-send-private"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-send-private",
+    "label": "Send privately to someone else's private account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j21-lez-private-pv-unshield-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Unshield back to a public account: Not checked → Partly checked",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-unshield"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-unshield",
+    "label": "Unshield back to a public account"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j22-lez-withdraw-wd-fill-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Enter the L1 public key and the amount: Not checked → Blocked",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2. Blocked on works.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-fill"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-fill",
+    "label": "Enter the L1 public key and the amount"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j22-lez-withdraw-wd-open-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Open Bridge › LEZ to L1 in the LEZ Wallet: Partly checked → Blocked",
+  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.2. Blocked on works, leads-on.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
+    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j5-publish-app-publish-repo-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Publish it in your own repository (logos-repo.json) (Linux): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
   "scope": [
    {
     "journey": "j5-publish-app",
     "step": "publish-repo"
-   },
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
+    "label": "Publish it in your own repository (logos-repo.json)"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j5-publish-app-sign-linux-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Sign it, so people aren't asked to install anyway (Linux): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
    {
     "journey": "j5-publish-app",
     "step": "sign"
@@ -70,14 +572,920 @@
   ],
   "links": [
    {
-    "url": "https://github.com/logos-co/logos-docs/issues/702",
-    "label": "logos-docs#702"
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
+    "label": "Sign it, so people aren't asked to install anyway"
    }
   ],
   "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j5-publish-app-sign-macos-1",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "status",
+  "title": "Sign it, so people aren't asked to install anyway (macOS): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#sign",
+    "label": "Sign it, so people aren't asked to install anyway"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j4-mine-bridge-run-node-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Run a Logos Blockchain node (Quick start)",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, khidr, fresh profile) with Blockchain app 0.4.3 picked in Package Manager's version list, so a real catalog update to 0.4.4 could be made with the node running.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "run-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
+    "label": "Run a Logos Blockchain node (Quick start)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j4-linux/j4-lin-01-quick-start.png",
+   "evidence/2026-12-24/j4-linux/j4-lin-02-upgrade-dialog-keeps-working.png",
+   "evidence/2026-12-24/j4-linux/j4-lin-03-after-upgrade-not-started.png",
+   "evidence/2026-12-24/j4-linux/j4-lin-04-ui-only-update-dialog.png",
+   "evidence/2026-12-24/j4-linux/j4-lin-05-ui-only-update-attached.png",
+   "evidence/2026-12-24/j4-linux/j4-lin-06-bootstrapping-40min.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-lez-open-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the LEZ Wallet and see your balance",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog, signed by Logos: opened unlocked and synced (TESTNET, WALLET · SYNCED, EXPLORER · UP TO DATE), public and p.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "lez-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#lez-open",
+    "label": "Open the LEZ Wallet and see your balance"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-01-lez-open-synced.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-recipient-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Enter the recipient's account ID",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: To takes a pasted address or My accounts (FjTM picked).",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "recipient"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#recipient",
+    "label": "Enter the recipient's account ID"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-05-send-public-filled-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-review-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Enter the amount and review the fee",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Network fee Low, Market or Fast, then the estimate (≈ 0.000004432), total, balance after and 'Up to 0.00000.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "review"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#review",
+    "label": "Enter the amount and review the fee"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-02-send-from-fjtm-picked.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-03-send-type-private.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-04-send-back-public-from-moved.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-05-send-public-filled-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-send-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: 0.001 TestToken 8n5C5b…xE18 -> FjTMPs…bj9e at 18:17:33, 'Sent' within 2 s, tx a8ed29ea958e14d9fb41b4f69a232.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#send",
+    "label": "Send"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-06-send-public-sent-tx.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-confirmed-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the transfer confirmed",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: View in explorer said 'Not in a block yet.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "confirmed"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#confirmed",
+    "label": "See the transfer confirmed"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-07-explorer-not-in-block-up-to-date.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-08-explorer-tx-in-block.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-recipient-sees-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: The recipient sees the tokens in their wallet",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: by 18:21:24, without Refresh, the sender went 0.099990864 -> 0.098986432 (amount plus the estimated fee exa.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "recipient-sees"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#recipient-sees",
+    "label": "The recipient sees the tokens in their wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-09-accounts-after-send.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-br-code-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Choose the account to bridge into",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge › L1 → LEZ no longer shows a deposit code to copy: you choose the receiving account, then 'Bridge in.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-code"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#br-code",
+    "label": "Choose the account to bridge into"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-10-bridge-l1-to-lez.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-11-new-public-account-guxn.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-13-bridge-guxn-picked-enabled.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-br-deposit-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Bridge from L1 into that account",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge in Blockchain app showed 'Use this app?', Open, then the Blockchain app's Bridge with To = Account G.",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-deposit"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#br-deposit",
+    "label": "Bridge from L1 into that account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-14-intent-consent.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-15-intent-consent-esc-ignored.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-16-bc-bridge-prefilled-guxn.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-17-bridge-filled.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-18-bridge-review.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-19-bridge-step-1-of-2.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-20-deposit-submitted-form-armed.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-23-guxn-credited-0.01.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-fa-key-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Get the account's initial key from its owner",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: an unused account's page (Account Guxn) shows its Address, QR and 'Initial key' with copy, and says: 'This .",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "fa-key"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#fa-key",
+    "label": "Get the account's initial key from its owner"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-12-account-page-initial-key.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j20-lez-transfer-fa-send-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send to the initial key",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: a never-used random address EHad…NreQ (the 2026-12-09 recipient sqYKFS…DaJ has since received).",
+  "scope": [
+   {
+    "journey": "j20-lez-transfer",
+    "step": "fa-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#fa-send",
+    "label": "Send to the initial key"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j20-linux/j20-rel-21-explorer-sqyk-not-fresh.png",
+   "evidence/2026-12-24/j20-linux/j20-rel-22-send-never-used-refused-fee-shown.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j21-lez-private-pv-shield-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Shield public TestToken into your private account",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Send › Shielded ('Public to private.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-shield",
+    "label": "Shield public TestToken into your private account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j21-linux/j21-rel-01-private-before.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-02-my-private-accounts.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-03-shield-filled-fee.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-04-shield-proving.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-05-shield-sent-tx.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-12-after-shield-8n5c-amount-only.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-13-after-shield-3och-paid-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j21-lez-private-pv-balance-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See the private balance (the private scan catches up)",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: without Refresh, private EzYG went 0.004 -> 0.005 and public 8n5C down by 0.001, seen by 19:02 (not yet at .",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
+    "label": "See the private balance (the private scan catches up)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j21-linux/j21-rel-12-after-shield-8n5c-amount-only.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-13-after-shield-3och-paid-fee.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j21-lez-private-pv-send-private-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send privately to someone else's private account",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Private 0.001 from 3och to private 3p1q (My accounts), fee ≈ 0.006298198, Send at 18:40:44, Sent at about 1.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-send-private"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-send-private",
+    "label": "Send privately to someone else's private account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j21-linux/j21-rel-06-private-filled.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-07-private-proving.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-08-private-sent.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-09-private-explorer-not-in-block.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-14-private-tx-not-in-block-or-doesnt-exist.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-11-explorer-search-no-change-while-proving.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-15-explorer-search-ignored-while-proving.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-19-3p1q-not-credited-1929.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-20-3och-debited-1930.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j21-lez-private-pv-unshield-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Unshield back to a public account",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Deshielded 0.001 from 3och to public FjTM ('Private to public.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-unshield"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-unshield",
+    "label": "Unshield back to a public account"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j21-linux/j21-rel-10-deshield-filled.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-16-deshield-proving.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-17-deshield-sent.png",
+   "evidence/2026-12-24/j21-linux/j21-rel-18-deshield-explorer-in-block.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j22-lez-withdraw-wd-open-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open Bridge › LEZ to L1 in the LEZ Wallet",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge tab, LEZ → L1 first.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-open"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
+    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j22-linux/j22-rel-01-lez-to-l1-withdrawals-off.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j22-lez-withdraw-wd-fill-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Enter the L1 public key and the amount",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: To reads 'Recipient's Logos Blockchain public key (hex)' or Choose in Blockchain app; Amount shows '0.02099.",
+  "scope": [
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-fill"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-fill",
+    "label": "Enter the L1 public key and the amount"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j22-linux/j22-rel-01-lez-to-l1-withdrawals-off.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j2-store-share-storage-start-linux-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Storage starts (Linux)",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, khidr), with an old Storage folder in the home folder on a different filesystem than the profile (made by hand for the test: a version 3 config and a marker file).",
+  "scope": [
+   {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j2-store-share.html#storage-start",
+    "label": "Storage starts"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j2-linux/j2-lin-01-storage-in-applications.png",
+   "evidence/2026-12-24/j2-linux/j2-lin-02-install-dialog-module-upgrade.png",
+   "evidence/2026-12-24/j2-linux/j2-lin-03-storage-running-after-migration.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j3-sequence-lez-seq-hold-stake-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Earn the minimum stake (25 TestToken)",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: PoWClaim holds 6.81 TestToken (1027 claims in History, last on 22 Dec), below the 25 TestToken minimum stak.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-hold-stake",
+    "label": "Earn the minimum stake (25 TestToken)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j3-linux/j3-rel-01-mining-tab.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j5-publish-app-publish-repo-linux-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Publish it in your own repository (logos-repo.json) (Linux)",
+  "body": "Re-read 2026-12-24 (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
+    "label": "Publish it in your own repository (logos-repo.json)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j5-linux/j5-lin-01-settings-package-repositories-label.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j13-lez-tokens-lt-install-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Logos DEX App and Token",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed): Package Manager › All lists Logos DEX App 0.3.2 (Amm) and Token 0.1.2, each with Install.",
+  "scope": [
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-install",
+    "label": "Install the Logos DEX App and Token"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j13-linux/j13-rel-01-pm-amm-dex-0.3.2.png",
+   "evidence/2026-12-24/j13-linux/j13-rel-02-dex-install-downgrades-lez-core.png",
+   "evidence/2026-12-24/j13-linux/j13-rel-03-pm-token-0.1.2.png",
+   "evidence/2026-12-24/j13-linux/j13-rel-04-token-install-downgrades-lez-core.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-connect-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Connect to a node, the recommended one or one you choose",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Monero Wallet 0.2.1 from the catalog, stagenet, the wallet restored on 2026-12-23: the network sheet shows stagenet with public sources, the earlier choice remembered.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-connect",
+    "label": "Connect to a node, the recommended one or one you choose"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j16-linux/j16-rel-01-open-no-wallets-yet.png",
+   "evidence/2026-12-24/j16-linux/j16-rel-02-after-5s-stagenet-wallet.png",
+   "evidence/2026-12-24/j16-linux/j16-rel-03-network-sheet.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-wallet-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create or restore a wallet, with a password, and write down its seed",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Monero Wallet 0.2.1 from the catalog, stagenet, the wallet restored on 2026-12-23: opened with its password; 0.00035126 XMR, then connected.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-wallet",
+    "label": "Create or restore a wallet, with a password, and write down its seed"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j16-linux/j16-rel-04-opened-balance-while-connecting.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-receive-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Receive Monero to an address or its QR code",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Monero Wallet 0.2.1 from the catalog, stagenet, the wallet restored on 2026-12-23: main address 55Go32KXj2…ERHRifgbJ1 with QR and copy.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-receive",
+    "label": "Receive Monero to an address or its QR code"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j16-linux/j16-rel-05-receive.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-send-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fill in Send and review it",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Monero Wallet 0.2.1 from the catalog, stagenet, the wallet restored on 2026-12-23: 0.0001 XMR to the wallet's own address; the review was ready within 45 s: To 'Your own address', fe.",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
+    "label": "Fill in Send and review it"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j16-linux/j16-rel-06-send-own-address-notice.png",
+   "evidence/2026-12-24/j16-linux/j16-rel-07-review.png",
+   "evidence/2026-12-24/j16-linux/j16-rel-08-sent.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j16-send-monero-xmr-done-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it in activity",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Monero Wallet 0.2.1 from the catalog, stagenet, the wallet restored on 2026-12-23: Activity showed 'Sent · Pending, not in a block yet −0.0001 XMR' at once; by 18:46 'To yourself −0..",
+  "scope": [
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
+    "label": "See it in activity"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j16-linux/j16-rel-09-activity-pending.png",
+   "evidence/2026-12-24/j16-linux/j16-rel-10-activity-to-yourself-confirmed.png",
+   "evidence/2026-12-24/j16-linux/j16-rel-11-balance-after.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-node-linux-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install the Zcash Zebra Node and let it sync (Linux)",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Zcash Wallet 0.2.2 from the catalog, testnet, the wallet restored on 2026-12-23: Zcash Zebra Node app in the sidebar (installed 2026-12-23); started 18:38:40, resumed from 393,600: 4.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-node",
+    "label": "Install the Zcash Zebra Node and let it sync"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j17-linux/j17-rel-12-zebra-app.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-13-zebra-1min.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-14-zebra-8min.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-15-zebra-43min-cap.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-16-zebra-stopped.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-wallet-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create or restore a wallet and keep its recovery phrase",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Zcash Wallet 0.2.2 from the catalog, testnet, the wallet restored on 2026-12-23: the list shows zec-lanef 'from block 4470000'; opened with its password, showed 0 ZEC + 0.99988 pendi.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-wallet"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-wallet",
+    "label": "Create or restore a wallet and keep its recovery phrase"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j17-linux/j17-rel-02-home-synced-servers-degraded.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-receive-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Receive Zcash to a shielded address or its QR code",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Zcash Wallet 0.2.2 from the catalog, testnet, the wallet restored on 2026-12-23: a shielded unified address (utest1v6r3kryjwc0dda…kcxrsxeq) with copy, used as the recipient of the se.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-receive"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-receive",
+    "label": "Receive Zcash to a shielded address or its QR code"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j17-linux/j17-rel-03-receive.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-send-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Fill in Send and review the fee and anything made public",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Zcash Wallet 0.2.2 from the catalog, testnet, the wallet restored on 2026-12-23: 0.001 ZEC to the wallet's own address; Review built within 90 s on the first try: fee 0.00002, spent .",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-send",
+    "label": "Fill in Send and review the fee and anything made public"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j17-linux/j17-rel-04-send-filled.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-05-review-expiry.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-approve-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Approve it with the wallet password",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Zcash Wallet 0.2.2 from the catalog, testnet, the wallet restored on 2026-12-23: the review says 'Approve within 30 s, or review it again.'; 'Approve with your password' at 18:36:34,.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-approve"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-approve",
+    "label": "Approve it with the wallet password"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j17-linux/j17-rel-06-approve-password.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-07-proving-signing.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-08-sent-accepted.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j17-send-zcash-zec-done-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: See it in history",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, miner testbed) with Zcash Wallet 0.2.2 from the catalog, testnet, the wallet restored on 2026-12-23: Activity 'Sent −0.001 ZEC · fee 0.00002 ZEC pending · expires in 117 blocks', then 'Sent −0.00002 ZEC.",
+  "scope": [
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-done"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-done",
+    "label": "See it in history"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j17-linux/j17-rel-09-activity-pending.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-10-activity-confirmed-no-yourself-label.png",
+   "evidence/2026-12-24/j17-linux/j17-rel-11-home-after.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j18-app-requests-ir-start-2026-12-24",
+  "date": "2026-12-24",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Do something that needs another app (bridging to LEZ, say)",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, Linux, khidr) with LEZ App 1.5.0 (a new testnet wallet) and Blockchain app 0.4.4 from the catalog.",
+  "scope": [
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
+    "label": "Do something that needs another app (bridging to LEZ, say)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-24/j18-linux/j18-lin-01-bridge-in-no-response-after-update.png",
+   "evidence/2026-12-24/j18-linux/j18-lin-02-consent-after-restart.png",
+   "evidence/2026-12-24/j18-linux/j18-lin-03-bc-bridge-prefilled.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
  },
  {
   "id": "issue-logos-basecamp-630-merged",
@@ -442,31 +1850,6 @@
    "evidence/2026-12-23/j4-macos/p008-44-cant-reach-sequencer-while-lez-core-busy.png",
    "evidence/2026-12-23/j4-macos/p008-lez-core-timeouts-log.txt",
    "evidence/2026-12-23/j4-macos/p008-46-lez-credited-0-01.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j22-lez-withdraw-wd-open-2026-12-23",
-  "date": "2026-12-23",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Open Bridge › LEZ to L1 in the LEZ Wallet",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ.",
-  "scope": [
-   {
-    "journey": "j22-lez-withdraw",
-    "step": "wd-open"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
-    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-23/j22-linux/j22-lin-01-lez-to-l1-withdrawals-off.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -887,10 +2270,6 @@
   "body": "Filed: \"Explorer states guesses as facts: 'Up to date' with the node stopped, endless loading while a proof runs, 'Account not found' on a timeout\". Still open.",
   "scope": [
    {
-    "journey": "j20-lez-transfer",
-    "step": "confirmed"
-   },
-   {
     "journey": "j21-lez-private",
     "step": "pv-send-private"
    }
@@ -1151,30 +2530,6 @@
   "state": "merged"
  },
  {
-  "id": "issue-logos-docs-793-closed",
-  "date": "2026-12-15",
-  "time": "19:20",
-  "kind": "issue",
-  "title": "logos-docs#793 closed",
-  "body": "Closed: \"LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in\". Filed on 2026-12-15.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "fa-key"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/793",
-    "label": "logos-docs#793"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-basecamp-656-merged",
   "date": "2026-12-15",
   "time": "18:24",
@@ -1199,54 +2554,6 @@
   "state": "merged"
  },
  {
-  "id": "issue-logos-blockchain-ui-135-closed",
-  "date": "2026-12-15",
-  "time": "18:03",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#135 closed",
-  "body": "Closed: \"The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed\". Filed on 2026-12-14.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "run-node"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/135",
-    "label": "logos-blockchain-ui#135"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-blockchain-ui-139-closed",
-  "date": "2026-12-15",
-  "time": "18:03",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#139 closed",
-  "body": "Closed: \"After an app update with the node still running, the app shows Not started and Start Node fails: 'The node is already running'\". Filed on 2026-12-15.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "run-node"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/139",
-    "label": "logos-blockchain-ui#139"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-docs-792-merged",
   "date": "2026-12-15",
   "time": "14:58",
@@ -1257,10 +2564,6 @@
    {
     "journey": "j4-mine-bridge",
     "step": "bridge"
-   },
-   {
-    "journey": "j20-lez-transfer",
-    "step": "br-code"
    }
   ],
   "links": [
@@ -1321,54 +2624,6 @@
   "source": "github",
   "public_ok": true,
   "state": "merged"
- },
- {
-  "id": "issue-logos-blockchain-ui-139-filed",
-  "date": "2026-12-15",
-  "time": "12:35",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#139 filed",
-  "body": "Filed: \"After an app update with the node still running, the app shows Not started and Start Node fails: 'The node is already running'\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "run-node"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/139",
-    "label": "logos-blockchain-ui#139"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-docs-793-filed",
-  "date": "2026-12-15",
-  "time": "12:35",
-  "kind": "issue",
-  "title": "logos-docs#793 filed",
-  "body": "Filed: \"LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in\". Closed.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "fa-key"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/793",
-    "label": "logos-docs#793"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-rln-module-17-filed",
@@ -1511,34 +2766,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-execution-zone-wallet-ui-77-filed",
-  "date": "2026-12-15",
-  "time": "09:37",
-  "kind": "issue",
-  "title": "logos-execution-zone-wallet-ui#77 filed",
-  "body": "Filed: \"Account scan stops for good when the sequencer refuses a block range as too big (-32008), with no retry and, on master, a wrong reason\". Still open.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "lez-open"
-   },
-   {
-    "journey": "j21-lez-private",
-    "step": "pv-balance"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/77",
-    "label": "logos-execution-zone-wallet-ui#77"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
   "id": "issue-logos-eth-wallet-ui-49-filed",
   "date": "2026-12-15",
   "time": "09:33",
@@ -1649,10 +2876,6 @@
    {
     "journey": "j4-mine-bridge",
     "step": "bridge"
-   },
-   {
-    "journey": "j20-lez-transfer",
-    "step": "br-code"
    }
   ],
   "links": [
@@ -1787,7 +3010,7 @@
   "time": null,
   "kind": "status",
   "title": "Get the account's initial key from its owner: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2. Blocked on findable. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2.",
   "scope": [
    {
     "journey": "j20-lez-transfer",
@@ -2758,30 +3981,6 @@
   "state": "merged"
  },
  {
-  "id": "issue-logos-blockchain-ui-135-filed",
-  "date": "2026-12-14",
-  "time": "15:45",
-  "kind": "issue",
-  "title": "logos-blockchain-ui#135 filed",
-  "body": "Filed: \"The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed\". Closed.",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "run-node"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/135",
-    "label": "logos-blockchain-ui#135"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-blockchain-ui-136-filed",
   "date": "2026-12-14",
   "time": "15:45",
@@ -2935,8 +4134,8 @@
   "date": "2026-12-14",
   "time": null,
   "kind": "status",
-  "title": "Copy the account's deposit code: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on understandable, documented.",
+  "title": "Choose the account to bridge into: Not checked → Friction",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2.",
   "scope": [
    {
     "journey": "j20-lez-transfer",
@@ -2946,7 +4145,7 @@
   "links": [
    {
     "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#br-code",
-    "label": "Copy the account's deposit code"
+    "label": "Choose the account to bridge into"
    }
   ],
   "media": [],
@@ -2959,7 +4158,7 @@
   "time": null,
   "kind": "status",
   "title": "Open the LEZ Wallet and see your balance: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.2. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.2.",
   "scope": [
    {
     "journey": "j20-lez-transfer",
@@ -2982,7 +4181,7 @@
   "time": null,
   "kind": "status",
   "title": "See the private balance (the private scan catches up): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2. Blocked on works. Friction on understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.2.",
   "scope": [
    {
     "journey": "j21-lez-private",
@@ -3425,37 +4624,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j4-mine-bridge-run-node-2026-12-14",
-  "date": "2026-12-14",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Run a Logos Blockchain node (Quick start)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux, miner testbed) with the catalog's Blockchain app 0.4.2, updated to 0.4.3 during the run (blockchain_module 0.4.3, signed by Logos).",
-  "scope": [
-   {
-    "journey": "j4-mine-bridge",
-    "step": "run-node"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j4-mine-bridge.html#run-node",
-    "label": "Run a Logos Blockchain node (Quick start)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-14/j4-linux/j4-lin-02-not-started-after-launch.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-03-bootstrapping-at-tip-fund-disabled.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-20-fresh-applications-no-apps.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-21-fresh-blockchain-signed.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-24-fresh-quick-start.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-26-fresh-syncing-52min-ram.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j4-mine-bridge-empowering-2026-12-14",
   "date": "2026-12-14",
   "time": null,
@@ -3547,138 +4715,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j20-lez-transfer-lez-open-2026-12-14",
-  "date": "2026-12-14",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Open the LEZ Wallet and see your balance",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux, miner testbed) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "lez-open"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#lez-open",
-    "label": "Open the LEZ Wallet and see your balance"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j20-lez-transfer-br-code-2026-12-14",
-  "date": "2026-12-14",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Copy the account's deposit code",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "br-code"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#br-code",
-    "label": "Copy the account's deposit code"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j20-lez-transfer-fa-key-2026-12-14",
-  "date": "2026-12-14",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Get the account's initial key from its owner",
-  "body": "Findable, block: LEZ Wallet 1.4.1 (catalog, Linux, 2026-12-14) shows each account's address and, under Bridge › L1 to LEZ, its deposit code; neither its screens nor its released package mention an initial key.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "fa-key"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#fa-key",
-    "label": "Get the account's initial key from its owner"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j21-lez-private-pv-balance-2026-12-14",
-  "date": "2026-12-14",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: See the private balance (the private scan catches up)",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run: the Accounts panel showed 'Syncing 13153 / 17103' all session under 'Private accounts are found by sc.",
-  "scope": [
-   {
-    "journey": "j21-lez-private",
-    "step": "pv-balance"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
-    "label": "See the private balance (the private scan catches up)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j22-lez-withdraw-wd-open-2026-12-14",
-  "date": "2026-12-14",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Open Bridge › LEZ to L1 in the LEZ Wallet",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos: the Bridge tab sits next to Send and opens on two choices, LEZ → L1 and L1 → LEZ.",
-  "scope": [
-   {
-    "journey": "j22-lez-withdraw",
-    "step": "wd-open"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j22-lez-withdraw.html#wd-open",
-    "label": "Open Bridge › LEZ to L1 in the LEZ Wallet"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png",
-   "evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j24-node-keys-nk-notice-2026-12-14",
   "date": "2026-12-14",
   "time": null,
@@ -3709,7 +4745,7 @@
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. Steps checked on it since: 38, in 10 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 3 more.",
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 67, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 10 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -3793,19 +4829,67 @@
    },
    {
     "journey": "j20-lez-transfer",
+    "step": "recipient"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "review"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "send"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "confirmed"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "recipient-sees"
+   },
+   {
+    "journey": "j20-lez-transfer",
     "step": "br-code"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-deposit"
    },
    {
     "journey": "j20-lez-transfer",
     "step": "fa-key"
    },
    {
+    "journey": "j20-lez-transfer",
+    "step": "fa-send"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   },
+   {
     "journey": "j21-lez-private",
     "step": "pv-balance"
    },
    {
+    "journey": "j21-lez-private",
+    "step": "pv-send-private"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-unshield"
+   },
+   {
     "journey": "j22-lez-withdraw",
     "step": "wd-open"
+   },
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-fill"
+   },
+   {
+    "journey": "j22-lez-withdraw",
+    "step": "wd-review"
    },
    {
     "journey": "j23-restore-wallet",
@@ -3836,6 +4920,22 @@
     "step": "nk-same-keys"
    },
    {
+    "journey": "j2-store-share",
+    "step": "storage-start"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
+   },
+   {
+    "journey": "j5-publish-app",
+    "step": "publish-repo"
+   },
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   },
+   {
     "journey": "j7-open-link",
     "step": "ol-setup"
    },
@@ -3846,6 +4946,58 @@
    {
     "journey": "j7-open-link",
     "step": "ol-confirm"
+   },
+   {
+    "journey": "j13-lez-tokens",
+    "step": "lt-install"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-connect"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-wallet"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-receive"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-send"
+   },
+   {
+    "journey": "j16-send-monero",
+    "step": "xmr-done"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-wallet"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-receive"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-send"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-approve"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-done"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node"
+   },
+   {
+    "journey": "j18-app-requests",
+    "step": "ir-start"
    },
    {
     "journey": "j19-node-health",
@@ -4251,34 +5403,6 @@
    {
     "url": "https://github.com/logos-co/logos-docs/issues/695",
     "label": "logos-docs#695"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-docs-702-filed",
-  "date": "2026-12-10",
-  "time": "15:00",
-  "kind": "issue",
-  "title": "logos-docs#702 filed",
-  "body": "Filed: \"[Journey] Publish your app in your own repository\". Closed.",
-  "scope": [
-   {
-    "journey": "j5-publish-app",
-    "step": "publish-repo"
-   },
-   {
-    "journey": "j5-publish-app",
-    "step": "sign"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/702",
-    "label": "logos-docs#702"
    }
   ],
   "media": [],
@@ -6118,35 +7242,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j17-send-zcash-zec-node-linux-2026-12-10",
-  "date": "2026-12-10",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Install the Zcash Zebra Node and let it sync (Linux)",
-  "body": "Linux, 12-10: Zcash Zebra Node is in Applications > Wallet, on the last row (scroll); installed in about 30 s.",
-  "scope": [
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-node"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-node",
-    "label": "Install the Zcash Zebra Node and let it sync"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o01-zebra-node-details.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o02-zebra-opens-stopped-testnet.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o03-zebra-first-blocks.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o04-zebra-tip-3626026.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o05-zebra-9pct-33min.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j17-send-zcash-zec-node-macos-2026-12-10",
   "date": "2026-12-10",
   "time": null,
@@ -6247,85 +7342,6 @@
   ],
   "media": [
    "evidence/2026-12-10/j17-send-zcash/j17-mac-m-09-receive.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j17-send-zcash-zec-send-2026-12-10",
-  "date": "2026-12-10",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Fill in Send and review the fee and anything made public",
-  "body": "Linux, 12-10, public sources, wallet scanned to the tip (1 ZEC spendable).",
-  "scope": [
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-send"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-send",
-    "label": "Fill in Send and review the fee and anything made public"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o10-scan-done-1-zec.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o11-send-form.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o12-review.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j17-send-zcash-zec-approve-2026-12-10",
-  "date": "2026-12-10",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Approve it with the wallet password",
-  "body": "Linux, 12-10: Approve opens 'Approve with your password: Send 0.001 ZEC, plus a 0.0001 ZEC fee.' with one password field.",
-  "scope": [
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-approve"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-approve",
-    "label": "Approve it with the wallet password"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o13-approve-password.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o14-accepted.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j17-send-zcash-zec-done-2026-12-10",
-  "date": "2026-12-10",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: See it in history",
-  "body": "Linux, 12-10: Activity listed it at once as 'pending, expires in 117 blocks', then '2 conf' at 16:03 (about 2 min).",
-  "scope": [
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-done"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-done",
-    "label": "See it in history"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o15-activity-2-conf.png",
-   "evidence/2026-12-10/j17-send-zcash/j17-lin-o16-home-after.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -8716,7 +9732,7 @@
   "time": null,
   "kind": "status",
   "title": "Connect to a node, the recommended one or one you choose: Not checked → Partly checked",
-  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j16-send-monero",
@@ -8739,7 +9755,7 @@
   "time": null,
   "kind": "status",
   "title": "See it in activity: Not checked → Partly checked",
-  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1.",
+  "body": "Status changed from Not checked to Partly checked, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j16-send-monero",
@@ -8854,7 +9870,7 @@
   "time": null,
   "kind": "status",
   "title": "Fill in Send and review it: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j16-send-monero",
@@ -8923,7 +9939,7 @@
   "time": null,
   "kind": "status",
   "title": "Receive Zcash to a shielded address or its QR code: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
   "scope": [
    {
     "journey": "j17-send-zcash",
@@ -9015,7 +10031,7 @@
   "time": null,
   "kind": "status",
   "title": "Do something that needs another app (bridging to LEZ, say): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, leads-on. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j18-app-requests",
@@ -9176,7 +10192,7 @@
   "time": null,
   "kind": "status",
   "title": "Publish it in your own repository (logos-repo.json) (Windows): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -12051,7 +13067,7 @@
   "time": null,
   "kind": "status",
   "title": "Fill in Send and review it (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j16-send-monero",
@@ -12189,7 +13205,7 @@
   "time": null,
   "kind": "status",
   "title": "Receive Zcash to a shielded address or its QR code (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on leads-on.",
   "scope": [
    {
     "journey": "j17-send-zcash",
@@ -12948,7 +13964,7 @@
   "time": null,
   "kind": "status",
   "title": "Send to the initial key: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on understandable.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on understandable, leads-on.",
   "scope": [
    {
     "journey": "j20-lez-transfer",
@@ -12971,7 +13987,7 @@
   "time": null,
   "kind": "status",
   "title": "Shield public TestToken into your private account: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented.",
   "scope": [
    {
     "journey": "j21-lez-private",
@@ -13316,7 +14332,7 @@
   "time": null,
   "kind": "status",
   "title": "Publish it in your own repository (logos-repo.json) (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -13339,7 +14355,7 @@
   "time": null,
   "kind": "status",
   "title": "Publish it in your own repository (logos-repo.json) (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on installs, understandable.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -13362,7 +14378,7 @@
   "time": null,
   "kind": "status",
   "title": "Sign it, so people aren't asked to install anyway (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -13385,7 +14401,7 @@
   "time": null,
   "kind": "status",
   "title": "Sign it, so people aren't asked to install anyway (macOS): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -13408,7 +14424,7 @@
   "time": null,
   "kind": "status",
   "title": "Sign it, so people aren't asked to install anyway (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -15179,90 +16195,12 @@
   "public_ok": true
  },
  {
-  "id": "check-j20-lez-transfer-fa-send-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Send to the initial key",
-  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed): a public send from a funded account to sqYKFS…DaJ, a never-used account in another wallet.",
-  "scope": [
-   {
-    "journey": "j20-lez-transfer",
-    "step": "fa-send"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j20-lez-transfer.html#fa-send",
-    "label": "Send to the initial key"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j13-lez-tokens/c-051-fund-fee.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j21-lez-private-pv-shield-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Shield public TestToken into your private account",
-  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Create and swap tokens on LEZ run: Send › Shielded, from public 8n5C5b…xE18, 0.05 TestToken to a private keys group of the same wallet (npk 9696c8…, vpk 490861…).",
-  "scope": [
-   {
-    "journey": "j21-lez-private",
-    "step": "pv-shield"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-shield",
-    "label": "Shield public TestToken into your private account"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j13-lez-tokens/c-036-shielded-filled.png",
-   "evidence/2026-12-09/j13-lez-tokens/c-037-shielded-fee.png",
-   "evidence/2026-12-09/j13-lez-tokens/c-038-shielded-sending.png",
-   "evidence/2026-12-09/j13-lez-tokens/c-044-shielded-success.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j21-lez-private-pv-balance-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: See the private balance (the private scan catches up)",
-  "body": "Checked 2026-12-14 on Basecamp 0.4.2 (released build, Linux) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run: the Accounts panel showed 'Syncing 13153 / 17103' all session under 'Private accounts are found by sc.",
-  "scope": [
-   {
-    "journey": "j21-lez-private",
-    "step": "pv-balance"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j21-lez-private.html#pv-balance",
-    "label": "See the private balance (the private scan catches up)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j13-lez-tokens/c-046-private-9696.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j22-lez-withdraw-wd-review-2026-12-09",
   "date": "2026-12-09",
   "time": null,
   "kind": "check",
   "title": "Checked: Review the fee and withdraw",
-  "body": "Checked 2026-12-09 in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed), during the Mine tokens and bridge them to LEZ run: Withdraw 0.01 TestToken from 8n5C5b…xE18 to PoWClaim's key.",
+  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: not reachable, the form is disabled, so there is no review and nothing is charged (it fails closed before a.",
   "scope": [
    {
     "journey": "j22-lez-withdraw",
@@ -15471,32 +16409,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j3-sequence-lez-seq-hold-stake-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Earn the minimum stake (25 TestToken)",
-  "body": "Rechecked 2026-12-09 on Basecamp 0.4.1 with the catalog's Blockchain app 0.4.2.",
-  "scope": [
-   {
-    "journey": "j3-sequence-lez",
-    "step": "seq-hold-stake"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j3-sequence-lez.html#seq-hold-stake",
-    "label": "Earn the minimum stake (25 TestToken)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j4-mine-bridge/c-014-mining.png",
-   "evidence/2026-12-09/j4-mine-bridge/c-020-deposit-notes.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j3-sequence-lez-seq-hold-stake-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -15652,40 +16564,12 @@
   "public_ok": true
  },
  {
-  "id": "check-j5-publish-app-publish-repo-linux-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Publish it in your own repository (logos-repo.json) (Linux)",
-  "body": "Made a throwaway public repository (xAlisher/journeys-test-catalog): the signed .lgx as a release asset, index.json built and fully validated with logos-modules-release-tool's index.py, and a hand-written logos-repo.json, both on the main branch.",
-  "scope": [
-   {
-    "journey": "j5-publish-app",
-    "step": "publish-repo"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j5-publish-app.html#publish-repo",
-    "label": "Publish it in your own repository (logos-repo.json)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j5-publish-app/j5-lin-00-throwaway-repo.png",
-   "evidence/2026-12-09/j5-publish-app/j5-lin-02-own-repository-added.png",
-   "evidence/2026-12-09/j5-publish-app/j5-lin-03-app-listed-from-own-repo.png",
-   "evidence/2026-12-09/j5-publish-app/j5-lin-05-installed-from-own-repo-opens.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j5-publish-app-publish-repo-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
   "kind": "check",
   "title": "Checked: Publish it in your own repository (logos-repo.json) (macOS)",
-  "body": "Added the throwaway repository on the Mac: its Linux-only Hello Lane B 1.0.0 was listed and offered for install like any app, and failed with 'Package does not contain variant for platform: darwin-arm64 (package provides: linux-amd64)', then a Retry button.",
+  "body": "Re-read 2026-12-24 (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -15714,7 +16598,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Publish it in your own repository (logos-repo.json) (Windows)",
-  "body": "Installing side only, with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): the Linux run's repository (xAlisher/journeys-test-catalog) added at once and listed Hello Lane B 1.1.0; Install, t.",
+  "body": "Re-read 2026-12-24 (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -15741,7 +16625,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Sign it, so people aren't asked to install anyway (Linux)",
-  "body": "Built lgx with nix build github:logos-co/logos-package#lgx, then lgx keygen, lgx sign and lgx verify (Signature is valid) with a throwaway key.",
+  "body": "Re-read 2026-12-24 (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -15766,7 +16650,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Sign it, so people aren't asked to install anyway (macOS)",
-  "body": "nix build github:logos-co/logos-package#lgx gave lgx 0.1.0 on the Mac at once (binary cache); lgx add, lgx sign with the repository's throwaway key, then lgx verify printed Signature is valid.",
+  "body": "Re-read 2026-12-24 (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -15791,7 +16675,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Sign it, so people aren't asked to install anyway (Windows)",
-  "body": "In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: 'Signature is valid' with a throwaway key.",
+  "body": "Re-read 2026-12-24 (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -18687,35 +19571,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j13-lez-tokens-lt-install-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Install the Logos DEX App and Token",
-  "body": "Logos DEX App 0.3.1 (Amm category) and Token 0.1.1 (Token category) both install from the catalog, unsigned.",
-  "scope": [
-   {
-    "journey": "j13-lez-tokens",
-    "step": "lt-install"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j13-lez-tokens.html#lt-install",
-    "label": "Install the Logos DEX App and Token"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c37-dex-install-downgrades-lez-core.png",
-   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c39-lez-wallet-incompatible.png",
-   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c41-token-install-dialog.png",
-   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c42-token-create-definition.png",
-   "evidence/2026-12-09/j13-lez-tokens/j13-lin-c43-dex-trade.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j13-lez-tokens-lt-install-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -19571,31 +20426,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j16-send-monero-xmr-connect-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Connect to a node, the recommended one or one you choose",
-  "body": "Opens on stagenet, a test network, by default (picker: mainnet, stagenet, testnet, regtest).",
-  "scope": [
-   {
-    "journey": "j16-send-monero",
-    "step": "xmr-connect"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-connect",
-    "label": "Connect to a node, the recommended one or one you choose"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-07-saved.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j16-send-monero-xmr-connect-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -19727,32 +20557,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j16-send-monero-xmr-wallet-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Create or restore a wallet, with a password, and write down its seed",
-  "body": "Name, label and password twice.",
-  "scope": [
-   {
-    "journey": "j16-send-monero",
-    "step": "xmr-wallet"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-wallet",
-    "label": "Create or restore a wallet, with a password, and write down its seed"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-09-create-redacted.png",
-   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-10-create-filled-redacted.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j16-send-monero-xmr-wallet-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -19775,31 +20579,6 @@
    "evidence/2026-12-09/j16-send-monero/j16-mac-04-restore-form.png",
    "evidence/2026-12-09/j16-send-monero/j16-mac-05-after-restore.png",
    "evidence/2026-12-09/j16-send-monero/j16-mac-06-sync-1min.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j16-send-monero-xmr-receive-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Receive Monero to an address or its QR code",
-  "body": "Receive shows the address, a QR, a payment URL with an optional amount, and subaddresses.",
-  "scope": [
-   {
-    "journey": "j16-send-monero",
-    "step": "xmr-receive"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-receive",
-    "label": "Receive Monero to an address or its QR code"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j16-send-monero/j16-lin-xmr-13-receive-redacted.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -19830,33 +20609,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j16-send-monero-xmr-send-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Fill in Send and review it",
-  "body": "0.0005 stagenet XMR showed, unlocked.",
-  "scope": [
-   {
-    "journey": "j16-send-monero",
-    "step": "xmr-send"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-send",
-    "label": "Fill in Send and review it"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-02-home-crop.png",
-   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-04-review-crop.png",
-   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-05-sent-crop.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "check-j16-send-monero-xmr-send-macos-2026-12-09",
   "date": "2026-12-09",
   "time": null,
@@ -19878,31 +20630,6 @@
   "media": [
    "evidence/2026-12-09/j16-send-monero/j16-mac-08-send-form.png",
    "evidence/2026-12-09/j16-send-monero/j16-mac-09-review.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j16-send-monero-xmr-done-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: See it in activity",
-  "body": "Activity: pending at once, then 'to yourself · fee 0.00003034 XMR, 3 conf (locked)' within 2 min.",
-  "scope": [
-   {
-    "journey": "j16-send-monero",
-    "step": "xmr-done"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j16-send-monero.html#xmr-done",
-    "label": "See it in activity"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j16-send-monero/j16-lin-p2-xmr-07-activity-crop.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -19982,84 +20709,6 @@
    "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-07-open.png",
    "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-08-network-dropdown.png",
    "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-10-saved.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j17-send-zcash-zec-wallet-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Create or restore a wallet and keep its recovery phrase",
-  "body": "Name and password twice; created in seconds from the current block (4,718,715).",
-  "scope": [
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-wallet"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-wallet",
-    "label": "Create or restore a wallet and keep its recovery phrase"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-12-create-filled.png",
-   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-13-created.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j17-send-zcash-zec-receive-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Receive Zcash to a shielded address or its QR code",
-  "body": "Shielded tab: a unified address with QR and copy.",
-  "scope": [
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-receive"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j17-send-zcash.html#zec-receive",
-    "label": "Receive Zcash to a shielded address or its QR code"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-14-receive.png",
-   "evidence/2026-12-09/j17-send-zcash/j17-lin-zec-15-transparent.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j18-app-requests-ir-start-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Do something that needs another app (bridging to LEZ, say)",
-  "body": "Blockchain 0.4.2 (signed by Logos) has Accounts, Transfer and Channel Deposit; the deposit asks for 'Metadata (base58)' typed by hand.",
-  "scope": [
-   {
-    "journey": "j18-app-requests",
-    "step": "ir-start"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j18-app-requests.html#ir-start",
-    "label": "Do something that needs another app (bridging to LEZ, say)"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j18-app-requests/j18-lin-c22-blockchain-wallet-tab.png",
-   "evidence/2026-12-09/j18-app-requests/j18-lin-c23-channel-deposit-manual-metadata.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -20963,7 +21612,7 @@
   "time": null,
   "kind": "status",
   "title": "Storage starts (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on works. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j2-store-share",
@@ -21167,10 +21816,6 @@
    {
     "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
-   },
-   {
-    "journey": "j18-app-requests",
-    "step": "ir-start"
    }
   ],
   "links": [
@@ -21486,10 +22131,6 @@
    },
    {
     "journey": "j20-lez-transfer",
-    "step": "fa-key"
-   },
-   {
-    "journey": "j20-lez-transfer",
     "step": "fa-send"
    },
    {
@@ -21694,10 +22335,6 @@
    },
    {
     "journey": "j3-sequence-lez",
-    "step": "seq-hold-stake"
-   },
-   {
-    "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
    },
    {
@@ -21711,6 +22348,10 @@
    {
     "journey": "j3-sequence-lez",
     "step": "seq-earn"
+   },
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-hold-stake"
    },
    {
     "journey": "j5-publish-app",
@@ -22102,6 +22743,14 @@
    },
    {
     "journey": "j17-send-zcash",
+    "step": "zec-node"
+   },
+   {
+    "journey": "j17-send-zcash",
+    "step": "zec-node-pick"
+   },
+   {
+    "journey": "j17-send-zcash",
     "step": "zec-send"
    },
    {
@@ -22111,14 +22760,6 @@
    {
     "journey": "j17-send-zcash",
     "step": "zec-done"
-   },
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-node"
-   },
-   {
-    "journey": "j17-send-zcash",
-    "step": "zec-node-pick"
    },
    {
     "journey": "j18-app-requests",
@@ -22531,10 +23172,6 @@
    {
     "journey": "j3-sequence-lez",
     "step": "seq-bridge-stake"
-   },
-   {
-    "journey": "j18-app-requests",
-    "step": "ir-start"
    }
   ],
   "links": [
@@ -22793,54 +23430,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-storage-module-127-merged",
-  "date": "2026-12-02",
-  "time": "07:21",
-  "kind": "issue",
-  "title": "logos-storage-module#127 merged",
-  "body": "Merged: \"fix: copy the old data when the move crosses filesystems\". Opened on 2026-12-02.",
-  "scope": [
-   {
-    "journey": "j2-store-share",
-    "step": "storage-start"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-storage-module/pull/127",
-    "label": "logos-storage-module#127"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
- },
- {
-  "id": "issue-logos-storage-module-127-opened",
-  "date": "2026-12-02",
-  "time": "06:53",
-  "kind": "issue",
-  "title": "logos-storage-module#127 opened",
-  "body": "PR opened: \"fix: copy the old data when the move crosses filesystems\". Merged.",
-  "scope": [
-   {
-    "journey": "j2-store-share",
-    "step": "storage-start"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-storage-module/pull/127",
-    "label": "logos-storage-module#127"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
- },
- {
   "id": "status-j1-first-chat-get-basecamp-2",
   "date": "2026-12-02",
   "time": null,
@@ -22984,7 +23573,7 @@
   "time": null,
   "kind": "status",
   "title": "Earn the minimum stake (25 TestToken): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on works, understandable, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.0. Friction on findable, works, understandable, leads-on.",
   "scope": [
    {
     "journey": "j3-sequence-lez",

@@ -44,6 +44,11 @@
   "listed": true,
   "title": "Build and run a Logos core module"
  },
+ "https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue": {
+  "kind": "docs",
+  "listed": true,
+  "title": "Publish your app in your own catalogue"
+ },
  "https://docs.logos.co/core/reference/lgx-package-format-and-bundling-reference": {
   "kind": "docs",
   "listed": true,
@@ -182,12 +187,6 @@
   "state": "open",
   "title": "Mining: a plan (stop at a share of stake, optional hours) (#116)"
  },
- "logos-blockchain/logos-blockchain-ui#135": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "The node doesn't start when Basecamp opens: after every restart or app update it reads Not started until Start Node is pressed"
- },
  "logos-blockchain/logos-blockchain-ui#136": {
   "kind": "issue",
   "labels": [],
@@ -199,12 +198,6 @@
   "labels": [],
   "state": "merged",
   "title": "fix(bridge): say LEZ usually credits within minutes; keep the progress in view on a short window"
- },
- "logos-blockchain/logos-blockchain-ui#139": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "After an app update with the node still running, the app shows Not started and Start Node fails: \"The node is already running\""
  },
  "logos-blockchain/logos-blockchain-ui#149": {
   "kind": "issue",
@@ -274,12 +267,6 @@
   "state": "merged",
   "title": "Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account"
  },
- "logos-blockchain/logos-execution-zone-wallet-ui#77": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Account scan stops for good when the sequencer refuses a block range as too big (-32008), with no retry and, on master, a wrong reason"
- },
  "logos-blockchain/logos-execution-zone-wallet-ui#78": {
   "kind": "pr",
   "labels": [],
@@ -297,6 +284,12 @@
   "labels": [],
   "state": "open",
   "title": "Explorer states guesses as facts: 'Up to date' with the node stopped, endless loading while a proof runs, 'Account not found' on a timeout"
+ },
+ "logos-blockchain/logos-execution-zone-wallet-ui#89": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Send: the review names the From account as the fee payer, but a private account pays"
  },
  "logos-co/journeys.logos.co#15": {
   "kind": "issue",
@@ -398,6 +391,12 @@
   "labels": [],
   "state": "open",
   "title": "apps.install: a batch of apps from one repository, for install links"
+ },
+ "logos-co/logos-basecamp#275": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Feature: let core modules declare autostart / auto-resume \u2014 run a module independent of UI plugins and tabs"
  },
  "logos-co/logos-basecamp#28": {
   "kind": "issue",
@@ -619,14 +618,6 @@
   "state": "closed",
   "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
  },
- "logos-co/logos-docs#702": {
-  "kind": "issue",
-  "labels": [
-   "type:journey"
-  ],
-  "state": "closed",
-  "title": "[Journey] Publish your app in your own repository"
- },
  "logos-co/logos-docs#775": {
   "kind": "issue",
   "labels": [],
@@ -639,11 +630,11 @@
   "state": "merged",
   "title": "docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code"
  },
- "logos-co/logos-docs#793": {
-  "kind": "issue",
+ "logos-co/logos-docs#864": {
+  "kind": "pr",
   "labels": [],
-  "state": "closed",
-  "title": "LEZ Wallet app guide: funding a new account by its account ID fails; a first transfer needs the initial key or a bridge in"
+  "state": "open",
+  "title": "docs(blockchain): correct how long new stake takes to become eligible"
  },
  "logos-co/logos-eth-wallet-ui#49": {
   "kind": "issue",
@@ -728,12 +719,6 @@
   "labels": [],
   "state": "open",
   "title": "A membership registered for this node's commitment by someone else is never picked up, and the commitment isn't stable enough to share"
- },
- "logos-co/logos-storage-module#127": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "fix: copy the old data when the move crosses filesystems"
  },
  "logos-co/logos-web#417": {
   "kind": "issue",

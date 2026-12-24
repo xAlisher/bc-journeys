@@ -1976,6 +1976,11 @@
    "date": "2026-12-09",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j16-send-monero/xmr-connect/macos": [
@@ -2002,6 +2007,11 @@
    "date": "2026-12-09",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j16-send-monero/xmr-done/macos": [
@@ -2167,6 +2177,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "partial",
+   "version": "0.4.2"
   }
  ],
  "j16-send-monero/xmr-send/macos": [
@@ -2228,6 +2243,11 @@
    "date": "2026-12-10",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j17-send-zcash/zec-done": [
@@ -2350,6 +2370,11 @@
    "date": "2026-12-10",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j17-send-zcash/zec-shield": [
@@ -2559,6 +2584,11 @@
    "date": "2026-12-09",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j18-app-requests/ir-start/macos": [
@@ -2858,6 +2888,11 @@
    "date": "2026-12-08",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j2-store-share/storage-start/macos": [
@@ -2917,6 +2952,11 @@
    "date": "2026-12-14",
    "status": "yellow",
    "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/br-deposit": [
@@ -2924,6 +2964,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/confirmed": [
@@ -2931,12 +2976,22 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/fa-key": [
   {
    "date": "2026-12-15",
    "status": "red",
+   "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "partial",
    "version": "0.4.2"
   }
  ],
@@ -2952,6 +3007,11 @@
    "date": "2026-12-14",
    "status": "yellow",
    "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/recipient": [
@@ -2959,6 +3019,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/recipient-sees": [
@@ -2966,6 +3031,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/review": [
@@ -2973,6 +3043,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/send": [
@@ -2980,12 +3055,22 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j21-lez-private/pv-balance": [
   {
    "date": "2026-12-14",
    "status": "red",
+   "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
    "version": "0.4.2"
   }
  ],
@@ -2994,6 +3079,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j21-lez-private/pv-shield": [
@@ -3008,6 +3098,11 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "partial",
+   "version": "0.4.2"
   }
  ],
  "j22-lez-withdraw/wd-arrive": [
@@ -3022,12 +3117,22 @@
    "date": "2026-12-15",
    "status": "unknown",
    "version": ""
+  },
+  {
+   "date": "2026-12-24",
+   "status": "red",
+   "version": "0.4.2"
   }
  ],
  "j22-lez-withdraw/wd-open": [
   {
    "date": "2026-12-14",
    "status": "partial",
+   "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "red",
    "version": "0.4.2"
   }
  ],
@@ -3347,6 +3452,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j5-publish-app/publish-repo/macos": [
@@ -3418,6 +3528,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j5-publish-app/sign/macos": [
@@ -3425,6 +3540,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j5-publish-app/sign/windows": [
