@@ -1,5 +1,106 @@
 [
  {
+  "id": "status-j7-open-link-ol-click-macos-3",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (macOS): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-landing-macos-3",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "status",
+  "title": "Land on a page that says what the link does and how to get Basecamp (macOS): Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.2. Friction on installs, understandable.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-click-macos-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link to an app on a web page (macOS)",
+  "body": "Safari 26.5 on macOS 26.5.1 with the released Basecamp 0.4.2 (2026-12-27).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j7-macos/j7-mac-05-safari-allow-prompt.png",
+   "evidence/2026-12-27/j7-macos/j7-mac-06-allow-opens-lez-app.png",
+   "evidence/2026-12-27/j7-macos/j7-mac-07-second-click-basecamp-in-front.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-macos-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (macOS)",
+  "body": "Safari 26.5 on macOS 26.5.1 with no app registered for basecamp:// links (2026-12-27; every Basecamp copy taken out of the system's app list for the test, then put back).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j7-macos/j7-mac-01-no-basecamp-dialog.png",
+   "evidence/2026-12-27/j7-macos/j7-mac-02-no-basecamp-safari-address-invalid.png",
+   "evidence/2026-12-27/j7-macos/j7-mac-03-get-basecamp-download-section.png",
+   "evidence/2026-12-27/j7-macos/j7-mac-04-macos-link-opens-github-release.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-docs-864-merged",
   "date": "2026-12-24",
   "time": "19:15",
@@ -3952,31 +4053,6 @@
   "public_ok": true
  },
  {
-  "id": "check-j7-open-link-ol-landing-macos-2026-12-15",
-  "date": "2026-12-15",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (macOS)",
-  "body": "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back).",
-  "scope": [
-   {
-    "journey": "j7-open-link",
-    "step": "ol-landing"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
-    "label": "Land on a page that says what the link does and how to get Basecamp"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-15/j7-site/j7-site-01-load-app-dialog-linux.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
   "id": "issue-logos-docs-775-closed",
   "date": "2026-12-14",
   "time": "17:39",
@@ -4821,7 +4897,7 @@
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. Steps checked on it since: 67, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 10 more.",
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 69, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 10 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -5022,6 +5098,14 @@
    {
     "journey": "j7-open-link",
     "step": "ol-confirm"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
    },
    {
     "journey": "j13-lez-tokens",
@@ -8152,7 +8236,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (macOS): Partly checked → Friction",
-  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -17088,7 +17172,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Click a link to an app on a web page (macOS)",
-  "body": "Mac (Apple silicon), Basecamp 0.4.1 installed and opened before, 2026-12-09.",
+  "body": "Safari 26.5 on macOS 26.5.1 with the released Basecamp 0.4.2 (2026-12-27).",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -17102,7 +17186,6 @@
    }
   ],
   "media": [
-   "evidence/2026-12-09/link/j7-mac-01-safari-allow-prompt.png",
    "evidence/2026-12-09/link/j7-mac-02-chrome-open-prompt.png"
   ],
   "source": "yaml",
@@ -17156,31 +17239,6 @@
   ],
   "media": [
    "evidence/2026-12-09/link/j7-win-01-edge-no-basecamp-nothing-happens.png"
-  ],
-  "source": "yaml",
-  "public_ok": true
- },
- {
-  "id": "check-j7-open-link-ol-landing-macos-2026-12-09",
-  "date": "2026-12-09",
-  "time": null,
-  "kind": "check",
-  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (macOS)",
-  "body": "Safari on macOS 26.5.1 with no app registered for basecamp:// links (every Basecamp copy taken out of the system's app list for the test, then put back).",
-  "scope": [
-   {
-    "journey": "j7-open-link",
-    "step": "ol-landing"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
-    "label": "Land on a page that says what the link does and how to get Basecamp"
-   }
-  ],
-  "media": [
-   "evidence/2026-12-09/j7-open-link/j7-mac-01-load-app-no-basecamp.png"
   ],
   "source": "yaml",
   "public_ok": true
