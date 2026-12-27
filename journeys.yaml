@@ -1625,21 +1625,30 @@ journeys:
         personas: [private-money]
         personas_by: agent 2026-12-23
         version: "0.4.2"
-        checked: "2026-12-23T18:26+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: block}
+        checked: "2026-12-27T10:32+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: block}
         reasons:
+          understandable: "Only the small icon copies the words; clicking its label, 'Copy to clipboard', does nothing and nothing says so."
           leads-on: "The screen calls the words 'the only way to recover this wallet', but no screen in the app takes them back."
-        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before Open wallet; the guide describes the same. Before: **Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved."
-        evidence: [evidence/2026-12-23/j7-linux/j7-lin-02-setup-ends-in-wallet.png, evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux, fresh profile) with LEZ App 1.5.0, following the guide as it reads today: nothing changed on the screen, and no screen takes the words back. The copy icon worked 2 of 2 times; a click on the words 'Copy to clipboard' beside it left the clipboard as it was, 3 of 3 times. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before Open wallet; the guide describes the same. Before: **Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux), during the Open a link to Basecamp run: Set up your wallet runs four steps (Setup, Network, Password, Keys) and ends with Open Wallet once the person confirms the recovery phrase is saved."
+        evidence: [evidence/2026-12-27/j23-linux/j23-lin-01-keys-step-only-way-words-hidden.png, evidence/2026-12-23/j7-linux/j7-lin-02-setup-ends-in-wallet.png, evidence/2026-12-09/link/j7-lin-11-link-lands-in-lez-wallet-setup.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/37", label: "LEZ App: restore a wallet from its recovery phrase", checks: [leads-on]}
       - id: rw-install
         stage: install
         name: Install Basecamp and the LEZ Wallet on the new machine
+        personas: [private-money]
+        personas_by: agent 2026-12-27
         components: [basecamp, lez]
         version: "0.4.2"
-        checked: "2026-12-23T19:04+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-        evidence: [evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png, evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png]
-        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
+        checked: "2026-12-27T10:38+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        reasons:
+          understandable: "The guide's install link shows 'Couldn't Load App' first; the install offer comes later and covers that error's OK button."
+        evidence: [evidence/2026-12-27/j23-linux/j23-lin-03-app-link-error-before-offer.png, evidence/2026-12-27/j23-linux/j23-lin-04-app-link-offer-lands-over-ok.png, evidence/2026-12-27/j23-linux/j23-lin-05-offer-for-an-app-already-installed.png, evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png, evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link to an app that isn't installed: no load error while the install offer is pending", checks: [understandable]}
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui. It works once the catalog has loaded: 'Install an app for this?', then Install App? with the signer, lez_core and the optional Blockchain Module, as the guide says; the install took 3 to 3.5 min. But the link always shows 'Couldn't Load App ... The shared library was not found.' first (the guide says to close it with OK). In the first minute after the very first start two links showed only that error, because the catalog had not loaded yet; on a later start the offer came about 6 s after the error, with its Install button on top of the error's OK. A link opened during the install offered the app as 'not installed yet' after it was installed. Installing from Applications is unchanged. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
       - id: rw-restore
         stage: keys
         name: Restore the wallet from its recovery phrase
@@ -1648,7 +1657,7 @@ journeys:
         personas: [private-money]
         personas_by: agent 2026-12-23
         version: "0.4.2"
-        checked: "2026-12-23T19:13+01:00"
+        checked: "2026-12-27T10:39+01:00"
         checks: {findable: block, installs: pass, works: block, understandable: friction, documented: friction, leads-on: block}
         reasons:
           findable: "Set up your wallet offers Create a new wallet or I already have a wallet (old files); nothing takes a recovery phrase."
@@ -1656,8 +1665,11 @@ journeys:
           understandable: "The existing-wallet screen says 'Your recovery phrase stays where it is', which doesn't tell someone holding only the phrase that it can't be used here."
           documented: "The guide says phrase recovery isn't supported in the app but doesn't point to the command-line restore."
           leads-on: "With only the phrase, the person can't get past setup without starting a new, empty wallet."
-        evidence: [evidence/2026-12-23/j23-linux/j23-lin-03-existing-wallet-asks-files-no-phrase.png]
+        evidence: [evidence/2026-12-27/j23-linux/j23-lin-06-new-profile-files-only-no-phrase.png, evidence/2026-12-27/j23-linux/j23-lin-07-same-accounts-from-wallet-files.png, evidence/2026-12-23/j23-linux/j23-lin-03-existing-wallet-asks-files-no-phrase.png]
+        asks:
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/37", label: "LEZ App: restore a wallet from its recovery phrase", checks: [findable, works, leads-on]}
         notes:
+          - "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0, still the newest in the catalog, on a second fresh profile standing for the new machine: no change, there is still no way to use the phrase. The guide, read live the same day, still says recovering from the phrase is not yet supported in the app and doesn't name the command-line wallet's `wallet restore-keys`. What does work is moving the files: the old wallet's storage and config files with its password opened at once and showed the same public and private accounts. The screen says 'Nothing in them is rewritten', but the storage file was rewritten about 16 s after opening, and the app keeps using the files where they are, so keep a copy."
           - "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0 on a fresh profile: I already have a wallet asks for the storage file, the config file and the wallet password, with the line 'Your recovery phrase stays where it is: opening a wallet never shows it again.' There is no field for the phrase, so a test phrase was not entered. The guide, read live the same day, still says recovering from the recovery phrase is not yet supported in the app."
           - "Before: Not run on a released build yet. LEZ Wallet 1.4.1 (catalog) offers Create a new wallet or I already have a wallet, which points at the wallet's storage and config files; its released package has no field for a recovery phrase."
           - "The LEZ Wallet guide, read live on 2026-12-15, says recovering a wallet from its recovery phrase is not yet supported. The command-line wallet has `wallet restore-keys`, which restores only the accounts generated from the phrase."
@@ -1667,7 +1679,7 @@ journeys:
         components: [lez]
         checked: null
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
-        notes: "Not reached on 2026-12-23 (LEZ App 1.5.0 has no restore from the phrase). Private balances come back only once the wallet's private scan catches up (see Move funds to a private account)."
+        notes: "Not reached on 2026-12-23 and 2026-12-27 (LEZ App 1.5.0 has no restore from the phrase). Opened from the old wallet files instead, the same accounts came back at once on 2026-12-27; they were empty, so balances were not checked. Private balances come back only once the wallet's private scan catches up (see Move funds to a private account)."
 
   - id: j24-node-keys
     personas: [ui-operator]
