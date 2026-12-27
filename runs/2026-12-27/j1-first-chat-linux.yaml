@@ -1,0 +1,371 @@
+# Run record: j1 Chat with someone on Linux, Basecamp 0.4.2 released build, Chat 0.4.1, proposal P-024.
+run: 2026-12-27-j1-first-chat-linux
+journey: j1-first-chat
+backfilled: false
+scenario: none (step scenarios below)
+brief:
+- tools/brief.py j1-first-chat rln-membership --platform linux
+- tools/brief.py j1-first-chat rln-fail-fund --platform linux
+- tools/brief.py j1-first-chat rln-fail-register --platform linux
+- tools/brief.py j1-first-chat grp-create --platform linux
+- tools/brief.py j1-first-chat grp-invite --platform linux
+- tools/brief.py j1-first-chat grp-send --platform linux
+- tools/brief.py j1-first-chat first-message --platform linux
+- tools/brief.py j1-first-chat mix-start --platform linux
+personas:
+- community-member
+personas_by: agent 2026-12-27
+started: 2026-12-27T10:45+01:00
+finished: 2026-12-27T11:20+01:00
+tester:
+  kind: agent
+  id: khidr lane (proposal P-024)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr
+  arch: x86_64
+  display: private headless sway 1280x800
+  isolation: 'three fresh profiles, each with its own HOME: Alice, Bob, then Carol; two Basecamps at a time on one machine and one network; the computer''s own Basecamp untouched'
+  start_method: terminal (AppImage, extract-and-run); Alice installed Chat from the guide's basecamp:// link handed over with --uri, Bob from Applications
+  driver: screen-position clicks (virtual pointer), wtype for keys, screenshots; membership times read in the log
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-27T08:21:54Z'
+    fetched: 2026-12-27T10:19+01:00
+  versions_alice: "# Read by tools/versions.py at 2026-12-27T11:18+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on this profile\
+    \ (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-27 10:45:07\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \nmodules:\n  chat_module: {version: \"0.4.1\", type: \"core\", name: \"Chat Module\", root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\", source: \"\
+    logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"}\n  delivery_module: {version: \"0.4.2\", type: \"core\", name: \"Delivery Module\", root_hash: \"e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e\"\
+    , source: \"logos:logos.test:zDvZRwzkz1a78g71EB6PfUEuX2FVZaKZFTr34bgZv95VJCMahLct\"}\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash:\
+    \ \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\", source: \"logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module:\
+    \ {version: \"0.3.5\", type: \"core\", root_hash: \"868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089\", source: \"logos:logos.test:zDvZRwzm8FEh1Kd8Dfussc2N5fnMAAtu6YyHsXw6pBbg4JfsV1Sx\"\
+    }\n  rln_lez_module: {version: \"6.3.2\", type: \"core\", name: \"RLN LEZ Module\", root_hash: \"977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb\", source: \"logos:logos.test:zDvZRwzm5z8eHptAUj4DNBRJjCoFpGV4StQZ8SLWfm6Vtbxgtck8\"\
+    }\n  rln_module: {version: \"0.20.3\", type: \"core\", name: \"RLN Module\", root_hash: \"9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a\", source: \"logos:logos.test:zDvZRwzm4twjYVHToL15P7K9mdsMixinKDB5oixRReBqdKwtWoz2\"\
+    }\napps:\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\", source: \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"\
+    }\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog:  # the first catalog read logged in the newest log\n  url: \"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json\"\
+    \n  packages: 77\n  logged_after: \"2026-12-27 10:46:54\"  # time of the last timestamped log line before it\n"
+  versions_bob: "# Read by tools/versions.py at 2026-12-27T11:11+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on this profile\
+    \ (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-27 10:47:28\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \nmodules:\n  chat_module: {version: \"0.4.1\", type: \"core\", name: \"Chat Module\", root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\", source: \"\
+    logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"}\n  delivery_module: {version: \"0.4.2\", type: \"core\", name: \"Delivery Module\", root_hash: \"e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e\"\
+    , source: \"logos:logos.test:zDvZRwzkz1a78g71EB6PfUEuX2FVZaKZFTr34bgZv95VJCMahLct\"}\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash:\
+    \ \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\", source: \"logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module:\
+    \ {version: \"0.3.5\", type: \"core\", root_hash: \"868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089\", source: \"logos:logos.test:zDvZRwzm8FEh1Kd8Dfussc2N5fnMAAtu6YyHsXw6pBbg4JfsV1Sx\"\
+    }\n  rln_lez_module: {version: \"6.3.2\", type: \"core\", name: \"RLN LEZ Module\", root_hash: \"977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb\", source: \"logos:logos.test:zDvZRwzm5z8eHptAUj4DNBRJjCoFpGV4StQZ8SLWfm6Vtbxgtck8\"\
+    }\n  rln_module: {version: \"0.20.3\", type: \"core\", name: \"RLN Module\", root_hash: \"9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a\", source: \"logos:logos.test:zDvZRwzm4twjYVHToL15P7K9mdsMixinKDB5oixRReBqdKwtWoz2\"\
+    }\napps:\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\", source: \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"\
+    }\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog:  # the first catalog read logged in the newest log\n  url: \"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json\"\
+    \n  packages: 77\n  logged_after: \"2026-12-27 10:49:08\"  # time of the last timestamped log line before it\n"
+  versions_carol: "# Read by tools/versions.py at 2026-12-27T11:18+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on this profile\
+    \ (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-27 11:11:18\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \nmodules:\n  chat_module: {version: \"0.4.1\", type: \"core\", name: \"Chat Module\", root_hash: \"05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879\", source: \"\
+    logos:logos.test:zDvZRwzm4uT3KgwxKqsErJiaF3fRBKsRttBABgXme9vxoTaGLpui\"}\n  delivery_module: {version: \"0.4.2\", type: \"core\", name: \"Delivery Module\", root_hash: \"e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e\"\
+    , source: \"logos:logos.test:zDvZRwzkz1a78g71EB6PfUEuX2FVZaKZFTr34bgZv95VJCMahLct\"}\n  libp2p_module: {version: \"1.1.2\", type: \"core\", name: \"libp2p Networking\", root_hash:\
+    \ \"d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298\", source: \"logos:logos.test:zDvZRwzmCXjmxdg4baw53gKruUfHjaAUuy7enj2HpUrQGaCSeE2V\"}\n  membership_allocation_client_module:\
+    \ {version: \"0.3.5\", type: \"core\", root_hash: \"868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089\", source: \"logos:logos.test:zDvZRwzm8FEh1Kd8Dfussc2N5fnMAAtu6YyHsXw6pBbg4JfsV1Sx\"\
+    }\n  rln_lez_module: {version: \"6.3.2\", type: \"core\", name: \"RLN LEZ Module\", root_hash: \"977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb\", source: \"logos:logos.test:zDvZRwzm5z8eHptAUj4DNBRJjCoFpGV4StQZ8SLWfm6Vtbxgtck8\"\
+    }\n  rln_module: {version: \"0.20.3\", type: \"core\", name: \"RLN Module\", root_hash: \"9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a\", source: \"logos:logos.test:zDvZRwzm4twjYVHToL15P7K9mdsMixinKDB5oixRReBqdKwtWoz2\"\
+    }\napps:\n  chat_ui: {version: \"0.4.1\", type: \"ui_qml\", name: \"Chat\", root_hash: \"a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468\", source: \"logos:logos.test:zDvZRwzm4m29mRpwHEb9NBVtv6HTvPTdnx55aPsT7FbT1RaEVBRh\"\
+    }\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog: \"not recorded\"\n"
+timeline:
+  alice: Chat opened 10:58:41, Online 10:59:16, membership active 11:02:56 (4 min 15 s after opening)
+  bob: Chat opened 11:00:58, Online for good 11:03:55, membership active 11:06:31 (5 min 33 s)
+  carol: Chat opened 11:11:27, Online 11:11:55, membership active 11:16:59 (5 min 32 s)
+  second_membership: On all three the log then says 'no allocator granted ... falling back to a funded registration' for a second registry (rate 100, not the messaging one at 600) and
+    waits for its payer to hold 182800000 native. For Alice an allocator granted that one too at 11:09:27, 3 min 48 s later, with nothing funded; Bob and Carol were stopped before it
+    came.
+steps:
+  rln-membership:
+    scenario: j1.rln-membership@1 (draft)
+    checked: 2026-12-27T11:17+01:00
+    readiness:
+      preconditions_met: true
+      note: three fresh profiles; no payer funded, no restart
+    task:
+      result: completed
+      minutes: 0
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-STAT-01
+        actual: The account card says Online after 35 s (3 min for the second profile); nothing says the membership is on its way or that messages sent now are refused.
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: The Chat guide says to wait for Online and then send; the membership comes 2.5 to 5 min after Online. The RLN guide's 'within about 15 minutes' held.
+      leads-on:
+        value: pass
+    waits:
+      membership: 4 min 15 s, 5 min 33 s, 5 min 32 s after opening Chat (ceiling 15 min)
+    evidence:
+    - evidence/2026-12-27/j1-linux/j1-lin-02-online-no-word-on-membership.png
+    deviations: Bob's connection went online and offline 45 times in the log during its first 3 minutes, with Alice's Basecamp running on the same machine; Carol's didn't. Not explained.
+  rln-fail-fund:
+    scenario: none
+    checked: null
+    readiness:
+      preconditions_met: false
+      note: 'not reached for messaging: the allocator granted the messaging membership on all three profiles. The funded fallback appeared only for the second membership (see timeline)
+        and nothing on screen mentioned it'
+    task:
+      result: not reached
+      minutes: 0
+      dead_ends: 0
+    checks:
+      findable:
+        value: unchecked
+      installs:
+        value: unchecked
+      works:
+        value: unchecked
+      understandable:
+        value: unchecked
+      documented:
+        value: unchecked
+      leads-on:
+        value: unchecked
+  rln-fail-register:
+    scenario: none
+    checked: null
+    readiness:
+      preconditions_met: false
+      note: 'not reached: no payer had to be funded for messaging, and no funded LEZ account was at hand'
+    task:
+      result: not reached
+      minutes: 0
+      dead_ends: 0
+    checks:
+      findable:
+        value: unchecked
+      installs:
+        value: unchecked
+      works:
+        value: unchecked
+      understandable:
+        value: unchecked
+      documented:
+        value: unchecked
+      leads-on:
+        value: unchecked
+  first-message:
+    scenario: j1.first-message@1 (draft)
+    checked: 2026-12-27T11:10+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed-with-workaround
+      minutes: 3
+      dead_ends: 2
+      note: the first two messages were lost; it worked once the other side, with a membership, wrote first
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: friction
+        rules:
+        - UX-ERR-01
+        actual: Two messages sent before the membership (one Offline, one Online) were refused after 15 s and never re-sent. With a membership a message took under 6 s each way.
+      understandable:
+        value: block
+        rules:
+        - UX-STAT-01
+        - UX-ERR-01
+        actual: The two lost messages look like sent ones, with no failure shown on either side.
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: Step 1 says to click 'Install anyway' (the signed app's button is Install), and following 'wait for Online, then send' loses the first message.
+      leads-on:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: 'The lost invitation leaves a dead thread: a third message there, with the membership active, never arrived either. The person ends up with two threads for one friend.'
+    waits:
+      install: 'Chat and six modules, 483 MB: about 11 min on each of two profiles downloading at once'
+      delivery: under 6 s with a membership
+    evidence:
+    - evidence/2026-12-27/j1-linux/j1-lin-01-install-dialog-signed-by-logos.png
+    - evidence/2026-12-27/j1-linux/j1-lin-03-lost-messages-look-sent.png
+    - evidence/2026-12-27/j1-linux/j1-lin-04-other-person-sees-nothing.png
+    - evidence/2026-12-27/j1-linux/j1-lin-05-second-thread-beside-the-dead-one.png
+    - evidence/2026-12-27/j1-linux/j1-lin-06-messages-both-ways-after-membership.png
+    deviations: Bob wrote first on purpose, before his membership, to see what a newcomer meets. The app link showed only 'Couldn't Load App' until the first catalog read gave up on
+      Logos Storage (36 s), then the offer.
+  grp-create:
+    scenario: j1.grp-create@1 (draft)
+    checked: 2026-12-27T11:05+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    evidence:
+    - evidence/2026-12-27/j1-linux/j1-lin-07-new-group-dialog.png
+    - evidence/2026-12-27/j1-linux/j1-lin-08-group-created.png
+  grp-invite:
+    scenario: j1.grp-invite@1 (draft)
+    checked: 2026-12-27T11:14+01:00
+    readiness:
+      preconditions_met: true
+      note: V1 (invitee with a membership, or about to get one) only; V2, inviting again after a restart, not run
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    waits:
+      join: 'Bob 11:06:22 to 11:08:22, Carol 11:12:00 to about 11:14:00: 2 min each, as the app and the guide say'
+    evidence:
+    - evidence/2026-12-27/j1-linux/j1-lin-09-adding-members-explainer.png
+    - evidence/2026-12-27/j1-linux/j1-lin-10-button-reads-add-2-members.png
+    - evidence/2026-12-27/j1-linux/j1-lin-11-waiting-to-join.png
+    - evidence/2026-12-27/j1-linux/j1-lin-12-member-joined.png
+    deviations: 'To check the button''s name a made-up second address was listed and removed again: with two addresses it reads ''Add 2 members'', as the guide says; with one, ''Add''.
+      The board''s reason from 2026-12-09 was wrong.'
+  grp-send:
+    scenario: j1.grp-send@1 (draft)
+    checked: 2026-12-27T11:18+01:00
+    readiness:
+      preconditions_met: true
+      note: 'both variants run: sender with a membership (Alice, Bob) and without (Carol)'
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: friction
+        rules:
+        - UX-STAT-01
+        actual: A member without a membership yet posted at 11:14:07; delivery refused it, the group re-sent it about once a minute, and it arrived by itself at 11:17:09.
+      understandable:
+        value: friction
+        rules:
+        - UX-STAT-01
+        - UX-ERR-01
+        actual: One tick, which the guide says means sent, stood beside a message that had not left for 3 min; developer tools said 'Nothing has failed this run'.
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    waits:
+      delivery: under 6 s with a membership; 3 min 2 s without one (10 s after it became active)
+    evidence:
+    - evidence/2026-12-27/j1-linux/j1-lin-13-group-message-received.png
+    - evidence/2026-12-27/j1-linux/j1-lin-14-second-tick-after-reply.png
+    - evidence/2026-12-27/j1-linux/j1-lin-15-one-tick-nothing-has-failed-while-sends-fail.png
+    - evidence/2026-12-27/j1-linux/j1-lin-16-held-message-arrives-by-itself.png
+    - evidence/2026-12-27/j1-linux/j1-lin-17-second-tick-after-late-delivery.png
+    deviations: Bob's Basecamp was closed before Carol joined, so her late message was seen arriving at Alice only.
+  mix-start:
+    scenario: j1.mix-start@1 (draft)
+    checked: 2026-12-27T11:20+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: failed
+      minutes: 2
+      dead_ends: 2
+    checks:
+      findable:
+        value: block
+        rules:
+        - UX-FLOW-01
+        actual: No mix option in Chat (New chat, Details, developer tools), no app for 'mix' in the catalog, and the docs page is gone.
+      installs:
+        value: block
+        rules:
+        - UX-INST-01
+        actual: 'Nothing to install: the separate build has no instructions any more.'
+      works:
+        value: unchecked
+      understandable:
+        value: unchecked
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: The old address leads to 'Run a Mix network of Storage nodes'; no page says that Chat can't use the mix network yet.
+      leads-on:
+        value: block
+        rules:
+        - UX-FLOW-01
+        actual: There is no next step for someone who wants to hide who is sending.
+    evidence:
+    - evidence/2026-12-27/j1-linux/j1-lin-18-no-app-for-mix-in-catalog.png
+    deviations: 'The nix build of the old page was not tried: the page was taken down on 2026-12-10 (logos-docs#716).'
+session: none
