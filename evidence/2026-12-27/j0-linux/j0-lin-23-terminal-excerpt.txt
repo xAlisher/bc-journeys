@@ -1,0 +1,26 @@
+Basecamp 0.4.2 on Linux (Arch-based, glibc 2.44), 2026-12-27, isolated home folder. Commands from the install guide as it read that day.
+
+$ ./LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage        (as downloaded)
+Permission denied                                              (exit 126)
+$ sha256sum -c LogosBasecamp-Desktop-*.sha256 --ignore-missing
+LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage: OK
+$ chmod +x LogosBasecamp-Desktop-*.AppImage
+$ ./LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage        (window after 3.7 s, 129 lines in the terminal by then)
+
+App menu entry (logos-basecamp.desktop), written at each start:
+  Name=Logos Basecamp, Icon=logos-basecamp (no such icon on the system), Exec=<where the AppImage was started> --uri=%u
+AppImage moved from Downloads to Applications, then opened from the menu:
+  gtk-launch: no such application logos-basecamp
+Started once from the new place: Exec points at the new place.
+
+Upgrade 0.4.1 -> 0.4.2, old window closed but not quit, new file started:
+  Basecamp is already running for <profile>; asked it to come forward.
+  Use --new-instance to start a second one anyway, or --user-dir <path> for an isolated instance.
+  (the 0.4.1 window came back)
+Ctrl+Q in the window, all processes gone within 9 s, old file deleted, new one started: home screen after 2.9 s, menu entry points at the new file.
+
+No system tray on this desktop ("System tray is not available on this system" in the log): closing the window left Basecamp running with nothing on screen.
+
+Catalog name on Logos Storage, every first read of the day (times are when the lookup gave up):
+  StorageFetcher: storage download of logos:logos.test:zE2PfUh7K7tLJoLeb762RwwFNoyCE8mdrwXbS2XqnrEyT27bTE4x failed: no name record for zE2PfUh7K7tLJoLeb762RwwFNoyCE8mdrwXbS2XqnrEyT27bTE4x
+  10:46:54, 10:48:12, 11:24:14, 11:28:47, 11:29:18, 11:31:50, 11:32:21, 11:33:55, 11:41:53

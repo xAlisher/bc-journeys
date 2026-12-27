@@ -125,7 +125,7 @@ steps:
         - UX-ERR-02
         - UX-STAT-05
         actual: The guide's Quick install link first shows 'Couldn't Load App ... The shared library was not found.'; the offer comes later (about 6 s; on a fresh profile the first catalog
-          read takes 33 to 38 s, and until it ends a link shows only the error) and covers the error's OK with its Install button.
+          read took up to 36 s, and until it ends a link shows only the error) and covers the error's OK with its Install button.
       documented:
         value: pass
       leads-on:

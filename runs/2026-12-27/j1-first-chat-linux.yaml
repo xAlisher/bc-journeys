@@ -233,8 +233,8 @@ steps:
     - evidence/2026-12-27/j1-linux/j1-lin-04-other-person-sees-nothing.png
     - evidence/2026-12-27/j1-linux/j1-lin-05-second-thread-beside-the-dead-one.png
     - evidence/2026-12-27/j1-linux/j1-lin-06-messages-both-ways-after-membership.png
-    deviations: Bob wrote first on purpose, before his membership, to see what a newcomer meets. The app link showed only 'Couldn't Load App' until the first catalog read finished (about
-      38 s), then the offer.
+    deviations: Bob wrote first on purpose, before his membership, to see what a newcomer meets. The app link showed only 'Couldn't Load App' until the first catalog read gave up on
+      Logos Storage (36 s), then the offer.
   grp-create:
     scenario: j1.grp-create@1 (draft)
     checked: 2026-12-27T11:05+01:00

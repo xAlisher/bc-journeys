@@ -195,7 +195,7 @@ journeys:
         stage: install
         name: Download the right file
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [website, basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -203,13 +203,13 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T10:50+01:00"
+            checked: "2026-12-27T10:24+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: friction}
             reasons:
-              understandable: "The site hands over logos-basecamp-x86_64.AppImage: no version in the name, and nothing says what an AppImage is."
+              understandable: "The file name now has the version, but nothing on the page says what an AppImage is or what to do with it."
               leads-on: "After the download the page stays where it was and says nothing about what to do next."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). The /basecamp Install button downloaded logos-basecamp-x86_64.AppImage (115,808,760 bytes) with no prompt; it is the 0.4.1 file and matches 0.4.1's SHA256SUMS.txt. The name carries no version, and nothing on the page says what an AppImage is or that it must be made executable. After the download the page stays where it was. The install guide names this same file, so for someone coming from the site it matches."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-03-basecamp-install-hover.png, evidence/2026-12-14/j0-linux/j0-lin-05-basecamp-get-started-checksums.png, https://logos.co/basecamp]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. The Install Basecamp button now hands over LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (115,960,312 bytes): the version is in the name, and the guide names the same file. Nothing says what an AppImage is, and the page stays as it was after the download; a link to the install guide is far down, under Get started. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). The /basecamp Install button downloaded logos-basecamp-x86_64.AppImage (115,808,760 bytes) with no prompt; it is the 0.4.1 file and matches 0.4.1's SHA256SUMS.txt. The name carries no version, and nothing on the page says what an AppImage is or that it must be made executable. After the download the page stays where it was. The install guide names this same file, so for someone coming from the site it matches."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-01-basecamp-page-after-download.png, evidence/2026-12-27/j0-linux/j0-lin-02-get-started-checksums-and-guide.png, evidence/2026-12-14/j0-linux/j0-lin-03-basecamp-install-hover.png, evidence/2026-12-14/j0-linux/j0-lin-05-basecamp-get-started-checksums.png, https://logos.co/basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/520", label: "After the download, show the next steps for the person's system", checks: [leads-on]}
           macos:
@@ -239,7 +239,7 @@ journeys:
         stage: install
         name: Verify the download
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [website, basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -248,14 +248,13 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T10:52+01:00"
+            checked: "2026-12-27T10:27+01:00"
             checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
             reasons:
               findable: "The checksum is only on the GitHub release, not on the site, and working out the file's own value takes a terminal."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). The site's Checksums link (renamed from Checksums and signatures, logos-web#417 closed) opens the 0.4.2 release, whose checksum file is LogosBasecamp-Desktop-v0.4.2-12e350.sha256 (no SHA256SUMS.txt). The guide's command, sha256sum -c SHA256SUMS.txt --ignore-missing, stops with No such file or directory. Against the .sha256 the site's 0.4.1 file gives only 'no file was verified', because the list names 0.4.2 files. The 0.4.2 AppImage, downloaded from the release page, checks OK against the .sha256. Verifying the site's file takes finding the 0.4.1 release's SHA256SUMS.txt. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files and checks the .sha256 file, so documented is now Works. Site re-read 2026-12-15: logos.co now hands over LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage and its Checksums link opens the 0.4.2 release; the guide's sha256sum -c LogosBasecamp-Desktop-*.sha256 --ignore-missing on that file prints OK, so works and understandable are now Works."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-06-checksums-link-lands-042-release.png, evidence/2026-12-14/j0-linux/j0-lin-07-release-042-assets.png, evidence/2026-12-14/j0-linux/j0-lin-08-guide-linux-verify-sha256sums.png, evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
-            asks:
-              - {url: "https://github.com/logos-co/logos-docs/issues/775", label: "Install guide names files 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names)", checks: [documented]}
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. The site's Checksums link opens the 0.4.2 release, and the guide's sha256sum command prints OK for the site's file. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). The site's Checksums link (renamed from Checksums and signatures, logos-web#417 closed) opens the 0.4.2 release, whose checksum file is LogosBasecamp-Desktop-v0.4.2-12e350.sha256 (no SHA256SUMS.txt). The guide's command, sha256sum -c SHA256SUMS.txt --ignore-missing, stops with No such file or directory. Against the .sha256 the site's 0.4.1 file gives only 'no file was verified', because the list names 0.4.2 files. The 0.4.2 AppImage, downloaded from the release page, checks OK against the .sha256. Verifying the site's file takes finding the 0.4.1 release's SHA256SUMS.txt. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files and checks the .sha256 file, so documented is now Works. Site re-read 2026-12-15: logos.co now hands over LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage and its Checksums link opens the 0.4.2 release; the guide's sha256sum -c LogosBasecamp-Desktop-*.sha256 --ignore-missing on that file prints OK, so works and understandable are now Works."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-03-release-042-assets-sha256.png, evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt, evidence/2026-12-14/j0-linux/j0-lin-06-checksums-link-lands-042-release.png, evidence/2026-12-14/j0-linux/j0-lin-07-release-042-assets.png, evidence/2026-12-14/j0-linux/j0-lin-08-guide-linux-verify-sha256sums.png, evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
+            asks: []
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:04+01:00
@@ -280,7 +279,7 @@ journeys:
         stage: install
         name: "Install it: executable, in a stable place"
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -289,18 +288,17 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T10:52+01:00"
+            checked: "2026-12-27T10:27+01:00"
             checks: {findable: friction, installs: friction, works: friction, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               findable: "Only the install guide and the release notes say to make the file executable; the download page and its button don't."
               installs: "It has to be made executable (chmod +x) by hand, and nothing moves it out of the Downloads folder."
               works: "Started as it comes from the browser, the AppImage doesn't run."
               understandable: "The terminal only says Permission denied, which doesn't tell a person the file has to be made executable."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). As downloaded, the 0.4.2 AppImage only says Permission denied. The guide's lines, chmod +x logos-basecamp-*.AppImage and ./logos-basecamp-x86_64.AppImage, fail on the 0.4.2 file (No such file or directory) because it is now LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage; they still fit the 0.4.1 file the site hands over. After chmod +x on the real name it starts. Nothing moves it out of Downloads. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files in the chmod and launch lines, so documented is now Works."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. As downloaded it only says Permission denied; the guide's chmod and start lines work as written. The guide now also says to put the file where it should stay before the first start. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). As downloaded, the 0.4.2 AppImage only says Permission denied. The guide's lines, chmod +x logos-basecamp-*.AppImage and ./logos-basecamp-x86_64.AppImage, fail on the 0.4.2 file (No such file or directory) because it is now LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage; they still fit the 0.4.1 file the site hands over. After chmod +x on the real name it starts. Nothing moves it out of Downloads. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files in the chmod and launch lines, so documented is now Works."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt, evidence/2026-12-14/j0-linux/j0-lin-10-terminal-verify-and-launch-per-guide.png, https://docs.logos.co/basecamp/install-logos-basecamp, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [findable, installs, works, understandable]}
-              - {url: "https://github.com/logos-co/logos-docs/issues/775", label: "Install guide names files 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names)", checks: [documented]}
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:07+01:00
@@ -325,7 +323,7 @@ journeys:
         stage: orientation
         name: "Start it: open Basecamp the way you open other apps"
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -333,14 +331,14 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T10:53+01:00"
+            checked: "2026-12-27T11:24+01:00"
             checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               findable: "The first start takes a terminal command: the site gives none and the guide gives only that one. Later starts can use the app menu entry it adds (its own step)."
               installs: "It needs glibc 2.39+ and FUSE 3, so older systems such as Ubuntu 22.04 can't run it at all."
               understandable: "Basecamp lives only as long as its terminal, which fills with over a hundred log lines in the first 40 seconds."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Started from a terminal, 0.4.2 showed its window in about 2.3 s (timed twice) on Welcome to Basecamp. The terminal stays attached and had 137 log lines within the first 40 s. The guide gives only a terminal command to start it, and that command names a file 0.4.2 doesn't ship. Requirements (glibc 2.39+, FUSE 3) not re-tested: khidr has glibc 2.44. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files and says each start adds Logos Basecamp to the app menu, so documented is now Works."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. Started as the guide says (AppImage mounted with FUSE), the window came after 3.7, 3.2 and 3.6 s. The terminal stays attached and had 129 log lines by then. Requirements not re-tested (glibc 2.44, FUSE 3 here). Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Started from a terminal, 0.4.2 showed its window in about 2.3 s (timed twice) on Welcome to Basecamp. The terminal stays attached and had 137 log lines within the first 40 s. The guide gives only a terminal command to start it, and that command names a file 0.4.2 doesn't ship. Requirements (glibc 2.39+, FUSE 3) not re-tested: khidr has glibc 2.44. Docs re-read 2026-12-15: since logos-docs#776 (merged 2026-12-14 17:39, closes logos-docs#775) the live guide names 0.4.2's files and says each start adds Logos Basecamp to the app menu, so documented is now Works."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-05-first-launch-welcome.png, evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt, evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks: []
           macos:
             version: "0.4.2"
@@ -368,7 +366,7 @@ journeys:
         stage: orientation
         name: "Welcome: choose how to start"
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -377,12 +375,12 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T10:53+01:00"
+            checked: "2026-12-27T11:24+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               understandable: "Neither button says what it does: Let's go quietly picks GitHub and Logos Storage and starts a storage node on this computer."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Unchanged on 0.4.2: 'Welcome to Basecamp,' with Let's go and Advanced setup, and nothing says what either does. Let's go reached the home screen within 3 s."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png, evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. Unchanged; Let's go reached the home screen within 4 s. The guide says what each button does, the screen doesn't. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Unchanged on 0.4.2: 'Welcome to Basecamp,' with Let's go and Advanced setup, and nothing says what either does. Let's go reached the home screen within 3 s."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-05-first-launch-welcome.png, evidence/2026-12-27/j0-linux/j0-lin-06-home.png, evidence/2026-12-14/j0-linux/j0-lin-11-042-first-launch-welcome.png, evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png]
             asks: []
           macos:
             version: "0.4.2"
@@ -406,7 +404,7 @@ journeys:
         stage: orientation
         name: "Home: know what Basecamp is for and what to do first"
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -416,12 +414,13 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T11:05+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            checked: "2026-12-27T11:25+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: friction}
             reasons:
               understandable: "Home says only 'Welcome to Basecamp': nothing says what Basecamp is for or which of its two tiles to start with."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Unchanged home screen ('Welcome to Basecamp', ALPHA, search, Discover Applications, Manage Packages; 0.4.2 · Portable). New since 2026-12-12: the catalogue (index 2026-12-14 08:42Z) has every app's dependencies signed by Logos, so a fresh profile can install all 25. Chat 0.4.1 showed Signed by Logos, its dialog said 'signed by Logos' with five dependencies, and it installed (about 8 minutes over Logos Storage) and opened from the sidebar."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png, evidence/2026-12-14/j0-linux/j0-lin-13-042-applications-25.png, evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png, evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png, evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png]
+              leads-on: "The first opening of Applications shows a spinner with no words for up to 36 s, while a Logos Storage lookup fails."
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. Home is unchanged. New: the first opening of Applications waits for the catalog with a bare spinner. Since 2026-12-22 the official repository looks on Logos Storage first (logos-modules-release#183), that lookup found nothing all day, and only then GitHub is used: 4 s on this profile, 33 and 36 s on others. Then 26 apps. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Unchanged home screen ('Welcome to Basecamp', ALPHA, search, Discover Applications, Manage Packages; 0.4.2 · Portable). New since 2026-12-12: the catalogue (index 2026-12-14 08:42Z) has every app's dependencies signed by Logos, so a fresh profile can install all 25. Chat 0.4.1 showed Signed by Logos, its dialog said 'signed by Logos' with five dependencies, and it installed (about 8 minutes over Logos Storage) and opened from the sidebar."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-06-home.png, evidence/2026-12-27/j0-linux/j0-lin-07-applications-spinner-no-text.png, evidence/2026-12-27/j0-linux/j0-lin-08-applications-26.png, evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png, evidence/2026-12-14/j0-linux/j0-lin-13-042-applications-25.png, evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png, evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png, evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png]
             asks: []
           macos:
             version: "0.4.2"
@@ -449,7 +448,7 @@ journeys:
         stage: orientation
         name: "Advanced setup: choose where apps come from"
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [basecamp, docs]
         docs: "https://docs.logos.co/basecamp/install-logos-basecamp"
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -458,14 +457,16 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T11:09+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            checked: "2026-12-27T11:34+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: friction}
             reasons:
-              understandable: "Setup says to change downloads later in Settings → Repositories; Settings calls the section Package Repositories."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Step 1 Downloads (GitHub and Logos Storage, both ticked); clearing GitHub shows no warning, but it no longer hides apps: with Logos Storage only, Applications lists all 25, and every app's packages are on Logos Storage. Back keeps the choices; 'Logos Storage is running' within seconds; Start Basecamp lands on home. Setup says to change this later in 'Settings → Repositories'; Settings calls it Package Repositories (it shows 'Logos Storage only')."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-20-advanced-downloads.png, evidence/2026-12-14/j0-linux/j0-lin-21-advanced-github-cleared-no-warning.png, evidence/2026-12-14/j0-linux/j0-lin-22-advanced-back-choices-kept.png, evidence/2026-12-14/j0-linux/j0-lin-23-advanced-storage-running.png, evidence/2026-12-14/j0-linux/j0-lin-24-storage-only-applications-25.png, evidence/2026-12-14/j0-linux/j0-lin-26-settings-package-repositories-storage-only.png]
+              understandable: "Logos Storage alone gives no warning, then 'repositories publish no apps'; setup calls Package Repositories 'Repositories'."
+              leads-on: "With Logos Storage alone Applications stays empty, also after Reload; only turning GitHub on in Settings helps."
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. With Logos Storage alone there are no apps any more: the catalog's name on Logos Storage wasn't found in 5 lookups over 4 minutes, and Applications says 'No apps in your repositories. The repositories turned on publish no apps yet.' Reload ends the same. On 12-14 this choice listed all 25 apps. Turning GitHub back on in Settings > Package Repositories brought 26 apps. Seen from one network. The guide says to keep GitHub ticked, though its reason (most apps are on GitHub only) is out of date: nearly all are on Logos Storage. The wrong section name in setup is fixed after 0.4.2 (logos-basecamp#656). Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Step 1 Downloads (GitHub and Logos Storage, both ticked); clearing GitHub shows no warning, but it no longer hides apps: with Logos Storage only, Applications lists all 25, and every app's packages are on Logos Storage. Back keeps the choices; 'Logos Storage is running' within seconds; Start Basecamp lands on home. Setup says to change this later in 'Settings → Repositories'; Settings calls it Package Repositories (it shows 'Logos Storage only')."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-11-advanced-github-cleared-no-warning.png, evidence/2026-12-27/j0-linux/j0-lin-13-storage-only-no-apps-after-reload.png, evidence/2026-12-27/j0-linux/j0-lin-14-settings-package-repositories-storage-only.png, evidence/2026-12-27/j0-linux/j0-lin-15-github-back-on-26-apps.png, evidence/2026-12-27/j0-linux/j0-lin-10-advanced-downloads.png, evidence/2026-12-27/j0-linux/j0-lin-12-advanced-storage-running.png, evidence/2026-12-14/j0-linux/j0-lin-20-advanced-downloads.png, evidence/2026-12-14/j0-linux/j0-lin-21-advanced-github-cleared-no-warning.png, evidence/2026-12-14/j0-linux/j0-lin-22-advanced-back-choices-kept.png, evidence/2026-12-14/j0-linux/j0-lin-23-advanced-storage-running.png, evidence/2026-12-14/j0-linux/j0-lin-24-storage-only-applications-25.png, evidence/2026-12-14/j0-linux/j0-lin-26-settings-package-repositories-storage-only.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/pull/656", label: "PR (open): setup names the Package Repositories section", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-basecamp/pull/656", label: "PR (merged after 0.4.2): setup names the Package Repositories section", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-app-manager-ui/issues/16", label: "Applications says No apps in your repositories while the catalog hasn't loaded", checks: [understandable, leads-on]}
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:16+01:00
@@ -488,7 +489,7 @@ journeys:
         stage: install
         name: Open it again from the app menu, with its icon
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
@@ -497,14 +498,14 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T11:06+01:00"
+            checked: "2026-12-27T11:27+01:00"
             checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               findable: "The menu shows Logos Basecamp with an empty icon: the entry names logos-basecamp, but nothing installs that icon."
               works: "Move the AppImage and the menu entry still points at the old place until Basecamp is started from the new one."
               understandable: "When the entry breaks, GNOME-style menus drop it without a message (gtk-launch: no such application)."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). First start wrote Logos Basecamp to the app menu (Exec = the AppImage in Downloads, Icon=logos-basecamp, no icon installed). After quitting, gtk-launch opened it on the home screen with Chat in the sidebar. After moving the file to an Applications folder in the home folder, the entry still pointed at Downloads and gtk-launch said 'no such application'; starting it once from the new place rewrote the entry. The install guide now says where the entry comes from, to keep the file in place, and how to fix a broken entry."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-18-opened-from-app-menu-home.png, evidence/2026-12-14/j0-linux/j0-lin-14-terminal-app-menu-entry-move.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. Unchanged: the entry has no icon, and after moving the file gtk-launch says 'no such application' until Basecamp is started once from the new place. The guide says exactly this. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). First start wrote Logos Basecamp to the app menu (Exec = the AppImage in Downloads, Icon=logos-basecamp, no icon installed). After quitting, gtk-launch opened it on the home screen with Chat in the sidebar. After moving the file to an Applications folder in the home folder, the entry still pointed at Downloads and gtk-launch said 'no such application'; starting it once from the new place rewrote the entry. The install guide now says where the entry comes from, to keep the file in place, and how to fix a broken entry."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-09-opened-from-app-menu.png, evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt, evidence/2026-12-14/j0-linux/j0-lin-18-opened-from-app-menu-home.png, evidence/2026-12-14/j0-linux/j0-lin-14-terminal-app-menu-entry-move.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/632", label: "Linux: the app-menu entry has no icon, and moving the AppImage breaks it", checks: [findable, works, understandable]}
           macos:
@@ -529,7 +530,7 @@ journeys:
         stage: install
         name: Learn there's a new version
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         branch: "Upgrading Basecamp"
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -539,16 +540,16 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T11:14+01:00"
+            checked: "2026-12-27T11:43+01:00"
             checks: {findable: block, installs: block, works: block, understandable: friction, documented: pass, leads-on: block}
             reasons:
               findable: "Basecamp never says a new release is out; people find out from the site, GitHub or chat."
               installs: "Basecamp offers no way to get or install the new version from inside it."
-              works: "0.4.1, run three days after 0.4.2 shipped, showed nothing; 0.4.2 has no update check either."
+              works: "0.4.1, run 16 days after 0.4.2 shipped, showed nothing; 0.4.2 has no update check either."
               understandable: "The version shows in the sidebar and in Settings > Dashboard, with nothing saying whether it is the latest."
               leads-on: "Nothing in Basecamp leads to the new release, so the upgrade has to start outside it."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). 0.4.1, three days after 0.4.2 shipped, with the catalogue reachable, showed no notice on home or in Settings > Dashboard (Version 0.4.1, Portable build). 0.4.2 has no update check either. The install guide now says Basecamp doesn't announce releases and to check the latest release page."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-31-041-home-no-update-notice.png, evidence/2026-12-14/j0-linux/j0-lin-32-041-settings-no-update-check.png, evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. 0.4.1, started 16 days after 0.4.2 came out, says nothing on home or in Settings > Dashboard; 0.4.2's Dashboard doesn't say it is the latest either. The guide says so too. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). 0.4.1, three days after 0.4.2 shipped, with the catalogue reachable, showed no notice on home or in Settings > Dashboard (Version 0.4.1, Portable build). 0.4.2 has no update check either. The install guide now says Basecamp doesn't announce releases and to check the latest release page."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-16-041-home-no-update-notice.png, evidence/2026-12-27/j0-linux/j0-lin-17-041-dashboard-no-update-check.png, evidence/2026-12-27/j0-linux/j0-lin-22-042-dashboard-no-latest.png, evidence/2026-12-14/j0-linux/j0-lin-31-041-home-no-update-notice.png, evidence/2026-12-14/j0-linux/j0-lin-32-041-settings-no-update-check.png, evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs, works, understandable, leads-on]}
           windows:
@@ -585,7 +586,7 @@ journeys:
         stage: install
         name: Replace the old version
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         branch: "Upgrading Basecamp"
         components: [basecamp, docs]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -597,18 +598,18 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T11:15+01:00"
-            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            checked: "2026-12-27T11:41+01:00"
+            checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: pass}
             reasons:
               findable: "Nothing in Basecamp says a new release is out, so people hear of it from the site or GitHub."
-              installs: "Download the new AppImage, make it executable again and start it; the old file stays next to it."
+              installs: "Download the new AppImage, move it, delete the old one and make the new one executable again, all by hand."
               understandable: "After the upgrade only 0.4.2 · Portable at the bottom of the sidebar shows that anything changed."
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). 0.4.1 quit, 0.4.2 downloaded into the same Downloads folder: its versioned name means no (1) suffix, and the old 116 MB 0.4.1 file stays next to it. The new file had to be made executable again. Started, 0.4.2 opened the 0.4.1 profile on the home screen with Token Lists in the sidebar and moved the menu entry to the new file. The guide's Upgrade section still says every release has the same file name, to rename the new one to logos-basecamp-x86_64.AppImage and to check it against SHA256SUMS.txt. Docs re-read 2026-12-15: the live guide's Upgrade Basecamp section (https://docs.logos.co/basecamp/install-logos-basecamp) now says each release's AppImage name carries its version and commit, to delete the old file, chmod +x the new one and check it against its checksum as in the install steps (the .sha256 file), so documented is now Works."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-33-terminal-upgrade-041-to-042.png, evidence/2026-12-14/j0-linux/j0-lin-34-042-opens-041-profile.png, evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png, https://docs.logos.co/basecamp/install-logos-basecamp]
+              documented: "For Linux the guide says to quit from the system tray only; without a tray, closing hides Basecamp and only Ctrl+Q ends it."
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. Followed step by step from 0.4.1. Quitting is the hard part on a desktop without a system tray: closing the window leaves Basecamp running with nothing on screen, starting 0.4.2 then brings 0.4.1 back (as the guide warns), and the guide's only way to quit on Linux is the tray icon. Ctrl+Q works. After that: checksum OK, old file deleted, chmod +x, 0.4.2 opened the old profile on the home screen in 2.9 s and moved the menu entry to the new file. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). 0.4.1 quit, 0.4.2 downloaded into the same Downloads folder: its versioned name means no (1) suffix, and the old 116 MB 0.4.1 file stays next to it. The new file had to be made executable again. Started, 0.4.2 opened the 0.4.1 profile on the home screen with Token Lists in the sidebar and moved the menu entry to the new file. The guide's Upgrade section still says every release has the same file name, to rename the new one to logos-basecamp-x86_64.AppImage and to check it against SHA256SUMS.txt. Docs re-read 2026-12-15: the live guide's Upgrade Basecamp section (https://docs.logos.co/basecamp/install-logos-basecamp) now says each release's AppImage name carries its version and commit, to delete the old file, chmod +x the new one and check it against its checksum as in the install steps (the .sha256 file), so documented is now Works."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-19-new-version-brings-the-old-one-forward.png, evidence/2026-12-27/j0-linux/j0-lin-20-042-home-on-041-profile.png, evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt, evidence/2026-12-14/j0-linux/j0-lin-33-terminal-upgrade-041-to-042.png, evidence/2026-12-14/j0-linux/j0-lin-34-042-opens-041-profile.png, evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png, https://docs.logos.co/basecamp/install-logos-basecamp]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/613", label: "Linux release: ship the AppImage in a .tar.gz with a README, so it runs without chmod", checks: [installs]}
               - {url: "https://github.com/logos-co/logos-basecamp/issues/319", label: "In-app update notification / auto-update for Basecamp itself", checks: [findable, installs]}
-              - {url: "https://github.com/logos-co/logos-docs/issues/775", label: "Install guide names files 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names)", checks: [documented]}
           windows:
             version: "0.4.2"
             checked: 2026-12-15T11:51+01:00
@@ -640,7 +641,7 @@ journeys:
         stage: install
         name: Keep your profile, apps and settings
         personas: [evaluator, community-member, private-money, ui-operator]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         branch: "Upgrading Basecamp"
         components: [basecamp]
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
@@ -649,10 +650,10 @@ journeys:
         os:
           linux:
             version: "0.4.2"
-            checked: "2026-12-14T11:16+01:00"
+            checked: "2026-12-27T11:42+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-            notes: "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). 0.4.1 -> 0.4.2: Token Lists 0.2.0 (installed under 0.4.1 with its built-in list on and 1INCH turned on) was still installed, opened, and still had 1INCH on (tools/versions.py before and after). No setup screen. The install guide says the profile, installed apps and settings carry over."
-            evidence: [evidence/2026-12-14/j0-linux/j0-lin-30-041-tokenlists-020-1inch-on.png, evidence/2026-12-14/j0-linux/j0-lin-35-042-tokenlists-1inch-kept.png, evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png]
+            notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. 0.4.1 to 0.4.2 again: Token Lists 0.2.1, installed under 0.4.1 with 1INCH turned on, opened with 1INCH still on; no setup screen. Applications listed the catalog by itself, 36 s after it was opened. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). 0.4.1 -> 0.4.2: Token Lists 0.2.0 (installed under 0.4.1 with its built-in list on and 1INCH turned on) was still installed, opened, and still had 1INCH on (tools/versions.py before and after). No setup screen. The install guide says the profile, installed apps and settings carry over."
+            evidence: [evidence/2026-12-27/j0-linux/j0-lin-18-041-token-lists-1inch-on.png, evidence/2026-12-27/j0-linux/j0-lin-21-042-token-lists-1inch-kept.png, evidence/2026-12-14/j0-linux/j0-lin-30-041-tokenlists-020-1inch-on.png, evidence/2026-12-14/j0-linux/j0-lin-35-042-tokenlists-1inch-kept.png, evidence/2026-12-14/j0-linux/j0-lin-09-guide-upgrade-section.png]
             asks: []
           windows:
             version: "0.4.2"
@@ -1642,7 +1643,7 @@ journeys:
         evidence: [evidence/2026-12-27/j23-linux/j23-lin-03-app-link-error-before-offer.png, evidence/2026-12-27/j23-linux/j23-lin-04-app-link-offer-lands-over-ok.png, evidence/2026-12-27/j23-linux/j23-lin-05-offer-for-an-app-already-installed.png, evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png, evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png]
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link to an app that isn't installed: no load error while the install offer is pending", checks: [understandable]}
-        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui. It works once the catalog has loaded: 'Install an app for this?', then Install App? with the signer, lez_core and the optional Blockchain Module, as the guide says; the install took 3 to 3.5 min. But the link always shows 'Couldn't Load App ... The shared library was not found.' first (the guide says to close it with OK). On a fresh profile Basecamp reads the catalog only when something first needs it, and that first read takes 33 to 38 s (it tries Logos Storage, then GitHub): until then the link shows only that error. On a later start the offer came about 6 s after the error, with its Install button on top of the error's OK. A link opened during the install offered the app as 'not installed yet' after it was installed. Installing from Applications is unchanged. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui. It works once the catalog has loaded: 'Install an app for this?', then Install App? with the signer, lez_core and the optional Blockchain Module, as the guide says; the install took 3 to 3.5 min. But the link always shows 'Couldn't Load App ... The shared library was not found.' first (the guide says to close it with OK). On a fresh profile Basecamp reads the catalog only when something first needs it, and that first read took 4 to 36 s (it tries Logos Storage, then GitHub): until then the link shows only that error. On a later start the offer came about 6 s after the error, with its Install button on top of the error's OK. A link opened during the install offered the app as 'not installed yet' after it was installed. Installing from Applications is unchanged. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
       - id: rw-restore
         stage: keys
         name: Restore the wallet from its recovery phrase

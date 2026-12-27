@@ -1,0 +1,490 @@
+# Run record: j0 Install Basecamp on Linux, Basecamp 0.4.2 released build and the upgrade from 0.4.1, proposal P-016.
+run: 2026-12-27-j0-install-basecamp-linux
+journey: j0-install-basecamp
+backfilled: false
+scenario: j0@2
+brief:
+- tools/brief.py j0-install-basecamp download-file --platform linux
+- tools/brief.py j0-install-basecamp verify-file --platform linux
+- tools/brief.py j0-install-basecamp install-app --platform linux
+- tools/brief.py j0-install-basecamp first-launch --platform linux
+- tools/brief.py j0-install-basecamp welcome --platform linux
+- tools/brief.py j0-install-basecamp home-screen --platform linux
+- tools/brief.py j0-install-basecamp welcome-advanced --platform linux
+- tools/brief.py j0-install-basecamp app-menu --platform linux
+- tools/brief.py j0-install-basecamp upgrade-notice --platform linux
+- tools/brief.py j0-install-basecamp upgrade --platform linux
+- tools/brief.py j0-install-basecamp upgrade-data --platform linux
+personas:
+- evaluator
+- community-member
+- private-money
+- ui-operator
+personas_by: agent 2026-12-27
+started: 2026-12-27T10:23+01:00
+finished: 2026-12-27T11:43+01:00
+tester:
+  kind: agent
+  id: khidr lane (proposal P-016)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr, glibc 2.44, FUSE 3
+  arch: x86_64
+  display: private headless sway 1280x800, no system tray
+  browser: Chromium, fresh profile
+  isolation: 'three fresh profiles, each with its own HOME: one for download to app menu, one for Advanced setup, one for the upgrade from 0.4.1; one Basecamp at a time; the computer''s
+    own Basecamp untouched'
+  start_method: terminal, as the install guide says (AppImage mounted with FUSE); app-menu entry opened with gtk-launch
+  driver: screen-position clicks (virtual pointer), wtype for keys, screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  upgraded_from:
+    version: 0.4.1
+    file: logos-basecamp-x86_64.AppImage
+    sha256: 5cc296c1bd88d733f63f24ac35e530af630dca6c7979dbf4c1f07d87afad2de6
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-27T08:21:54Z'
+    fetched: 2026-12-27T10:19+01:00
+  versions_first_profile: "# Read by tools/versions.py at 2026-12-27T11:35+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on\
+    \ this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-27 11:27:12\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \n  opened_by:  # every log in the profile, oldest first: the versions that opened it\n    - {log: \"logs/basecamp_20261227_112354.log\", version: \"0.4.2\", started: \"2026-12-27\
+    \ 11:23:54\"}\n    - {log: \"logs/basecamp_20261227_112644.log\", version: \"0.4.2\", started: \"2026-12-27 11:26:44\"}\n    - {log: \"logs/basecamp.log\", version: \"0.4.2\", started:\
+    \ \"2026-12-27 11:27:12\"}\nmodules: {}  # none installed\napps: {}  # none installed\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog: \"not recorded\"\
+    \n"
+  versions_advanced_setup: "# Read by tools/versions.py at 2026-12-27T11:35+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on\
+    \ this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-27 11:27:37\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \nmodules: {}  # none installed\napps: {}  # none installed\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog: \"not recorded\"\n"
+  versions_before_upgrade: "# Read by tools/versions.py at 2026-12-27T11:40+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on\
+    \ this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.1\"\n  build: \"portable build\"\n  started: \"2026-12-27 11:35:15\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"eb28eda096c3759eb34ab0d22556370bc8986360\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"cd3a5049cdad60b15ce189ea4300661b083d639d\"\n    logos-storage-module:\
+    \ \"bded2b231ca5ad57ddb2dc68e0d085f078f3752b\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"ce1e3c611c7f95dcaf30b9a63e75bfc811975d17\"\n    logos-app-manager-ui: \"84d5546c8b8f34ba37e1d4087e6373e81450154e\"\
+    \n    logos-design-system: \"3f21d345bf717a2cd6dd8fc13b2a606e599dbb7a\"\n    basecamp-installer-common: \"2d471bfa94e1f4a82e48cb4f568c627563c8942e\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \nmodules:\n  token_list_module: {version: \"0.2.1\", type: \"core\", root_hash: \"a2ca45513bc25574f0f818fd91983bbf02502abe3403487f1efc71cff3e95823\", source: \"logos:logos.test:zDvZRwzm6UR5epXhfrUttD2sNnBRaejt1ycaQnUyHR8cYtJhYhJJ\"\
+    }\napps:\n  token_list_ui: {version: \"0.2.1\", type: \"ui_qml\", name: \"Token Lists\", root_hash: \"ebaa4caa86d97a1190301100e5946e01ebce6ab614f18f441b76f2b1ac956937\", source:\
+    \ \"logos:logos.test:zDvZRwzmBGryDTQfHGKnAyPEFhqwp5Lo4T2SgTz6YwnPmAZ3BPUN\"}\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog:  # the first catalog read\
+    \ logged in the newest log\n  url: \"https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json\"\n  packages: 77\n  logged_after: \"2026-12-27\
+    \ 11:36:56\"  # time of the last timestamped log line before it\n"
+  versions_after_upgrade: "# Read by tools/versions.py at 2026-12-27T11:43+01:00 from the profile's installed manifests and its newest log.\n# basecamp: the last Basecamp that ran on\
+    \ this profile (its log), not necessarily the one installed now.\nbasecamp:\n  version: \"0.4.2\"\n  build: \"portable build\"\n  started: \"2026-12-27 11:41:02\"\n  log: \"logs/basecamp.log\"\
+    \n  commits:\n    logos-basecamp: \"12e35064e0342d8be94341efe8768a4fcddb9f19\"\n    logos-nix: \"7c1eb8bc390546f32aaf134866a1c7db8e9311cc\"\n    logos-cpp-sdk: \"05e14426d73e798d4e000e1e8e47372b0fb40f37\"\
+    \n    logos-module: \"a6ac9bd1fd291df3d024898616e286096fb4048d\"\n    logos-liblogos: \"af19e519c9b579a1dab86e8dc3960925fc28b526\"\n    logos-package-manager: \"88fd48e985fb566b2dfd50b1a5b69b3264a7125e\"\
+    \n    logos-package-manager-module: \"a1a5caba057fb55eb0b69efa0b18047c10ffbe47\"\n    logos-package-downloader-module: \"7a0131ed98e8128b5ceafd1f86f684fa7a392773\"\n    logos-storage-module:\
+    \ \"4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0\"\n    logos-capability-module: \"0edae0eed8f7475f8e48e0202388f968865b2736\"\n    logos-modules-state-module: \"726c4b755e78bd8ac131fb57a37294da11e03e7b\"\
+    \n    logos-package: \"4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c\"\n    logos-package-manager-ui: \"11ab4734d2ffd19540e3e6168033bfbfcb070665\"\n    logos-app-manager-ui: \"7433d517b3582de33edbd08af2b1eadd9f78add9\"\
+    \n    logos-design-system: \"0d1210c960b1722b4e2944b7db6a2298304dd187\"\n    basecamp-installer-common: \"b0b7c42cbedb4509339d99f98f433968b91987b6\"\n    logos-view-module-runtime:\
+    \ \"9b8201cc0f516c3b836e2099e6ba2b001023932d\"\n    logos-qt-mcp: \"89d1d498d37700ccdc864fe93cd98ec840f95ffb\"\n    nix-bundle-logos-module-install: \"4ebf721f3558919aa932ba250a93a7d62e932d47\"\
+    \n    nix-bundle-dir: \"66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb\"\n    nix-bundle-appimage: \"677e6fce32369016a405d4129d2d0598d35d03ba\"\n    nix-bundle-macos-app: \"3cf5c5941a791c1935acecfb4761f42941115b90\"\
+    \n  opened_by:  # every log in the profile, oldest first: the versions that opened it\n    - {log: \"logs/basecamp_20261227_113515.log\", version: \"0.4.1\", started: \"2026-12-27\
+    \ 11:35:15\"}\n    - {log: \"logs/basecamp.log\", version: \"0.4.2\", started: \"2026-12-27 11:41:02\"}\nmodules:\n  token_list_module: {version: \"0.2.1\", type: \"core\", root_hash:\
+    \ \"a2ca45513bc25574f0f818fd91983bbf02502abe3403487f1efc71cff3e95823\", source: \"logos:logos.test:zDvZRwzm6UR5epXhfrUttD2sNnBRaejt1ycaQnUyHR8cYtJhYhJJ\"}\napps:\n  token_list_ui:\
+    \ {version: \"0.2.1\", type: \"ui_qml\", name: \"Token Lists\", root_hash: \"ebaa4caa86d97a1190301100e5946e01ebce6ab614f18f441b76f2b1ac956937\", source: \"logos:logos.test:zDvZRwzmBGryDTQfHGKnAyPEFhqwp5Lo4T2SgTz6YwnPmAZ3BPUN\"\
+    }\nbundled: \"not recorded (pass --app <install-dir> to read them)\"\ncatalog: \"not recorded\"\n"
+steps:
+  download-file:
+    scenario: j0.download-file@2 (reviewed)
+    checked: 2026-12-27T10:24+01:00
+    readiness: &id001
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: The name now says Basecamp Desktop and 0.4.2, but nothing on the page says what an AppImage is or what to do with it.
+      documented:
+        value: pass
+      leads-on:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: After the download the page stays as it was. A link to the install guide is far down, in Get started.
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-01-basecamp-page-after-download.png
+    - evidence/2026-12-27/j0-linux/j0-lin-02-get-started-checksums-and-guide.png
+    - evidence/2026-12-27/j0-linux/j0-lin-04-demo-says-windows-via-wsl2.png
+    deviations: 'Not a Linux matter: the product tour on the same page still says ''Windows: via WSL2'', although a Windows installer is offered.'
+  verify-file:
+    scenario: j0.verify-file@2 (reviewed)
+    checked: 2026-12-27T10:27+01:00
+    readiness: *id001
+    task:
+      result: completed-with-docs
+      minutes: 2
+      dead_ends: 0
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: The checksum is on the GitHub release only (the site's Checksums link goes there), and checking takes a terminal.
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-03-release-042-assets-sha256.png
+    - evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt
+  install-app:
+    scenario: j0.install-app@2 (reviewed)
+    checked: 2026-12-27T10:27+01:00
+    readiness: *id001
+    task:
+      result: completed-with-docs
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: Only the guide and the release notes say to make the file executable.
+      installs:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: chmod +x by hand, and the person has to pick a lasting folder themselves.
+      works:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: As downloaded it doesn't start (exit 126).
+      understandable:
+        value: friction
+        rules:
+        - UX-ERR-01
+        actual: '''Permission denied'' doesn''t say that the file must be made executable.'
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt
+  first-launch:
+    scenario: j0.first-launch@3 (draft)
+    checked: 2026-12-27T11:24+01:00
+    readiness: *id001
+    task:
+      result: completed-with-docs
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: The first start takes a terminal command.
+      installs:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: Needs glibc 2.39+ and FUSE 3, which the download page doesn't say; not met on this computer, which has both.
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-STAT-01
+        actual: It runs only as long as its terminal, which had 129 log lines when the window came.
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    waits:
+      window: 3.7 s, 3.2 s and 3.6 s (0.4.2, three starts), 3.4 s (0.4.1)
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-05-first-launch-welcome.png
+    - evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt
+  welcome:
+    scenario: j0.welcome@1 (draft)
+    checked: 2026-12-27T11:24+01:00
+    readiness: *id001
+    task:
+      result: completed
+      minutes: 0
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: Neither button says what it does; Let's go starts a storage node without a word.
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    waits:
+      home: under 4 s after Let's go
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-05-first-launch-welcome.png
+    - evidence/2026-12-27/j0-linux/j0-lin-06-home.png
+    deviations: Same screen on all the fresh profiles made that day, on 0.4.1 and 0.4.2.
+  home-screen:
+    scenario: j0.home-screen@1 (draft)
+    checked: 2026-12-27T11:25+01:00
+    readiness: *id001
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: Only 'Welcome to Basecamp' and two equal tiles; nothing says what it is for or where to start.
+      documented:
+        value: pass
+      leads-on:
+        value: friction
+        rules:
+        - UX-STAT-01
+        actual: 'The first opening of Applications shows a spinner with no words while a Logos Storage lookup fails: 4 s here, 33 to 36 s on other profiles that day. Then all 26 apps.'
+    waits:
+      applications_first_opening: 4 s, 33 s and 36 s (three profiles); on a fourth an app link waited 36 s for the same lookup
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-06-home.png
+    - evidence/2026-12-27/j0-linux/j0-lin-07-applications-spinner-no-text.png
+    - evidence/2026-12-27/j0-linux/j0-lin-08-applications-26.png
+  welcome-advanced:
+    scenario: j0.welcome-advanced@1 (draft)
+    checked: 2026-12-27T11:34+01:00
+    readiness: *id001
+    task:
+      result: completed-with-workaround
+      minutes: 7
+      dead_ends: 2
+      note: with Logos Storage alone no app could be found; it took turning GitHub back on in Settings
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        - UX-ERR-02
+        actual: Clearing GitHub shows no warning, and then Applications says 'The repositories turned on publish no apps yet', which isn't true. Setup still calls the place to change
+          it Settings > Repositories; it is Package Repositories.
+      documented:
+        value: pass
+      leads-on:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: 'With Logos Storage alone there is nothing to install: the catalog''s name on Logos Storage wasn''t found in 5 lookups over 4 minutes, Reload included. With GitHub back
+          on, 26 apps.'
+    waits:
+      storage_node: running when the page opened
+      applications_with_storage_only: over 53 s of spinner, then no apps; Reload about a minute, then the same
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-10-advanced-downloads.png
+    - evidence/2026-12-27/j0-linux/j0-lin-11-advanced-github-cleared-no-warning.png
+    - evidence/2026-12-27/j0-linux/j0-lin-12-advanced-storage-running.png
+    - evidence/2026-12-27/j0-linux/j0-lin-13-storage-only-no-apps-after-reload.png
+    - evidence/2026-12-27/j0-linux/j0-lin-14-settings-package-repositories-storage-only.png
+    - evidence/2026-12-27/j0-linux/j0-lin-15-github-back-on-26-apps.png
+    deviations: 'leads-on goes beyond the scenario, which stops at the home screen: this choice leaves the person without apps. On 2026-12-14 the same choice listed all 25. Seen from
+      one network only. The guide warns to keep GitHub ticked, but its reason (most apps are on GitHub only) is out of date.'
+  app-menu:
+    scenario: j0.app-menu@2 (reviewed)
+    checked: 2026-12-27T11:27+01:00
+    readiness: *id001
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: 'The entry has no icon: it names logos-basecamp, which nothing installs.'
+      installs:
+        value: pass
+      works:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: After moving the file the entry is dead until Basecamp is started once from the new place.
+      understandable:
+        value: friction
+        rules:
+        - UX-ERR-01
+        actual: 'The broken entry says nothing to the person (gtk-launch: no such application).'
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-09-opened-from-app-menu.png
+    - evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt
+  upgrade-notice:
+    scenario: j0.upgrade-notice@2 (reviewed)
+    checked: 2026-12-27T11:43+01:00
+    readiness:
+      preconditions_met: true
+      note: 0.4.1 started 16 days after 0.4.2 came out, online
+    task:
+      result: failed
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable:
+        value: block
+        rules:
+        - UX-INST-02
+        actual: 0.4.1 says nothing about 0.4.2, on home or in Settings > Dashboard.
+      installs:
+        value: block
+        rules:
+        - UX-INST-02
+        actual: No way to get the new version from inside Basecamp.
+      works:
+        value: block
+        rules:
+        - UX-INST-02
+        actual: No notice 16 days after the release; 0.4.2 has no check either.
+      understandable:
+        value: friction
+        rules:
+        - UX-INST-02
+        actual: 'Version 0.4.1, Portable build: nothing says whether it is the latest.'
+      documented:
+        value: pass
+      leads-on:
+        value: block
+        rules:
+        - UX-FLOW-01
+        actual: Nothing leads to the new release.
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-16-041-home-no-update-notice.png
+    - evidence/2026-12-27/j0-linux/j0-lin-17-041-dashboard-no-update-check.png
+    - evidence/2026-12-27/j0-linux/j0-lin-22-042-dashboard-no-latest.png
+  upgrade:
+    scenario: j0.upgrade@2 (reviewed)
+    checked: 2026-12-27T11:41+01:00
+    readiness: *id001
+    task:
+      result: completed-with-workaround
+      minutes: 3
+      dead_ends: 1
+      note: quit with Ctrl+Q, which the guide doesn't mention for Linux
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-INST-02
+        actual: Nothing in Basecamp says a new release is out.
+      installs:
+        value: friction
+        rules:
+        - UX-INST-01
+        actual: 'Download, checksum, move, delete the old file, chmod +x again: all by hand.'
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-INST-03
+        actual: Only 0.4.2 at the bottom of the sidebar shows that anything changed.
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: 'For Linux the guide''s only way to quit is the system tray. This desktop has none: closing the window left 0.4.1 running unseen, and starting 0.4.2 brought 0.4.1 back.'
+      leads-on:
+        value: pass
+    waits:
+      quit: under 9 s after Ctrl+Q
+      window: 2.9 s
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-19-new-version-brings-the-old-one-forward.png
+    - evidence/2026-12-27/j0-linux/j0-lin-20-042-home-on-041-profile.png
+    - evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt
+    deviations: When a closed window was brought back, its row of tabs stayed black until the next click (2 of 2, on 0.4.1 and 0.4.2). Seen only on the headless display, so not counted.
+  upgrade-data:
+    scenario: j0.upgrade-data@2 (reviewed)
+    checked: 2026-12-27T11:42+01:00
+    readiness: *id001
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    evidence:
+    - evidence/2026-12-27/j0-linux/j0-lin-18-041-token-lists-1inch-on.png
+    - evidence/2026-12-27/j0-linux/j0-lin-21-042-token-lists-1inch-kept.png
+    deviations: Token Lists was already at the newest version (0.2.1), so no app update was there to be offered. Applications listed the catalog by itself this time, 36 s after it was
+      opened.
+session: none
