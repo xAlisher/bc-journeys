@@ -3805,6 +3805,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-27",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j7-open-link/ol-click/windows": [
@@ -4023,6 +4028,11 @@
    "date": "2026-12-09",
    "status": "partial",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-27",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j7-open-link/ol-landing/windows": [

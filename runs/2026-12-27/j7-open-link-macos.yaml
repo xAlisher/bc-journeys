@@ -1,0 +1,173 @@
+# Run record: j7 Open a link to Basecamp on macOS, Safari, Basecamp 0.4.2 released build: logos.co's Load app dialog with and without Basecamp.
+run: 2026-12-27-j7-open-link-macos
+journey: j7-open-link
+backfilled: false
+scenario: j7@1 (draft)
+brief:
+- tools/brief.py j7-open-link ol-click --platform macos
+- tools/brief.py j7-open-link ol-landing --platform macos
+personas:
+- community-member
+- evaluator
+- explorer-builder
+personas_by: agent 2026-12-27
+started: 2026-12-27T10:19+01:00
+finished: 2026-12-27T10:33+01:00
+tester:
+  kind: agent
+  id: m1 lane, j7 ol-click and ol-landing on macOS
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: macos
+  version: macOS 26.5.1 (25F80), machine m1
+  arch: arm64 (Apple M1)
+  display: 1680x1050 points, the Mac's own screen; Safari window 1280x960
+  browser: Safari 26.5, normal window, default settings for opening apps
+  isolation: "the Mac's own Basecamp profile, last opened by 0.4.2 on 2026-12-23 (backed up outside the profile first; key and wallet files identical after the run)"
+  registration: "V-none: every Basecamp copy taken out of LaunchServices, no app answers basecamp:// (checked right before and after the click). V-installed: only a copy of the released 0.4.2, named LogosBasecamp.app, registered. All 17 copies registered again after the run, default handler back."
+  start_method: link (Safari's Allow)
+  driver: screen-position clicks and keys (CGEvent), screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp.app from LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg, notarized, Developer ID Logos Collective Association (2N8RKYXBZ7)
+    sha256: f1778e2db6678d7916fb3f190dec296f6677f740f8857163491bb013761a7660 (the .dmg)
+    commit: 12e3506
+  website:
+    url: https://logos.co/basecamp
+    fetched: 2026-12-27T10:22+01:00
+  versions: |  # excerpt: Basecamp and the packages this run touched
+    # Read by tools/versions.py at 2026-12-27T10:35+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2"
+      build: "portable build"
+      started: "2026-12-27 10:28:24"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "11ab4734d2ffd19540e3e6168033bfbfcb070665"
+        logos-app-manager-ui: "7433d517b3582de33edbd08af2b1eadd9f78add9"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "b0b7c42cbedb4509339d99f98f433968b91987b6"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261223_180831.3.log", version: "not recorded", started: "2026-12-23 18:25:13"}
+        - {log: "logs/basecamp_20261223_180831.2.log", version: "not recorded", started: "2026-12-23 18:25:20"}
+        - {log: "logs/basecamp_20261223_180831.1.log", version: "not recorded", started: "2026-12-23 18:25:27"}
+        - {log: "logs/basecamp_20261223_180831.log", version: "not recorded", started: "2026-12-23 18:25:33"}
+        - {log: "logs/basecamp.log", version: "0.4.2", started: "2026-12-27 10:28:24"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      storage_module: {version: "3.1.0", type: "core", name: "Storage Module", root_hash: "8ca6486092dcea324f5768d362ef540a8b17fa3449bf02a25db360125966baab", source: "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0/storage_module-3.1.0.lgx"}
+    apps:
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t"}
+steps:
+  ol-click:
+    scenario: j7.ol-click@1
+    checked: 2026-12-27T10:29+01:00
+    readiness:
+      preconditions_met: true
+      note: Basecamp 0.4.2 installed and opened before, LEZ App 1.5.0 installed in its profile
+    variants:
+    - V1
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      Load app on LEZ Wallet's card opens the dialog 'Open LEZ Wallet in Basecamp' (Runs on macOS and Linux). Its
+      button brings Safari's 'Do you want to allow this website to open "LogosBasecamp"?' (Always Allow, Cancel, Allow).
+      With Basecamp closed, Allow started it: its window was there within 6 s and it landed on the
+      LEZ App's unlock screen, with no error seen. With Basecamp running behind Safari, Allow brought it to the front in under a second. Cancel leaves
+      the dialog open. The app is called LEZ Wallet on the page and LEZ App in Basecamp.
+    evidence:
+    - evidence/2026-12-27/j7-macos/j7-mac-05-safari-allow-prompt.png
+    - evidence/2026-12-27/j7-macos/j7-mac-06-allow-opens-lez-app.png
+    - evidence/2026-12-27/j7-macos/j7-mac-07-second-click-basecamp-in-front.png
+    - https://docs.logos.co/basecamp/basecamp-link-reference
+    note: >-
+      Within about half a minute of the start macOS asked 'Allow "LogosBasecamp.b" to find devices on local networks?'; it was left
+      unanswered and didn't stop the link. The docs page on basecamp:// links went live on 2026-12-24 (logos-docs#888);
+      it lists the basecamp://app/<name> form, what it does and when each system registers it.
+    deviations: >-
+      V2 (Chrome) not run. Always Allow not tried. The app the link asks for was already installed; a link to an app
+      that isn't installed belongs to later steps and was not repeated.
+    asks:
+    - url: https://github.com/logos-co/logos-web/issues/421
+      checks:
+      - understandable
+  ol-landing:
+    scenario: none (no scenario file for this step yet)
+    checked: 2026-12-27T10:26+01:00
+    readiness:
+      preconditions_met: true
+      note: no app registered for basecamp:// links
+    variants:
+    - V-none (Safari, no Basecamp registered)
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable: {value: pass}
+      installs:
+        value: friction
+        rules:
+        - UX-INST-01
+        - UX-NAV-01
+        actual: "Get started's 'macOS (Apple silicon)' link opens GitHub's release page in a new tab, not the .dmg."
+      works: {value: pass}
+      understandable:
+        value: friction
+        rules:
+        - UX-ERR-02
+        actual: "The dialog's Open button ends in Safari's 'cannot open the page because the address is invalid', which never mentions Basecamp."
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      The same dialog opens. Its Open button gives 'Safari cannot open the page because the address is invalid.' with
+      only OK. After OK the dialog is still there, and 'Don't have Basecamp? Get Basecamp' jumps to Get started, with
+      download links per system. 'macOS (Apple silicon)' opens the 0.4.2 release page on GitHub: its notes name the
+      .dmg as text, and the file to click is in Assets at the bottom.
+    evidence:
+    - evidence/2026-12-27/j7-macos/j7-mac-01-no-basecamp-dialog.png
+    - evidence/2026-12-27/j7-macos/j7-mac-02-no-basecamp-safari-address-invalid.png
+    - evidence/2026-12-27/j7-macos/j7-mac-03-get-basecamp-download-section.png
+    - evidence/2026-12-27/j7-macos/j7-mac-04-macos-link-opens-github-release.png
+    - https://docs.logos.co/basecamp/basecamp-link-reference
+    deviations: >-
+      The Mac has Basecamp on disk; 'no Basecamp' means no app registered for the links, which is what Safari looks at.
+      The .dmg was not downloaded (that is the next step, ol-install).
+    asks:
+    - url: https://github.com/logos-co/logos-web/issues/421
+      checks:
+      - findable
+      - works
+      - leads-on
+session: none
