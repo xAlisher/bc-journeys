@@ -89,11 +89,6 @@
   "listed": true,
   "title": "Send group messages with the Logos Chat app"
  },
- "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network": {
-  "kind": "docs",
-  "listed": false,
-  "title": null
- },
  "https://docs.logos.co/run-a-node": {
   "kind": "docs",
   "listed": true,
@@ -568,29 +563,23 @@
   "state": "open",
   "title": "A message that delivery fails to send still looks sent: Chat never learns, nothing re-sends it (first messages and invites lost before the RLN membership)"
  },
- "logos-co/logos-delivery-module#183": {
+ "logos-co/logos-chat-module#131": {
   "kind": "issue",
   "labels": [],
-  "state": "closed",
-  "title": "Proposal: Include Mix inside delivery_module with Edge and Core modes"
+  "state": "open",
+  "title": "Chat stays in Error until its tab is reopened when another app starts the shared node first"
  },
- "logos-co/logos-delivery-module#193": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "Provision Relay and Mix memberships at start and report readiness"
- },
- "logos-co/logos-docs#656": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them"
- },
- "logos-co/logos-docs#657": {
+ "logos-co/logos-delivery-module#237": {
   "kind": "pr",
   "labels": [],
-  "state": "merged",
-  "title": "docs(messaging): say Chat gets its RLN membership automatically on v0.4.0"
+  "state": "open",
+  "title": "feat: report whether the node can send and receive"
+ },
+ "logos-co/logos-delivery-module#99": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Start using mix"
  },
  "logos-co/logos-docs#660": {
   "kind": "issue",
@@ -617,12 +606,6 @@
   "labels": [],
   "state": "closed",
   "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
- },
- "logos-co/logos-docs#775": {
-  "kind": "issue",
-  "labels": [],
-  "state": "closed",
-  "title": "Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)"
  },
  "logos-co/logos-docs#792": {
   "kind": "pr",
@@ -695,12 +678,6 @@
   "labels": [],
   "state": "open",
   "title": "Package signature label says \"Not signed\" while an upgrade downloads, after the dialog said \"signed by Logos\""
- },
- "logos-co/logos-rln-lez-module#13": {
-  "kind": "issue",
-  "labels": [],
-  "state": "open",
-  "title": "Wallet sync asks for 100 blocks per call and never finishes: sequencer refuses the reply as too big (-32008)"
  },
  "logos-co/logos-rln-module#17": {
   "kind": "issue",

@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-chat-module-131-filed",
+  "date": "2026-12-27",
+  "time": "10:31",
+  "kind": "issue",
+  "title": "logos-chat-module#131 filed",
+  "body": "Filed: \"Chat stays in Error until its tab is reopened when another app starts the shared node first\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "keep-talking"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-chat-module/issues/131",
+    "label": "logos-chat-module#131"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "status-j7-open-link-ol-click-macos-3",
   "date": "2026-12-27",
   "time": null,
@@ -43,6 +67,607 @@
   ],
   "media": [],
   "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-invite-2",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "status",
+  "title": "Invite members by their address: Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.2.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-invite",
+    "label": "Invite members by their address"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j1-first-chat-grp-send-2",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "status",
+  "title": "Send a message the whole group gets: Blocked → Friction",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.2. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-send",
+    "label": "Send a message the whole group gets"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j23-restore-wallet-rw-install-2",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "status",
+  "title": "Install Basecamp and the LEZ Wallet on the new machine: Works → Friction",
+  "body": "Status changed from Works to Friction, checked against version 0.4.2. Friction on understandable.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-install",
+    "label": "Install Basecamp and the LEZ Wallet on the new machine"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-download-file-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Download the right file (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "download-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#download-file",
+    "label": "Download the right file"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-01-basecamp-page-after-download.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-02-get-started-checksums-and-guide.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-verify-file-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Verify the download (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "verify-file"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#verify-file",
+    "label": "Verify the download"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-03-release-042-assets-sha256.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-install-app-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install it: executable, in a stable place (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "install-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#install-app",
+    "label": "Install it: executable, in a stable place"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-first-launch-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start it: open Basecamp the way you open other apps (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "first-launch"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#first-launch",
+    "label": "Start it: open Basecamp the way you open other apps"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-05-first-launch-welcome.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-05-first-launch-welcome.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-06-home.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-home-screen-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Home: know what Basecamp is for and what to do first (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#home-screen",
+    "label": "Home: know what Basecamp is for and what to do first"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-06-home.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-07-applications-spinner-no-text.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-08-applications-26.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-advanced-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Advanced setup: choose where apps come from (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome-advanced",
+    "label": "Advanced setup: choose where apps come from"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-11-advanced-github-cleared-no-warning.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-13-storage-only-no-apps-after-reload.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-14-settings-package-repositories-storage-only.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-15-github-back-on-26-apps.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-10-advanced-downloads.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-12-advanced-storage-running.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-app-menu-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open it again from the app menu, with its icon (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "app-menu"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#app-menu",
+    "label": "Open it again from the app menu, with its icon"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-09-opened-from-app-menu.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-notice-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Learn there's a new version (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-notice"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-notice",
+    "label": "Learn there's a new version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-16-041-home-no-update-notice.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-17-041-dashboard-no-update-check.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-22-042-dashboard-no-latest.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Replace the old version (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade",
+    "label": "Replace the old version"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-19-new-version-brings-the-old-one-forward.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-20-042-home-on-041-profile.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-23-terminal-excerpt.txt"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j0-install-basecamp-upgrade-data-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Keep your profile, apps and settings (Linux)",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#upgrade-data",
+    "label": "Keep your profile, apps and settings"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j0-linux/j0-lin-18-041-token-lists-1inch-on.png",
+   "evidence/2026-12-27/j0-linux/j0-lin-21-042-token-lists-1inch-kept.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-rln-membership-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Get a messaging membership (RLN, automatic)",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1 on three fresh profiles: the allocator granted the messaging membership 4 min 15 s, 5 min 33 s and 5 min 32 s after Chat was opened, with nothing funded and no restart.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#rln-membership",
+    "label": "Get a messaging membership (RLN, automatic)"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j1-linux/j1-lin-02-online-no-word-on-membership.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-create-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Create a group and give it a name",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1, following the guide: same dialog, the group appeared at once with the creator as its only member.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-create"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-create",
+    "label": "Create a group and give it a name"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j1-linux/j1-lin-07-new-group-dialog.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-08-group-created.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-invite-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Invite members by their address",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1: two people invited one after the other each joined 2 min after the invite, as the app and the guide say.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-invite",
+    "label": "Invite members by their address"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j1-linux/j1-lin-09-adding-members-explainer.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-10-button-reads-add-2-members.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-11-waiting-to-join.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-12-member-joined.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-grp-send-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send a message the whole group gets",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#grp-send",
+    "label": "Send a message the whole group gets"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j1-linux/j1-lin-13-group-message-received.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-14-second-tick-after-reply.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-15-one-tick-nothing-has-failed-while-sends-fail.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-16-held-message-arrives-by-itself.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-17-second-tick-after-late-delivery.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-first-message-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Send a first chat message",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1 on two fresh profiles.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#first-message",
+    "label": "Send a first chat message"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j1-linux/j1-lin-01-install-dialog-signed-by-logos.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-03-lost-messages-look-sent.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-04-other-person-sees-nothing.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-05-second-thread-beside-the-dead-one.png",
+   "evidence/2026-12-27/j1-linux/j1-lin-06-messages-both-ways-after-membership.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-mix-start-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Start the Chat app built for the mix network",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1: no mix option under New chat, in a conversation's Details or in the developer tools, and searching Applications for 'mix' finds nothing.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#mix-start",
+    "label": "Start the Chat app built for the mix network"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j1-linux/j1-lin-18-no-app-for-mix-in-catalog.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-phrase-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Write down the recovery phrase when you create the wallet",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0, following the guide as it reads today: nothing changed on the screen, and no screen takes the words back.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-phrase",
+    "label": "Write down the recovery phrase when you create the wallet"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j23-linux/j23-lin-01-keys-step-only-way-words-hidden.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-install-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Install Basecamp and the LEZ Wallet on the new machine",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-install",
+    "label": "Install Basecamp and the LEZ Wallet on the new machine"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j23-linux/j23-lin-03-app-link-error-before-offer.png",
+   "evidence/2026-12-27/j23-linux/j23-lin-04-app-link-offer-lands-over-ok.png",
+   "evidence/2026-12-27/j23-linux/j23-lin-05-offer-for-an-app-already-installed.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j23-restore-wallet-rw-restore-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Restore the wallet from its recovery phrase",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with LEZ App 1.5.0, still the newest in the catalog, on a second fresh profile standing for the new machine: no change, there is still no way to use the phrase.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-restore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j23-restore-wallet.html#rw-restore",
+    "label": "Restore the wallet from its recovery phrase"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j23-linux/j23-lin-06-new-profile-files-only-no-phrase.png",
+   "evidence/2026-12-27/j23-linux/j23-lin-07-same-accounts-from-wallet-files.png"
+  ],
+  "source": "yaml",
   "public_ok": true
  },
  {
@@ -101,6 +726,31 @@
   "public_ok": true
  },
  {
+  "id": "check-j7-open-link-ol-find-linux-2026-12-27",
+  "date": "2026-12-27",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Basecamp finds the app that answers the link (Linux)",
+  "body": "All 15 Load app links on logos.co/basecamp name packages in the default catalog (the official repository's index, 2026-12-09): accounts_ui, blockchain_ui, chat_ui, delivery_demo, eth_rpc_ui, eth_wallet_ui, evm_keystore_ui, evm_signer_ui, lez_explorer_ui, lez_wallet_ui, .",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-find"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-find",
+    "label": "Basecamp finds the app that answers the link"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-27/j23-linux/j23-lin-03-app-link-error-before-offer.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-docs-864-merged",
   "date": "2026-12-24",
   "time": "19:15",
@@ -151,58 +801,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-delivery-module-183-closed",
-  "date": "2026-12-24",
-  "time": "12:51",
-  "kind": "issue",
-  "title": "logos-delivery-module#183 closed",
-  "body": "Closed: \"Proposal: Include Mix inside delivery_module with Edge and Core modes\". Filed on 2026-10-29.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "mix-start"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-delivery-module/issues/183",
-    "label": "logos-delivery-module#183"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-delivery-module-193-closed",
-  "date": "2026-12-24",
-  "time": "12:47",
-  "kind": "issue",
-  "title": "logos-delivery-module#193 closed",
-  "body": "Closed: \"Provision Relay and Mix memberships at start and report readiness\". Filed on 2026-11-18.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-membership"
-   },
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-fail-fund"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-delivery-module/issues/193",
-    "label": "logos-delivery-module#193"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "issue-logos-docs-864-opened",
@@ -1752,7 +2350,7 @@
   "time": null,
   "kind": "status",
   "title": "Write down the recovery phrase when you create the wallet: Partly checked → Blocked",
-  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.2. Blocked on leads-on.",
+  "body": "Status changed from Partly checked to Blocked, checked against version 0.4.2. Blocked on leads-on. Friction on understandable.",
   "scope": [
    {
     "journey": "j23-restore-wallet",
@@ -2037,7 +2635,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Write down the recovery phrase when you create the wallet",
-  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before O.",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0, following the guide as it reads today: nothing changed on the screen, and no screen takes the words back.",
   "scope": [
    {
     "journey": "j23-restore-wallet",
@@ -2062,7 +2660,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Install Basecamp and the LEZ Wallet on the new machine",
-  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet.",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui.",
   "scope": [
    {
     "journey": "j23-restore-wallet",
@@ -2088,7 +2686,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Restore the wallet from its recovery phrase",
-  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux) with LEZ App 1.5.0 on a fresh profile: I already have a wallet asks for the storage file, the config file and the wallet password, with the line 'Your recovery phrase stays where it is: opening a wallet never .",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with LEZ App 1.5.0, still the newest in the catalog, on a second fresh profile standing for the new machine: no change, there is still no way to use the phrase.",
   "scope": [
    {
     "journey": "j23-restore-wallet",
@@ -2367,6 +2965,34 @@
   "public_ok": true
  },
  {
+  "id": "issue-logos-delivery-module-237-opened",
+  "date": "2026-12-22",
+  "time": "02:05",
+  "kind": "issue",
+  "title": "logos-delivery-module#237 opened",
+  "body": "PR opened: \"feat: report whether the node can send and receive\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-fail-fund"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-delivery-module/pull/237",
+    "label": "logos-delivery-module#237"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-680-filed",
   "date": "2026-12-21",
   "time": "14:16",
@@ -2407,30 +3033,6 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/pull/677",
     "label": "logos-basecamp#677"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "open"
- },
- {
-  "id": "issue-logos-rln-lez-module-13-filed",
-  "date": "2026-12-18",
-  "time": "11:42",
-  "kind": "issue",
-  "title": "logos-rln-lez-module#13 filed",
-  "body": "Filed: \"Wallet sync asks for 100 blocks per call and never finishes: sequencer refuses the reply as too big (-32008)\". Still open.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-membership"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-rln-lez-module/issues/13",
-    "label": "logos-rln-lez-module#13"
    }
   ],
   "media": [],
@@ -3026,6 +3628,10 @@
   "title": "logos-app-manager-ui#16 filed",
   "body": "Filed: \"Applications says 'No apps in your repositories' while the catalog hasn't loaded, and doesn't try again\". Still open.",
   "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   },
    {
     "journey": "j4-mine-bridge",
     "step": "run-node"
@@ -4053,38 +4659,6 @@
   "public_ok": true
  },
  {
-  "id": "issue-logos-docs-775-closed",
-  "date": "2026-12-14",
-  "time": "17:39",
-  "kind": "issue",
-  "title": "logos-docs#775 closed",
-  "body": "Closed: \"Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)\". Filed on 2026-12-14.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/775",
-    "label": "logos-docs#775"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-blockchain-ui-137-merged",
   "date": "2026-12-14",
   "time": "17:39",
@@ -4179,38 +4753,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-docs-775-filed",
-  "date": "2026-12-14",
-  "time": "09:39",
-  "kind": "issue",
-  "title": "logos-docs#775 filed",
-  "body": "Filed: \"Install Logos Basecamp guide names files that 0.4.2 doesn't ship (SHA256SUMS.txt, AppImage names, unsigned macOS tarball)\". Closed.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "verify-file"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "install-app"
-   },
-   {
-    "journey": "j0-install-basecamp",
-    "step": "upgrade"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/775",
-    "label": "logos-docs#775"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
  },
  {
   "id": "status-j1-first-chat-orientation-3",
@@ -4427,7 +4969,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Download the right file (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4453,7 +4995,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Verify the download (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4481,7 +5023,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Install it: executable, in a stable place (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4506,7 +5048,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Start it: open Basecamp the way you open other apps (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4531,7 +5073,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Welcome: choose how to start (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4557,7 +5099,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Home: know what Basecamp is for and what to do first (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4586,7 +5128,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Advanced setup: choose where apps come from (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4616,7 +5158,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Open it again from the app menu, with its icon (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4642,7 +5184,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Learn there's a new version (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4669,7 +5211,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Replace the old version (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4696,7 +5238,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Keep your profile, apps and settings (Linux)",
-  "body": "Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux).",
+  "body": "Rechecked 2026-12-27 on Basecamp 0.4.2 (released build, Linux), with the install guide as it reads today.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4897,7 +5439,7 @@
   "time": "19:32",
   "kind": "release",
   "title": "Basecamp 0.4.2 released",
-  "body": "Basecamp 0.4.2 released. Steps checked on it since: 69, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 10 more.",
+  "body": "Basecamp 0.4.2 released. Steps checked on it since: 75, in 17 journeys: Install Basecamp; Chat with someone; Mine tokens and bridge them to LEZ; Transfer funds on LEZ; Move funds to a private account; Withdraw from LEZ to L1; Restore a wallet on a new machine; and 10 more.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -4957,7 +5499,31 @@
    },
    {
     "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
     "step": "rln-fail-fund"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-create"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-invite"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "grp-send"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "first-message"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
    },
    {
     "journey": "j4-mine-bridge",
@@ -5777,7 +6343,7 @@
   "time": null,
   "kind": "status",
   "title": "Share one link that installs it (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on findable, understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on findable, understandable, leads-on.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -5823,7 +6389,7 @@
   "time": null,
   "kind": "status",
   "title": "Check it and confirm (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -5869,7 +6435,7 @@
   "time": null,
   "kind": "status",
   "title": "The app opens with the request filled in (a donation, say) (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable, leads-on. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable, leads-on.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -6747,7 +7313,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Add the repository, with one confirmation (macOS)",
-  "body": "The repositories link opens Settings > Package Repositories at once (findable); the add parameter is ignored, as on Linux..",
+  "body": "The repositories link opens Settings > Package Repositories at once (findable); the add parameter is ignored, as on Linux.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -8098,10 +8664,6 @@
    {
     "journey": "j1-first-chat",
     "step": "rln-fail-retry"
-   },
-   {
-    "journey": "j1-first-chat",
-    "step": "grp-send"
    }
   ],
   "links": [
@@ -8270,6 +8832,29 @@
    {
     "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
     "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "status-j7-open-link-ol-start-app-linux-2",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Open the app (Linux): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-start-app"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-start-app",
+    "label": "Open the app"
    }
   ],
   "media": [],
@@ -8650,7 +9235,7 @@
   "time": null,
   "kind": "status",
   "title": "Replace the old version (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, installs, understandable, documented.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -8788,7 +9373,7 @@
   "time": null,
   "kind": "status",
   "title": "Invite members by their address: Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -8811,7 +9396,7 @@
   "time": null,
   "kind": "status",
   "title": "Send a message the whole group gets: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on works, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -8834,7 +9419,7 @@
   "time": null,
   "kind": "status",
   "title": "Start the Chat app built for the mix network: Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, leads-on. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, leads-on. Friction on documented.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -10375,7 +10960,7 @@
   "time": null,
   "kind": "status",
   "title": "Share one link that installs it (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on findable, understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, works. Friction on findable, understandable, leads-on.",
   "scope": [
    {
     "journey": "j5-publish-app",
@@ -10554,6 +11139,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-click-linux-1",
+  "date": "2026-12-09",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (Linux): Friction → Works",
+  "body": "Status changed from Friction to Works, checked against version 0.4.1.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "status-j7-open-link-ol-click-macos-1",
   "date": "2026-12-09",
   "time": null,
@@ -10582,7 +11190,7 @@
   "time": null,
   "kind": "status",
   "title": "Check it and confirm (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -10605,7 +11213,7 @@
   "time": null,
   "kind": "status",
   "title": "Basecamp finds the app that answers the link (Linux): Partly checked → Friction",
-  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -10697,7 +11305,7 @@
   "time": null,
   "kind": "status",
   "title": "Land on a page that says what the link does and how to get Basecamp (Linux): Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs, documented.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -10766,7 +11374,7 @@
   "time": null,
   "kind": "status",
   "title": "The app opens with the request filled in (a donation, say) (Linux): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable, leads-on. Friction on documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, works, understandable, leads-on.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -10835,7 +11443,7 @@
   "time": null,
   "kind": "status",
   "title": "Open the app (Linux): Partly checked → Friction",
-  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -11042,7 +11650,7 @@
   "time": null,
   "kind": "status",
   "title": "Home: know what Basecamp is for and what to do first (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -11157,7 +11765,7 @@
   "time": null,
   "kind": "status",
   "title": "Advanced setup: choose where apps come from (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, leads-on.",
   "scope": [
    {
     "journey": "j0-install-basecamp",
@@ -11433,7 +12041,7 @@
   "time": null,
   "kind": "status",
   "title": "Start the Chat app built for the mix network (macOS): Not checked → Blocked",
-  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on installs, leads-on. Friction on findable, documented.",
+  "body": "Status changed from Not checked to Blocked, checked against version 0.4.1. Blocked on findable, installs, leads-on. Friction on documented.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -14929,7 +15537,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -14975,7 +15583,7 @@
   "time": null,
   "kind": "status",
   "title": "Click a link to an app on a web page (Windows): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -15067,7 +15675,7 @@
   "time": null,
   "kind": "status",
   "title": "Install the app (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, documented, leads-on.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on works, understandable, leads-on.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -15136,7 +15744,7 @@
   "time": null,
   "kind": "status",
   "title": "First launch picks up the link's request (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on findable, works, understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -15205,7 +15813,7 @@
   "time": null,
   "kind": "status",
   "title": "Basecamp opens and says what the link asks for (Linux): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable, documented.",
+  "body": "Status changed from Not checked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -16090,7 +16698,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Create a group and give it a name",
-  "body": "New chat › Group opens a dialog with Group name and Description, and says they can't be changed later; the group appears at once.",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1, following the guide: same dialog, the group appeared at once with the creator as its only member.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -16142,7 +16750,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Invite members by their address",
-  "body": "Add members first shows an 'Adding members' explainer: it takes about 2 min and adding more fails until then.",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1: two people invited one after the other each joined 2 min after the invite, as the app and the guide say.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -16200,7 +16808,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Send a message the whole group gets",
-  "body": "A message from the member with a membership arrived in under 10 s.",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -16385,7 +16993,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Write down the recovery phrase when you create the wallet",
-  "body": "Checked 2026-12-23 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0: the Keys step shows the 24 words under 'Shown once, and only here: These words are the only way to recover this wallet', with Copy to clipboard and a tick to confirm before O.",
+  "body": "Checked 2026-12-27 on Basecamp 0.4.2 (released build, Linux, fresh profile) with LEZ App 1.5.0, following the guide as it reads today: nothing changed on the screen, and no screen takes the words back.",
   "scope": [
    {
     "journey": "j23-restore-wallet",
@@ -17906,7 +18514,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Check it and confirm (Linux)",
-  "body": "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1 and, checked 2026-12-23, on 0.4.2 with LEZ App 1.5.0..",
+  "body": "Behind 'The app opens with the request filled in', which is blocked on Linux 0.4.1 and, checked 2026-12-23, on 0.4.2 with LEZ App 1.5.0.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -21536,6 +22144,10 @@
   "scope": [
    {
     "journey": "j1-first-chat",
+    "step": "rln-membership"
+   },
+   {
+    "journey": "j1-first-chat",
     "step": "grp-send"
    },
    {
@@ -21608,7 +22220,7 @@
   "time": null,
   "kind": "status",
   "title": "Send a first chat message: Friction → Blocked",
-  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on installs, works, leads-on.",
+  "body": "Status changed from Friction to Blocked, checked against version 0.4.1. Blocked on understandable. Friction on works, documented, leads-on.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -21899,6 +22511,10 @@
   "title": "logos-basecamp#626 filed",
   "body": "Filed: \"A link that adds a repository and installs one or more apps, with one confirmation\". Still open.",
   "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   },
    {
     "journey": "j5-publish-app",
     "step": "share-link"
@@ -22377,10 +22993,6 @@
    },
    {
     "journey": "j1-first-chat",
-    "step": "rln-membership"
-   },
-   {
-    "journey": "j1-first-chat",
     "step": "rln-fail-notice"
    },
    {
@@ -22414,6 +23026,10 @@
    {
     "journey": "j1-first-chat",
     "step": "mix-start"
+   },
+   {
+    "journey": "j1-first-chat",
+    "step": "rln-membership"
    },
    {
     "journey": "j1-first-chat",
@@ -23909,54 +24525,6 @@
   "public_ok": true
  },
  {
-  "id": "issue-logos-docs-656-closed",
-  "date": "2026-12-01",
-  "time": "19:36",
-  "kind": "issue",
-  "title": "logos-docs#656 closed",
-  "body": "Closed: \"Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them\". Filed on 2026-12-01.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "first-message"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/656",
-    "label": "logos-docs#656"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-docs-657-merged",
-  "date": "2026-12-01",
-  "time": "19:36",
-  "kind": "issue",
-  "title": "logos-docs#657 merged",
-  "body": "Merged: \"docs(messaging): say Chat gets its RLN membership automatically on v0.4.0\". Opened on 2026-12-01.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "first-message"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/pull/657",
-    "label": "logos-docs#657"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
- },
- {
   "id": "issue-logos-docs-660-filed",
   "date": "2026-12-01",
   "time": "17:53",
@@ -24031,54 +24599,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-docs-656-filed",
-  "date": "2026-12-01",
-  "time": "13:10",
-  "kind": "issue",
-  "title": "logos-docs#656 filed",
-  "body": "Filed: \"Chat pages send new users to a funded RLN registration the v0.4.0 allocator does for them\". Closed.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "first-message"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/issues/656",
-    "label": "logos-docs#656"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-docs-657-opened",
-  "date": "2026-12-01",
-  "time": "13:10",
-  "kind": "issue",
-  "title": "logos-docs#657 opened",
-  "body": "PR opened: \"docs(messaging): say Chat gets its RLN membership automatically on v0.4.0\". Merged.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "first-message"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-docs/pull/657",
-    "label": "logos-docs#657"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
  },
  {
   "id": "issue-logos-modules-release-action-34-filed",
@@ -24412,7 +24932,7 @@
   "time": null,
   "kind": "status",
   "title": "Get a messaging membership (RLN, automatic): Not checked → Friction",
-  "body": "Status changed from Not checked to Friction. Friction on works, understandable, documented.",
+  "body": "Status changed from Not checked to Friction. Friction on understandable, documented.",
   "scope": [
    {
     "journey": "j1-first-chat",
@@ -24797,58 +25317,6 @@
   "state": "open"
  },
  {
-  "id": "issue-logos-delivery-module-193-filed",
-  "date": "2026-11-18",
-  "time": "08:54",
-  "kind": "issue",
-  "title": "logos-delivery-module#193 filed",
-  "body": "Filed: \"Provision Relay and Mix memberships at start and report readiness\". Closed.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-membership"
-   },
-   {
-    "journey": "j1-first-chat",
-    "step": "rln-fail-fund"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-delivery-module/issues/193",
-    "label": "logos-delivery-module#193"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
-  "id": "issue-logos-delivery-module-183-filed",
-  "date": "2026-10-29",
-  "time": "13:22",
-  "kind": "issue",
-  "title": "logos-delivery-module#183 filed",
-  "body": "Filed: \"Proposal: Include Mix inside delivery_module with Edge and Core modes\". Closed.",
-  "scope": [
-   {
-    "journey": "j1-first-chat",
-    "step": "mix-start"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-delivery-module/issues/183",
-    "label": "logos-delivery-module#183"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "closed"
- },
- {
   "id": "issue-logos-basecamp-523-opened",
   "date": "2026-10-25",
   "time": "10:21",
@@ -24901,6 +25369,30 @@
   "state": "open"
  },
  {
+  "id": "issue-logos-delivery-module-99-filed",
+  "date": "2026-09-07",
+  "time": "13:12",
+  "kind": "issue",
+  "title": "logos-delivery-module#99 filed",
+  "body": "Filed: \"Start using mix\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "mix-start"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-delivery-module/issues/99",
+    "label": "logos-delivery-module#99"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-basecamp-319-filed",
   "date": "2026-08-06",
   "time": "13:42",
@@ -24936,6 +25428,14 @@
   "title": "logos-execution-zone-wallet-ui#37 filed",
   "body": "Filed: \"feat(wallet): create and restore through the core-owned default profile\". Still open.",
   "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-phrase"
+   },
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-restore"
+   },
    {
     "journey": "j13-lez-tokens",
     "step": "lt-start"

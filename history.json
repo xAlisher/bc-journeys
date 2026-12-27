@@ -506,6 +506,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-27",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j1-first-chat/grp-invite/macos": [
@@ -525,6 +530,11 @@
    "date": "2026-12-09",
    "status": "red",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-27",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j1-first-chat/grp-send/macos": [
@@ -3160,6 +3170,11 @@
    "date": "2026-12-23",
    "status": "green",
    "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-27",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j23-restore-wallet/rw-phrase": [
@@ -3788,6 +3803,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
+   "version": "0.4.1"
   }
  ],
  "j7-open-link/ol-click/macos": [
@@ -4167,6 +4187,11 @@
   {
    "date": "2026-12-09",
    "status": "yellow",
+   "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "green",
    "version": "0.4.1"
   }
  ],
