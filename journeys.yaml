@@ -790,19 +790,19 @@ journeys:
         stage: network
         name: Get a messaging membership (RLN, automatic)
         personas: [community-member]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [rln, delivery]
-        version: "0.4.1"
-        checked: 2026-12-08
-        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
+        version: "0.4.2"
+        checked: "2026-12-27T11:17+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
         reasons:
-          works: "Granting took 2 to 6 min on fresh nodes, once about 3 h, and messages sent meanwhile are lost, not queued."
-          understandable: "Basecamp shows nothing while the membership is on its way."
-          documented: "The docs say about 15 min; on fresh nodes it took 2 to 6 min, once about 3 h."
-        notes: "On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. This board checks it against one rule: invisible when it works; when it doesn't, say what failed and what to do (logos-rln-module#7 asks for the reason code that needs)."
+          understandable: "Chat says Online minutes before it can send; nothing shows the membership is still on its way."
+          documented: "The Chat guide says to wait for Online, then send; the membership comes 2.5 to 5 min after Online."
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with Chat 0.4.1 on three fresh profiles: the allocator granted the messaging membership 4 min 15 s, 5 min 33 s and 5 min 32 s after Chat was opened, with nothing funded and no restart. Chat said Online long before that. The RLN guide's 'within about 15 minutes' held. What happens to messages sent meanwhile: a direct one is lost (Send a first chat message), a group one arrives late by itself (Send a message the whole group gets). A second membership was refused at first on all three; for one an allocator granted it about 4 min later. Scenario j1.rln-membership@1 (draft). Before (0.4.1): On fresh nodes the membership allocator granted both memberships (Messaging, then Mix) with nothing funded, in 2 to 6 min (12-04, 12-07; about 4 min on 12-08), once only after about 3 h. Basecamp shows nothing while it waits, and messages sent meanwhile are lost without notice, not queued (see Send a first chat message). The docs say about 15 min. When the free membership fails, see the branch below. This board checks it against one rule: invisible when it works; when it doesn't, say what failed and what to do (logos-rln-module#7 asks for the reason code that needs)."
         asks:
-          - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "delivery: allocator discovery field report (Testnet v0.4)", checks: [works, understandable]}
-          - {url: "https://github.com/logos-co/logos-rln-lez-module/issues/13", label: "RLN LEZ wallet sync never finishes: 100-block batches too big for the sequencer", checks: [works]}
+          - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: hold early messages, or say the membership is on its way", checks: [understandable]}
+          - {url: "https://github.com/logos-co/logos-delivery-module/pull/237", label: "delivery: report whether the node can send and receive (PR)", checks: [understandable]}
+        evidence: [evidence/2026-12-27/j1-linux/j1-lin-02-online-no-word-on-membership.png]
         os:
           macos:
             version: "0.4.1"
@@ -876,10 +876,10 @@ journeys:
           understandable: "Chat says 'Online · logos.test' the whole time the node has no membership and waits for funds."
           leads-on: "For a non-technical person the step stays blocked until the LEZ app can send to an initial key."
         evidence: [evidence/2026-12-23/j1-linux/j1-lin-01-chat-online-while-payer-unfunded.png, evidence/2026-12-23/j1-linux/j1-lin-02-lez-app-initial-key-cli-only.png, evidence/2026-12-23/j1-linux/j1-lin-04-membership-log-excerpt.txt]
-        notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer: verified 12-07 (wallet auth-transfer send --to-initial-key, run on a copy of a LEZ app wallet), and the node then registered. A test build of the RLN status app shows the payer's initial key (checked against the payer's account id) and the exact command; for a non-technical person the step stays blocked until the LEZ app can send to an initial key. Docs re-read 2026-12-15: the live RLN guide (https://docs.logos.co/messaging/rln/register-rln-membership-from-basecamp) Step 4 now gives the macOS wallet path and reads the payer's initial key with the wallet CLI, and says to fund the new payer by its initial key; the send command (--to-initial-key) is on its linked page, Transfer native tokens on the LEZ. So documented is now Works. **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with Chat 0.4.1 and LEZ App 1.5.0 from the catalog: the node fell back to a funded registration about 2 min after Chat opened and waited for its payer to hold 187800000 native, while Chat showed Online; an allocator then granted the membership about 15 min after Chat opened, before any funding. LEZ App 1.5.0 now shows a never-used public account's initial key on its account page and says other accounts in the same wallet can pay it as is, but from elsewhere only the command-line wallet (--to-initial-key) can; the payer is not in the LEZ App, so the app still can't fund it. The live RLN guide (read 2026-12-23) builds the deposit code in the 01 00 00 layout LEZ accepts, so documented stays Works."
+        notes: "The node then waits for its own LEZ payer account to hold about 0.19 TestToken (the figure moves between reads). Sending it from the LEZ app fails: 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.' A first transfer into a new LEZ account must name the account's initial key, but the app's Send takes an address only, and no app shows the payer's key (rln_lez_module reports it as payer_public_key). Only the command-line wallet can make that transfer: verified 12-07 (wallet auth-transfer send --to-initial-key, run on a copy of a LEZ app wallet), and the node then registered. A test build of the RLN status app shows the payer's initial key (checked against the payer's account id) and the exact command; for a non-technical person the step stays blocked until the LEZ app can send to an initial key. Docs re-read 2026-12-15: the live RLN guide (https://docs.logos.co/messaging/rln/register-rln-membership-from-basecamp) Step 4 now gives the macOS wallet path and reads the payer's initial key with the wallet CLI, and says to fund the new payer by its initial key; the send command (--to-initial-key) is on its linked page, Transfer native tokens on the LEZ. So documented is now Works. **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with Chat 0.4.1 and LEZ App 1.5.0 from the catalog: the node fell back to a funded registration about 2 min after Chat opened and waited for its payer to hold 187800000 native, while Chat showed Online; an allocator then granted the membership about 15 min after Chat opened, before any funding. LEZ App 1.5.0 now shows a never-used public account's initial key on its account page and says other accounts in the same wallet can pay it as is, but from elsewhere only the command-line wallet (--to-initial-key) can; the payer is not in the LEZ App, so the app still can't fund it. The live RLN guide (read 2026-12-23) builds the deposit code in the 01 00 00 layout LEZ accepts, so documented stays Works. **2026-12-27** (0.4.2, Linux, three fresh profiles): not reached for messaging, the allocator granted that membership each time. The log showed the funded fallback only for a second membership, with nothing on screen; for one profile an allocator granted it 4 min later, before any funding."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "LEZ: apps can't pass a recipient's initial key for a first transfer", checks: [works, leads-on]}
-          - {url: "https://github.com/logos-co/logos-delivery-module/issues/193", label: "Provision Relay and Mix memberships at start and report readiness", checks: [understandable]}
+          - {url: "https://github.com/logos-co/logos-delivery-module/pull/237", label: "delivery: report whether the node can send and receive (PR)", checks: [understandable]}
       - id: rln-fail-register
         lifecycle: recovering
         branch: "If the free membership fails"
@@ -892,7 +892,7 @@ journeys:
         checked: 2026-12-07
         asks:
           - {url: "https://github.com/logos-co/logos-docs/issues/688", label: "Docs: the send step for a new payer (CLI, by initial key) and macOS paths", checks: [documented]}
-        notes: "After a first transfer by initial key from the wallet CLI (0.1878 TestToken, LEZ tx d30efe61…, block 8340), the macOS node registered its Messaging membership by itself within minutes and the RLN app showed it active. Nothing to click. Docs re-read 2026-12-15: the live RLN guide (https://docs.logos.co/messaging/rln/register-rln-membership-from-basecamp) Step 4 now gives the macOS wallet path and reads the payer's initial key with the wallet CLI, and says to fund the new payer by its initial key; the send command (--to-initial-key) is on its linked page, Transfer native tokens on the LEZ. So documented is now Works."
+        notes: "After a first transfer by initial key from the wallet CLI (0.1878 TestToken, LEZ tx d30efe61…, block 8340), the macOS node registered its Messaging membership by itself within minutes and the RLN app showed it active. Nothing to click. Docs re-read 2026-12-15: the live RLN guide (https://docs.logos.co/messaging/rln/register-rln-membership-from-basecamp) Step 4 now gives the macOS wallet path and reads the payer's initial key with the wallet CLI, and says to fund the new payer by its initial key; the send command (--to-initial-key) is on its linked page, Transfer native tokens on the LEZ. So documented is now Works. Linux, 2026-12-27 (0.4.2): not reached, the allocator granted the messaging membership on all three fresh profiles."
       - id: find-someone
         stage: first-app
         name: Find someone to talk to
@@ -925,11 +925,11 @@ journeys:
         name: Create a group and give it a name
         components: [chat]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-3-create-the-group"
-        version: "0.4.1"
-        checked: "2026-12-09T16:02+01:00"
+        version: "0.4.2"
+        checked: "2026-12-27T11:05+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-        notes: "New chat › Group opens a dialog with Group name and Description, and says they can't be changed later; the group appears at once. Created before the membership arrived, its first sync messages failed to send, which Chat didn't show; the invite step below still worked once the membership came. Scenario j1.grp-create@1 (draft)."
-        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a11-new-group-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a13-group-created.png]
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with Chat 0.4.1, following the guide: same dialog, the group appeared at once with the creator as its only member. Before (0.4.1): New chat › Group opens a dialog with Group name and Description, and says they can't be changed later; the group appears at once. Created before the membership arrived, its first sync messages failed to send, which Chat didn't show; the invite step below still worked once the membership came. Scenario j1.grp-create@1 (draft)."
+        evidence: [evidence/2026-12-27/j1-linux/j1-lin-07-new-group-dialog.png, evidence/2026-12-27/j1-linux/j1-lin-08-group-created.png, evidence/2026-12-09/j1-first-chat/j1-lin-a11-new-group-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a13-group-created.png]
         os:
           macos:
             version: "0.4.1"
@@ -942,16 +942,14 @@ journeys:
         stage: first-app
         name: Invite members by their address
         personas: [community-member]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [chat]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-4-invite-bob-and-carol"
-        version: "0.4.1"
-        checked: "2026-12-09T16:09+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
-        reasons:
-          documented: "The guide names the button 'Add 2 members'; in 0.4.1 it reads 'Add'."
-        notes: "Add members first shows an 'Adding members' explainer: it takes about 2 min and adding more fails until then. The dialog says to paste each address and press Return; the roster shows the invitee as 'Waiting to join'. Invited at 16:07:31, the second instance got the welcome at 16:09:32 (2 min, as the guide says) and the roster showed 2. A re-add after a restart took the same 2 min. Scenario j1.grp-invite@1 (draft)."
-        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a14-adding-members-explainer.png, evidence/2026-12-09/j1-first-chat/j1-lin-a15-add-members-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a17-waiting-to-join.png, evidence/2026-12-09/j1-first-chat/j1-lin-a20-roster-two-members.png, evidence/2026-12-09/j1-first-chat/j1-lin-b14-bob-joined-group.png]
+        version: "0.4.2"
+        checked: "2026-12-27T11:14+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with Chat 0.4.1: two people invited one after the other each joined 2 min after the invite, as the app and the guide say. The guide's 'Add 2 members' is right: the button counts, with two addresses listed it reads 'Add 2 members', with one 'Add' (the 12-09 run listed one and called it a mistake in the guide). Inviting again after a restart wasn't run this time. Before (0.4.1): Add members first shows an 'Adding members' explainer: it takes about 2 min and adding more fails until then. The dialog says to paste each address and press Return; the roster shows the invitee as 'Waiting to join'. Invited at 16:07:31, the second instance got the welcome at 16:09:32 (2 min, as the guide says) and the roster showed 2. A re-add after a restart took the same 2 min. Scenario j1.grp-invite@1 (draft)."
+        evidence: [evidence/2026-12-27/j1-linux/j1-lin-09-adding-members-explainer.png, evidence/2026-12-27/j1-linux/j1-lin-10-button-reads-add-2-members.png, evidence/2026-12-27/j1-linux/j1-lin-11-waiting-to-join.png, evidence/2026-12-27/j1-linux/j1-lin-12-member-joined.png, evidence/2026-12-09/j1-first-chat/j1-lin-a14-adding-members-explainer.png, evidence/2026-12-09/j1-first-chat/j1-lin-a15-add-members-dialog.png, evidence/2026-12-09/j1-first-chat/j1-lin-a17-waiting-to-join.png, evidence/2026-12-09/j1-first-chat/j1-lin-a20-roster-two-members.png, evidence/2026-12-09/j1-first-chat/j1-lin-b14-bob-joined-group.png]
         os:
           macos:
             version: "0.4.1"
@@ -966,21 +964,19 @@ journeys:
         stage: first-app
         name: Send a message the whole group gets
         personas: [community-member]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [chat, delivery, rln]
         docs: "https://docs.logos.co/messaging/get-started/send-group-messages-logos-chat#step-5-send-a-message-to-the-group"
-        version: "0.4.1"
-        checked: "2026-12-09T16:17+01:00"
-        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: friction, leads-on: pass}
+        version: "0.4.2"
+        checked: "2026-12-27T11:18+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: pass, leads-on: pass}
         reasons:
-          works: "A member without a messaging membership yet can post, but delivery drops it and nothing re-sends it."
-          understandable: "The dropped message shows a tick like a sent one; sent messages never get a second tick."
-          documented: "The group guide still lists an RLN registration as a prerequisite, which the allocator now does by itself."
-        notes: "A message from the member with a membership arrived in under 10 s. The other member, still without one, replied: the bubble showed a tick, the log showed the send was not propagated, and the group never got it. After that member's membership arrived (and a re-add, see Try the free membership again) a new reply arrived in about 20 s. Scenario j1.grp-send@1 (draft)."
-        evidence: [evidence/2026-12-09/j1-first-chat/j1-lin-a22-alice-group-message-sent.png, evidence/2026-12-09/j1-first-chat/j1-lin-b15-bob-receives-group-message.png, evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png, evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png, evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png]
+          works: "A new member's message is held until their messaging membership arrives: it reached the group 3 min late."
+          understandable: "While it is held the message has the tick that means sent, and developer tools say 'Nothing has failed this run'."
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with Chat 0.4.1. Between members with a membership, messages arrived within 6 s both ways, and the second tick came once the other member had answered. A new member without a membership yet posted at 11:14:07: delivery refused it, the group sent it again about once a minute, and it arrived by itself at 11:17:09, 10 s after the membership; then it got its second tick. So nothing is lost in a group any more. The guide matches: ticks, timing, the automatic membership. Before (0.4.1): A message from the member with a membership arrived in under 10 s. The other member, still without one, replied: the bubble showed a tick, the log showed the send was not propagated, and the group never got it. After that member's membership arrived (and a re-add, see Try the free membership again) a new reply arrived in about 20 s. Scenario j1.grp-send@1 (draft)."
+        evidence: [evidence/2026-12-27/j1-linux/j1-lin-13-group-message-received.png, evidence/2026-12-27/j1-linux/j1-lin-14-second-tick-after-reply.png, evidence/2026-12-27/j1-linux/j1-lin-15-one-tick-nothing-has-failed-while-sends-fail.png, evidence/2026-12-27/j1-linux/j1-lin-16-held-message-arrives-by-itself.png, evidence/2026-12-27/j1-linux/j1-lin-17-second-tick-after-late-delivery.png, evidence/2026-12-09/j1-first-chat/j1-lin-a22-alice-group-message-sent.png, evidence/2026-12-09/j1-first-chat/j1-lin-b15-bob-receives-group-message.png, evidence/2026-12-09/j1-first-chat/j1-lin-b17-bob-reply-looks-sent-without-membership.png, evidence/2026-12-09/j1-first-chat/j1-lin-a23-alice-never-gets-it.png, evidence/2026-12-09/j1-first-chat/j1-lin-a26-bob-reply-arrives-after-membership.png]
         asks:
           - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; nothing re-sends it", checks: [works, understandable]}
-          - {url: "https://github.com/logos-messaging/logos-chat/pull/398", label: "Chat: keep a group's MLS state in the store, so groups survive a restart", checks: [works]}
         os:
           macos:
             version: "0.4.1"
@@ -998,22 +994,20 @@ journeys:
         stage: first-app
         name: Send a first chat message
         personas: [community-member]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [chat, delivery, rln]
-        version: "0.4.1"
-        checked: 2026-12-08
-        checks: {findable: pass, installs: friction, works: friction, understandable: block, documented: pass, leads-on: friction}
+        version: "0.4.2"
+        checked: "2026-12-27T11:10+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: block, documented: friction, leads-on: friction}
         reasons:
-          installs: "The official Chat app asks 'Install anyway': 'Not everything here is from a publisher you trust' (packages aren't signed yet)."
           works: "A message sent before the membership is ready is lost after 15 s, and nothing re-sends it once the membership arrives."
           understandable: "A lost message's bubble looks sent, and the header says 'Online'; Chat only logs a warning."
-          leads-on: "The invitation is lost too, so the other person never sees the conversation."
-        notes: "12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (the 0.4.0 and 0.4.1 release notes say catalog packages aren't signed yet; recheck once they are). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically. Docs re-read 2026-12-15: the live 1:1 and group Chat pages now list the prerequisite as 'A registered RLN membership. This is typically registered automatically by the rln_module Chat depends on' (https://docs.logos.co/messaging/get-started/send-1-1-messages-logos-chat), so documented is now Works."
-        evidence: [evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
+          documented: "The guide says wait for Online, then send, which loses the first message; it also names a button 'Install anyway'."
+          leads-on: "The invitation is lost too: that thread never works, even later, and the friend's message opens a second one."
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with Chat 0.4.1 on two fresh profiles. Chat and its modules are signed by Logos now, so the dialog says Install. Two messages sent before the membership were lost (delivery gave up after 15 s, one of them sent while Chat said Online), both still look sent, and the other person saw nothing. A third one in the same thread, with the membership active, never arrived either. Once the friend, who had a membership, wrote first, messages took under 6 s both ways, in a second thread beside the dead one. The guide explains the loss only under Troubleshooting. Scenario j1.first-message@1 (draft). 12-08 (0.4.1): a message sent before the messaging membership is ready is lost. Delivery gives up after 15 s, Chat only logs a warning, and the bubble looks sent (a direct chat shows no ticks), while the header says 'Online'. The invitation is lost too, so the other person never sees the conversation. Nothing re-sends it once the membership arrives; after it, a message arrived in under 1 s. 12-01 (0.4.0): on two clean profiles, Chat installs from the default catalog in 61 s, but the official app asks 'Install anyway' with 'Not everything here is from a publisher you trust' (the 0.4.0 and 0.4.1 release notes say catalog packages aren't signed yet; recheck once they are). The first message arrived in under 30 s with an unread badge. The docs list RLN registration as a prerequisite, although it now happens automatically. Docs re-read 2026-12-15: the live 1:1 and group Chat pages now list the prerequisite as 'A registered RLN membership. This is typically registered automatically by the rln_module Chat depends on' (https://docs.logos.co/messaging/get-started/send-1-1-messages-logos-chat), so documented is now Works."
+        evidence: [evidence/2026-12-27/j1-linux/j1-lin-01-install-dialog-signed-by-logos.png, evidence/2026-12-27/j1-linux/j1-lin-03-lost-messages-look-sent.png, evidence/2026-12-27/j1-linux/j1-lin-04-other-person-sees-nothing.png, evidence/2026-12-27/j1-linux/j1-lin-05-second-thread-beside-the-dead-one.png, evidence/2026-12-27/j1-linux/j1-lin-06-messages-both-ways-after-membership.png, evidence/2026-12-01/c2-confirm.png, evidence/2026-12-01/c7-sent.png, evidence/2026-12-01/b2-recv.png]
         asks:
           - {url: "https://github.com/logos-co/logos-chat-module/issues/124", label: "Chat: a failed send still looks sent; first messages and invites lost before the RLN membership", checks: [works, understandable, leads-on]}
-          - {url: "https://github.com/logos-co/logos-docs/issues/656", label: "Docs: Chat pages ask for an RLN registration the allocator does", checks: [documented]}
-          - {url: "https://github.com/logos-co/logos-docs/pull/657", label: "Docs PR: reword the prerequisite", checks: [documented]}
         os:
           macos:
             version: "0.4.1"
@@ -1029,20 +1023,20 @@ journeys:
         stage: first-app
         name: Start the Chat app built for the mix network
         personas: [community-member]
-        personas_by: agent 2026-12-22
+        personas_by: agent 2026-12-27
         components: [chat, delivery]
-        docs: "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network#start-the-first-instance-and-connect-to-the-mix-fleet"
-        version: "0.4.1"
-        checked: "2026-12-09T16:02+01:00"
-        checks: {findable: friction, installs: block, works: unchecked, understandable: unchecked, documented: friction, leads-on: block}
+        version: "0.4.2"
+        checked: "2026-12-27T11:20+01:00"
+        checks: {findable: block, installs: block, works: unchecked, understandable: unchecked, documented: friction, leads-on: block}
         reasons:
-          findable: "Basecamp's Chat has no mix option; the only way is a docs page that builds a separate Chat from source."
-          installs: "The documented nix run fails: the logos-chat commit the branch pins (6b4d83a) no longer exists upstream."
-          documented: "The page is written for Testnet v0.2.1 and doesn't mention Basecamp or the v0.4 testnet."
-          leads-on: "With the build failing, no step after this one can be reached."
-        notes: "The docs page builds logos-co/logos-chat-ui at branch feat/logos-testnetv02-mix (f3c6719) with nix run. The build stops at 'upload-pack: not our ref 6b4d83a4…' from logos-messaging/logos-chat, and GitHub has no such commit. Meanwhile the shipped Delivery module already keeps a mix pool (the Metrics app showed 'Mix pool 11'), but Chat doesn't use it. Scenario j1.mix-start@1 (draft)."
+          findable: "Chat has no mix option, the catalog has no app for it, and the docs page about it is gone."
+          installs: "Nothing to install: the separate mix build of Chat has no instructions any more."
+          documented: "The old page now leads to a guide for Storage nodes; nothing says Chat can't use the mix network yet."
+          leads-on: "There is no next step for someone who wants to hide who is sending."
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) with Chat 0.4.1: no mix option under New chat, in a conversation's Details or in the developer tools, and searching Applications for 'mix' finds nothing. The docs page was taken down on 2026-12-10 (logos-docs#716), because Chat can't run over the mix network now; its address leads to 'Run a Mix network of Storage nodes'. Before (0.4.1): The docs page builds logos-co/logos-chat-ui at branch feat/logos-testnetv02-mix (f3c6719) with nix run. The build stops at 'upload-pack: not our ref 6b4d83a4…' from logos-messaging/logos-chat, and GitHub has no such commit. Meanwhile the shipped Delivery module already keeps a mix pool (the Metrics app showed 'Mix pool 11'), but Chat doesn't use it. Scenario j1.mix-start@1 (draft)."
+        evidence: [evidence/2026-12-27/j1-linux/j1-lin-18-no-app-for-mix-in-catalog.png]
         asks:
-          - {url: "https://github.com/logos-co/logos-delivery-module/issues/183", label: "delivery_module: include Mix, so apps get it without a separate build", checks: [findable, leads-on]}
+          - {url: "https://github.com/logos-co/logos-delivery-module/issues/99", label: "Delivery: start using mix, also from Basecamp", checks: [findable, installs, leads-on]}
           - {url: "https://github.com/logos-co/logos-docs/issues/660", label: "Docs journey: a combined Mix + Delivery node on the v0.4 testnet", checks: [documented]}
       - id: mix-pool
         branch: "Hide who's sending"
@@ -1648,7 +1642,7 @@ journeys:
         evidence: [evidence/2026-12-27/j23-linux/j23-lin-03-app-link-error-before-offer.png, evidence/2026-12-27/j23-linux/j23-lin-04-app-link-offer-lands-over-ok.png, evidence/2026-12-27/j23-linux/j23-lin-05-offer-for-an-app-already-installed.png, evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png, evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png]
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link to an app that isn't installed: no load error while the install offer is pending", checks: [understandable]}
-        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui. It works once the catalog has loaded: 'Install an app for this?', then Install App? with the signer, lez_core and the optional Blockchain Module, as the guide says; the install took 3 to 3.5 min. But the link always shows 'Couldn't Load App ... The shared library was not found.' first (the guide says to close it with OK). In the first minute after the very first start two links showed only that error, because the catalog had not loaded yet; on a later start the offer came about 6 s after the error, with its Install button on top of the error's OK. A link opened during the install offered the app as 'not installed yet' after it was installed. Installing from Applications is unchanged. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
+        notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui. It works once the catalog has loaded: 'Install an app for this?', then Install App? with the signer, lez_core and the optional Blockchain Module, as the guide says; the install took 3 to 3.5 min. But the link always shows 'Couldn't Load App ... The shared library was not found.' first (the guide says to close it with OK). On a fresh profile Basecamp reads the catalog only when something first needs it, and that first read takes 33 to 38 s (it tries Logos Storage, then GitHub): until then the link shows only that error. On a later start the offer came about 6 s after the error, with its Install button on top of the error's OK. A link opened during the install offered the app as 'not installed yet' after it was installed. Installing from Applications is unchanged. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
       - id: rw-restore
         stage: keys
         name: Restore the wallet from its recovery phrase
