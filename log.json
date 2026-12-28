@@ -3243,7 +3243,7 @@
   "time": "10:03",
   "kind": "issue",
   "title": "logos-app-manager-ui#19 opened",
-  "body": "PR opened: \"apps.install: a batch of apps from one repository, for install links\". Still open.",
+  "body": "PR opened: \"apps.install_batch: a batch of apps from one repository, for install links\". Still open.",
   "scope": [
    {
     "journey": "j5-publish-app",

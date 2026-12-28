@@ -385,7 +385,7 @@
   "kind": "pr",
   "labels": [],
   "state": "open",
-  "title": "apps.install: a batch of apps from one repository, for install links"
+  "title": "apps.install_batch: a batch of apps from one repository, for install links"
  },
  "logos-co/logos-basecamp#275": {
   "kind": "issue",
