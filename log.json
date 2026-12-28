@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-openmetrics-ui-5-filed",
+  "date": "2026-12-28",
+  "time": "12:39",
+  "kind": "issue",
+  "title": "openmetrics-ui#5 filed",
+  "body": "Filed: \"First start fails on Arch-based Linux: curl loads the AppImage's libcurl\". Still open.",
+  "scope": [
+   {
+    "journey": "j19-node-health",
+    "step": "mx-download"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/openmetrics-ui/issues/5",
+    "label": "openmetrics-ui#5"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-chat-module-131-filed",
   "date": "2026-12-27",
   "time": "10:31",

@@ -5871,6 +5871,7 @@ journeys:
         evidence: [evidence/2026-12-23/j19-linux/j19-lin-02-metrics-stack-failed-curl-symbol.png, evidence/2026-12-23/j19-linux/j19-lin-03-exporter-and-curl-env.txt, evidence/2026-12-09/j19-node-health/j19-lin-c08-first-open-downloads.png]
         asks:
           - {url: "https://github.com/logos-co/openmetrics-ui/issues/3", label: "Metrics: Prometheus and Grafana downloaded without a checksum", checks: [installs]}
+          - {url: "https://github.com/logos-co/openmetrics-ui/issues/5", label: "Metrics: the first download fails on Arch-based Linux, curl loads the AppImage's libcurl", checks: [works, understandable, leads-on]}
         os:
           macos:
             version: "0.4.1"

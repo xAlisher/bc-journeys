@@ -727,6 +727,12 @@
   "state": "open",
   "title": "Prometheus and Grafana are downloaded and run without a checksum"
  },
+ "logos-co/openmetrics-ui#5": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "First start fails on Arch-based Linux: curl loads the AppImage's libcurl"
+ },
  "logos-co/scaffold#348": {
   "kind": "issue",
   "labels": [],
