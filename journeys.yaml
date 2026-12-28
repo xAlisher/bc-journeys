@@ -357,7 +357,7 @@ journeys:
               works: "The first start shows no window for over 2 minutes, then opens behind the window in front."
               understandable: "Nothing shows while it starts (no splash, no taskbar window), and the sidebar says Portable on an installed copy."
               documented: "The install guide doesn't mention that the first start takes minutes with nothing on screen."
-            notes: "From the Finish page (Run Logos Basecamp ticked) on 2026-12-15, with a fresh profile: the process started at once and its window appeared 2 min 15 s later (11:53:28 to 11:55:43), behind the Explorer window, with nothing on screen meanwhile. rc.2 took about 1 min 50 s, 0.4.1 1 to 4 minutes. The Basecamp log starts 27 s after the process and its core modules are loaded within a minute; the rest of the wait is before the window. Later starts are fast: 9.8 s to the window with a new profile (desktop shortcut) and 2.5 s on the upgraded profile (Start menu). No Firewall prompt this time, but this machine already had Firewall rules for logos_host from 12-09, so #636 couldn't be rechecked; the guide now explains that prompt. The miner host was also running another Basecamp test bed and a second VM, so these times may run long."
+            notes: "From the Finish page (Run Logos Basecamp ticked) on 2026-12-15, with a fresh profile: the process started at once and its window appeared 2 min 15 s later (11:53:28 to 11:55:43), behind the Explorer window, with nothing on screen meanwhile. rc.2 took about 1 min 50 s, 0.4.1 1 to 4 minutes. The Basecamp log starts 27 s after the process and its core modules are loaded within a minute; the rest of the wait is before the window. Later starts are fast: 9.8 s to the window with a new profile (desktop shortcut) and 2.5 s on the upgraded profile (Start menu). No Firewall prompt this time, but this machine already had Firewall rules for logos_host from 12-09, so #636 couldn't be rechecked; the guide now explains that prompt. The miner host was also running another Basecamp test bed and a second VM, so these times may run long. On 2026-12-28, on a new Windows 11 laptop with a development build after 0.4.2 (3d74cc1f), the first start took about 50 s to the window, with nothing on screen."
             evidence: [evidence/2026-12-15/final042-win/final042-win-17-first-window.png, evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png, evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/634", label: "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows", checks: [works, understandable]}
@@ -396,10 +396,11 @@ journeys:
             checked: 2026-12-15T11:56+01:00
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              understandable: "Neither button says what it does: Let's go quietly picks GitHub and Logos Storage and starts a storage node on this computer."
-            notes: "Unchanged on 0.4.2 (2026-12-15), fresh profile: 'Welcome to Basecamp,' with Let's go and Advanced setup. Let's go reached the home screen within 8 s."
-            evidence: [evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png, evidence/2026-12-15/final042-win/final042-win-20-after-letsgo-8s.png]
-            asks: []
+              understandable: "Neither button says what it does; then Windows asks if logos_host, publisher unknown, may use the network, and Basecamp doesn't say why."
+            notes: "Unchanged on 0.4.2 (2026-12-15), fresh profile: 'Welcome to Basecamp,' with Let's go and Advanced setup. Let's go reached the home screen within 8 s. Seen on 2026-12-28 on a new Windows 11 laptop with a development build after 0.4.2 (3d74cc1f): right after Let's go, Windows asks whether logos_host (Publisher: Unknown) may use public and private networks. It is Logos Storage starting. After Cancel the home screen and the catalogue still loaded; installing an app after Cancel was not tested. The 0.4.2 check could not show the prompt, because that machine had already answered it."
+            evidence: [evidence/2026-12-28/j0-windows/j0-win-01-firewall-prompt-after-lets-go.png, evidence/2026-12-15/final042-win/final042-win-18-fresh-welcome.png, evidence/2026-12-15/final042-win/final042-win-20-after-letsgo-8s.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Windows: unexplained Firewall prompt for logos_host right after Let's go; explain it in setup", checks: [understandable]}
       - id: home-screen
         stage: orientation
         name: "Home: know what Basecamp is for and what to do first"
@@ -410,7 +411,6 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         notes: "Not checked on this system yet."
         asks:
-          - {url: "https://github.com/logos-co/logos-basecamp/pull/677", label: "Search: best match first (PR)", checks: [findable]}
         os:
           linux:
             version: "0.4.2"
@@ -427,10 +427,11 @@ journeys:
             checked: 2026-12-15T09:16+01:00
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              understandable: "Home says only 'Welcome to Basecamp': nothing says what Basecamp is for or which of its two tiles to start with."
+              understandable: "Home doesn't say what Basecamp is for or where to start; then macOS asks if 'LogosBasecamp.b' may find local devices, unexplained."
             notes: "Same home screen on 0.4.2 (2026-12-15), 0.4.2 · Portable in the sidebar. Discover Applications lists the 25 official apps, and on a fresh profile they install again: Chat (with 5 modules and libp2p, about 7 minutes), Keycard (4 modules, about 2 minutes) and Blockchain each showed 'signed by Logos', installed and opened; Chat came Online on logos.test. By the catalogue index of 2026-12-15 06:36Z, 72 of 75 packages are signed at their latest version and all 25 apps have every part signed (on 12-12 only 3 did). The first time Applications opened, macOS asked whether 'LogosBasecamp.b' may find devices on local networks (Allow was chosen); nothing in Basecamp says why."
             evidence: [evidence/2026-12-15/final042-mac/final042-mac-12-home.png, evidence/2026-12-15/final042-mac/final042-mac-13-local-network-prompt.png, evidence/2026-12-15/final042-mac/final042-mac-14-fresh-chat-install-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-16-fresh-chat-installed.png, evidence/2026-12-15/final042-mac/final042-mac-17-fresh-chat-opens.png, evidence/2026-12-15/final042-mac/final042-mac-18-fresh-keycard-install-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-19-fresh-blockchain-install-dialog.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Setup should explain the system's network prompt first (Windows and macOS)", checks: [understandable]}
           windows:
             version: "0.4.2"
             checked: 2026-12-15T11:57+01:00
@@ -6150,8 +6151,27 @@ journeys:
       are prototyped on an experimental Basecamp build.
     links:
       - {kind: prototype, url: "https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments", label: "Onboarding pages on our logos-basecamp fork"}
+      - {kind: issue, url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Setup explains the system's network prompt before it appears (Windows and macOS)"}
+      - {kind: issue, url: "https://github.com/logos-co/logos-basecamp/issues/634", label: "Show that Basecamp is starting during a long first start (Windows)"}
     help:
       - {url: "https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments", label: "Try the experiments branch"}
+
+  - id: f-search
+    personas: [evaluator, community-member]
+    lifecycle: first-time
+    group: future
+    name: "Find an app by typing"
+    stage: proposed
+    value: "Start typing on the home screen, move through the results with the arrow keys, and press Enter to open or install."
+    why: >-
+      In 0.4.2 the home search lists apps in the catalogue's order, so the best match can sit behind others,
+      and the arrow keys and Enter do nothing. The order is fixed for the next release; the keys are an open
+      pull request.
+    links:
+      - {kind: pr, url: "https://github.com/logos-co/logos-basecamp/pull/677", label: "Best match first (merged after 0.4.2)"}
+      - {kind: pr, url: "https://github.com/logos-co/logos-basecamp/pull/698", label: "Type, arrow keys, Enter"}
+    help:
+      - {url: "https://github.com/logos-co/logos-basecamp/pull/698", label: "Watch the clip and review the pull request"}
 
   - id: f-after-download
     personas: [evaluator, community-member]

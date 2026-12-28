@@ -503,6 +503,12 @@
   "state": "open",
   "title": "Windows: first start shows no window for 1 to 4 minutes, then opens behind other windows"
  },
+ "logos-co/logos-basecamp#636": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch"
+ },
  "logos-co/logos-basecamp#637": {
   "kind": "issue",
   "labels": [],
@@ -550,6 +556,12 @@
   "labels": [],
   "state": "open",
   "title": "Install dialog: warn when an app's name matches or nearly matches one from another publisher"
+ },
+ "logos-co/logos-basecamp#698": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "Welcome search: type, arrow keys, Enter"
  },
  "logos-co/logos-bitcoin-wallet-ui#37": {
   "kind": "issue",

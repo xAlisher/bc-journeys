@@ -1,29 +1,5 @@
 [
  {
-  "id": "issue-logos-basecamp-677-merged",
-  "date": "2026-12-28",
-  "time": "12:47",
-  "kind": "issue",
-  "title": "logos-basecamp#677 merged",
-  "body": "Merged: \"search: best match first in the Welcome search\". Opened on 2026-12-18.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/pull/677",
-    "label": "logos-basecamp#677"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
- },
- {
   "id": "issue-openmetrics-ui-5-filed",
   "date": "2026-12-28",
   "time": "12:39",
@@ -46,6 +22,31 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
+ },
+ {
+  "id": "check-j0-install-basecamp-welcome-windows-2026-12-28",
+  "date": "2026-12-28",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Welcome: choose how to start (Windows)",
+  "body": "Unchanged on 0.4.2 (2026-12-15), fresh profile: 'Welcome to Basecamp,' with Let's go and Advanced setup.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j0-install-basecamp.html#welcome",
+    "label": "Welcome: choose how to start"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-28/j0-windows/j0-win-01-firewall-prompt-after-lets-go.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
  },
  {
   "id": "issue-logos-chat-module-131-filed",
@@ -3063,30 +3064,6 @@
   "source": "github",
   "public_ok": true,
   "state": "open"
- },
- {
-  "id": "issue-logos-basecamp-677-opened",
-  "date": "2026-12-18",
-  "time": "12:20",
-  "kind": "issue",
-  "title": "logos-basecamp#677 opened",
-  "body": "PR opened: \"search: best match first in the Welcome search\". Merged.",
-  "scope": [
-   {
-    "journey": "j0-install-basecamp",
-    "step": "home-screen"
-   }
-  ],
-  "links": [
-   {
-    "url": "https://github.com/logos-co/logos-basecamp/pull/677",
-    "label": "logos-basecamp#677"
-   }
-  ],
-  "media": [],
-  "source": "github",
-  "public_ok": true,
-  "state": "merged"
  },
  {
   "id": "issue-logos-execution-zone-wallet-ui-87-filed",
@@ -8462,6 +8439,34 @@
    {
     "url": "https://github.com/logos-co/logos-basecamp/issues/637",
     "label": "logos-basecamp#637"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-636-filed",
+  "date": "2026-12-09",
+  "time": "09:43",
+  "kind": "issue",
+  "title": "logos-basecamp#636 filed",
+  "body": "Filed: \"Windows: unexplained Firewall prompt for logos_host (Publisher: Unknown) on first launch\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/636",
+    "label": "logos-basecamp#636"
    }
   ],
   "media": [],
