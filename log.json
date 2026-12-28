@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-package-manager-ui-134-opened",
+  "date": "2026-12-28",
+  "time": "17:19",
+  "kind": "issue",
+  "title": "logos-package-manager-ui#134 opened",
+  "body": "PR opened: \"fix: a local package clears the message before it\". Still open.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-load"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-package-manager-ui/pull/134",
+    "label": "logos-package-manager-ui#134"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-package-downloader-module-69-filed",
   "date": "2026-12-28",
   "time": "16:57",

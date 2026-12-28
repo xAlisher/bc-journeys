@@ -3363,6 +3363,7 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         asks:
           - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/126", label: "Install Local Package does not install the declared dependencies", checks: [understandable]}
+          - {url: "https://github.com/logos-co/logos-package-manager-ui/pull/134", label: "PR: a new local package clears the refusal message before it", checks: [understandable]}
         os:
           linux:
             version: "0.4.1"
