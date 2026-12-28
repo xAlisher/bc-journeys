@@ -1,5 +1,33 @@
 [
  {
+  "id": "issue-logos-package-downloader-module-69-filed",
+  "date": "2026-12-28",
+  "time": "16:57",
+  "kind": "issue",
+  "title": "logos-package-downloader-module#69 filed",
+  "body": "Filed: \"The official catalog's Logos Storage name is never found, and every first read waits for it\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "welcome-advanced"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-package-downloader-module/issues/69",
+    "label": "logos-package-downloader-module#69"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-openmetrics-ui-5-filed",
   "date": "2026-12-28",
   "time": "12:39",

@@ -421,7 +421,8 @@ journeys:
               leads-on: "The first opening of Applications shows a spinner with no words for up to 36 s, while a Logos Storage lookup fails."
             notes: "**Rechecked 2026-12-27 on Basecamp 0.4.2** (released build, Linux), with the install guide as it reads today. Home is unchanged. New: the first opening of Applications waits for the catalog with a bare spinner. Since 2026-12-22 the official repository looks on Logos Storage first (logos-modules-release#183), that lookup found nothing all day, and only then GitHub is used: 4 s on this profile, 33 and 36 s on others. Then 26 apps. Before: Rechecked 2026-12-14 on Basecamp 0.4.2 (released build, Linux). Unchanged home screen ('Welcome to Basecamp', ALPHA, search, Discover Applications, Manage Packages; 0.4.2 · Portable). New since 2026-12-12: the catalogue (index 2026-12-14 08:42Z) has every app's dependencies signed by Logos, so a fresh profile can install all 25. Chat 0.4.1 showed Signed by Logos, its dialog said 'signed by Logos' with five dependencies, and it installed (about 8 minutes over Logos Storage) and opened from the sidebar."
             evidence: [evidence/2026-12-27/j0-linux/j0-lin-06-home.png, evidence/2026-12-27/j0-linux/j0-lin-07-applications-spinner-no-text.png, evidence/2026-12-27/j0-linux/j0-lin-08-applications-26.png, evidence/2026-12-14/j0-linux/j0-lin-12-042-home.png, evidence/2026-12-14/j0-linux/j0-lin-13-042-applications-25.png, evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png, evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png, evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-package-downloader-module/issues/69", label: "The catalog's Logos Storage name is never found, so every first read waits for it", checks: [leads-on]}
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:16+01:00
@@ -468,6 +469,7 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/pull/656", label: "PR (merged after 0.4.2): setup names the Package Repositories section", checks: [understandable]}
               - {url: "https://github.com/logos-co/logos-app-manager-ui/issues/16", label: "Applications says No apps in your repositories while the catalog hasn't loaded", checks: [understandable, leads-on]}
+              - {url: "https://github.com/logos-co/logos-package-downloader-module/issues/69", label: "The catalog's Logos Storage name is never found, so Logos Storage alone lists no apps", checks: [leads-on]}
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:16+01:00
