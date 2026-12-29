@@ -283,7 +283,7 @@
  "logos-blockchain/logos-execution-zone-wallet-ui#89": {
   "kind": "issue",
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "title": "Send: the review names the From account as the fee payer, but a private account pays"
  },
  "logos-co/journeys.logos.co#15": {

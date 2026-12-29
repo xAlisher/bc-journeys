@@ -1,5 +1,33 @@
 [
  {
+  "id": "issue-logos-execution-zone-wallet-ui-89-closed",
+  "date": "2026-12-29",
+  "time": "14:47",
+  "kind": "issue",
+  "title": "logos-execution-zone-wallet-ui#89 closed",
+  "body": "Closed: \"Send: the review names the From account as the fee payer, but a private account pays\". Filed on 2026-12-24.",
+  "scope": [
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-shield"
+   },
+   {
+    "journey": "j21-lez-private",
+    "step": "pv-balance"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/89",
+    "label": "logos-execution-zone-wallet-ui#89"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "closed"
+ },
+ {
   "id": "issue-logos-package-manager-ui-134-opened",
   "date": "2026-12-28",
   "time": "17:19",
@@ -881,7 +909,7 @@
   "time": "17:12",
   "kind": "issue",
   "title": "logos-execution-zone-wallet-ui#89 filed",
-  "body": "Filed: \"Send: the review names the From account as the fee payer, but a private account pays\". Still open.",
+  "body": "Filed: \"Send: the review names the From account as the fee payer, but a private account pays\". Closed.",
   "scope": [
    {
     "journey": "j21-lez-private",
@@ -901,7 +929,7 @@
   "media": [],
   "source": "github",
   "public_ok": true,
-  "state": "open"
+  "state": "closed"
  },
  {
   "id": "issue-logos-docs-864-opened",
