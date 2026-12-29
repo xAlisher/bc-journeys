@@ -1867,6 +1867,34 @@
   "public_ok": true
  },
  {
+  "id": "issue-logos-docs-885-opened",
+  "date": "2026-12-24",
+  "time": "20:12",
+  "kind": "issue",
+  "title": "logos-docs#885 opened",
+  "body": "PR opened: \"docs(scaffold): say scaffold runs inside WSL2 on Windows\". Still open.",
+  "scope": [
+   {
+    "journey": "j9-first-app",
+    "step": "fa-start"
+   },
+   {
+    "journey": "j9-first-app",
+    "step": "fa-scaffold"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/885",
+    "label": "logos-docs#885"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-docs-864-merged",
   "date": "2026-12-24",
   "time": "19:15",
@@ -25551,6 +25579,30 @@
   "media": [],
   "source": "fork",
   "public_ok": true
+ },
+ {
+  "id": "issue-logos-docs-674-opened",
+  "date": "2026-12-01",
+  "time": "23:27",
+  "kind": "issue",
+  "title": "logos-docs#674 opened",
+  "body": "PR opened: \"docs(lez): rewrite Run a decentralised LEZ sequencer for LEZ v0.4.1\". Still open.",
+  "scope": [
+   {
+    "journey": "j3-sequence-lez",
+    "step": "seq-bridge-stake"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-docs/pull/674",
+    "label": "logos-docs#674"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
  },
  {
   "id": "issue-logos-docs-660-filed",
