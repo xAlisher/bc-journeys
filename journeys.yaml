@@ -214,13 +214,18 @@ journeys:
               - {url: "https://github.com/logos-co/logos-web/issues/520", label: "After the download, show the next steps for the person's system", checks: [leads-on]}
           macos:
             version: "0.4.2"
-            checked: 2026-12-15T09:03+01:00
+            checked: "2026-12-29T17:01+01:00"
             checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: friction}
             reasons:
-              findable: "The Mac file is one of seven under Assets, below the release notes."
-              leads-on: "Nothing after the download says what to do next: the steps are only in the install guide."
-            notes: "0.4.2 ships one Mac file, LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg (121 MB), and the release notes' Download section names it first as macOS (Apple Silicon), signed and notarized by Apple. In Safari (2026-12-15) one click on it asked Safari's usual 'Do you want to allow downloads from logos.co and github.com?' (asked again for the .sha256 file), then saved the dmg to Downloads as it is: the .tar.gz Safari used to unpack and trash is gone, and the name carries the version, so a second download no longer gets a (1). GitHub now shows each file's sha256 next to it. The site and the guide say nothing about what to do after the download."
-            evidence: [evidence/2026-12-15/final042-mac/final042-mac-04-release-assets.png, evidence/2026-12-15/final042-mac/final042-mac-05-safari-allow-downloads.png, evidence/2026-12-15/final042-mac/final042-mac-06-safari-dmg-downloading.png, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
+              findable: "In Safari the Mac file is one of seven under Assets, below the release notes; the file name at the top isn't a link."
+              leads-on: "After the download the page stays as it was: nothing says to open the .dmg and drag the app to Applications."
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, macOS) in two browsers, with no 0.4.2 file in Downloads before either. Run record: runs/2026-12-29/j0-install-basecamp-macos.yaml."
+              - "**Findable, friction:** in Safari, Install Basecamp on logos.co/basecamp opens the GitHub release page in a new tab. Clicking the file name in its Download section does nothing; the Mac file is one of seven under Assets, below the notes. In Chrome the same button downloads the .dmg at once."
+              - "**Works, pass:** Safari asked whether to allow downloads from logos.co and github.com; after Allow the 121 MB file was there in 8 s (9 s in Chrome, with no question). It matches the published file."
+              - "**Leads on, friction:** after the download both pages stay as they were. The .dmg was not opened in this run."
+              - "Before: 0.4.2 ships one Mac file, LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg (121 MB), and the release notes' Download section names it first as macOS (Apple Silicon), signed and notarized by Apple. In Safari (2026-12-15) one click on it asked Safari's usual 'Do you want to allow downloads from logos.co and github.com?' (asked again for the .sha256 file), then saved the dmg to Downloads as it is: the .tar.gz Safari used to unpack and trash is gone, and the name carries the version, so a second download no longer gets a (1). GitHub now shows each file's sha256 next to it. The site and the guide say nothing about what to do after the download."
+            evidence: [evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-01-safari-basecamp-page.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-02-safari-install-opens-github.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-03-safari-one-of-seven-assets.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-04-safari-allow-downloads.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-05-safari-after-download.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-06-chrome-one-click-dmg.png, evidence/2026-12-15/final042-mac/final042-mac-04-release-assets.png, evidence/2026-12-15/final042-mac/final042-mac-05-safari-allow-downloads.png, evidence/2026-12-15/final042-mac/final042-mac-06-safari-dmg-downloading.png, https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2]
             asks:
               - {url: "https://github.com/logos-co/logos-web/issues/520", label: "After the download, show the next steps for the person's system", checks: [leads-on]}
           windows:
@@ -425,14 +430,23 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-downloader-module/issues/69", label: "The catalog's Logos Storage name is never found, so every first read waits for it", checks: [leads-on]}
           macos:
             version: "0.4.2"
-            checked: 2026-12-15T09:16+01:00
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+            checked: "2026-12-29T17:04+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: friction}
             reasons:
               understandable: "Home doesn't say what Basecamp is for or where to start; then macOS asks if 'LogosBasecamp.b' may find local devices, unexplained."
-            notes: "Same home screen on 0.4.2 (2026-12-15), 0.4.2 · Portable in the sidebar. Discover Applications lists the 25 official apps, and on a fresh profile they install again: Chat (with 5 modules and libp2p, about 7 minutes), Keycard (4 modules, about 2 minutes) and Blockchain each showed 'signed by Logos', installed and opened; Chat came Online on logos.test. By the catalogue index of 2026-12-15 06:36Z, 72 of 75 packages are signed at their latest version and all 25 apps have every part signed (on 12-12 only 3 did). The first time Applications opened, macOS asked whether 'LogosBasecamp.b' may find devices on local networks (Allow was chosen); nothing in Basecamp says why."
-            evidence: [evidence/2026-12-15/final042-mac/final042-mac-12-home.png, evidence/2026-12-15/final042-mac/final042-mac-13-local-network-prompt.png, evidence/2026-12-15/final042-mac/final042-mac-14-fresh-chat-install-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-16-fresh-chat-installed.png, evidence/2026-12-15/final042-mac/final042-mac-17-fresh-chat-opens.png, evidence/2026-12-15/final042-mac/final042-mac-18-fresh-keycard-install-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-19-fresh-blockchain-install-dialog.png]
+              documented: "The install guide leaves out the macOS local network question, though it explains the similar one on Windows."
+              leads-on: "The first opening of Applications shows a spinner with no words for about 34 s, while a Logos Storage lookup fails."
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, macOS, fresh profile, a copy of the app from the same .dmg). Home is unchanged since 2026-12-15. Run record: runs/2026-12-29/j0-install-basecamp-macos.yaml."
+              - "**Understandable, friction:** Home says only 'Welcome to Basecamp' over two equal tiles. The first tile brings macOS's 'Allow \"LogosBasecamp.b\" to find devices on local networks?', which Basecamp never explains. It was left unanswered, and the list loaded all the same."
+              - "**Documented, pass -> friction:** the install guide says macOS only asks you to confirm opening a downloaded app; it leaves out the local network question."
+              - "**Leads on, pass -> friction:** the first opening of Applications took about 34 s behind a spinner with no words, while a Logos Storage lookup of the catalog failed, as on Linux on 2026-12-27. Then all 26 apps were there."
+              - "Search still answers in the catalog's order on 0.4.2: 'wallet' puts Token Lists third, 'node' starts with Zcash Wallet. Best match first (logos-basecamp#677) is merged and not in a release yet."
+              - "Before: Same home screen on 0.4.2 (2026-12-15), 0.4.2 · Portable in the sidebar. Discover Applications lists the 25 official apps, and on a fresh profile they install again: Chat (with 5 modules and libp2p, about 7 minutes), Keycard (4 modules, about 2 minutes) and Blockchain each showed 'signed by Logos', installed and opened; Chat came Online on logos.test. By the catalogue index of 2026-12-15 06:36Z, 72 of 75 packages are signed at their latest version and all 25 apps have every part signed (on 12-12 only 3 did). The first time Applications opened, macOS asked whether 'LogosBasecamp.b' may find devices on local networks (Allow was chosen); nothing in Basecamp says why."
+            evidence: [evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-07-home.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-08-first-applications-prompt-and-spinner.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-09-applications-list.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-10-search-wallet-order.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-11-search-node-order.png, evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-12-manage-packages.png, evidence/2026-12-15/final042-mac/final042-mac-12-home.png, evidence/2026-12-15/final042-mac/final042-mac-13-local-network-prompt.png, evidence/2026-12-15/final042-mac/final042-mac-14-fresh-chat-install-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-16-fresh-chat-installed.png, evidence/2026-12-15/final042-mac/final042-mac-17-fresh-chat-opens.png, evidence/2026-12-15/final042-mac/final042-mac-18-fresh-keycard-install-dialog.png, evidence/2026-12-15/final042-mac/final042-mac-19-fresh-blockchain-install-dialog.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/636", label: "Setup should explain the system's network prompt first (Windows and macOS)", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-package-downloader-module/issues/69", label: "The catalog's Logos Storage name is never found, so every first read waits for it", checks: [leads-on]}
           windows:
             version: "0.4.2"
             checked: 2026-12-15T11:57+01:00
@@ -1105,24 +1119,30 @@ journeys:
         personas_by: agent 2026-12-22
         components: [blockchain]
         version: "0.4.2"
-        checked: "2026-12-24T19:35+01:00"
+        checked: "2026-12-29T18:01+01:00"
         checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: pass, leads-on: pass}
         reasons:
           findable: "On a fresh 0.4.2 profile, Applications said 'No apps in your repositories' for over a minute, until Reload."
-          works: "A catalog update that also swaps the node module stops the node, though the dialog says it keeps working; it opens on Not started."
-          understandable: "The update dialog promises the node keeps working, then it stops; the mining button still says Fund."
+          works: "After time offline the node waits an hour at the tip before it is Online; a catalog update that swaps its module stops it."
+          understandable: "At the tip it still says 'Syncing with the chain', with no time left; Mining shows 0 until Online; the button still says Fund."
         notes:
-          - "**Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, Linux, khidr, fresh profile) with Blockchain app 0.4.3 picked in Package Manager's version list, so a real catalog update to 0.4.4 could be made with the node running. Findable, installs, documented and leads-on as on 2026-12-14. Run record: runs/2026-12-24/j4-mine-bridge-linux.yaml."
-          - "**Works, friction:** Quick start started the node at 18:38:40. Applications offered Blockchain 0.4.3 to 0.4.4 with blockchain_module 0.4.3 to 0.4.4; the dialog says the running modules 'keep working with the new version once it lands'. Confirmed at 18:39:47: the node stopped at once and stayed stopped, and the 0.4.4 app opened on Not started with Start Node. A UI-only update (module already 0.4.4) at 18:51:07 kept the node running and the new app opened attached, Bootstrapping with live tiles: logos-blockchain-ui#139 is fixed in 0.4.4. The fresh node was still Bootstrapping 45 minutes after its start (slot 2.4M of 6.58M)."
-          - "**Understandable, friction:** the update dialog promises the node keeps working, then it stops. The mining button still says Fund."
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux, a used profile with its keys and chain data) with Blockchain app 0.4.4, after 4 days with the node off. Run record: runs/2026-12-29/j4-mine-bridge-linux.yaml."
+          - "**Findable, friction kept from 2026-12-24:** it was seen on a fresh profile, and this one was used. Here the guide's link basecamp://app/blockchain_ui opened Blockchain within seconds, and Applications showed a plain spinner for 15 to 40 s, then the list."
+          - "**Works, friction:** Start Node at 16:58:04, at the tip by 17:01:33, then Bootstrapping for 60 more minutes; Online at 18:01:36. The node's own API calls this ProlongedBootstrapPeriod; the app never does. Mining, rewards and the bridge stay off for that hour. The update that stopped the node on 2026-12-24 (logos-basecamp#275) was not repeated: there was nothing to update."
+          - "**Understandable, friction:** at the tip the headline reads 'Bootstrapping… Syncing with the chain' and the Status text 'still behind the head of the chain'. Mining shows 0 rewards and 'No claims recorded yet' for a node with 1027 claims; both are right once Online. Bridge says only 'The node is still catching up.' Uptime counts from Online (12 s at 18:01:49)."
+          - "**Documented, pass, with two gaps:** the guide explains Bootstrapping only as catching up, not the hour at the tip, and its steps jump from Step 4 to Step 6."
+          - "Installs was not run: both apps were already the catalog's newest."
+          - "Before: **Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, Linux, khidr, fresh profile) with Blockchain app 0.4.3 picked in Package Manager's version list, so a real catalog update to 0.4.4 could be made with the node running. Findable, installs, documented and leads-on as on 2026-12-14. Run record: runs/2026-12-24/j4-mine-bridge-linux.yaml."
+          - "Before: **Works, friction:** Quick start started the node at 18:38:40. Applications offered Blockchain 0.4.3 to 0.4.4 with blockchain_module 0.4.3 to 0.4.4; the dialog says the running modules 'keep working with the new version once it lands'. Confirmed at 18:39:47: the node stopped at once and stayed stopped, and the 0.4.4 app opened on Not started with Start Node. A UI-only update (module already 0.4.4) at 18:51:07 kept the node running and the new app opened attached, Bootstrapping with live tiles: logos-blockchain-ui#139 is fixed in 0.4.4. The fresh node was still Bootstrapping 45 minutes after its start (slot 2.4M of 6.58M)."
+          - "Before: **Understandable, friction:** the update dialog promises the node keeps working, then it stops. The mining button still says Fund."
           - "Before: **Rechecked 2026-12-14 on Basecamp 0.4.2** (released build, Linux, miner testbed) with the catalog's Blockchain app 0.4.2, updated to 0.4.3 during the run (blockchain_module 0.4.3, signed by Logos). The node reads Not started after Basecamp opens; Start Node is needed."
           - "Before: **Works, friction:** the testbed's node data was 5 days old. After Start Node it reached the chain tip (height 162,213) within about 3 minutes, then stayed in Bootstrapping ('Syncing with the chain', stage Syncing...) for an hour: the node's prolonged bootstrap period, 1 hour by default after a node was offline. Fund, Auto-claim and the Bridge form stay greyed out with 'The node is still catching up'. The app update restarted the node, and with it the hour: Online came at 13:17, 61 minutes after the restart. On 2026-12-09, with data minutes old, it was Online in 20 seconds."
           - "Before: **Fresh profile, Quick start (V1, on khidr):** Applications said 'No apps in your repositories. The repositories turned on publish no apps yet.' for over a minute, until Reload listed all 25. Blockchain 0.4.3 showed Signed by Logos, its dialog listed blockchain_module 0.4.3, and it installed over Logos Storage in about 3.5 minutes. Quick start started the node at once (Bootstrapping, Fund greyed out). After 52 minutes it had synced about 55% of the chain (slot 3.1 million of 5.7 million) and the node used 5.9 GB of memory, so the run was stopped there: Online on a fresh profile wasn't reached."
           - "Before: **Documented, pass:** the run-a-node guide (Testnet v0.4.0) matches the app; it says a node that was offline sits in Bootstrapping 'while it catches up', not that this lasts an hour after it has caught up."
-        evidence: [evidence/2026-12-24/j4-linux/j4-lin-01-quick-start.png, evidence/2026-12-24/j4-linux/j4-lin-02-upgrade-dialog-keeps-working.png, evidence/2026-12-24/j4-linux/j4-lin-03-after-upgrade-not-started.png, evidence/2026-12-24/j4-linux/j4-lin-04-ui-only-update-dialog.png, evidence/2026-12-24/j4-linux/j4-lin-05-ui-only-update-attached.png, evidence/2026-12-24/j4-linux/j4-lin-06-bootstrapping-40min.png]
+        evidence: [evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-01-link-opens-blockchain-not-started.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-02-bootstrapping-15s.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-03-applications-blockchain-category.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-04-at-tip-still-bootstrapping.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-05-status-info-says-behind-the-head.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-06-mining-zero-while-bootstrapping.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-07-rewards-claim-active-while-bootstrapping.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-08-bridge-off-while-bootstrapping.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-09-online-after-an-hour-at-the-tip.png, evidence/2026-12-24/j4-linux/j4-lin-01-quick-start.png, evidence/2026-12-24/j4-linux/j4-lin-02-upgrade-dialog-keeps-working.png, evidence/2026-12-24/j4-linux/j4-lin-03-after-upgrade-not-started.png, evidence/2026-12-24/j4-linux/j4-lin-04-ui-only-update-dialog.png, evidence/2026-12-24/j4-linux/j4-lin-05-ui-only-update-attached.png, evidence/2026-12-24/j4-linux/j4-lin-06-bootstrapping-40min.png]
         asks:
           - {url: "https://github.com/logos-co/logos-basecamp/issues/275", label: "Let core modules declare autostart / auto-resume, independent of UI plugins", checks: [works, understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "An hour at the tip after time offline: say it is the prolonged bootstrap period, with time left", checks: [works]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", label: "An hour at the tip after time offline: say it is the prolonged bootstrap period, with time left", checks: [works, understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", label: "Mining button: call it Start mining, and let it be pressed before the node is synced", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/132", label: "Mining: a plan (stop at a share of stake, optional hours)", checks: [understandable]}
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", label: "Uptime counts from when the app attached, not from when the node started", checks: [understandable]}
@@ -1196,12 +1216,19 @@ journeys:
         personas_by: agent 2026-12-24
         components: [blockchain]
         version: "0.4.2"
-        checked: "2026-12-14T13:18+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        checked: "2026-12-29T18:17+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
+        reasons:
+          understandable: "Total stake fell from 8.38 to 2.26 after bridging 0.02: the change waits up to two epochs again, and nothing says so."
         notes:
-          - "Staking happens on its own. **Rechecked 2026-12-14** on Basecamp 0.4.2 (Blockchain app 0.4.3): once Online, the Node tab's stage track ticks Started, Online, Funded, Aged and Proposing and highlights Earning; Total stake 2.778496638 TestToken in 648 notes across 3 keys; Earned 0, 'None claimed, 19 waiting'; Blend: Edge. Leads on: Wallet is one tab away."
-          - "During the hour the node sat in Bootstrapping, every stake tile showed a dash. The claim-rewards guide (v0.4.0) describes the track. Nit: the Aging stage gives no time estimate (up to two epochs)."
-        evidence: [evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png, evidence/2026-12-14/j4-linux/j4-lin-03-bootstrapping-at-tip-fund-disabled.png]
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4. Once Online the track ticked Started, Online, Funded, Aged and Proposing at once, with Earning lit; Earned 0, 'None claimed, 19 waiting'; epoch 23. Run record: runs/2026-12-29/j4-mine-bridge-linux.yaml."
+          - "**Understandable, pass -> friction:** Total stake read 8.383103763 TestToken in 286 notes at 18:01:49, and 2.25598602 in 284 notes at 18:17:11, after 0.022 had been bridged in all. The difference is exactly the two aged notes that were spent (6.125118635 and 0.001999108): their change leaves the stake until it has aged again. The tile's text explains only new tokens."
+          - "Before the bridge the tile read 1.562 TestToken above all accounts together (6.821108223). The difference is exactly 14 earlier bridge deposits, which keep staking by design (checked later on 2026-12-29 on the running node, read only)."
+          - "**Documented, pass:** the node guide now says new tokens take up to two epochs, about seven days on the testnet (logos-docs#864). It doesn't say that spending restarts the wait."
+          - "Before: Staking happens on its own. **Rechecked 2026-12-14** on Basecamp 0.4.2 (Blockchain app 0.4.3): once Online, the Node tab's stage track ticks Started, Online, Funded, Aged and Proposing and highlights Earning; Total stake 2.778496638 TestToken in 648 notes across 3 keys; Earned 0, 'None claimed, 19 waiting'; Blend: Edge. Leads on: Wallet is one tab away."
+          - "Before: During the hour the node sat in Bootstrapping, every stake tile showed a dash. The claim-rewards guide (v0.4.0) describes the track. Nit: the Aging stage gives no time estimate (up to two epochs)."
+        evidence: [evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-09-online-after-an-hour-at-the-tip.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-10-total-stake-info.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-22-total-stake-fell-after-bridging.png, evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png, evidence/2026-12-14/j4-linux/j4-lin-03-bootstrapping-at-tip-fund-disabled.png]
+        asks: []
         os:
           macos:
             version: "0.4.2"
@@ -1223,26 +1250,28 @@ journeys:
         personas_by: agent 2026-12-22
         components: [lez, blockchain]
         version: "0.4.2"
-        checked: "2026-12-14T13:29+01:00"
+        checked: "2026-12-29T18:10+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
         reasons:
-          understandable: "The review and the result say LEZ gets the deposit after finality, about 10 hours; LEZ credited it in about 8 minutes."
-          documented: "The bridge guide still describes only the Channel Deposit wizard and metadata built with the CLI, not the new Bridge forms."
+          understandable: "The review doesn't say that a small bridge can take most of the stake out for up to two epochs; the dialog shows a raw request name."
+          documented: "The guide doesn't say a bridge can take most of the stake out for up to two epochs; the Explorer shows a block, not the transaction."
         notes:
-          - "**Rechecked 2026-12-14 on Basecamp 0.4.2** (released build, Linux, miner testbed) with the catalog's Blockchain app 0.4.3 (2026-12-11, carries the merged Bridge flow, logos-blockchain-ui#121) and LEZ Wallet 1.4.1 (2026-12-14, answers the deposit-account request), both upgraded from Applications and signed by Logos. LEZ Wallet 1.4.0 was unsigned on 2026-12-09."
-          - "**Findable, pass:** the Blockchain app's Wallet now has a Bridge section next to Transfer and Channel Deposit (From, To: Choose LEZ account, Amount, Review bridge). The LEZ Wallet's Bridge tab has LEZ to L1 and L1 to LEZ; L1 to LEZ shows the account's Deposit code and the Channel, each with a copy button, and says to paste the code, never the address."
-          - "**Understandable, friction (re-read 2026-12-15):** Choose LEZ account asks 'Use this app? Blockchain wants to lez.choose_deposit_account' (LEZ Wallet, signed by Logos), then the LEZ Wallet's 'Receive a deposit' picker; the chosen account fills To ('Named by the app you picked. LEZ channel found on this network'). The form says how much fits in one transfer (32 notes) and offers Combine notes. The review shows the deposit code (6nfWqVZ…NUv7, the same metadata built by hand on 2026-12-09) and says it takes two transactions and reaches LEZ 'after the deposit is final, about 10 hours'. Nits: the request dialog shows the raw request name, and in a 1280x800 window the progress text under the form is cut off ('Step 1 of 2: waiting for that note to reach a block') and the page doesn't scroll to it."
-          - "**Works, pass:** 0.01 TestToken from PoWClaim to FjTMPs…bj9e, confirmed 13:20:57; 'Deposit submitted. It reaches LEZ after finality (about 10 h)' with tx a84ff868b9c5c2bc36dba3e942c50585e3f5b73010211704254be11cf9403b8e within 2 minutes. The LEZ account went from 0.657000308 to 0.667000308 TestToken by 13:29, about 8 minutes after the confirm, long before L1 finality."
-          - "**Leads on, pass:** after Refresh the LEZ Wallet lists FjTMPs…bj9e at 0.667000308 TestToken. Its private-account scan stayed at 'Syncing 13153 / 17051' all session with no message; the log says the sequencer refused a block range as too big (-32008)."
-          - "**Documented, friction:** the bridge guide (Testnet v0.4.0) covers the Channel Deposit wizard and building the metadata with the wallet CLI and python; it doesn't mention the Bridge section or the LEZ Wallet's deposit code."
-          - "Not rerun today: LEZ to L1 (Withdraw), refused at fee review on 2026-12-09; the Bridge form greys out while the node is in its hour of Bootstrapping (see Run a node)."
-          - "**Recheck on the released 0.4.2 waiting (2026-12-24, khidr):** it needs an Online, funded Linux node; the fresh test profile was still Bootstrapping, so Blockchain › Wallet › Bridge said 'The node is still catching up'. Seen so far: the LEZ App 1.5.0 Bridge tab reads 'LEZ usually credits it within minutes. The deposit is final on the Logos Blockchain after about 10 hours.' (logos-execution-zone-wallet-ui#78 shipped). The Bridge form on a funded Linux node ran the same evening in Transfer funds on LEZ › Bridge from L1. Run record: runs/2026-12-24/j4-mine-bridge-linux.yaml."
-        evidence: [evidence/2026-12-14/j4-linux/j4-lin-09-bridge-section-catching-up.png, evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-15-bridge-asks-lez-wallet.png, evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png, evidence/2026-12-14/j4-linux/j4-lin-17-bridge-filled-up-to-32-notes.png, evidence/2026-12-14/j4-linux/j4-lin-18-bridge-review-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-19-bridging-status-clipped-800px.png, evidence/2026-12-14/j4-linux/j4-lin-27-deposit-submitted-tx.png, evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png, evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png]
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4 and LEZ App 1.5.0, starting in the Blockchain app as in the guide. Run record: runs/2026-12-29/j4-mine-bridge-linux.yaml."
+          - "**Works, pass:** 0.01 TestToken from PoWClaim to Account Guxn, confirmed at 18:05:04; 'Deposit submitted' by 18:06:22 (tx 3cc6f6…8d069f), in a block at 18:06:34, credited on LEZ by 18:10:50, under 6 minutes after the confirm and without Refresh. Finality, about 10 hours, was not waited for."
+          - "**Understandable, friction, for new reasons:** every screen now says LEZ credits within minutes (logos-blockchain-ui#137 and logos-execution-zone-wallet-ui#78 shipped). New: a small bridge can take most of the stake out for up to two epochs, and the review doesn't say so. The node paid 0.01 with its largest note, 6.125 TestToken, and the 6.115 change has to age again (Total stake 8.38 before, 2.26 after; see Stake). Also left: the dialogs say 'Blockchain wants to lez.choose_deposit_account' and 'blockchain_ui wants to send tokens'; after picking Account Guxn, To shows only its address. After 'Deposit submitted' the form keeps the amount with Review bridge on, and the notice has no link to the Explorer. The review names no fee."
+          - "**Documented, friction, for new reasons:** the guide now describes the Bridge form, and every step and picture matched but one (logos-docs#792). It doesn't say what a bridge does to the stake. And it says the Explorer's result shows the transaction labelled Channel Deposit. Searching the hash shows the block, 'Showing slot 7007786', with nine closed, numbered transactions; this one was number 6."
+          - "Not run: the way back, LEZ to L1; the app says LEZ doesn't allow withdrawals yet. Installs was not run either: both apps were there."
+          - "Before: **Rechecked 2026-12-14 on Basecamp 0.4.2** (released build, Linux, miner testbed) with the catalog's Blockchain app 0.4.3 (2026-12-11, carries the merged Bridge flow, logos-blockchain-ui#121) and LEZ Wallet 1.4.1 (2026-12-14, answers the deposit-account request), both upgraded from Applications and signed by Logos. LEZ Wallet 1.4.0 was unsigned on 2026-12-09."
+          - "Before: **Findable, pass:** the Blockchain app's Wallet now has a Bridge section next to Transfer and Channel Deposit (From, To: Choose LEZ account, Amount, Review bridge). The LEZ Wallet's Bridge tab has LEZ to L1 and L1 to LEZ; L1 to LEZ shows the account's Deposit code and the Channel, each with a copy button, and says to paste the code, never the address."
+          - "Before: **Understandable, friction (re-read 2026-12-15):** Choose LEZ account asks 'Use this app? Blockchain wants to lez.choose_deposit_account' (LEZ Wallet, signed by Logos), then the LEZ Wallet's 'Receive a deposit' picker; the chosen account fills To ('Named by the app you picked. LEZ channel found on this network'). The form says how much fits in one transfer (32 notes) and offers Combine notes. The review shows the deposit code (6nfWqVZ…NUv7, the same metadata built by hand on 2026-12-09) and says it takes two transactions and reaches LEZ 'after the deposit is final, about 10 hours'. Nits: the request dialog shows the raw request name, and in a 1280x800 window the progress text under the form is cut off ('Step 1 of 2: waiting for that note to reach a block') and the page doesn't scroll to it."
+          - "Before: **Works, pass:** 0.01 TestToken from PoWClaim to FjTMPs…bj9e, confirmed 13:20:57; 'Deposit submitted. It reaches LEZ after finality (about 10 h)' with tx a84ff868b9c5c2bc36dba3e942c50585e3f5b73010211704254be11cf9403b8e within 2 minutes. The LEZ account went from 0.657000308 to 0.667000308 TestToken by 13:29, about 8 minutes after the confirm, long before L1 finality."
+          - "Before: **Leads on, pass:** after Refresh the LEZ Wallet lists FjTMPs…bj9e at 0.667000308 TestToken. Its private-account scan stayed at 'Syncing 13153 / 17051' all session with no message; the log says the sequencer refused a block range as too big (-32008)."
+          - "Before: **Documented, friction:** the bridge guide (Testnet v0.4.0) covers the Channel Deposit wizard and building the metadata with the wallet CLI and python; it doesn't mention the Bridge section or the LEZ Wallet's deposit code."
+          - "Before: not rerun on 2026-12-14: LEZ to L1 (Withdraw), refused at fee review on 2026-12-09; the Bridge form greys out while the node is in its hour of Bootstrapping (see Run a node)."
+        evidence: [evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-11-bridge-from-picked.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-12-use-this-app-choose-account.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-13-receive-a-deposit.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-15-bridge-review-crop.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-17-deposit-submitted-form-still-filled-crop.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-18-explorer-shows-block-not-transaction.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-19-transaction-6-channel-deposit.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-20-lez-balance-before.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-21-lez-credited-within-6-minutes.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-22-total-stake-fell-after-bridging.png, evidence/2026-12-14/j4-linux/j4-lin-09-bridge-section-catching-up.png, evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-15-bridge-asks-lez-wallet.png, evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png, evidence/2026-12-14/j4-linux/j4-lin-17-bridge-filled-up-to-32-notes.png, evidence/2026-12-14/j4-linux/j4-lin-18-bridge-review-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-19-bridging-status-clipped-800px.png, evidence/2026-12-14/j4-linux/j4-lin-27-deposit-submitted-tx.png, evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png, evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png]
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/137", label: "Say LEZ usually credits within minutes (merged, waits on a release)", checks: [understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/78", label: "LEZ app: the same within-minutes wording on the receiving side", checks: [understandable]}
-          - {url: "https://github.com/logos-co/logos-docs/pull/792", label: "Bridge guide: the Bridge section and the LEZ account's deposit code", checks: [documented]}
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
         os:
           macos:
             version: "0.4.2"
@@ -1377,13 +1406,20 @@ journeys:
         components: [lez, docs]
         docs: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp"
         version: "0.4.2"
-        checked: "2026-12-24T18:21+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+        checked: "2026-12-29T18:15+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: pass, leads-on: pass}
+        reasons:
+          works: "On the first pick of an account, 'Bridge in Blockchain app' stays grey; picking another account and back turns it on."
+          understandable: "The grey button gives no reason; after an earlier hand-over the line under it still says 'Opened in the Blockchain app'."
         notes:
-          - "**Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge › L1 → LEZ no longer shows a deposit code to copy: you choose the receiving account, then 'Bridge in Blockchain app: it opens with this account as the recipient'. A new public account (Account Guxn) made from Accounts was picked and the button was enabled at once. Run record: runs/2026-12-24/j20-lez-transfer-linux.yaml."
-          - "**Understandable and documented, friction -> pass:** the app says LEZ usually credits within minutes, final after about 10 hours (wallet-ui#78 shipped), and the live bridge guide describes this path (logos-docs#792). On 2026-12-23 (dev build) the button stayed grey until the account was picked again; not seen today."
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0 and Blockchain app 0.4.4, the same versions as on 2026-12-24. Run record: runs/2026-12-29/j20-lez-transfer-linux.yaml."
+          - "**Works, pass -> friction:** a new public account, 7dJS, was made and picked; Bridge in Blockchain app stayed grey from 17:03:23 to at least 17:04:57. Picking another account and then 7dJS again turned it on at once. The same on the first pick of three more accounts, one of them with the node Online (27 s watched). Only the preselected account had the button on without a second pick. On 2026-12-24 a new account worked on the first pick; why it differed is not known. The start from the Blockchain app isn't affected."
+          - "**Understandable, pass -> friction:** nothing says why the button is grey. After an earlier hand-over the line under it still reads 'Opened in the Blockchain app: choose the amount there and confirm.'"
+          - "The tab opens on the other direction, LEZ → L1, which says withdrawals aren't allowed yet. Installs was not run: the apps were there."
+          - "Before: **Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge › L1 → LEZ no longer shows a deposit code to copy: you choose the receiving account, then 'Bridge in Blockchain app: it opens with this account as the recipient'. A new public account (Account Guxn) made from Accounts was picked and the button was enabled at once. Run record: runs/2026-12-24/j20-lez-transfer-linux.yaml."
+          - "Before: **Understandable and documented, friction -> pass:** the app says LEZ usually credits within minutes, final after about 10 hours (wallet-ui#78 shipped), and the live bridge guide describes this path (logos-docs#792). On 2026-12-23 (dev build) the button stayed grey until the account was picked again; not seen today."
           - "Before: **Checked 2026-12-14 on Basecamp 0.4.2** with LEZ Wallet 1.4.1: Bridge › L1 to LEZ showed a Deposit code and the Channel with copy buttons; the guide still built the metadata by hand."
-        evidence: [evidence/2026-12-24/j20-linux/j20-rel-10-bridge-l1-to-lez.png, evidence/2026-12-24/j20-linux/j20-rel-11-new-public-account-guxn.png, evidence/2026-12-24/j20-linux/j20-rel-13-bridge-guxn-picked-enabled.png]
+        evidence: [evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-01-bridge-tab-opens-on-withdraw.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-02-new-account-7dJS.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-03-new-account-picked-button-grey-85s.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-04-funded-account-first-pick-grey.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-05-second-pick-button-on.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-08-node-online-first-pick-still-grey.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-09-node-online-second-pick-on.png, evidence/2026-12-24/j20-linux/j20-rel-10-bridge-l1-to-lez.png, evidence/2026-12-24/j20-linux/j20-rel-11-new-public-account-guxn.png, evidence/2026-12-24/j20-linux/j20-rel-13-bridge-guxn-picked-enabled.png]
       - id: br-deposit
         branch: "Fresh account: bridge in from L1"
         stage: value
@@ -1393,15 +1429,22 @@ journeys:
         components: [blockchain, lez]
         docs: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp"
         version: "0.4.2"
-        checked: "2026-12-24T18:26+01:00"
-        checks: {findable: pass, installs: unchecked, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+        checked: "2026-12-29T18:14+01:00"
+        checks: {findable: pass, installs: unchecked, works: pass, understandable: friction, documented: pass, leads-on: pass}
         reasons:
-          understandable: "After 'Deposit submitted' the form keeps the amount with Review bridge on; the 'Use this app?' dialog ignores Esc."
+          understandable: "A new hand-over still shows the last amount and 'Deposit submitted'; the dialog shows a raw request name and ignores Esc."
         notes:
-          - "**Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge in Blockchain app showed 'Use this app?', Open, then the Blockchain app's Bridge with To = Account Guxn filled in. From (PoWClaim) was enabled at once; 0.01 confirmed at 18:23:54, 'Step 1 of 2: waiting for that note to reach a block … keep Basecamp open', and at 18:26:13 'Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours' (tx e66c3264e24add3c58c492cc20593ca1081f527f106c91cf90119ca38bf3710b). Account Guxn, never used before, showed 0.01 TestToken in the LEZ App within 20 minutes, without Refresh. Run record: runs/2026-12-24/j20-lez-transfer-linux.yaml."
-          - "**Understandable, friction:** the review says plainly that it can take two transactions and can't be undone, but after the submit the form stays armed with 0.01 and Review bridge enabled, so a second click would send a second deposit; Esc on 'Use this app?' does nothing, only Cancel closes it."
-          - "On 2026-12-23 (dev build of the same tag) From stayed disabled through the node's hour of prolonged bootstrap (logos-blockchain-ui#136, see Mine tokens and bridge them to LEZ); today the node was online minutes after its start."
-        evidence: [evidence/2026-12-24/j20-linux/j20-rel-14-intent-consent.png, evidence/2026-12-24/j20-linux/j20-rel-15-intent-consent-esc-ignored.png, evidence/2026-12-24/j20-linux/j20-rel-16-bc-bridge-prefilled-guxn.png, evidence/2026-12-24/j20-linux/j20-rel-17-bridge-filled.png, evidence/2026-12-24/j20-linux/j20-rel-18-bridge-review.png, evidence/2026-12-24/j20-linux/j20-rel-19-bridge-step-1-of-2.png, evidence/2026-12-24/j20-linux/j20-rel-20-deposit-submitted-form-armed.png, evidence/2026-12-24/j20-linux/j20-rel-23-guxn-credited-0.01.png]
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with LEZ App 1.5.0 and Blockchain app 0.4.4. Run record: runs/2026-12-29/j20-lez-transfer-linux.yaml."
+          - "**Works, pass:** 0.01 TestToken from PoWClaim, confirmed at 18:09:33; 'Deposit submitted' by 18:10:28 (tx ad1165…61f937), in a block at 18:10:37. Account 7dJS, never used before, showed 0.01 by 18:12:42, about 3 minutes after the confirm; its open page changed by itself. Finality, about 10 hours, was not waited for."
+          - "**Understandable, friction:** the hand-over opened a form still holding the last amount, with the last deposit's green 'Deposit submitted' under the new account, so it looks done before anything was sent. The dialog reads 'LEZ App wants to blockchain.bridge.' and ignores Esc. The review names the account only as 'Account 7dJS (Named by lez_wallet_ui)', without its address."
+          - "**Documented, unchecked -> pass:** the bridge guide's short form of this start matches the screens."
+          - "The first hand-over, at 17:06, waited with From off until the node was Online at 18:01 (logos-blockchain-ui#136, see Mine tokens and bridge them to LEZ); it kept its account for that hour."
+          - "Before: **Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: Bridge in Blockchain app showed 'Use this app?', Open, then the Blockchain app's Bridge with To = Account Guxn filled in. From (PoWClaim) was enabled at once; 0.01 confirmed at 18:23:54, 'Step 1 of 2: waiting for that note to reach a block … keep Basecamp open', and at 18:26:13 'Deposit submitted. LEZ usually credits it within minutes; it's final after about 10 hours' (tx e66c3264e24add3c58c492cc20593ca1081f527f106c91cf90119ca38bf3710b). Account Guxn, never used before, showed 0.01 TestToken in the LEZ App within 20 minutes, without Refresh. Run record: runs/2026-12-24/j20-lez-transfer-linux.yaml."
+          - "Before: **Understandable, friction:** the review says plainly that it can take two transactions and can't be undone, but after the submit the form stays armed with 0.01 and Review bridge enabled, so a second click would send a second deposit; Esc on 'Use this app?' does nothing, only Cancel closes it."
+          - "Before: On 2026-12-23 (dev build of the same tag) From stayed disabled through the node's hour of prolonged bootstrap (logos-blockchain-ui#136, see Mine tokens and bridge them to LEZ); today the node was online minutes after its start."
+        evidence: [evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-06-use-this-app-esc-ignored.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-07-handed-over-while-bootstrapping.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-10-new-handover-shows-last-deposit-submitted.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-12-step-1-of-2.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-13-deposit-submitted.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-15-account-page-credited-by-itself-crop.png, evidence/2026-12-24/j20-linux/j20-rel-14-intent-consent.png, evidence/2026-12-24/j20-linux/j20-rel-15-intent-consent-esc-ignored.png, evidence/2026-12-24/j20-linux/j20-rel-16-bc-bridge-prefilled-guxn.png, evidence/2026-12-24/j20-linux/j20-rel-17-bridge-filled.png, evidence/2026-12-24/j20-linux/j20-rel-18-bridge-review.png, evidence/2026-12-24/j20-linux/j20-rel-19-bridge-step-1-of-2.png, evidence/2026-12-24/j20-linux/j20-rel-20-deposit-submitted-form-armed.png, evidence/2026-12-24/j20-linux/j20-rel-23-guxn-credited-0.01.png]
+        asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
       - id: fa-key
         branch: "Fresh account: send to its initial key"
         stage: value
@@ -1432,9 +1475,10 @@ journeys:
         reasons:
           findable: "Send's To field takes only an address; there is no place for an initial key."
           works: "To a never-used account Send stays disabled ('hasn't received anything yet'); nothing is charged, nowhere takes the key."
-          understandable: "The refusal is plain, but the fee line beside it shows about 18 times a normal send's fee for a send that can't be made."
+          understandable: "The refusal is plain, but the fee line beside it shows about 18,000 times a normal send's fee for a send that can't be made."
           leads-on: "It says to ask the owner for their initial key, but there's nowhere in the app to use it."
         notes:
+          - "**Corrected 2026-12-29:** the fee line shows about 18,000 times a normal send's fee (≈ 0.080004432 against ≈ 0.000004432 TestToken); this step gave a far smaller number before. The checks are from 2026-12-24."
           - "**Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog: a never-used random address EHad…NreQ (the 2026-12-09 recipient sqYKFS…DaJ has since received). Send stays disabled under 'This account hasn't received anything yet. Ask the owner for their initial key, or have them bridge in first.', in place of 1.4.0's raw revert; nothing is charged. Above it the fee line still shows ≈ 0.080004432 TestToken and 'Up to 0.130007202 held'. Run record: runs/2026-12-24/j20-lez-transfer-linux.yaml."
           - "Before: **Checked 2026-12-09** in LEZ Wallet 1.4.0 on Basecamp 0.4.1 (released builds, Linux, miner testbed): a public send from a funded account to sqYKFS…DaJ, a never-used account in another wallet. Review fee showed 'This transaction would revert: Program violated execution rules: A delivery named Actor { account_id: sqYKFS…, … }, whose account is declared public but not admitted', and Send stayed greyed out unless Send anyway (the fee is still charged) was ticked."
         evidence: [evidence/2026-12-24/j20-linux/j20-rel-21-explorer-sqyk-not-fresh.png, evidence/2026-12-24/j20-linux/j20-rel-22-send-never-used-refused-fee-shown.png]
@@ -1688,8 +1732,8 @@ journeys:
     value: "A copy of your node's keystore kept safe, and your node running again from it, with its stake and rewards."
     why: >-
       A node's keys hold its stake and rewards, and nothing can reissue them. The Blockchain app asks you to
-      download the keystore, and on a fresh profile or a new machine, Use an existing config starts the node
-      from the files you kept.
+      download the keystore, and on a fresh profile or a new machine the node should start again from the files
+      you kept.
     steps:
       - id: nk-notice
         stage: keys
@@ -1697,13 +1741,14 @@ journeys:
         components: [blockchain, docs]
         docs: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
         version: "0.4.2"
-        checked: "2026-12-23T18:40+01:00"
+        checked: "2026-12-29T17:04+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
         notes:
-          - "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with Blockchain app 0.4.4 from the catalog: right after Quick start the Node tab shows the same notice, pointing to Settings > Back up your keys."
-          - "**Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with the catalog's Blockchain app 0.4.3, during the Mine tokens and bridge them to LEZ run: the Node tab showed 'Back up your keys: Your keystore has not been saved anywhere else. Nothing can reissue these keys, and the rewards this node earns are only reachable with them. Settings → Back up your keys has the download.'"
-          - "The run-a-node guide, read live on 2026-12-15, describes the notice and points to Settings the same way."
-        evidence: [evidence/2026-12-23/j24-linux/j24-lin-01-back-up-your-keys-notice.png, evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png]
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux, fresh profile) with Blockchain app 0.4.4: the notice was on the Node tab seconds after Quick start. Its words name the place, Settings → Back up your keys, but are not a link. Run record: runs/2026-12-29/j24-node-keys-linux.yaml."
+          - "Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux, fresh profile) with Blockchain app 0.4.4 from the catalog: right after Quick start the Node tab shows the same notice, pointing to Settings > Back up your keys."
+          - "Before: **Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux) with the catalog's Blockchain app 0.4.3, during the Mine tokens and bridge them to LEZ run: the Node tab showed 'Back up your keys: Your keystore has not been saved anywhere else. Nothing can reissue these keys, and the rewards this node earns are only reachable with them. Settings → Back up your keys has the download.'"
+          - "Before: The run-a-node guide, read live on 2026-12-15, describes the notice and points to Settings the same way."
+        evidence: [evidence/2026-12-29/j24-node-keys-linux/j24-lin-01-back-up-your-keys-notice.png, evidence/2026-12-23/j24-linux/j24-lin-01-back-up-your-keys-notice.png, evidence/2026-12-14/j4-linux/j4-lin-12-online-after-an-hour.png]
       - id: nk-backup
         stage: keys
         name: Download keystore.yaml from Settings › Back up your keys
@@ -1712,13 +1757,18 @@ journeys:
         components: [blockchain]
         docs: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
         version: "0.4.2"
-        checked: "2026-12-23T18:42+01:00"
-        checks: {findable: pass, installs: pass, works: unchecked, understandable: pass, documented: friction, leads-on: friction}
+        checked: "2026-12-29T17:13+01:00"
+        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: friction}
         reasons:
           documented: "The guide says to download keystore.yaml only; it never says a restore also needs the user config beside it."
-          leads-on: "The backup saves keystore.yaml alone, but the only restore, Use an existing config, needs the user config too."
-        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4: Settings > Back up your keys shows the keystore's path and Download keystore.yaml, which opens a save dialog. The save itself was not completed: the test session's keyboard and double-clicks did not reach the dialog window, so whether 'Keystore saved' and the Done badge appear is not checked. The card offers one file; restoring needs the user config as well (next step)."
-        evidence: [evidence/2026-12-23/j24-linux/j24-lin-02-settings-back-up-your-keys.png, evidence/2026-12-23/j24-linux/j24-lin-03-node-keys-before.png]
+          leads-on: "The card saves keystore.yaml alone and says it is enough to recover, but the app's restore asks for a user config."
+        notes:
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4. Run record: runs/2026-12-29/j24-node-keys-linux.yaml."
+          - "**Works, unchecked -> pass:** the saved copy is identical to the node's keystore; 'Keystore saved' and a Done badge showed, and the notice went away. The 2026-12-23 run stopped at the save dialog because of its test setup, not the app."
+          - "The save dialog opens with an empty file name, so Save stays off until you type one."
+          - "**Leads on, friction:** the card says that with this file 'you can recover the accounts even if everything here is lost'. The next step shows the app refusing it alone."
+          - "Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4: Settings > Back up your keys shows the keystore's path and Download keystore.yaml, which opens a save dialog. The save itself was not completed: the test session's keyboard and double-clicks did not reach the dialog window, so whether 'Keystore saved' and the Done badge appear is not checked. The card offers one file; restoring needs the user config as well (next step)."
+        evidence: [evidence/2026-12-29/j24-node-keys-linux/j24-lin-02-save-dialog-no-file-name-crop.png, evidence/2026-12-29/j24-node-keys-linux/j24-lin-03-keystore-saved-done-crop.png, evidence/2026-12-29/j24-node-keys-linux/j24-lin-04-notice-gone-after-backup.png, evidence/2026-12-23/j24-linux/j24-lin-02-settings-back-up-your-keys.png, evidence/2026-12-23/j24-linux/j24-lin-03-node-keys-before.png]
       - id: nk-restore
         stage: keys
         name: Start the node from your files on a fresh profile
@@ -1727,13 +1777,21 @@ journeys:
         components: [blockchain]
         docs: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
         version: "0.4.2"
-        checked: "2026-12-23T18:50+01:00"
-        checks: {findable: pass, installs: pass, works: friction, understandable: pass, documented: friction, leads-on: pass}
+        checked: "2026-12-29T17:40+01:00"
+        checks: {findable: pass, installs: pass, works: block, understandable: friction, documented: friction, leads-on: friction}
         reasons:
-          works: "The node starts from the files, but the user config keeps the old profile's absolute paths, so state and logs go to the old folder."
-          documented: "The guide's restore line asks for a user config but doesn't say which files to keep or that the keystore must sit beside it."
-        evidence: [evidence/2026-12-23/j24-linux/j24-lin-04-new-profile-use-existing-config.png, evidence/2026-12-23/j24-linux/j24-lin-07-restored-node-reads-keys-in-place.png]
-        notes: "**Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4 on a fresh profile, the old profile's node folder moved away to stand for a new machine: Advanced > Use an existing config ('e.g. moving to a new machine'), the backed-up user_config.yaml typed in with keystore.yaml beside it, Start node; the node started at once and Settings shows both files read in place. Its user config names the old profile's state and log folders by absolute path, and the node recreated and used them; on another machine or user name those paths would not exist. Before: Not run on a released build yet. In Blockchain app 0.4.3 (catalog) the first screen's Advanced setup offers Use an existing config: point at a user config (and optionally a deployment config), and the node reads its keys from beside that config. There is no separate keystore import, so the user config and keystore.yaml must sit side by side."
+          works: "The saved keystore alone is refused; with the user config beside it the node stops, as it wants the old computer's folder."
+          understandable: "The app calls the saved keystore 'written for an older version'; the next try ends in 'Failed to create RocksDB directory'."
+          documented: "The guide says to fill in User config, not which files to keep, that the keystore goes beside it, or that it holds old paths."
+          leads-on: "After refusing the saved keystore the only way on is Start fresh: a new wallet with new keys."
+        evidence: [evidence/2026-12-29/j24-node-keys-linux/j24-lin-05-new-profile-asks-for-user-config.png, evidence/2026-12-29/j24-node-keys-linux/j24-lin-06-keystore-alone-called-an-old-config.png, evidence/2026-12-29/j24-node-keys-linux/j24-lin-07-both-files-permission-denied.png, evidence/2026-12-29/j24-node-keys-linux/j24-lin-08-same-peer-id-when-old-path-can-be-made.png, evidence/2026-12-29/j24-node-keys-linux/j24-lin-12-peer-id-tile-still-the-discarded-node.png, evidence/2026-12-23/j24-linux/j24-lin-04-new-profile-use-existing-config.png, evidence/2026-12-23/j24-linux/j24-lin-07-restored-node-reads-keys-in-place.png]
+        notes:
+          - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux, a second fresh profile holding only the saved keystore.yaml) with Blockchain app 0.4.4. One computer stood for two: the old profile's folder was made read-only, as on a new machine with another user name. Run record: runs/2026-12-29/j24-node-keys-linux.yaml."
+          - "**Works, friction -> block.** First try: keystore.yaml, the only file the app and the guide tell you to save, picked as User config. 'This config can't be updated', with Start fresh as the main button."
+          - "Second try: user_config.yaml copied by hand beside the keystore. The same Peer ID came back, then the node stopped with 'Permission denied', because the user config keeps the old profile's full state and log folders. Where that old folder can be made (the same user name on the new machine) the node starts, and writes its data there; that is what the 2026-12-23 run saw."
+          - "**The keys are not lost:** starting a new node, replacing its keystore.yaml with the saved one, turning auto-claim off and starting again brought back the original Peer ID and keys. Neither the app nor the guide mentions this, so it doesn't count as a pass. The app's Peer ID tile kept showing the discarded node's ID."
+          - "The node had no stake or rewards, so only its identity and keys were compared."
+          - "Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4 on a fresh profile, the old profile's node folder moved away to stand for a new machine: Advanced > Use an existing config ('e.g. moving to a new machine'), the backed-up user_config.yaml typed in with keystore.yaml beside it, Start node; the node started at once and Settings shows both files read in place. Its user config names the old profile's state and log folders by absolute path, and the node recreated and used them; on another machine or user name those paths would not exist. Before: Not run on a released build yet. In Blockchain app 0.4.3 (catalog) the first screen's Advanced setup offers Use an existing config: point at a user config (and optionally a deployment config), and the node reads its keys from beside that config. There is no separate keystore import, so the user config and keystore.yaml must sit side by side."
       - id: nk-same-keys
         stage: network
         name: See the node back with the same stake and rewards
@@ -1955,23 +2013,32 @@ journeys:
         personas: [ui-operator]
         personas_by: agent 2026-12-22
         components: [blockchain, lez]
-        version: "0.4.1"
-        checked: "2026-12-09T16:08+01:00"
-        checks: {findable: friction, installs: friction, works: pass, understandable: block, documented: pass, leads-on: friction}
+        version: "0.4.2"
+        checked: "2026-12-29T18:18+01:00"
+        checks: {findable: friction, installs: friction, works: pass, understandable: friction, documented: friction, leads-on: friction}
         reasons:
-          findable: "The released apps have no bridge action: a deposit is the Blockchain app's Channel Deposit form (same bridge as j4)."
-          installs: "LEZ Wallet 1.4.0 isn't signed, so Package Manager warns about an untrusted publisher and offers Install anyway."
-          understandable: "Metadata says optional but must be 01 00 + the account's initial key in base58, which neither app shows."
-          leads-on: "The sequencer guide pays the stake from an LEZ CLI wallet account; getting it there from the LEZ Wallet app isn't described."
+          findable: "The Bridge form takes only LEZ App accounts; the way in is Channel Deposit, and the sequencer guide never mentions a bridge."
+          installs: "The stake is paid from a command-line wallet that has no download: building it took about 12 minutes."
+          understandable: "Metadata reads 'optional', yet a deposit without it is lost; the code has to be put together by hand, in base58."
+          documented: "The sequencer guide is still for v0.3.2, and its command to fund a new stake account fails in a dry run on today's testnet."
+          leads-on: "The LEZ App can't make the first payment to the stake account: it asks for an initial key but has no field for one."
         notes:
-          - "Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0: a deposit of 5 notes was credited to a LEZ public account in under 25 minutes. The bridge guide (v0.4.0) now describes the Channel Deposit wizard and the metadata."
-          - "The stake must land in a public LEZ account the sequencer's CLI wallet controls (the guide's stake-funding-account), not the Basecamp LEZ Wallet's."
-          - "**Seen 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog, not graded here: not run with a stake (below the minimum). The bridge itself ran the same evening in Transfer funds on LEZ › Bridge from L1 (the LEZ App hands the account to the Blockchain app's Bridge; submitted in about 2 minutes, two transactions). The guide still wants the stake in the sequencer CLI wallet's stake-funding-account, which the LEZ App doesn't hold. Run record: runs/2026-12-24/j3-sequence-lez-linux.yaml."
-        evidence: [evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
+          - "**Checked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4, LEZ App 1.5.0 and the LEZ command-line wallet built from v0.4.1. Run with 0.002 TestToken, not the 25 a stake needs: the test node holds 6.8. Run record: runs/2026-12-29/j3-sequence-lez-linux.yaml."
+          - "**Works, pass:** a Channel Deposit of one note, 0.001999108 TestToken, with the account's deposit code as Metadata, was confirmed at 18:13:22 (tx 85d0a3…d14e0e), in a block at 18:13:29; the command-line wallet showed it at 18:14:02, 40 s after the confirm."
+          - "**Understandable, block -> friction:** the LEZ App now shows an unused account's initial key, and the bridge guide says how to build the code (01 00 + the key, in base58). It is still built by hand. Metadata reads 'optional' and Next is on without it, though such a deposit is lost; Max tx fee is required with no suggested value."
+          - "**Installs, friction, for a new reason:** the apps are signed and in the catalog now, so the old warning is gone. What remains is building the command-line wallet."
+          - "**Documented, pass -> friction:** the bridge guide's steps worked as written. The sequencer guide is still for v0.3.2 and channel 0101…01. Its Step 5 sends to the new account's address; a dry run of that on today's testnet reverts, while --to-initial-key applies. The guide doesn't mention the initial key."
+          - "**Leads on, friction:** the LEZ App says 'Ask the owner for their initial key' but has no field for it; the key typed in To leaves Send off with no message. After the first deposit it can send there. The next step still waits for the public testnet's joining config."
+          - "Before: Same bridge as the mine-and-bridge journey (j4, see its bridge step), rechecked there on 2026-12-09 with Basecamp 0.4.1, Blockchain app 0.4.2 and LEZ Wallet 1.4.0: a deposit of 5 notes was credited to a LEZ public account in under 25 minutes. The bridge guide (v0.4.0) now describes the Channel Deposit wizard and the metadata."
+          - "Before: The stake must land in a public LEZ account the sequencer's CLI wallet controls (the guide's stake-funding-account), not the Basecamp LEZ Wallet's."
+          - "Before: **Seen 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog, not graded here: not run with a stake (below the minimum). The bridge itself ran the same evening in Transfer funds on LEZ › Bridge from L1 (the LEZ App hands the account to the Blockchain app's Bridge; submitted in about 2 minutes, two transactions). The guide still wants the stake in the sequencer CLI wallet's stake-funding-account, which the LEZ App doesn't hold. Run record: runs/2026-12-24/j3-sequence-lez-linux.yaml."
+        evidence: [evidence/2026-12-29/j3-sequence-lez-linux/j3-lin-01-lez-app-refuses-new-sequencer-account-crop.png, evidence/2026-12-29/j3-sequence-lez-linux/j3-lin-03-channel-deposit-next-on-without-metadata-crop.png, evidence/2026-12-29/j3-sequence-lez-linux/j3-lin-05-channel-deposit-submitted.png, evidence/2026-12-09/j4-mine-bridge/c-024-step3.png, evidence/2026-12-09/j4-mine-bridge/c-025-step4.png]
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
-          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/pull/121", label: "Merged 12-07, not in Blockchain app 0.4.2: Bridge to LEZ", checks: [findable, understandable]}
-          - {url: "https://github.com/logos-blockchain/logos-blockchain/issues/4337", label: "Amount-based deposits are never included", checks: [works]}
+          - {url: "https://github.com/logos-co/logos-docs/issues/679", label: "Sequencer guide targets v0.3.2 and an inactive channel", checks: [documented]}
+          - {url: "https://github.com/logos-co/logos-docs/pull/674", label: "Sequencer guide rewritten for LEZ v0.4.1 (PR)", checks: [documented]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", label: "First public transfer to a new account: apps can't pass the initial key", checks: [leads-on]}
+          - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", label: "Publish the testnet joining config", checks: [leads-on]}
         os:
           macos:
             version: "0.4.1"
@@ -2113,14 +2180,22 @@ journeys:
             notes: "On the Mac, nix build .#lgx-portable (or lgs basecamp build-portable, 5 s) made a darwin-arm64 package that the released 0.4.1 installs; nix build .#lgx made darwin-arm64-dev, refused with Install Failed. With the portable copy already installed, the dev package was offered as 'Reinstall ... The current version will be removed first'; after the refusal the app was no longer installed. A package built on one system has only that system's variant; lgx add puts a second system's build into the same package (used for the repository test below). Scenario j5.package@1 (draft). Docs re-read 2026-12-15: Step 8 of the live Chat and Delivery module API guides now packages with nix build '.#lgx-portable' for a released Basecamp and says .#lgx is the development variant (logos-docs#701), so documented is now Works."
             evidence: ["evidence/2026-12-09/j5-publish-app/j5-mac-01-dev-install.png", "evidence/2026-12-09/j5-publish-app/j5-mac-02-dev-refused.png", "evidence/2026-12-09/j5-publish-app/j5-mac-03-after-failed-reinstall.png"]
           windows:
-            version: "0.4.1"
-            checked: "2026-12-09T19:28+01:00"
-            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
+            version: "0.4.2"
+            checked: "2026-12-29T17:25+01:00"
+            checks: {findable: friction, installs: pass, works: friction, understandable: friction, documented: friction, leads-on: pass}
             reasons:
-              findable: "On Windows only the core module guide shows how to build a portable package (in WSL2)."
-              documented: "No guide shows a Windows package of an app with a UI; only core modules have Windows build steps."
-            notes: "The portable Windows package of a core module, built in WSL2 with nix build '.#packages.x86_64-windows.lgx-portable' (see j9 fa-core), installed in Windows Basecamp 0.4.1 and logosctl. An app with a UI wasn't packaged: no Windows guide. Scenario j5.package@1 (draft)."
-            evidence: ["evidence/2026-12-09/j5-windows/j5-win-01-portable-windows-lgx.png"]
+              findable: "For an app with a UI only the LGX reference names the Windows package command; of the guides only the core module one has it."
+              works: "Installing a Linux-only package over the working app removed that app first and then failed, so the app was gone."
+              understandable: "The refusal lists platform codes ('package provides: linux-amd64') and doesn't say which command makes a Windows package."
+              documented: "The publish guide's command, run in WSL2 as it says, makes a Linux package only; the Windows command isn't on that page."
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, a Windows 11 laptop), this time with an app that has a UI. The Linux half (building and signing) ran on a separate Linux machine, not in WSL2 on the laptop, so building in WSL2 was not tested. Run record: runs/2026-12-29/j5-publish-app-windows.yaml."
+              - "**Works, pass -> friction:** the Windows package, built in 34 s with a warm store, installed and opened. Installing a Linux-only package of the same app over it removed the working app first and then failed. The next install failed once with 'Permission denied', cause not known; a second try worked."
+              - "**Understandable, pass -> friction:** 'Package does not contain variant for platform: windows-x86_64 (package provides: linux-amd64)' doesn't say what to build instead."
+              - "**Documented, friction:** the publish guide says to run nix build '.#lgx-portable' inside WSL2 and to build one on each platform; that makes a Linux package, and Nix doesn't run on Windows itself."
+              - "lgx merge joined the Linux and Windows builds into one package without trouble."
+              - "Before: The portable Windows package of a core module, built in WSL2 with nix build '.#packages.x86_64-windows.lgx-portable' (see j9 fa-core), installed in Windows Basecamp 0.4.1 and logosctl. An app with a UI wasn't packaged: no Windows guide. Scenario j5.package@1 (draft)."
+            evidence: [evidence/2026-12-29/j9-first-app-windows/j9-win-11-cpp-ui-template-runs-on-windows.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-05-reinstall-with-linux-only-package.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-06-failed-reinstall-removed-the-app.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-07-reinstall-permission-denied.png, evidence/2026-12-09/j5-windows/j5-win-01-portable-windows-lgx.png]
       - id: publish-repo
         stage: publish
         name: Publish it in your own repository (logos-repo.json)
@@ -2161,19 +2236,22 @@ journeys:
               - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/125", label: "Apps with no build for this system still offer Install, then Retry", checks: [understandable]}
           windows:
             version: "0.4.2"
-            checked: "2026-12-24T18:40+01:00"
+            checked: "2026-12-29T17:14+01:00"
             checks: {findable: pass, installs: block, works: block, understandable: friction, documented: friction, leads-on: unchecked}
             reasons:
-              installs: "The published app is listed with Install on Windows, then fails: its package has no Windows variant."
-              works: "On a fresh Windows Basecamp can't read a repository on GitHub (curl error 60); it added only with the roots fetched first."
-              understandable: "Install is offered for a package that can't install here; the failure names a platform list, not 'not available for Windows'."
-              documented: "The page builds and signs with lgx from Nix; it never says that on Windows this means WSL2."
+              installs: "The app is listed with Install, then fails: its package has no Windows build, and the guide's own command makes none."
+              works: "No app from a repository could be opened here: the only one tried has no Windows build."
+              understandable: "Install is offered for an app that can't install here; the failure lists platform codes, not 'not available for Windows'."
+              documented: "The guide says to run its commands inside WSL2, but not how to make a package that installs on Windows."
             notes:
-              - "**Re-read 2026-12-24** (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not. **Findable, unchecked -> pass; documented, unchecked -> friction:** the same Nix/WSL2 gap as signing (index.py and the release steps are fine on any system). Installs, works and understandable (the catalog on Windows) as on 2026-12-09. Run record: runs/2026-12-24/j5-publish-app-windows.yaml."
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, a Windows 11 laptop), the installing side with a public test catalogue made for an earlier run (macOS and Linux builds only). No repository or release was created in this run. Run record: runs/2026-12-29/j5-publish-app-windows.yaml."
+              - "**Works, block kept from 2026-12-09, not graded in this run:** no app from the repository could be opened. The old reason didn't come back: Basecamp 0.4.2 read the repository on GitHub at the first try, without curl error 60. That is no proof for a fresh Windows, as this laptop already had the root certificate."
+              - "**Documented, friction:** the guide now says to run its commands inside WSL2 on Windows. It doesn't give the command for a Windows package."
+              - "The publishing side, done locally with the guide's tools on a separate Linux machine: index.py build and index.py validate --full passed for the merged, signed package. Basecamp takes a catalogue only over https, so that local one could not be tried in it."
+              - "Before: **Re-read 2026-12-24** (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not. **Findable, unchecked -> pass; documented, unchecked -> friction:** the same Nix/WSL2 gap as signing (index.py and the release steps are fine on any system). Installs, works and understandable (the catalog on Windows) as on 2026-12-09. Run record: runs/2026-12-24/j5-publish-app-windows.yaml."
               - "Before: Installing side only, with the roots fetched first (ISRG Root X1 and USERTrust ECC, by a PowerShell fetch of the two catalog URLs; Edge doesn't add them): the Linux run's repository (xAlisher/journeys-test-catalog) added at once and listed Hello Lane B 1.1.0; Install, then 'Install failed: Package does not contain variant for platform: windows-x86_64 (package provides: darwin-arm64, linux-amd64)' and Retry. The app is QML only, but its package was built with Linux and macOS variants only. Scenario j5.publish-repo@1 (draft)."
-            evidence: [evidence/2026-12-09/j5-publish-app/j5-win-w-01-repo-added.png, evidence/2026-12-09/j5-publish-app/j5-win-w-02-app-listed.png, evidence/2026-12-09/j5-publish-app/j5-win-w-03-no-windows-variant-fails.png]
+            evidence: [evidence/2026-12-29/j5-publish-app-windows/j5-win-01-github-repository-added.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-02-no-windows-variant-fails.png, evidence/2026-12-09/j5-publish-app/j5-win-w-01-repo-added.png, evidence/2026-12-09/j5-publish-app/j5-win-w-02-app-listed.png, evidence/2026-12-09/j5-publish-app/j5-win-w-03-no-windows-variant-fails.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the catalog doesn't load (curl error 60)", checks: [works]}
               - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/125", label: "Apps with no build for this system still offer Install, then Retry", checks: [understandable]}
       - id: sign
         stage: publish
@@ -2205,14 +2283,18 @@ journeys:
             evidence: ["https://github.com/logos-co/logos-package#command-reference", "evidence/2026-12-09/j5-publish-app/j5-mac-12-signed-dialog.png"]
           windows:
             version: "0.4.2"
-            checked: "2026-12-24T18:40+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: unchecked, documented: friction, leads-on: unchecked}
+            checked: "2026-12-29T17:25+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              documented: "Every step runs lgx built with Nix; the page never says that on Windows this means WSL2, and its merge example names only Linux and macOS."
+              understandable: "The dialog says trusting the signer installs later packages 'without asking'; Basecamp still asked for the next one."
             notes:
-              - "**Re-read 2026-12-24** (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not. **Findable, friction -> pass.** Documented stays friction for Windows: Nix with flakes is a prerequisite, but nothing says that on Windows means WSL2 (as the 2026-12-09 run used). Run record: runs/2026-12-24/j5-publish-app-windows.yaml."
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, a Windows 11 laptop) with a throwaway key. lgx ran on a separate Linux machine, not in WSL2 on the laptop. Run record: runs/2026-12-29/j5-publish-app-windows.yaml."
+              - "**Works, pass:** sign and verify succeeded ('Signature is valid'), and Basecamp on Windows showed the signer's name and key."
+              - "**Understandable, unchecked -> friction:** the dialog says later packages install 'without asking from now on', and Settings › Trusted Publishers says the same. After Trust & install Basecamp still asked before the next package from that signer (2 of 2), only without the warning. Seen with local .lgx files only."
+              - "**Documented, friction -> pass, and leads on, unchecked -> pass:** the guide's signing steps work as written, it now says to run them inside WSL2 on Windows, and it goes on to uploading and publishing."
+              - "Before: **Re-read 2026-12-24** (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not. **Findable, friction -> pass.** Documented stays friction for Windows: Nix with flakes is a prerequisite, but nothing says that on Windows means WSL2 (as the 2026-12-09 run used). Run record: runs/2026-12-24/j5-publish-app-windows.yaml."
               - "Before: In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: 'Signature is valid' with a throwaway key. The signed package wasn't installed in Windows Basecamp (time). Scenario j5.sign@1 (draft)."
-            evidence: ["evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png"]
+            evidence: [evidence/2026-12-29/j5-publish-app-windows/j5-win-03-signed-package-names-signer.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-04-signer-trusted-no-warning.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-08-trusted-publishers-lists-signer.png, evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png]
             asks: []
       - id: share-link
         stage: publish
@@ -3042,13 +3124,13 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T15:58+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:46+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
               understandable: "The integration page's Start building list leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app."
-            notes: "Run as a builder from docs.logos.co (2026-12-09, Linux). Choose your path, set to Developer, lists every builder procedure, including Develop a Logos module with Logos Scaffold, and its tip links Integrate Logos into your application. That page explains the two ways to integrate well, but its Start building list names the core module, C library and C++ UI module guides, not Logos Scaffold, which has its own Build an app section in the navigation. Scenario j8.bfb-choose@1 (draft)."
-            evidence: [https://docs.logos.co/get-started/choose-your-path, https://docs.logos.co/build-an-app, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png]
+            notes: "**Rechecked 2026-12-29** as a builder on docs.logos.co (Linux): the same friction as on 2026-12-09. Choose your path, set to Developer, shows 25 of its 48 boxes, with Develop a Logos module with Logos Scaffold among the seven under Start here. Integrate Logos into your application links Scaffold nowhere in its text. All ten guide links opened. Searching the docs for 'build an app' put a Storage command-line app first and showed neither the integration page nor the Scaffold guide (one query). Run record: runs/2026-12-29/j8-build-for-basecamp-linux.yaml. Before: Run as a builder from docs.logos.co (2026-12-09, Linux). Choose your path, set to Developer, lists every builder procedure, including Develop a Logos module with Logos Scaffold, and its tip links Integrate Logos into your application. That page explains the two ways to integrate well, but its Start building list names the core module, C library and C++ UI module guides, not Logos Scaffold, which has its own Build an app section in the navigation. Scenario j8.bfb-choose@1 (draft)."
+            evidence: [evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-01-choose-your-path-developer.png, evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-02-start-building-no-scaffold.png, evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-03-scaffold-guide-prerequisites.png, evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-04-search-build-an-app.png, https://docs.logos.co/get-started/choose-your-path, https://docs.logos.co/build-an-app, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-01-docs-choose-your-path.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-02-docs-build-an-app-v040.png]
           macos:
             version: "0.4.1"
             checked: "2026-12-09T18:41+01:00"
@@ -3076,13 +3158,12 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T15:59+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:31+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-            notes: "The latest-release AppImage (116 MB) downloaded in 5 s, matched SHA256SUMS.txt, and after chmod +x started to the welcome screen and the home screen, which shows 0.4.1 Portable in the sidebar. A builder in a terminal meets no surprise here; the newcomer's side of the same install is j0. Scenario j8.bfb-basecamp@1 (draft). Docs re-read 2026-12-15: the live install guide (https://docs.logos.co/basecamp/install-logos-basecamp) names 0.4.2's files in every OS section and has an Upgrade section. Its Version note still says Testnet v0.4.0, but that note names the testnet release, not the Basecamp app (logos-docs#703), so documented is now Works."
-            evidence: [https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-03-basecamp-041-welcome.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-04-basecamp-041-home-portable.png]
-            asks:
-              - {url: "https://github.com/logos-co/logos-docs/issues/695", label: "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu", checks: [documented]}
+            notes: "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux, an empty home): the AppImage (116 MB) came in 6 s, the guide's sha256sum line printed OK, and after chmod +x the window showed within 7 s. Let's go led to the home screen, 0.4.2 Portable in the sidebar. As the guide says, the first start added Logos Basecamp to the app menu and registered basecamp:// links. Building from source was not run. Run record: runs/2026-12-29/j8-build-for-basecamp-linux.yaml. Before: The latest-release AppImage (116 MB) downloaded in 5 s, matched SHA256SUMS.txt, and after chmod +x started to the welcome screen and the home screen, which shows 0.4.1 Portable in the sidebar. A builder in a terminal meets no surprise here; the newcomer's side of the same install is j0. Scenario j8.bfb-basecamp@1 (draft). Docs re-read 2026-12-15: the live install guide (https://docs.logos.co/basecamp/install-logos-basecamp) names 0.4.2's files in every OS section and has an Upgrade section. Its Version note still says Testnet v0.4.0, but that note names the testnet release, not the Basecamp app (logos-docs#703), so documented is now Works."
+            evidence: [evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-basecamp-02-welcome.png, evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-basecamp-03-home-version-0.4.2.png, evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-basecamp-01-checksum.txt, https://docs.logos.co/basecamp/install-logos-basecamp, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-03-basecamp-041-welcome.png, evidence/2026-12-09/j8-build-for-basecamp/j8-lin-04-basecamp-041-home-portable.png]
+            asks: []
           macos:
             version: "0.4.1"
             checked: "2026-12-09T18:42+01:00"
@@ -3110,15 +3191,16 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T15:59+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
-            reasons:
-              understandable: "The guide says Scaffold supports Basecamp 0.3.0 only, without saying what that means for a builder on the current 0.4.1."
-              documented: "The Scaffold pages are marked for Scaffold 0.4.0 and Basecamp 0.3.0; Scaffold 0.5.0 and Basecamp 0.4.1 are out."
-            notes: "The guide's command (cargo install --locked --git https://github.com/logos-co/scaffold --rev d4b15ff logos-scaffold) built in 27 s and lgs --version printed logos-scaffold 0.4.0. Nix with flakes and Rust were already there. The guide pins Scaffold 0.4.0 at d4b15ff and says it supports Basecamp 0.3.0 only. Scaffold 0.5.0 (crates.io, 2026-11-15) and master still pin Basecamp 0.3.0. The test machine has the Logos binary cache configured, which the Scaffold guide doesn't ask for, so later waits are shorter than a newcomer's. Scenario j8.bfb-tools@1 (draft)."
-            evidence: [https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-01-docs-scaffold-guide-basecamp-030.png]
-            asks: [{url: "https://github.com/logos-co/scaffold/issues/348", label: "scaffold#348: Basecamp pin is 0.3.0 and setup/launch don't say so", checks: [understandable]}]
+            version: "0.4.2"
+            checked: "2026-12-29T17:43+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            notes:
+              - "**Rechecked 2026-12-29** on Linux with no Nix, Rust or Logos binary cache there before. **Understandable and documented, friction -> pass:** the guide now installs Scaffold 0.6.0, the newest on crates.io, and builds for Basecamp 0.4.2, the current release; its Pinned versions table says why the parts belong together. Run record: runs/2026-12-29/j8-build-for-basecamp-linux.yaml."
+              - "Nix 2.36.1 took 27 s, Rust 24 s, and cargo install --locked logos-scaffold --version 0.6.0 took 1 min 38 s; lgs and logos-scaffold both answer 0.6.0."
+              - "The guide asks for Nix with flakes enabled but doesn't say how to enable them; the core module guide has the two lines. Nix was installed for one user, not the recommended multi-user way. The next step, lgs basecamp setup, was not run."
+              - "Before: The guide's command (cargo install --locked --git https://github.com/logos-co/scaffold --rev d4b15ff logos-scaffold) built in 27 s and lgs --version printed logos-scaffold 0.4.0. Nix with flakes and Rust were already there. The guide pins Scaffold 0.4.0 at d4b15ff and says it supports Basecamp 0.3.0 only. Scaffold 0.5.0 (crates.io, 2026-11-15) and master still pin Basecamp 0.3.0. The test machine has the Logos binary cache configured, which the Scaffold guide doesn't ask for, so later waits are shorter than a newcomer's. Scenario j8.bfb-tools@1 (draft)."
+            evidence: [evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-tools-03-guide-step-1-scaffold-0.6.0.png, evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-tools-04-pinned-versions-basecamp-0.4.2.png, https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold, https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold, evidence/2026-12-09/j9-first-app/j9-lin-01-docs-scaffold-guide-basecamp-030.png]
+            asks: []
           macos:
             version: "0.4.1"
             checked: "2026-12-09T18:42+01:00"
@@ -3200,15 +3282,16 @@ journeys:
             notes: "Same pages as on Linux; picked Logos Scaffold and its ui-qml template (logos-module-builder 0.3.0). The guide's template commands work as written on macOS (its sed uses -i.bak, which BSD sed accepts). Scenario j9.fa-start@1 (draft)."
             evidence: ["https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold"]
           windows:
-            version: "0.4.1"
-            checked: "2026-12-09T18:42+01:00"
-            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            version: "0.4.2"
+            checked: "2026-12-29T17:02+01:00"
+            checks: {findable: friction, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
             reasons:
-              findable: "On Windows only the core module guide has build steps; Scaffold, the C++ UI module and the Chat API guides have none."
-              understandable: "Integrate Logos into your application lists Windows as 'In progress' without saying a core module can already be built via WSL2."
-              documented: "The Scaffold guide says Scaffold is Unix-only and doesn't say whether WSL2 on Windows counts."
-            notes: "Picked how to start as a Windows builder from docs.logos.co. The only way in with Windows steps is Build and run a Logos core module (WSL2, cross-compiled package, logosctl on Windows). A UI app has no documented Windows path. Scenario j9.fa-start@1 (draft)."
-            evidence: ["evidence/2026-12-09/j8-windows/j8-win-03-integrate-platforms-windows-in-progress.png", "evidence/2026-12-09/j8-windows/j8-win-04-core-module-guide-windows-wsl2.png", "evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"]
+              findable: "The Start building list leaves out Scaffold, and on Windows only the core module guide has build steps."
+              documented: "The Scaffold guide still says 'Unix-only' and doesn't say whether WSL2 on Windows counts."
+            notes: "**Rechecked 2026-12-29** as a builder on Windows 11 (Edge, docs.logos.co). **Understandable, friction -> pass:** the Platforms table now says what works on Windows: Basecamp partly, and building core modules in WSL2; 'In progress' is gone (logos-docs#859). Its Windows link opens Build a Windows package in the core module guide. The guides now agree on logos-module-builder 0.4.0. Run record: runs/2026-12-29/j9-first-app-windows.yaml. Before: Picked how to start as a Windows builder from docs.logos.co. The only way in with Windows steps is Build and run a Logos core module (WSL2, cross-compiled package, logosctl on Windows). A UI app has no documented Windows path. Scenario j9.fa-start@1 (draft)."
+            evidence: [evidence/2026-12-29/j9-first-app-windows/j9-win-01-integrate-platforms-table.png, evidence/2026-12-29/j9-first-app-windows/j9-win-02-core-guide-wsl-install-admin-restart.png, evidence/2026-12-09/j8-windows/j8-win-03-integrate-platforms-windows-in-progress.png, evidence/2026-12-09/j8-windows/j8-win-04-core-module-guide-windows-wsl2.png, evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/pull/885", label: "Scaffold guide: on Windows, run it inside WSL2 (PR)", checks: [documented]}
       - id: fa-core
         branch: "Build a core module by hand"
         stage: build
@@ -3221,14 +3304,19 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           windows:
-            version: "0.4.1"
-            checked: "2026-12-09T19:30+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:12+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
             reasons:
-              understandable: "The guide's Basecamp part builds a Linux development Basecamp with Nix; for Windows it only links to the released-Basecamp guide."
-              documented: "The guide is marked Testnet v0.3 and says Call passes no arguments; Basecamp 0.4.1's Module Inspector has an argument field."
-            notes: "In WSL2 Ubuntu 24.04: nix flake init from logos-module-builder 0.3.2, renamed to hello_win (Step 2), git init, then nix build '.#packages.x86_64-windows.lgx-portable': 3 min 57 s on a fresh store with the Logos binary cache, a 2.2 MB .lgx with a windows-x86_64 variant (hello_win_plugin.dll). Copied to the Windows Downloads folder. The guide's install-logosctl.ps1 installed logosctl 0.4.0; daemon start, package install, module load and call hello_win greet printed 'Hello, Windows! Greetings from the hello_win module.' Steps 3-4 (Linux build, lm) skipped: the Windows section builds straight from the template. Scenario j9.fa-core@1 (draft, not yet a file)."
-            evidence: ["https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module", "evidence/2026-12-09/j9-windows/j9-win-01-windows-lgx-built-in-wsl2.png", "evidence/2026-12-09/j9-windows/j9-win-02-logosctl-windows-calls-module.png"]
+              understandable: "The guide's Basecamp steps use a development Basecamp built with Nix; Windows gets one sentence linking to another guide."
+              documented: "It names install-logosctl.ps1 for Windows with no command or link; its prerequisites give only the Linux and macOS command."
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, a Windows 11 laptop), **the Windows half only:** the package was built on a separate Linux machine, not in WSL2 on the laptop. Run record: runs/2026-12-29/j9-first-app-windows.yaml."
+              - "**Works, pass:** the package made with the guide's Windows command installed and loaded on the laptop; its greet function answered in logosctl and in Basecamp's Module Inspector."
+              - "**Installs, pass kept from 2026-12-09:** only part of the tools was installed here. install-logosctl.ps1 gave logosctl 0.4.0 in under 25 s without administrator rights; WSL2, Ubuntu and Nix were not installed. The guide starts WSL2 from an administrator PowerShell and needs a restart."
+              - "**Documented, friction, for a new reason:** the guide is now marked Testnet v0.4.0 and describes the argument fields. The Windows way to install logosctl is named without a command or link."
+              - "Before: In WSL2 Ubuntu 24.04: nix flake init from logos-module-builder 0.3.2, renamed to hello_win (Step 2), git init, then nix build '.#packages.x86_64-windows.lgx-portable': 3 min 57 s on a fresh store with the Logos binary cache, a 2.2 MB .lgx with a windows-x86_64 variant (hello_win_plugin.dll). Copied to the Windows Downloads folder. The guide's install-logosctl.ps1 installed logosctl 0.4.0; daemon start, package install, module load and call hello_win greet printed 'Hello, Windows! Greetings from the hello_win module.' Steps 3-4 (Linux build, lm) skipped: the Windows section builds straight from the template. Scenario j9.fa-core@1 (draft, not yet a file)."
+            evidence: [evidence/2026-12-29/j9-first-app-windows/j9-win-02-core-guide-wsl-install-admin-restart.png, evidence/2026-12-29/j9-first-app-windows/j9-win-10-basecamp-042-calls-greet.png, https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module, evidence/2026-12-09/j9-windows/j9-win-01-windows-lgx-built-in-wsl2.png, evidence/2026-12-09/j9-windows/j9-win-02-logosctl-windows-calls-module.png]
           linux:
             version: "0.4.1"
             checked: "2026-12-09T20:45+01:00"
@@ -3270,14 +3358,16 @@ journeys:
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-01-launch-alice.png", "evidence/2026-12-09/j9-first-app/j9-mac-02-alice-app-open.png"]
             asks: [{url: "https://github.com/logos-co/scaffold/issues/348", label: "scaffold#348: Basecamp pin is 0.3.0 and setup/launch don't say so", checks: [understandable]}]
           windows:
-            version: "0.4.1"
-            checked: "2026-12-09T18:42+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:02+01:00"
             checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: block, leads-on: unchecked}
             reasons:
-              findable: "The Scaffold guide says Linux or macOS only ('Unix-only'); there is no Windows path to create an app with Scaffold."
-              documented: "No guide says whether Scaffold works inside WSL2 on Windows."
-            notes: "Not run on Windows: the guide's prerequisites say Scaffold is Unix-only, and no page offers a Windows or WSL2 route. Running it under WSL2 would be a workaround the docs don't give. Scenario j9.fa-scaffold@1 (draft)."
-            evidence: ["evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png"]
+              findable: "The guide is for Linux and macOS ('Unix-only'); its new Windows note sends you to another guide, so this step has no Windows way."
+              documented: "No published page says whether Scaffold works inside WSL2 on Windows."
+            notes: "**Rechecked 2026-12-29** on docs.logos.co: still blocked. The guide's new Windows note sends core module builders to another guide. Scaffold was not run: it needs WSL2, which is not on the test laptop. Run record: runs/2026-12-29/j9-first-app-windows.yaml. Before: Not run on Windows: the guide's prerequisites say Scaffold is Unix-only, and no page offers a Windows or WSL2 route. Running it under WSL2 would be a workaround the docs don't give. Scenario j9.fa-scaffold@1 (draft)."
+            evidence: [evidence/2026-12-29/j9-first-app-windows/j9-win-03-scaffold-guide-unix-only.png, evidence/2026-12-29/j9-first-app-windows/j9-win-04-scaffold-guide-windows-note.png, evidence/2026-12-09/j8-windows/j8-win-05-scaffold-guide-unix-only.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-docs/pull/885", label: "Scaffold guide: on Windows, run it inside WSL2 (PR)", checks: [findable, documented]}
       - id: fa-cpp
         branch: "Build a C++ UI module"
         stage: build
@@ -3290,14 +3380,17 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           windows:
-            version: "0.4.1"
-            checked: "2026-12-09T18:42+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:25+01:00"
             checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: block, leads-on: unchecked}
             reasons:
-              findable: "The C++ UI module guide has no Windows or WSL2 steps, so a Windows builder has no documented way to build an app's UI."
-              documented: "Only the core module guide documents a Windows build (x86_64-windows lgx-portable); the UI module guide doesn't."
-            notes: "Not run on Windows: Build a Logos C++ UI module has no Windows or WSL2 section (checked 2026-12-09). Whether its template cross-builds for Windows wasn't tried, as no guide says to."
-            evidence: ["https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module"]
+              findable: "The guide lists Linux and macOS only; its new Windows note covers core modules, not the UI module this guide builds."
+              documented: "No guide says a UI module can be built for Windows; the LGX reference has the command, but this guide doesn't link to it."
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, a Windows 11 laptop): still blocked, as someone following the guide stops at its list of systems. The guide's own calculator was not tried. Run record: runs/2026-12-29/j9-first-app-windows.yaml."
+              - "**The gap is in the docs, not the tools, at least for the templates:** the unchanged ui-qml-backend template (logos-module-builder 0.4.0), built on a separate Linux machine with nix build '.#packages.x86_64-windows.lgx-portable', installed and opened in Basecamp on the laptop, and its backend answered 40 + 2 with 42. The QML-only template worked too."
+              - "Before: Not run on Windows: Build a Logos C++ UI module has no Windows or WSL2 section (checked 2026-12-09). Whether its template cross-builds for Windows wasn't tried, as no guide says to."
+            evidence: [evidence/2026-12-29/j9-first-app-windows/j9-win-05-cpp-ui-guide-windows-note.png, evidence/2026-12-29/j9-first-app-windows/j9-win-11-cpp-ui-template-runs-on-windows.png, https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module]
           linux:
             version: "0.4.1"
             checked: "2026-12-09T20:45+01:00"
@@ -3344,14 +3437,18 @@ journeys:
             notes: "Built the Chat-API app from the Linux run's sources (guide Steps 1-4) on the Mac with nix build .#lgx-portable: 43 s, a darwin-arm64 package. Installed in the released 0.4.1 it showed a red badge; opening it said chat_module was not installed (delivery_module was already there from an earlier install on this profile). Chat Module 0.4.0 from Package Manager took about 1 min; then the app read Connected and delivery: online. Steps 5-7, 9 and 10 not run. Scenario j9.fa-api@1 (draft). Docs re-read 2026-12-15: Step 8 of the live guide (https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api) now packages with nix build '.#lgx-portable' (logos-docs#701); it still doesn't say to install Chat Module in a released Basecamp, so documented stays Friction."
             evidence: ["evidence/2026-12-09/j9-first-app/j9-mac-09-chat-app-install-dialog.png", "evidence/2026-12-09/j9-first-app/j9-mac-11-chat-app-missing-deps.png", "evidence/2026-12-09/j9-first-app/j9-mac-12-chat-module-installed.png", "evidence/2026-12-09/j9-first-app/j9-mac-13-chat-app-open.png"]
           windows:
-            version: "0.4.1"
-            checked: "2026-12-09T18:42+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:21+01:00"
             checks: {findable: block, installs: unchecked, works: unchecked, understandable: unchecked, documented: block, leads-on: unchecked}
             reasons:
-              findable: "The install guide says Chat and Delivery have no Windows build, and the Chat API guide has no Windows path."
-              documented: "The Chat module API guide names no Windows route; the install guide sends Windows users to the Linux AppImage under WSL2."
-            notes: "Not run on Windows. Install Logos Basecamp, 'Apps available on Windows': only Storage runs on native Windows; Chat, delivery_module and others have no Windows build. Scenario j9.fa-api@1 (draft)."
-            evidence: ["https://docs.logos.co/basecamp/install-logos-basecamp"]
+              findable: "None of the Chat, Delivery and Storage API guides has a Windows route; for Chat the install guide points to WSL2."
+              documented: "The API guides name no Windows route, and the install guide wrongly says delivery_module has no Windows build."
+            notes:
+              - "**Rechecked 2026-12-29** (docs and catalog, a Windows 11 laptop with Basecamp 0.4.2): still blocked; no API module was run on Windows. Run record: runs/2026-12-29/j9-first-app-windows.yaml."
+              - "The install guide is out of date: the catalog has a Windows build of delivery_module (0.4.2) and of storage_module (3.2.0). Two modules that Chat needs, rln_lez_module and membership_allocation_client_module, have none, though Package Manager offers Chat Module with Install (not clicked)."
+              - "Beyond the docs: the Storage API guide's module, made from its own code blocks, builds for Windows on a separate Linux machine (3 min 9 s); it was not loaded on Windows."
+              - "Before: Not run on Windows. Install Logos Basecamp, 'Apps available on Windows': only Storage runs on native Windows; Chat, delivery_module and others have no Windows build. Scenario j9.fa-api@1 (draft)."
+            evidence: [evidence/2026-12-29/j9-first-app-windows/j9-win-06-install-guide-apps-on-windows.png, evidence/2026-12-29/j9-first-app-windows/j9-win-07-chat-api-guide-linux-macos-only.png, evidence/2026-12-29/j9-first-app-windows/j9-win-12-chat-module-offered-on-windows.png, https://docs.logos.co/basecamp/install-logos-basecamp]
       - id: fa-load
         stage: build
         name: Install it in Basecamp from the local .lgx and load it
@@ -5488,16 +5585,23 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-package-downloader/issues/61", label: "Windows: the app catalog never loads (curl error 60 on raw.githubusercontent.com), so no app can be installed", checks: [installs]}
           macos:
-            version: "0.4.1"
-            checked: "2026-12-10T15:00+01:00"
-            checks: {findable: friction, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
+            version: "0.4.2"
+            checked: "2026-12-29T17:45+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: friction}
             reasons:
-              findable: "The only way to the request is an unlabeled grid icon at the top right of Ethereum Wallet."
-              understandable: "The empty wallet says to add accounts 'in the Keys, Keycard or QR Wallets app'; the apps are called Keystore and Keycard."
-              documented: "No docs page covers app requests (intents)."
-            notes: "Ethereum Wallet variant, as on Windows: Ethereum Wallet 0.2.0 asks for evm.accounts.manage, which Keystore 0.2.0 and Keycard 0.2.0 both provide. All three installed from the default catalog on a fresh profile (Ethereum Wallet with its 9 packages in about 2 minutes, 'Install anyway' for unsigned). The grid icon in Ethereum Wallet opened Basecamp's chooser. Scenario j18.ir-start@1 (draft)."
-            evidence: [evidence/2026-12-10/j18-app-requests/j18-mac-m-01-eth-wallet-installed.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-02-eth-wallet-no-accounts.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-03-chooser-two-apps.png]
-            asks: []
+              understandable: "The question reads 'LEZ App wants to blockchain.bridge.', the raw name of the request."
+              leads-on: "With no node set up, Open leads to Blockchain's first page, which says nothing of the bridge; the LEZ App says 'Opened'."
+            notes:
+              - "**Checked 2026-12-29 on Basecamp 0.4.2** (released build, macOS) with LEZ App 1.5.0 (a new testnet wallet) and Blockchain 0.4.4, both from the catalog and signed by Logos; no node set up. Run record: runs/2026-12-29/j18-app-requests-macos.yaml."
+              - "**A different route from 2026-12-10:** this run follows the bridge from the LEZ App, as on Linux. The older check used Ethereum Wallet, whose only way in was an unlabeled icon; that icon was not looked at again."
+              - "**Findable, friction -> pass, and works, pass:** LEZ App › Bridge › L1 → LEZ › Bridge in Blockchain app brought up 'Use this app?' at once."
+              - "**Leads on, pass -> friction:** Open leads to Blockchain's first page (Quick start, Advanced), with no word of the bridge, while the LEZ App says 'Opened in the Blockchain app: choose the amount there and confirm'. After Quick start the request was still there: Wallet › Bridge with To filled in. The form then waited for the node."
+              - "**Documented, friction -> pass:** the docs now cover the bridge from the LEZ App and Basecamp's 'Use this app?' question."
+              - "No tokens were bridged: a new wallet, and the node was still catching up."
+              - "Before: Ethereum Wallet variant, as on Windows: Ethereum Wallet 0.2.0 asks for evm.accounts.manage, which Keystore 0.2.0 and Keycard 0.2.0 both provide. All three installed from the default catalog on a fresh profile (Ethereum Wallet with its 9 packages in about 2 minutes, 'Install anyway' for unsigned). The grid icon in Ethereum Wallet opened Basecamp's chooser. Scenario j18.ir-start@1 (draft)."
+            evidence: [evidence/2026-12-29/j18-app-requests-macos/j18-mac-01-lez-app-bridge-button.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-02-use-this-app.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-03-blockchain-first-run-no-word-of-bridge.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-04-lez-app-says-opened.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-05-bridge-filled-in-after-quick-start.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-01-eth-wallet-installed.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-02-eth-wallet-no-accounts.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-03-chooser-two-apps.png]
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
       - id: ir-link
         branch: "A request from a web link"
         stage: first-app
@@ -5558,15 +5662,21 @@ journeys:
             evidence: [evidence/2026-12-09/j18-app-requests/j18-win-w-06-app-intent-link-edge-prompt.png, evidence/2026-12-09/j18-app-requests/j18-win-w-07-app-intent-link-nothing-shown.png]
             asks: []
           macos:
-            version: "0.4.1"
-            checked: "2026-12-10T15:04+01:00"
-            checks: {findable: unchecked, installs: unchecked, works: block, understandable: block, documented: unchecked, leads-on: block}
+            version: "0.4.2"
+            checked: "2026-12-29T17:45+01:00"
+            checks: {findable: unchecked, installs: unchecked, works: block, understandable: block, documented: friction, leads-on: block}
             reasons:
-              works: "A link for an app-provided intent (evm.accounts.manage, two apps installed) is refused: no chooser opens."
-              understandable: "Nothing is shown at all; the log says only that the link failed, 'not_declared'."
+              works: "A link for a request that two installed apps answer (evm.accounts.manage) opens no chooser: no catalog app allows links to ask."
+              understandable: "Nothing appears on screen, in two tries; only a malformed link gets a notice, 'Link could not be opened'."
+              documented: "The link reference says failures show as 'Link could not be opened'; for this failure nothing shows."
               leads-on: "The person is left where they were, with no way on."
-            notes: "basecamp://intent/evm.accounts.manage sent the same way, with Keystore and Keycard installed: the log says the link waits for the catalog, is dispatched, then 'failed: not_declared'; nothing in Basecamp changes. No catalog app declares that a web link may ask it. Same as on Windows. Scenario j18.ir-link-pick@1 (draft)."
-            evidence: [evidence/2026-12-10/j18-app-requests/j18-mac-m-08-app-intent-link-nothing-shown.png]
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, macOS) with Keystore and Keycard installed: the same result as on 0.4.1. Run record: runs/2026-12-29/j18-app-requests-macos.yaml."
+              - "**Works, block:** basecamp://intent/evm.accounts.manage opens nothing; the log says not_declared. No package in the catalog (77) lets a web link ask it for anything. A control link to Package Repositories did open Settings, so links arrive."
+              - "**Documented, unchecked -> friction:** the docs now have a link reference, but it promises a notice that this failure doesn't show."
+              - "The link was sent to Basecamp directly, not clicked on a web page."
+              - "Before: basecamp://intent/evm.accounts.manage sent the same way, with Keystore and Keycard installed: the log says the link waits for the catalog, is dispatched, then 'failed: not_declared'; nothing in Basecamp changes. No catalog app declares that a web link may ask it. Same as on Windows. Scenario j18.ir-link-pick@1 (draft)."
+            evidence: [evidence/2026-12-29/j18-app-requests-macos/j18-mac-10-app-request-link-nothing-shown.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-11-malformed-link-notice.png, https://docs.logos.co/basecamp/basecamp-link-reference, evidence/2026-12-10/j18-app-requests/j18-mac-m-08-app-intent-link-nothing-shown.png]
             asks: []
       - id: ir-choose
         stage: first-app
@@ -5591,15 +5701,20 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
           macos:
-            version: "0.4.1"
-            checked: "2026-12-10T15:01+01:00"
-            checks: {findable: pass, installs: unchecked, works: pass, understandable: friction, documented: unchecked, leads-on: pass}
+            version: "0.4.2"
+            checked: "2026-12-29T17:40+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: pass, leads-on: pass}
             reasons:
-              understandable: "'Ethereum Wallet wants to evm.accounts.manage': the raw intent name, and Keycard listed as 'keycard_ui'."
-            notes: "'Choose an app' listed Keystore (evm_keystore_ui) and keycard_ui, each with Details, and Cancel; the requester line says 'Not signed: nobody vouches for it'. A click on Keystore answers at once. Scenario j18.ir-choose@1 (draft)."
-            evidence: [evidence/2026-12-10/j18-app-requests/j18-mac-m-03-chooser-two-apps.png]
+              understandable: "'Ethereum Wallet wants to evm.accounts.manage.' doesn't say what the choice is for; Esc doesn't close the question."
+            notes:
+              - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, macOS) with Ethereum Wallet, Keystore and Keycard 0.2.1 from the catalog. Run record: runs/2026-12-29/j18-app-requests-macos.yaml."
+              - "**Better than on 2026-12-10:** 'Choose an app' lists Keycard by its name, no longer 'keycard_ui', and says Ethereum Wallet is signed by Logos. Choosing Keystore opened Keystore, choosing Keycard opened Keycard, Cancel went back."
+              - "**Installs, unchecked -> pass:** all three installed and are signed, but slowly over Logos Storage: about 19 min for Ethereum Wallet's 13 packages, 78 s for Keystore, 84 s for Keycard. The same Keystore file took 2 s from GitHub."
+              - "**Documented, unchecked -> pass:** the docs now describe the question."
+              - "Before: 'Choose an app' listed Keystore (evm_keystore_ui) and keycard_ui, each with Details, and Cancel; the requester line says 'Not signed: nobody vouches for it'. A click on Keystore answers at once. Scenario j18.ir-choose@1 (draft)."
+            evidence: [evidence/2026-12-29/j18-app-requests-macos/j18-mac-06-choose-an-app.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-07-keystore-opened.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-03-chooser-two-apps.png]
             asks:
-              - {url: "https://github.com/logos-co/logos-basecamp/issues/610", checks: [understandable]}
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
       - id: ir-remember
         stage: first-app
         name: "Choose: only this time, or always"
@@ -5625,14 +5740,14 @@ journeys:
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/612", label: "Remembered provider choices", checks: [findable, works]}
           macos:
-            version: "0.4.1"
-            checked: "2026-12-10T15:02+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:40+01:00"
             checks: {findable: block, installs: unchecked, works: block, understandable: unchecked, documented: unchecked, leads-on: unchecked}
             reasons:
-              findable: "The chooser has no 'only this time' or 'always' choice."
-              works: "Nothing is remembered: the same request opened the chooser again a minute later."
-            notes: "Picking Keystore answered at once with no remember option; the next request from Ethereum Wallet showed the same chooser. Scenario j18.ir-remember@1 (draft)."
-            evidence: [evidence/2026-12-10/j18-app-requests/j18-mac-m-05-chooser-asks-again.png]
+              findable: "The question has no 'only this time' or 'always' choice, and Settings has no section for such choices."
+              works: "Nothing is remembered: 20 s after Keystore was chosen, the same request brought up the same question."
+            notes: "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, macOS): the same as on 0.4.1. Remembering a choice was merged on 2026-12-23 (logos-basecamp#630) and is not in a release yet; 0.4.2 is still the newest. Run record: runs/2026-12-29/j18-app-requests-macos.yaml. Before: Picking Keystore answered at once with no remember option; the next request from Ethereum Wallet showed the same chooser. Scenario j18.ir-remember@1 (draft)."
+            evidence: [evidence/2026-12-29/j18-app-requests-macos/j18-mac-08-asked-again.png, evidence/2026-12-29/j18-app-requests-macos/j18-mac-09-settings-no-app-choices.png, evidence/2026-12-10/j18-app-requests/j18-mac-m-05-chooser-asks-again.png]
             asks:
               - {url: "https://github.com/logos-co/logos-basecamp/issues/612", checks: [findable, works]}
       - id: ir-answer
@@ -5790,11 +5905,11 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T21:00+01:00"
+            version: "0.4.2"
+            checked: "2026-12-29T17:50+01:00"
             checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
-            notes: "Followed Expose node metrics (Testnet v0.4.0), steps 1 to 5, on the node above: openmetrics 0.1.2 installed by root hash and loaded without a restart, collectOpenMetricsText returned # TYPE lines, start answered result 1 (port 9474, as 9464 is taken here), /health answered ok and /metrics had gauges from all three modules and ended with # EOF. It listens on 0.0.0.0, as the guide's Step 5 warns. Scenario j19.mx-cli-expose@1 (draft)."
-            evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-02-cli-expose.txt]
+            notes: "**Rechecked 2026-12-29** with logosctl 0.4.0 (still the latest; Basecamp itself isn't used here) on a node set up by the guide's steps in the same session, Blockchain still Bootstrapping. Steps 1 to 5 worked as written, on the guide's own port 9464: openmetrics 0.1.3 installed in 51 s and loaded without a restart, start answered 1, /health said ok, and /metrics had 348 metric families from all three modules, ending in # EOF. It listens on 0.0.0.0, as the guide warns. Run as a normal user with its own HOME, not as the guide's system user. Run record: runs/2026-12-29/j19-node-health-linux.yaml. Before: Followed Expose node metrics (Testnet v0.4.0), steps 1 to 5, on the node above: openmetrics 0.1.2 installed by root hash and loaded without a restart, collectOpenMetricsText returned # TYPE lines, start answered result 1 (port 9474, as 9464 is taken here), /health answered ok and /metrics had gauges from all three modules and ended with # EOF. It listens on 0.0.0.0, as the guide's Step 5 warns. Scenario j19.mx-cli-expose@1 (draft)."
+            evidence: [evidence/2026-12-29/j19-node-health-linux/mx-cli-expose-02-endpoint.txt, evidence/2026-12-29/j19-node-health-linux/mx-cli-run-01-node.txt, evidence/2026-12-09/j19-node-health/j19-lin-l-02-cli-expose.txt]
           windows:
             version: "0.4.1"
             checked: "2026-12-09T21:12+01:00"
@@ -5813,13 +5928,11 @@ journeys:
         checks: {findable: unchecked, installs: unchecked, works: unchecked, understandable: unchecked, documented: unchecked, leads-on: unchecked}
         os:
           linux:
-            version: "0.4.1"
-            checked: "2026-12-09T21:00+01:00"
-            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: friction, leads-on: pass}
-            reasons:
-              documented: "Step 6 says to add a scrape job and then shows nothing: its prometheus.yml block is empty in the page and in its source."
-            notes: "Prometheus 3.5.0 with a scrape job written by hand (job_name logos-node, target the node's endpoint): up{job=\"logos-node\"} was 1 and count by (module) listed blockchain_module, storage_module and delivery_module, as the guide says. Scenario j19.mx-cli-scrape@1 (draft)."
-            evidence: [evidence/2026-12-09/j19-node-health/j19-lin-l-03-cli-scrape.txt]
+            version: "0.4.2"
+            checked: "2026-12-29T17:51+01:00"
+            checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
+            notes: "**Rechecked 2026-12-29** with logosctl 0.4.0 and Prometheus 3.17.0 on the same computer. **Documented, friction -> pass:** Step 6 now gives the whole scrape job. Pasted under the default file's scrape_configs key it passed promtool, loaded on a reload, and the target was up; count by module listed Blockchain (58 series), Storage (397) and Delivery (711). A Prometheus on another computer and Step 7 (start with systemd) were not run. Run record: runs/2026-12-29/j19-node-health-linux.yaml. Before: Prometheus 3.5.0 with a scrape job written by hand (job_name logos-node, target the node's endpoint): up{job=\"logos-node\"} was 1 and count by (module) listed blockchain_module, storage_module and delivery_module, as the guide says. Scenario j19.mx-cli-scrape@1 (draft)."
+            evidence: [evidence/2026-12-29/j19-node-health-linux/mx-cli-scrape-03-prometheus.txt, evidence/2026-12-29/j19-node-health-linux/mx-cli-scrape-04-target-up.png, evidence/2026-12-29/j19-node-health-linux/mx-cli-scrape-05-series-by-module.png, evidence/2026-12-09/j19-node-health/j19-lin-l-03-cli-scrape.txt]
           windows:
             version: "0.4.1"
             checked: "2026-12-09T21:12+01:00"

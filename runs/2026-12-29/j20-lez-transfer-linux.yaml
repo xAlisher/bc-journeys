@@ -1,0 +1,69 @@
+# Run record: j20 Transfer funds on LEZ, Linux (miner testbed), the bridge-in branch only: released Basecamp 0.4.2 AppImage with the catalog's Blockchain 0.4.4 and LEZ App 1.5.0.
+run: 2026-12-29-j20-lez-transfer-linux
+journey: j20-lez-transfer
+backfilled: false
+scenario: none
+brief: "tools/brief.py j20-lez-transfer <step> --platform linux (br-code, br-deposit)"
+personas: [private-money]
+personas_by: agent 2026-12-29
+started: "2026-12-29T17:02+01:00"
+tester: {kind: agent, id: "miner lane, approved test P-021 (2026-12-29)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "Same builds as the 2026-12-24 run. New: in the LEZ App's Bridge tab the button stays grey after the first pick of any account but the preselected one, not only a just-created one as recorded on 2026-12-23. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile (funded Blockchain node, LEZ wallet), reused as it was running; no second Basecamp started. A radio station's Basecamp 0.3.2 with its own data folder ran beside it, untouched."
+  start_method: "systemd user unit running the released AppImage since 2026-12-25 12:41; Blockchain node off for 4 days, started in this run at 16:58:04"
+  driver: "real X input on Xvfb (xdotool clicks and keys) and screenshots; no QML inspector in the release"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2"}
+  modules: "blockchain_module 0.4.4, lez_core 0.8.1; apps blockchain_ui 0.4.4, lez_wallet_ui 1.5.0, lez_explorer_ui 1.4.3 (tools/versions.py output in the j4 record of this date)"
+  catalog: {index: "Logos Official (https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json, 77 packages)", generated: "2026-12-29T14:20:39Z", fetched: "2026-12-29T16:57+01:00", result: "nothing newer than the installed versions"}
+  docs: {url: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp", fetched: "2026-12-29T16:57+01:00"}
+spent: "0.01 TestToken bridged from L1; the fees are in the total in the j4 record of this date. Nothing spent on LEZ."
+steps:
+  br-code:
+    scenario: none
+    checked: "2026-12-29T18:15+01:00"
+    task: {result: completed-with-workaround, minutes: 4, dead_ends: 1}
+    checks:
+      findable: {value: pass, actual: "Bridge > L1 → LEZ: choose the account, then Bridge in Blockchain app. The tab opens on the other direction, LEZ → L1, which says LEZ doesn't allow withdrawals yet; the one that works is a click away."}
+      works: {value: friction, rules: [UX-WORD-03], actual: "New public account 7dJS made in one click and picked: Bridge in Blockchain app stayed grey from 17:03:23 to at least 17:04:57. Picking another account and 7dJS again turned it on at once. The same on the first pick of 8idK (19 s watched), 8n5C (funded, 8 s) and, with the node Online, FjTM (funded, 27 s from 18:14:18). Only the preselected account had the button on without a second pick. The start from the Blockchain app isn't affected: Receive a deposit accepted a never-picked account (Guxn) at once."}
+      understandable: {value: friction, rules: [UX-WORD-03], actual: "The grey button gives no reason. After an earlier hand-over the line under it still says 'Opened in the Blockchain app: choose the amount there and confirm.'"}
+      documented: {value: pass, actual: "The guide's words match the screen: select L1 → LEZ, choose the account, click Bridge in Blockchain app. Its troubleshooting doesn't mention the grey button."}
+      leads-on: {value: pass, actual: "Once on, the button opens the Blockchain app with the account filled in."}
+    evidence:
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-01-bridge-tab-opens-on-withdraw.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-02-new-account-7dJS.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-03-new-account-picked-button-grey-85s.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-04-funded-account-first-pick-grey.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-05-second-pick-button-on.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-08-node-online-first-pick-still-grey.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-09-node-online-second-pick-on.png
+    compared_with_2026-12-24: "works and understandable go pass -> friction with the same app version. The button stayed grey on every first pick tried today (five accounts; 7EEf watched for about 2 s only); on 2026-12-24 a new account worked on the first pick, and why it differed is not known. 2026-12-23 saw the same grey button."
+    deviations: "installs not run (already installed). Likely cause, from the app's source and log, not proven: the panel seems to ask for the account picked before, so the new one's key never arrives."
+  br-deposit:
+    scenario: none
+    checked: "2026-12-29T18:14+01:00"
+    task: {result: completed, minutes: 4, dead_ends: 0}
+    checks:
+      findable: {value: pass, actual: "Bridge in Blockchain app, 'Use this app?', Open: the Blockchain app's Bridge opens with To = Account 7dJS."}
+      works: {value: pass, actual: "0.01 TestToken from PoWClaim: Confirm & bridge 18:09:33; 'Deposit submitted' by 18:10:28, tx ad1165a9efbd928bac22e4614a84328e41b177d0fe429477ce1e9e679a61f937, in a block at 18:10:37 (slot 7008032). Account 7dJS, never used before, still 0 at 18:12:23 and 0.01 by 18:12:42, about 3 minutes after the confirm. Its open account page changed by itself."}
+      understandable: {value: friction, rules: [UX-WORD-01, UX-NAV-02, UX-FLOW-03], actual: "The dialog reads 'LEZ App wants to blockchain.bridge.' and ignores Esc; only Cancel closes it. The new hand-over opened a form still holding the last amount, with the last deposit's green 'Deposit submitted' and hash under the new account, so it looks done before anything was sent. The review names the account only as 'Account 7dJS (Named by lez_wallet_ui)', without its address; the start from the Blockchain app shows only the address."}
+      documented: {value: pass, actual: "The guide's short form of this start matches the screens."}
+      leads-on: {value: pass, actual: "The balance appears on Accounts and on the account's page with no extra step."}
+    evidence:
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-06-use-this-app-esc-ignored.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-07-handed-over-while-bootstrapping.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-10-new-handover-shows-last-deposit-submitted.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-12-step-1-of-2.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-13-deposit-submitted.png
+    - evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-15-account-page-credited-by-itself-crop.png
+    # 2 more not published: full testnet addresses, keys or home paths are readable in them
+    compared_with_2026-12-24: "Same verdicts. The credit took about 3 minutes (under 20 on 2026-12-24). The stale 'Deposit submitted' on a new hand-over is new. The first hand-over, at 17:06, waited until 18:01 with From off: the node was in its hour at the tip (logos-blockchain-ui#136); it kept its account for that hour."
+    asks:
+    - {url: "https://github.com/logos-co/logos-basecamp/issues/610", checks: [understandable]}
+    deviations: "installs not run (already installed). Finality (about 10 hours) not waited for."
+session: none

@@ -188,12 +188,6 @@
   "state": "open",
   "title": "After time offline, the node waits an hour at the tip (prolonged bootstrap period) while the app says it is still catching up"
  },
- "logos-blockchain/logos-blockchain-ui#137": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "fix(bridge): say LEZ usually credits within minutes; keep the progress in view on a short window"
- },
  "logos-blockchain/logos-blockchain-ui#149": {
   "kind": "issue",
   "labels": [],
@@ -261,12 +255,6 @@
   "labels": [],
   "state": "merged",
   "title": "Answer lez.choose_deposit_account so the Blockchain app can bridge into a LEZ account"
- },
- "logos-blockchain/logos-execution-zone-wallet-ui#78": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "fix(bridge): say LEZ usually credits a deposit within minutes"
  },
  "logos-blockchain/logos-execution-zone-wallet-ui#86": {
   "kind": "issue",
@@ -601,6 +589,12 @@
   "state": "open",
   "title": "[Journey] Run a combined Logos Mix + Delivery node"
  },
+ "logos-co/logos-docs#674": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "docs(lez): rewrite Run a decentralised LEZ sequencer for LEZ v0.4.1"
+ },
  "logos-co/logos-docs#679": {
   "kind": "issue",
   "labels": [],
@@ -619,17 +613,17 @@
   "state": "closed",
   "title": "Install Logos Basecamp: still says v0.4.0; add upgrading and the app menu"
  },
- "logos-co/logos-docs#792": {
-  "kind": "pr",
-  "labels": [],
-  "state": "merged",
-  "title": "docs(blockchain): bridge to the LEZ with the Bridge form and the LEZ Wallet's deposit code"
- },
  "logos-co/logos-docs#864": {
   "kind": "pr",
   "labels": [],
   "state": "merged",
   "title": "docs(blockchain): correct how long new stake takes to become eligible"
+ },
+ "logos-co/logos-docs#885": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "docs(scaffold): say scaffold runs inside WSL2 on Windows"
  },
  "logos-co/logos-eth-wallet-ui#49": {
   "kind": "issue",

@@ -1,0 +1,231 @@
+# Run record: j0 Install Basecamp on macOS, steps download-file and home-screen, Basecamp 0.4.2 released build (proposal P-026).
+run: 2026-12-29-j0-install-basecamp-macos
+journey: j0-install-basecamp
+backfilled: false
+scenario: j0@2 (draft)
+brief:
+- tools/brief.py j0-install-basecamp download-file --platform macos
+- tools/brief.py j0-install-basecamp home-screen --platform macos
+personas:
+- evaluator
+- community-member
+- private-money
+- ui-operator
+personas_by: agent 2026-12-29
+started: 2026-12-29T16:59+01:00
+finished: 2026-12-29T17:05+01:00
+tester:
+  kind: agent
+  id: m1 lane, proposal P-026
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+note: >-
+  Asked for after logos-basecamp#677 (best match first in the home search) was merged on 2026-12-28. That change is on
+  master only: 0.4.2 (2026-12-11) is still the newest release and doesn't have it. This run is of 0.4.2.
+environment:
+  os: macos
+  version: macOS 26.5.1 (25F80), machine m1
+  arch: arm64 (Apple M1)
+  display: the Mac's own screen, 1920x1080 points; Basecamp window 1600x900
+  browser: Safari 26.5, normal window, its own profile (V1); Chrome 159.0.8154.113, fresh profile with default settings (V2)
+  isolation: fresh Basecamp profile with its own HOME and --user-dir; no other Basecamp running (checked first)
+  start_method: macOS open (LaunchServices) on a copy of the released app, with its own profile
+  driver: screen-position clicks and keys (CGEvent), screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg (126,617,330 bytes)
+    sha256: f1778e2db6678d7916fb3f190dec296f6677f740f8857163491bb013761a7660 (the .dmg, the same from Safari and Chrome; matches the release)
+    commit: 12e35064e0342d8be94341efe8768a4fcddb9f19
+    note: >-
+      home-screen ran on a copy of the released 0.4.2 app dragged out of the same .dmg on 2026-12-15 (signature valid,
+      notarized), not on a new install of today's download.
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-29T14:20:39Z'
+    fetched: 2026-12-29T17:19+01:00
+  website:
+    url: https://logos.co/basecamp
+    fetched: 2026-12-29T16:57+01:00
+    shows: Basecamp v0.4.2
+    mac_download_rule: >-
+      Read from the page's JavaScript: a Mac gets the .dmg link only when the browser reports an arm64 chip; otherwise
+      the button opens releases/latest. Safari reports MacIntel, Chrome reports arm64.
+  versions: |
+    # Read by tools/versions.py at 2026-12-29T17:48+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2"
+      build: "portable build"
+      started: "2026-12-29 17:02:09"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "11ab4734d2ffd19540e3e6168033bfbfcb070665"
+        logos-app-manager-ui: "7433d517b3582de33edbd08af2b1eadd9f78add9"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "b0b7c42cbedb4509339d99f98f433968b91987b6"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules: {}  # none installed
+    apps: {}  # none installed
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "b62943887e19f826cc02ce3806d9b14dfbd9cf47649d3a467e8469e47fd6a633"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "d26a6d0bf836f29a1a8042d5c26e617d2c0383f024245d5595ac88c16ebbd168"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "f959d0d4f67c6998eb556fb2ca36ce98f5739342194fa1bdd81c64ad0ec2ace0"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "8487b9db0c5d427c36383fcbc36d8e644d50247f3957be373802cb5b6f02d98a"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 77
+      logged_after: "2026-12-29 17:03:18"  # time of the last timestamped log line before it
+steps:
+  download-file:
+    scenario: j0.download-file@2 (reviewed)
+    checked: 2026-12-29T17:01+01:00
+    readiness:
+      preconditions_met: true
+      note: no 0.4.2 file in Downloads before either browser
+    variants:
+    - V1
+    - V2
+    extensions_hit:
+    - 1a
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable:
+        value: friction
+        rules:
+        - UX-NAV-01
+        actual: >-
+          In Safari, Install Basecamp opens the GitHub release page; the Mac file is one of seven under Assets, below the
+          notes, and the file name at the top isn't a link. In Chrome the same button downloads the .dmg at once.
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: pass
+      documented:
+        value: pass
+      leads-on:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: After the download, GitHub (Safari) and logos.co/basecamp (Chrome) stay as they were; nothing says to open the .dmg and drag the app.
+    waits:
+      download: 8 s in Safari, 9 s in Chrome (121 MB)
+    actual: >-
+      Safari: Install Basecamp on the home page, Install Basecamp on /basecamp, then the 0.4.2 release page in a new tab.
+      Clicking the file name in its Download section did nothing; the file is under Assets at the bottom. Safari asked 'Do
+      you want to allow downloads from "logos.co" and "github.com"?', Allow, and the .dmg was in Downloads 8 s later, as
+      published. Chrome: one click on Install Basecamp saved the same .dmg with no question.
+    evidence:
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-01-safari-basecamp-page.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-02-safari-install-opens-github.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-03-safari-one-of-seven-assets.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-04-safari-allow-downloads.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-05-safari-after-download.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-06-chrome-one-click-dmg.png
+    - https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    note: >-
+      Understandable stays a pass although the name says aarch64: the site and the release notes both say Apple silicon next
+      to it. The persona evaluator was played; the others would meet the same.
+    deviations: V3 (a file of the same name already there) not run. The .dmg was not opened; that is install-app.
+    asks:
+    - url: https://github.com/logos-co/logos-web/issues/520
+      checks:
+      - leads-on
+  home-screen:
+    scenario: j0.home-screen@1 (draft)
+    checked: 2026-12-29T17:04+01:00
+    readiness:
+      preconditions_met: true
+      note: fresh profile, Let's go chosen, network on
+    variants:
+    - V1
+    task:
+      result: completed
+      minutes: 2
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: >-
+          Home says only 'Welcome to Basecamp' over two equal tiles, not what it is for or where to start. The first tile then
+          brings macOS's 'Allow "LogosBasecamp.b" to find devices on local networks?', which Basecamp never explains.
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: >-
+          The install guide says macOS only asks you to confirm opening a downloaded app. It leaves out the local network question, though
+          it does explain the similar one on Windows.
+      leads-on:
+        value: friction
+        rules:
+        - UX-STAT-01
+        actual: >-
+          The first opening of Applications shows a spinner with no words for about 34 s, while a Logos Storage lookup of the
+          catalog fails; then all 26 apps are there.
+    waits:
+      home_after_lets_go: under 4 s
+      applications_first_opening: 'about 34 s (clicked 17:02:46, list there by 17:03:20; the log has the failed lookup, no name record, at 17:03:17)'
+    actual: >-
+      Same home screen as on 2026-12-15. Discover Applications and Manage Packages open what they name. The search is still in
+      the catalog's order on 0.4.2: 'wallet' puts Token Lists third and hides Bitcoin Wallet behind '+2', and 'node' starts with
+      Zcash Wallet. Clicking a result opens its install dialog.
+    evidence:
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-07-home.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-08-first-applications-prompt-and-spinner.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-09-applications-list.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-10-search-wallet-order.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-11-search-node-order.png
+    - evidence/2026-12-29/j0-install-basecamp-macos/j0-mac-12-manage-packages.png
+    - https://github.com/logos-co/logos-basecamp/pull/677
+    note: >-
+      Two checks go from pass to friction since 2026-12-15: leads-on because of the wait, as on Linux on 2026-12-27, and documented
+      because the guide leaves out the macOS network question.
+    deviations: >-
+      The macOS network prompt was left unanswered (answering it changes a privacy setting) and moved aside; the list loaded all the
+      same. V2 (after Advanced setup), V3 (narrow window) and V4 (offline) not run.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/636
+      checks:
+      - understandable
+    - url: https://github.com/logos-co/logos-package-downloader-module/issues/69
+      checks:
+      - leads-on
+session: none

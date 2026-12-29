@@ -1,0 +1,37 @@
+Expose Logos node metrics to Prometheus, step 6, with the guide's job pasted into Prometheus's own default file, on 2026-12-29.
+
+### 17:50:33 Prometheus 3.17.0 with its own default prometheus.yml
+Prometheus Server is Ready.
+### 17:50:33 Step 6.1: the guide's job, pasted as a new item under the existing scrape_configs key, <node-address> = 127.0.0.1
+$ diff default.yml prometheus.yml
+33a34,38
+>   - job_name: logos-node
+>     scrape_interval: 15s
+>     metrics_path: /metrics
+>     static_configs:
+>       - targets: ["127.0.0.1:9464"]
+$ promtool check config prometheus.yml
+Checking prometheus.yml
+ SUCCESS: prometheus.yml is valid prometheus config file syntax
+
+### 17:50:34 Step 6.2: reload
+$ kill -HUP <prometheus pid>
+time=2026-12-29T17:50:33.656+01:00 level=INFO source=main.go:1833 msg="Completed loading of configuration file" db_storage=57.058µs remote_storage=3.641µs web_handler=811ns query_engine=1.574µs scrape=2.618389ms scrape_s
+time=2026-12-29T17:50:34.128+01:00 level=INFO source=main.go:1833 msg="Completed loading of configuration file" db_storage=4.878µs remote_storage=3.441µs web_handler=943ns query_engine=2.042µs scrape=1.432828ms scrape_sd
+### 17:51:14 Step 6.3: is the target up
+$ curl -s --get http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=up{job="logos-node"}'
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"127.0.0.1:9464","job":"logos-node"},"value":[1798563074.150,"1"]}]}}
+{"job":"logos-node","health":"up","lastError":"","lastScrapeDuration":0.054420836}
+{"job":"prometheus","health":"up","lastError":"","lastScrapeDuration":0.007292924}
+### 17:51:14 Step 6.4: series per module
+$ count by (module) ({job="logos-node"})
+["delivery_module","711"]
+["blockchain_module","58"]
+["storage_module","397"]
+["(no module label)","5"]
+### 17:51:14 Claim in the guide: a second scrape_configs key is rejected
+Checking twice.yml
+  FAILED: parsing YAML file twice.yml: yaml: unmarshal errors:
+  line 34: field scrape_configs already set in type config.plain
+
+### 17:51:14 done

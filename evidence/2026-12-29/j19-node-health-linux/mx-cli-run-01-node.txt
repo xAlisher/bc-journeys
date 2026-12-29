@@ -1,0 +1,65 @@
+The Given for this run: Run a Logos node with Blockchain, Storage, and Delivery, steps 1 to 8, on 2026-12-29 (normal user, own HOME, no firewall change).
+
+### 17:32:48 Step 1: logosctl 0.4.0
+logosctl-x86_64-linux.tar.gz: OK
+logosctl-x86_64.AppImage: OK
+logosctl version 0.4.0
+commit: fab1aa761b2f3ac728d487a7c9c35a28fb8ab3b9
+  logos-liblogos af19e519c9b579a1dab86e8dc3960925fc28b526
+  logos-cpp-sdk 3bf5365c5412f89bbbf30e3f46237cd68cff0599
+  logos-protocol 9d59f5de526624b120d42f4c422a3d83c0b9d64f
+  logos-plugin-qt 2d36a08819b8df36094036d02d130aa4bd3a6132
+  logos-capability-module 1a1b8b5a1167931afbf41ebaafbe76034e6357a0
+  logos-modules-state-module c70da49aa56e48f867d50b9ff58679749f09dbcf
+  logos-package-manager-module 4c5fa074489f1977f57d6ae0b0538b379c4428d4
+  logos-package-downloader-module cd3a5049cdad60b15ce189ea4300661b083d639d
+  logos-storage-module bded2b231ca5ad57ddb2dc68e0d085f078f3752b
+### 17:33:07 install blockchain_module 0.4.4
+exit 0
+### 17:35:12 install storage_module 3.2.0
+exit 0
+### 17:35:38 install delivery_module 0.4.2
+exit 0
+### 17:48:42 install libp2p_module 1.1.2
+exit 0
+### 17:48:43 list
+### 17:48:50 done
+### 17:49:02 Step 4: daemon
+{"pid":2273328,"status":"running","version":"1.0.0"}
+### 17:49:04 Step 5: Blockchain
+{"dependencies_loaded":[],"module":"blockchain_module","status":"ok","version":"0.4.4"}
+generate_user_config: ok true
+-rw------- <home>/keystore.yaml
+-rw------- <home>/user_config.yaml
+{"method":"start","module":"blockchain_module","result":{"error":null,"success":true,"value":null},"status":"ok"}
+{"mode":"Bootstrapping","height":126,"slot":6749}
+### 17:49:12 Step 6: Storage
+{"method":"isRunning","module":"storage_module","result":false,"status":"ok"}
+{"method":"init","module":"storage_module","result":true,"status":"ok"}
+{"method":"start","module":"storage_module","result":true,"status":"ok"}
+storage isRunning: true
+### 17:49:14 Step 7: Delivery
+{"dependencies_loaded":["rln_module","membership_allocation_client_module","libp2p_module","rln_lez_module"],"module":"delivery_module","status":"ok","version":"0.4.2"}
+{"method":"createNode","module":"delivery_module","result":{"error":null,"success":true,"value":null},"status":"ok"}
+{"method":"start","module":"delivery_module","result":{"error":null,"success":true,"value":null},"status":"ok"}
+{"method":"getNodeInfo","module":"delivery_module","result":{"error":null,"success":true,"value":"v0.41.1-g7c4423"},"status":"ok"}
+### 17:49:16 Step 8: check
+udp 0.0.0.0:30303
+udp 0.0.0.0:9000
+udp 0.0.0.0:3000
+tcp 0.0.0.0:8500
+tcp 127.0.0.1:8080
+tcp 0.0.0.0:30303
+### 17:49:16 done
+loaded:
+  blockchain_module 0.4.4
+  capability_module 1.0.0
+  delivery_module 0.4.2
+  libp2p_module 1.1.2
+  membership_allocation_client_module 0.3.5
+  modules_state 0.1.0
+  package_downloader 1.0.0
+  package_manager 1.0.0
+  rln_lez_module 6.3.2
+  rln_module 0.20.3
+  storage_module 3.2.0

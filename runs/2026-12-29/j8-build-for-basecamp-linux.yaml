@@ -1,0 +1,164 @@
+# Run record: j8 Build for Basecamp on Linux, Basecamp 0.4.2 released build, Logos Scaffold 0.6.0, proposal P-017.
+run: 2026-12-29-j8-build-for-basecamp-linux
+journey: j8-build-for-basecamp
+backfilled: false
+scenario: j8@2
+brief:
+- tools/brief.py j8-build-for-basecamp bfb-choose --platform linux
+- tools/brief.py j8-build-for-basecamp bfb-basecamp --platform linux
+- tools/brief.py j8-build-for-basecamp bfb-tools --platform linux
+personas:
+- platform-builder
+- explorer-builder
+personas_by: agent 2026-12-29
+started: 2026-12-29T17:10+01:00
+finished: 2026-12-29T17:46+01:00
+tester:
+  kind: agent
+  id: khidr lane (proposal P-017)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr
+  arch: x86_64
+  display: private headless sway 1280x800 for Basecamp; headless browser 1280x900 for the docs
+  isolation: "own empty HOME for Basecamp, another for the build tools; no Nix, Rust or Logos binary cache on the machine before; the computer's own Basecamp untouched"
+  start_method: terminal (AppImage)
+  browser: Chromium 151.0.7922.137, headless, new profile
+  driver: screen-position clicks, terminal commands, browser DevTools protocol
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  tools: {logos-scaffold: 0.6.0, nix: 2.36.1, cargo: 1.101.0, rustc: 1.101.0}
+  website: {url: "https://docs.logos.co/build-an-app", fetched: "2026-12-29T17:10+01:00"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-29T17:41+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2"
+      build: "portable build"
+      started: "2026-12-29 17:30:50"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "11ab4734d2ffd19540e3e6168033bfbfcb070665"
+        logos-app-manager-ui: "7433d517b3582de33edbd08af2b1eadd9f78add9"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "b0b7c42cbedb4509339d99f98f433968b91987b6"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules: {}  # none installed
+    apps: {}  # none installed
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog: "not recorded"
+steps:
+  bfb-choose:
+    scenario: j8.bfb-choose@1
+    checked: 2026-12-29T17:46+01:00
+    readiness:
+      preconditions_met: true
+    variants: [V1, V2, V3]
+    task:
+      result: completed
+      minutes: 3
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable:
+        value: friction
+        rules: [UX-WORD-01]
+        actual: The integration page's Start building list still leaves out Logos Scaffold and doesn't say which way in suits a first Basecamp app.
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      Choose your path, set to Developer, shows 25 of its 48 boxes; Develop a Logos module with Logos Scaffold is one of the seven under Start here. The page Integrate Logos into your application lists a core
+      module, a C library, a C++ UI module, installing a module and running a node, and links Scaffold nowhere in its text. Its Platforms table now has two Windows rows. All ten guide links opened.
+      Searching the docs for 'build an app' put a Storage command-line app first and showed neither the integration page nor the Scaffold guide in its eight hits (one query).
+    evidence:
+    - https://docs.logos.co/get-started/choose-your-path
+    - https://docs.logos.co/build-an-app
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-01-choose-your-path-developer.png
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-02-start-building-no-scaffold.png
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-03-scaffold-guide-prerequisites.png
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-choose-04-search-build-an-app.png
+  bfb-basecamp:
+    scenario: j8.bfb-basecamp@1
+    checked: 2026-12-29T17:31+01:00
+    readiness:
+      preconditions_met: true
+    variants: [V1]
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      The latest-release page gave 0.4.2. The AppImage (116 MB) came in 6 s, the guide's sha256sum line printed OK, and after chmod +x the window showed within 7 s. Let's go led to the home screen with
+      Discover Applications and Manage Packages, and 0.4.2 Portable in the sidebar. As the guide says, the first start added Logos Basecamp to the app menu and registered basecamp:// links.
+    evidence:
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-basecamp-01-checksum.txt
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-basecamp-02-welcome.png
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-basecamp-03-home-version-0.4.2.png
+    deviations: The files were fetched with curl by the names the release page shows. The scenario still says SHA256SUMS.txt; since 0.4.2 the file is LogosBasecamp-Desktop-v<version>-<commit>.sha256.
+      V2, building from source, not run.
+  bfb-tools:
+    scenario: j8.bfb-tools@1
+    checked: 2026-12-29T17:43+01:00
+    readiness:
+      preconditions_met: false
+      note: Nix and Rust were not there, as for a real newcomer; both were installed first, from nixos.org and rustup.rs
+    variants: [V2, V3]
+    task:
+      result: completed
+      minutes: 4
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      Nix 2.36.1 took 27 s, Rust 24 s, and the guide's cargo install --locked logos-scaffold --version 0.6.0 took 1 min 38 s with 6 build jobs. lgs and logos-scaffold both answer 0.6.0, the version the guide
+      pins and the newest on crates.io. The guide builds for Basecamp 0.4.2, the current release, and its Pinned versions table says why the parts belong together, so the two frictions of 2026-12-09 (Basecamp
+      0.3.0 only, pages for older versions) are gone. The Scaffold guide asks for Nix with flakes enabled but doesn't say how to enable them; the core module guide has the two lines.
+    evidence:
+    - https://docs.logos.co/build-an-app/scaffold/about-logos-scaffold
+    - https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-tools-03-guide-step-1-scaffold-0.6.0.png
+    - evidence/2026-12-29/j8-build-for-basecamp-linux/bfb-tools-04-pinned-versions-basecamp-0.4.2.png
+    # 1 more not published: full testnet addresses, keys or home paths are readable in it
+    deviations: Nix was installed for one user (--no-daemon) instead of the recommended multi-user way, to leave nothing behind. The test's empty home had no shell profile, so the line the Nix installer prints was
+      added by hand. V1 no longer exists in the guide, which now installs from crates.io. The next step, lgs basecamp setup, was not run.
+    asks:
+    - {url: "https://github.com/logos-co/scaffold/issues/348", checks: [understandable]}
+session: none

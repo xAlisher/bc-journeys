@@ -2669,6 +2669,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j19-node-health/mx-cli-scrape/windows": [
@@ -2967,6 +2972,11 @@
    "date": "2026-12-24",
    "status": "green",
    "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j20-lez-transfer/br-deposit": [
@@ -3230,6 +3240,11 @@
    "date": "2026-12-23",
    "status": "yellow",
    "version": "0.4.2"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "red",
+   "version": "0.4.2"
   }
  ],
  "j24-node-keys/nk-same-keys": [
@@ -3249,6 +3264,11 @@
    "date": "2026-12-02",
    "status": "red",
    "version": "0.4.0"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j3-sequence-lez/seq-bridge-stake/macos": [
@@ -3413,6 +3433,11 @@
    "date": "2026-12-02",
    "status": "green",
    "version": "0.4.0"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j4-mine-bridge/stake/macos": [
@@ -4335,6 +4360,11 @@
    "date": "2026-12-09",
    "status": "yellow",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "green",
+   "version": "0.4.2"
   }
  ],
  "j8-build-for-basecamp/bfb-tools/macos": [

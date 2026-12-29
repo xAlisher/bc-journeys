@@ -1,0 +1,175 @@
+# Run record: j24 Back up and restore node keys on Linux, Basecamp 0.4.2 released build, Blockchain app 0.4.4, proposal P-019.
+run: 2026-12-29-j24-node-keys-linux
+journey: j24-node-keys
+backfilled: false
+scenario: none
+brief:
+- tools/brief.py j24-node-keys nk-notice --platform linux
+- tools/brief.py j24-node-keys nk-backup --platform linux
+- tools/brief.py j24-node-keys nk-restore --platform linux
+personas:
+- ui-operator
+personas_by: agent 2026-12-29
+started: 2026-12-29T17:00+01:00
+finished: 2026-12-29T17:40+01:00
+tester:
+  kind: agent
+  id: khidr lane (proposal P-019)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr
+  arch: x86_64
+  display: private headless sway 1280x800
+  isolation: "two fresh profiles with their own HOME: one for the backup, one standing for a new machine; the first profile stopped and moved away before the restore; the computer's own Basecamp untouched"
+  start_method: terminal (AppImage)
+  driver: screen-position clicks with a second virtual mouse kept connected, wtype for keys, screenshots
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-29T16:21:45Z'
+    fetched: 2026-12-29T17:40+01:00
+  versions_backup_profile: |
+    # Read by tools/versions.py at 2026-12-29T17:41+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-29 17:18:27"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261229_170039.4.log", version: "not recorded", started: "2026-12-29 17:16:52"}
+        - {log: "logs/basecamp_20261229_170039.3.log", version: "not recorded", started: "2026-12-29 17:17:23"}
+        - {log: "logs/basecamp_20261229_170039.2.log", version: "not recorded", started: "2026-12-29 17:17:41"}
+        - {log: "logs/basecamp_20261229_170039.1.log", version: "not recorded", started: "2026-12-29 17:18:06"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-29 17:18:27"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.4/blockchain_module-0.4.4.lgx"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.4/blockchain_ui-0.4.4.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog: "not recorded"
+  versions_restore_profile: |
+    # Read by tools/versions.py at 2026-12-29T17:40+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-29 17:40:02"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261229_171914.1.log", version: "0.4.2", started: "2026-12-29 17:19:14"}
+        - {log: "logs/basecamp_20261229_171914.log", version: "not recorded", started: "2026-12-29 17:29:57"}
+        - {log: "logs/basecamp_20261229_173733.1.log", version: "0.4.2", started: "2026-12-29 17:37:33"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-29 17:40:02"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.4/blockchain_ui-0.4.4.lgx"}
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog: "not recorded"
+steps:
+  nk-notice:
+    scenario: none
+    checked: 2026-12-29T17:04+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: Seconds after Quick start the Node tab showed 'Back up your keys ... Settings → Back up your keys has the download.' The words name the place but are not a link.
+    evidence:
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-01-back-up-your-keys-notice.png
+  nk-backup:
+    scenario: none
+    checked: 2026-12-29T17:13+01:00
+    readiness:
+      preconditions_met: true
+    task:
+      result: completed
+      minutes: 2
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works:
+        value: pass
+        actual: The copy was saved and is byte-identical to the node's keystore; 'Keystore saved' and a Done badge showed, and the notice went away.
+      understandable: {value: pass}
+      documented:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: The guide says to download keystore.yaml only; it never says that Use an existing config needs the user config too.
+      leads-on:
+        value: friction
+        rules: [UX-FLOW-01]
+        actual: The card saves keystore.yaml alone and says it is enough to recover, but the app's restore asks for a user config.
+    actual: The save dialog opens with an empty file name, so Save stays off until the person types one. Save itself matched the guide word for word.
+    evidence:
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-02-save-dialog-no-file-name-crop.png
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-03-keystore-saved-done-crop.png
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-04-notice-gone-after-backup.png
+    deviations: The save dialog first reacted to nothing because the test's tiling window manager had put it beside the app; made floating, as on an ordinary desktop, it took clicks and typing. The
+      run of 2026-12-23 stopped at that same point, so its unchecked result was the test setup, not the app.
+  nk-restore:
+    scenario: none
+    checked: 2026-12-29T17:40+01:00
+    readiness:
+      preconditions_met: true
+      note: fresh second profile holding only the saved keystore.yaml; the old profile's folder could not be created at first, as on a new machine with another user name
+    task:
+      result: failed
+      minutes: 6
+      dead_ends: 2
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works:
+        value: block
+        rules: [UX-FLOW-01, UX-DEF-01]
+        actual: The saved keystore.yaml alone is refused; with the user config beside it, the node stops because it wants the old computer's folder.
+      understandable:
+        value: friction
+        rules: [UX-ERR-01, UX-ERR-02]
+        actual: The app calls the picked keystore 'written for an older version'; the second failure reads 'Failed to create RocksDB directory ... Permission denied'.
+      documented:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: The guide says to fill in User config, but not which files to keep, that the keystore goes beside it, or that it holds the old folder paths.
+      leads-on:
+        value: friction
+        rules: [UX-FLOW-01]
+        actual: After refusing the keystore the only way on is Start fresh, a new wallet with new keys.
+    actual: >-
+      Three tries. (1) keystore.yaml picked as User config, the only file the app and the guide tell people to save: 'This config can't be updated', with Start fresh as the main button.
+      (2) user_config.yaml copied by hand beside the keystore: the same Peer ID came back, then the node stopped with 'Permission denied', since the user config keeps the first
+      profile's absolute state and log folders. When that old folder could be created (same user name on the new machine) the node started, with the same Peer ID and keys, and wrote its data
+      into the old profile's folder. (3) A way neither the app nor the guide mentions: Start a new node, replace the new folder's keystore.yaml with the saved one, turn auto-claim off, start.
+      The node log then showed the original Peer ID and the wallet the original keys, so the saved keystore is enough by itself. In that run the app's Peer ID tile kept showing the
+      discarded node's ID. After each restore the notice again said the keystore 'has not been saved anywhere else'.
+    evidence:
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-05-new-profile-asks-for-user-config.png
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-06-keystore-alone-called-an-old-config.png
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-07-both-files-permission-denied.png
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-08-same-peer-id-when-old-path-can-be-made.png
+    - evidence/2026-12-29/j24-node-keys-linux/j24-lin-12-peer-id-tile-still-the-discarded-node.png
+    # 3 more not published: full testnet addresses, keys or home paths are readable in them
+    deviations: One computer stood for two; the old folder was made read-only to act as another user's. Try 3 came from reading the app's public source, not from anything a newcomer would see, so it does
+      not count as completing the task. The node had no stake or rewards, so only its identity and keys could be compared.
+session: none

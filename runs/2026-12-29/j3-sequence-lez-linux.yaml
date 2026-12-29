@@ -1,0 +1,54 @@
+# Run record: j3 Earn by sequencing LEZ, Linux (miner testbed), the step that moves the stake to a LEZ account: released Basecamp 0.4.2 AppImage, Blockchain 0.4.4, LEZ App 1.5.0, and the LEZ command-line wallet built from tag v0.4.1.
+run: 2026-12-29-j3-sequence-lez-linux
+journey: j3-sequence-lez
+backfilled: false
+scenario: "j3@1 (draft), variant V1 (public testnet, Linux)"
+brief: "tools/brief.py j3-sequence-lez seq-bridge-stake --platform linux"
+personas: [ui-operator]
+personas_by: agent 2026-12-29
+started: "2026-12-29T17:07+01:00"
+tester: {kind: agent, id: "miner lane, approved test P-022 (2026-12-29)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "The testbed holds 6.8 TestToken, below the 25 TestToken minimum stake, so the route was run in full with 0.002: from the Blockchain app to an account in a command-line wallet, which is where the sequencer guide pays the stake from. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile (funded Blockchain node, LEZ wallet), reused as it was running; no second Basecamp started. A radio station's Basecamp 0.3.2 with its own data folder ran beside it, untouched."
+  start_method: "systemd user unit running the released AppImage since 2026-12-25 12:41; Blockchain node off for 4 days, started in this run at 16:58:04"
+  driver: "real X input on Xvfb (xdotool clicks and keys) and screenshots; no QML inspector in the release"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2"}
+  modules: "blockchain_module 0.4.4, lez_core 0.8.1; apps blockchain_ui 0.4.4, lez_wallet_ui 1.5.0 (tools/versions.py output in the j4 record of this date)"
+  catalog: {index: "Logos Official (https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json, 77 packages)", generated: "2026-12-29T14:20:39Z", fetched: "2026-12-29T16:57+01:00", result: "nothing newer than the installed versions"}
+  cli_wallet: "wallet, logos-execution-zone tag v0.4.1, built from source (cargo build --release -p wallet --locked) on a second Linux machine; the release has no binaries"
+  docs:
+    sequencer: {url: "https://docs.logos.co/lez/sequencing/run-decentralised-lez-sequencer", fetched: "2026-12-29T16:57+01:00"}
+    bridge: {url: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp", fetched: "2026-12-29T16:57+01:00"}
+spent: "0.001999108 TestToken deposited to the test account (it stays there); the fee is in the total in the j4 record of this date."
+steps:
+  seq-bridge-stake:
+    scenario: j3.seq-bridge-stake@1 (draft), with 0.002 TestToken in place of 25
+    checked: "2026-12-29T18:18+01:00"
+    readiness: {preconditions_met: false, note: "Node Online and funded, but with 6.8 TestToken, not the 25 minimum (25000000000 in the guide)."}
+    task: {result: completed-with-docs, minutes: 5, dead_ends: 2, note: "build time and the node's bootstrap left out"}
+    checks:
+      findable: {value: friction, rules: [UX-DOC-01], actual: "The Bridge form takes only accounts of the LEZ App, with no field for another wallet's account; the way in is Channel Deposit, one menu item below. The sequencer guide says 'fund from your funded account' and never mentions the bridge."}
+      installs: {value: friction, rules: [UX-INST-01], actual: "The apps are signed and in the catalog now, so the old warning is gone. The stake is paid from a command-line wallet that has no download: building it took about 12 minutes on a 16-core machine with 6 build jobs."}
+      works: {value: pass, actual: "Channel Deposit of one note, 0.001999108 TestToken, with the account's deposit code as Metadata: confirmed 18:13:22, submitted within 2 s, tx 85d0a3bdc88d454e9704b5d8595ce39f11dd335a0fcfa82ccb01a2f378d14e0e, in a block at 18:13:29 (slot 7008206). The command-line wallet showed Balance 1999108 at 18:14:02, 40 s after the confirm. A full stake was not moved."}
+      understandable: {value: friction, rules: [UX-WORD-01, UX-ERR-01], actual: "Metadata still reads 'optional', and with LEZ testnet ticked and Metadata empty, Next is on, though such a deposit is lost. The code for a command-line account has to be put together by hand (01 00 + initial key, in base58): the wallet prints the key in hex, and neither the wallet nor the apps turn it into the code. Max tx fee is required with no suggested value; 0.001 was a guess, the fee was 0.000009622."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "The bridge guide's Channel Deposit and deposit-code steps worked as written (47 characters). The sequencer guide is still for v0.3.2 and channel 0101…01. Its Step 5 funds the new stake account with 'auth-transfer send --to Public/$FUNDING'; on today's testnet a dry run of that to a new account in another wallet reverts ('declared public but not admitted', fee still charged), while --to-initial-key applies. It doesn't mention the initial key."}
+      leads-on: {value: friction, rules: [UX-FLOW-01], actual: "The LEZ App can't make the first payment: it says 'Ask the owner for their initial key' but has no field for one, and the key typed in To leaves Send off with no message. After the first deposit it can send there (Send on, fee about 0.000004), which nothing says. The step after this one still waits for the public testnet's joining config."}
+    evidence:
+    - evidence/2026-12-29/j3-sequence-lez-linux/j3-lin-01-lez-app-refuses-new-sequencer-account-crop.png
+    - evidence/2026-12-29/j3-sequence-lez-linux/j3-lin-03-channel-deposit-next-on-without-metadata-crop.png
+    - evidence/2026-12-29/j3-sequence-lez-linux/j3-lin-05-channel-deposit-submitted.png
+    # 4 more not published: full testnet addresses, keys or home paths are readable in them
+    asks:
+    - {url: "https://github.com/logos-co/logos-docs/issues/679", checks: [documented]}
+    - {url: "https://github.com/logos-co/logos-docs/pull/674", checks: [documented]}
+    - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1197", checks: [leads-on]}
+    - {url: "https://github.com/logos-blockchain/logos-execution-zone/issues/1183", checks: [leads-on]}
+    compared_with_2026-12-09: "understandable goes block -> friction: the LEZ App now shows an unused account's initial key, and the guide says how to build the code. installs: the unsigned-app reason is gone, building the command-line wallet is what remains. documented goes pass -> friction."
+    deviations: "0.002 TestToken in place of 25. The account is a new one named stake-funding-account in a throwaway command-line wallet: 'just setup-sequencer' was not run, because the public testnet's joining config is unpublished. The guide's command was dry-run only, with the v0.4.1 wallet, not v0.3.2."
+session: none

@@ -1,0 +1,151 @@
+# Run record: j4 Mine tokens and bridge them to LEZ, Linux (miner testbed), released Basecamp 0.4.2 AppImage with the catalog's Blockchain 0.4.4 and LEZ App 1.5.0, following the guides as served on 2026-12-29.
+run: 2026-12-29-j4-mine-bridge-linux
+journey: j4-mine-bridge
+backfilled: false
+scenario: j4@1 (draft)
+brief: "tools/brief.py j4-mine-bridge <step> --platform linux (run-node, stake, bridge)"
+personas: [ui-operator, private-money]
+personas_by: agent 2026-12-29
+started: "2026-12-29T16:56+01:00"
+tester: {kind: agent, id: "miner lane, approved test P-020 (2026-12-29)", reviewed_by: not recorded, reviewed_on: not recorded}
+note: "First released-build run of the whole bridge on Linux with Blockchain 0.4.4 and LEZ App 1.5.0, starting in the Blockchain app as the guide does. New: bridging 0.01 TestToken took 6.125 of 8.383 TestToken out of the stake, because the node paid from one big note and its change has to age again; nothing says so. journeys.yaml not changed by this record."
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine miner"
+  arch: x86_64
+  display: "Xvfb 1600x1000 (window 1600x900), xcb, software GL"
+  isolation: "the always-on testbed profile (funded Blockchain node, LEZ wallet), reused as it was running; no second Basecamp started. A radio station's Basecamp 0.3.2 with its own data folder ran beside it, untouched."
+  start_method: "systemd user unit running the released AppImage since 2026-12-25 12:41; Blockchain node off for 4 days, started in this run at 16:58:04"
+  driver: "real X input on Xvfb (xdotool clicks and keys) and screenshots; no QML inspector in the release"
+build:
+  basecamp: {version: "0.4.2", file: "LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (released)", sha256: "22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19", release: "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2"}
+  modules: "blockchain_module 0.4.4, lez_core 0.8.1; apps blockchain_ui 0.4.4, lez_wallet_ui 1.5.0 (versions below; nothing upgraded in this run)"
+  catalog: {index: "Logos Official (https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json, 77 packages)", generated: "2026-12-29T14:20:39Z", fetched: "2026-12-29T16:57+01:00", result: "nothing newer than the installed versions"}
+  docs:
+    node: {url: "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp", fetched: "2026-12-29T16:56+01:00"}
+    bridge: {url: "https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp", fetched: "2026-12-29T16:57+01:00"}
+  versions: |
+    # Basecamp is 0.4.2 (window footer, AppImage hash above). "not recorded" below: the node's block log rotated the start log away.
+    # Read by tools/versions.py at 2026-12-29T18:17+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"
+      build: "not recorded"
+      started: "2026-12-29 17:09:48"
+      log: "logs/basecamp.log"
+      commits: "not recorded"
+      opened_by:  # every log in the profile, oldest first: the versions that opened it
+        - {log: "logs/basecamp_20261224_180440.3.log", version: "not recorded", started: "2026-12-25 08:29:58"}
+        - {log: "logs/basecamp_20261224_180440.2.log", version: "not recorded", started: "2026-12-25 09:01:32"}
+        - {log: "logs/basecamp_20261224_180440.1.log", version: "not recorded", started: "2026-12-25 10:23:02"}
+        - {log: "logs/basecamp_20261224_180440.log", version: "not recorded", started: "2026-12-25 11:41:57"}
+        - {log: "logs/basecamp_20261225_124115.4.log", version: "not recorded", started: "2026-12-29 17:01:20"}
+        - {log: "logs/basecamp_20261225_124115.3.log", version: "not recorded", started: "2026-12-29 17:01:21"}
+        - {log: "logs/basecamp_20261225_124115.2.log", version: "not recorded", started: "2026-12-29 17:01:24"}
+        - {log: "logs/basecamp_20261225_124115.1.log", version: "not recorded", started: "2026-12-29 17:01:26"}
+        - {log: "logs/basecamp.log", version: "not recorded", started: "2026-12-29 17:09:48"}
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "logos:logos.test:zDvZRwzkxAoErHfWtuP95LFPcHLKzZiK4qScjxTMAGoHZV5cs4fj"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      monero_node_module: {version: "0.2.1", type: "core", name: "Monero Node RPC", root_hash: "045ed179bc299b0ff799d7403dac167b556cb66c1c707dbac7dbcceeef333bfd", source: "logos:logos.test:zDvZRwzmCskHFvTCfNcQRhgXgCGm12upbcivci1UAKyBRbH19kXA"}
+      monero_wallet_backend: {version: "0.2.1", type: "core", name: "Monero Wallet Backend", root_hash: "98c92993fde84bc2d63fb8f126cd49048f574b943243b0661dcf9274587c3fb9", source: "logos:logos.test:zDvZRwzmAzNvTepNieNRrXhj9DBexr2prARLX4GwkXETuKbcmDkX"}
+      monero_wallet_core_module: {version: "0.2.2", type: "core", name: "Monero Wallet Core", root_hash: "648c833f5b4776960bc4a6f66205b6a43666bac94e81ff4c3d77c4a583ea7e36", source: "logos:logos.test:zDvZRwzm6XbCL7c5yGos7ErE3WtyxiZz3DireDfm7qbYu4mNKenN"}
+      monerod_module: {version: "0.2.2", type: "core", name: "Monero Node (local)", root_hash: "3db8770302c617552cde14c6ef31e7bec8fccfff411baedc066ec7f437b1866d", source: "logos:logos.test:zDvZRwzmBxz2ou5cKY5pbufT7hPPLv9fbJfasB4rhzZE1j8ZHzMV"}
+      tor_module: {version: "0.2.2", type: "core", name: "Tor", root_hash: "00cb63e87342f5cfb8dc314fc1d238f6465ca15db660c61b4ff808d35572c625", source: "logos:logos.test:zDvZRwzm9oUh5LPePFm43v7nJaYn4K7QK3dmXA8u4fm5Ek3Y77uR"}
+      zakurad_module: {version: "0.1.0", type: "core", name: "Zcash Zakura Node (local)", root_hash: "b9544d44f17767f946334625927b27bb2b6035ed3e89e37d8a00cfc19e721f35", source: "logos:logos.test:zDvZRwzmA8ccyVhat6XZFqXReFLf2Z5wwnhi2PyikwLm3yhLx2Zd"}
+      zcash_node_module: {version: "0.2.2", type: "core", name: "Zcash Node Servers", root_hash: "aabc56d8cfb0534fdd278dd6b875b557c71b9fdfe59054d809a9b8e614f11825", source: "logos:logos.test:zDvZRwzkweVovP8oZ2Z1gHqob9cj6EGLjPog4PVMhJFpua8sDC9F"}
+      zcash_wallet_backend: {version: "0.2.2", type: "core", name: "Zcash Wallet Backend", root_hash: "e4823cfb22946e66553fa0427cd9bb77c3524d6a0363b092f92c073f9b9c726e", source: "logos:logos.test:zDvZRwzm2WCm2etCdxgGzr9zxUmjc2fPUUXrj5QqvtbceH8yVv7a"}
+      zcash_wallet_core_module: {version: "0.2.2", type: "core", name: "Zcash Wallet Core", root_hash: "b24645f549d7e93402ffc762e0adfdacf5e86ebdfbc64cdb3173cd9b9ac5dca0", source: "logos:logos.test:zDvZRwzm7jaLEaW1ZtGRX8rXfVVmfGoimvNDdW5SmKs2CV2aGGb8"}
+      zebrad_module: {version: "0.2.2", type: "core", name: "Zcash Zebra Node (local)", root_hash: "a3504eddff5714c3bd4c69cde9d1828d8af92ea5deb89b156adc4ec7196b71f2", source: "logos:logos.test:zDvZRwzm5rnicaAgArsKRWVivnhBQg6q7efUgbBRaqdaEz1Fi7PL"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy"}
+      lez_explorer_ui: {version: "1.4.3", type: "ui_qml", name: "LEZ Explorer (archived)", root_hash: "892eb7e4a1b1713623b152d2f01513ac6b5a76956bee93f7cde304d8c6540815", source: "logos:logos.test:zDvZRwzm5PH7RKC4BRYLHBKkUFZKQGxXCmKFcZyq3myrrkjuoGyr"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.5.0/lez_wallet_ui-1.5.0.lgx"}
+      monero_wallet_ui: {version: "0.2.1", type: "ui_qml", name: "Monero Wallet", root_hash: "5f8c9d7be33ec19c36492e7620ed842227bcf8a46054856eee436ada8bae93d8", source: "logos:logos.test:zDvZRwzmB9Xfv75MnG5uCeBWdvqPVx5cHXfaKjZE7gYWXFn2FXvc"}
+      monerod_ui: {version: "0.2.1", type: "ui_qml", name: "Monero Node", root_hash: "b3a221ab84ad494ea762326b0a33f53336f41d8ebf7d17b2b95fdda28583522f", source: "logos:logos.test:zDvZRwzm7ZfSPhxc5kVXhEHbeGpwK844zi3BxrLg2Ac7pUZk7rTi"}
+      zcash_wallet_ui: {version: "0.2.2", type: "ui_qml", name: "Zcash Wallet", root_hash: "6fa749ab8938f63bc984b4dc6445bd847c12822db7e740aef263a34925aebfd2", source: "logos:logos.test:zDvZRwzm4uuZfXea6wSHw2TPwVB4zgsWX3K4tSSkVEBVVN1crwjQ"}
+      zebrad_ui: {version: "0.2.2", type: "ui_qml", name: "Zcash Zebra Node", root_hash: "36359f69c492d3ba0ec468d279b0b4ae7a550fda0cf76ec4f4370fa2dd08a7d1", source: "logos:logos.test:zDvZRwzkyxAjnpJAdVsBP9MQiARAvF4SNUh2Y7F9LuUn3aQexC63"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "adce2623a52bafbd9e637aa29da335fdbbe6e0d2bad9ed100a3e894c95032070"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "7859fbf8201ff0c0ad704c84a228ddbd73ac30584e4bdc109aba681b82dc0a24"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "da4456cbceae0a75e5d0c9fd5c9284471b4cfab3bb13dbfa83a054136988030d"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "f54f7cbf3e5989e3609e318fa4d7d40c2b8eeb7f078b0ddb5aa06c1916d4262d"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "3eadc6e3beb24f5f6187bbedcdf943ea78e14c994406af30eae8e588b2f517c3"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "0c596722daff66d0c583237af602c7429a384767027f52e48b0c66129c1935b2"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "ab25e715968d2f170d5e43b99ef23c5f7dc08ef2908b435fed2b2c773866cd49"}
+    catalog: "not recorded"
+spent: "On L1, from PoWClaim: 0.01 TestToken bridged in this record's bridge step, 0.01 in the j20 record's br-deposit, 0.001999108 in the j3 record's seq-bridge-stake; fees 0.000039982 for all three together. 6.807831975 before, 6.785792885 after."
+steps:
+  run-node:
+    scenario: j4.run-node@1 (used profile, both apps installed; node off for 4 days)
+    checked: "2026-12-29T18:01+01:00"
+    readiness: {preconditions_met: true, note: "Not a fresh profile: keys, config and chain data were there."}
+    task: {result: completed, minutes: 64, dead_ends: 0}
+    checks:
+      findable: {value: pass, actual: "The guide's link basecamp://app/blockchain_ui, handed to the running app, opened Blockchain within seconds (app installed). Applications showed a plain spinner for 15 to 40 s, then the list with Blockchain in its own category. The board's friction ('No apps in your repositories' on a fresh profile) was not retested: this profile is used."}
+      works: {value: friction, rules: [UX-STAT-01], actual: "Start Node 16:58:04, Bootstrapping by 16:58:21, at the tip at 17:01:33 (3.5 min for 4 days offline), then Bootstrapping for 60 more minutes; Online at 18:01:36. The node's own API says phase ProlongedBootstrapPeriod; the app never does. Mining, rewards and the bridge stay off for that hour."}
+      understandable: {value: friction, rules: [UX-ERR-02, UX-STAT-05, UX-WORD-01], actual: "At the tip the headline still reads 'Bootstrapping… Syncing with the chain' and the Status text says 'still behind the head of the chain'. Mining shows 0 rewards and 'No claims recorded yet' for a node with 1027 claims; both appear once Online. Bridge says only 'The node is still catching up.', with no time. The mining button still reads Fund. Uptime counts from Online (12 s at 18:01:49)."}
+      documented: {value: pass, actual: "The steps match the app. Gaps: Bootstrapping is explained only as catching up, not the hour at the tip, and the steps jump from Step 4 to Step 6."}
+      leads-on: {value: pass, actual: "Wallet, Mining and Rewards are one tab away."}
+    evidence:
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-01-link-opens-blockchain-not-started.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-02-bootstrapping-15s.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-03-applications-blockchain-category.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-04-at-tip-still-bootstrapping.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-05-status-info-says-behind-the-head.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-06-mining-zero-while-bootstrapping.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-07-rewards-claim-active-while-bootstrapping.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-08-bridge-off-while-bootstrapping.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-09-online-after-an-hour-at-the-tip.png
+    asks:
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/136", checks: [works, understandable]}
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/130", checks: [understandable]}
+    - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/149", checks: [understandable]}
+    deviations: "installs not run (both apps were already the catalog's newest). The update case from 2026-12-24 (a module update stops the node, logos-basecamp#275) was not repeated: there was nothing to update. The link was handed over with a second launch of the same AppImage, not clicked in a browser: this machine's link handler belongs to another Basecamp. While catching up the node writes each block in full to Basecamp's log: five 10 MB files filled in seconds, so the log's start (with the version line) is gone."
+  stake:
+    scenario: j4.stake@1
+    checked: "2026-12-29T18:17+01:00"
+    readiness: {preconditions_met: true}
+    task: {result: completed, minutes: 0, dead_ends: 0}
+    checks:
+      findable: {value: pass, actual: "The stage track and Total stake are on the Node tab."}
+      installs: {value: pass, actual: "Nothing to install."}
+      works: {value: pass, actual: "Once Online the track ticked Started, Online, Funded, Aged and Proposing at once, with Earning lit: Total stake 8.383103763 TestToken, 286 notes, 3 keys; Earned 0, 'None claimed, 19 waiting'; epoch 23. After the bridges the tile followed the chain to the last digit."}
+      understandable: {value: friction, rules: [none-fits], none_fits: "Total stake fell from 8.38 to 2.26 after bridging 0.02 and nothing says that spending a note takes its change out of the stake.", actual: "18:01:49: 8.383103763 in 286 notes. 18:17:11, after bridging 0.022 in all: 2.25598602 in 284 notes. The difference is exactly the two aged notes spent, 6.125118635 and 0.001999108. The tile's text explains only new tokens: they wait up to two epochs. Before the bridge the tile also read 1.562 TestToken above all accounts together (6.821108223), while the text only explains why it can be lower. Corrected 2026-12-29, after the run (it said the cause was not found): the difference is exactly 14 earlier bridge deposits, which keep staking by design, confirmed on the running node, read only."}
+      documented: {value: pass, actual: "The guide now says new tokens take up to two epochs, about seven days on the testnet (logos-docs#864 is live). It calls the tile Stake; the app says Total stake. It doesn't say that spending restarts the wait."}
+      leads-on: {value: pass, actual: "Wallet and Rewards are a tab away."}
+    evidence:
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-09-online-after-an-hour-at-the-tip.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-10-total-stake-info.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-22-total-stake-fell-after-bridging.png
+    # 2 more not published: full testnet addresses, keys or home paths are readable in them
+  bridge:
+    scenario: j4.bridge@1 (released Bridge form, starting in the Blockchain app as in the guide)
+    checked: "2026-12-29T18:10+01:00"
+    readiness: {preconditions_met: true, note: "Node Online since 18:01:36; PoWClaim 6.807831975 TestToken in 269 notes."}
+    task: {result: completed, minutes: 8, dead_ends: 0}
+    checks:
+      findable: {value: pass, actual: "Wallet > Bridge in the Blockchain app, Bridge in the LEZ App; the guide covers both starts."}
+      works: {value: pass, actual: "0.01 TestToken from PoWClaim to Account Guxn (0.01 before). Confirm & bridge 18:05:04; 'Step 1 of 2' at once; 'Deposit submitted' by 18:06:22, tx 3cc6f66d0d89e5859b05bfce70ba0472bde2b11ffb0e4662349434f5b48d069f, in a block at 18:06:34 (slot 7007786). Credited on LEZ by 18:10:50, under 6 minutes after the confirm; the LEZ App showed 0.02 without Refresh. Finality (about 10 hours) not waited for."}
+      understandable: {value: friction, rules: [UX-WORD-01, UX-FLOW-03, none-fits], none_fits: "The review doesn't say that the change stops staking for up to two epochs; here 6.1 of 8.4 TestToken did.", actual: "The within-minutes wording is right on every screen now (logos-blockchain-ui#137, logos-execution-zone-wallet-ui#78). What is left: the dialog says 'Blockchain wants to lez.choose_deposit_account', and the LEZ App 'blockchain_ui wants to send tokens'; after picking 'Account Guxn', To shows only its raw address. After 'Deposit submitted' the form keeps the amount with Review bridge on, and the notice has the hash but no link to the Explorer. The review names no fee, and doesn't say that the node may pay from one big note: it took a 6.125 TestToken note to send 0.01, and the 6.115 change left the stake."}
+      documented: {value: friction, rules: [UX-DOC-01], actual: "The guide now describes the Bridge form, and each step and picture matched (logos-docs#792). One step doesn't: 'The result shows the transaction … labelled Channel Deposit (op 18)'. Searching the hash in the Explorer shows the block, 'Showing slot 7007786', with its nine transactions closed, numbered 1 to 9 with no hash shown; ours was number 6, found only from the block's data."}
+      leads-on: {value: pass, actual: "The LEZ App's Accounts showed the new balance by itself."}
+    evidence:
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-11-bridge-from-picked.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-12-use-this-app-choose-account.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-13-receive-a-deposit.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-15-bridge-review-crop.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-17-deposit-submitted-form-still-filled-crop.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-18-explorer-shows-block-not-transaction.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-19-transaction-6-channel-deposit.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-20-lez-balance-before.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-21-lez-credited-within-6-minutes.png
+    - evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-22-total-stake-fell-after-bridging.png
+    # 3 more not published: full testnet addresses, keys or home paths are readable in them
+    asks:
+    - {url: "https://github.com/logos-co/logos-basecamp/issues/610", checks: [understandable]}
+    deviations: "installs not run (already installed). To was still filled from the j20 hand-over, so Change was used where the guide says Choose LEZ account; it opens the same request. 'Use this account' showed Preparing… for about 12 s with Cancel off. Clicks went unanswered once for about 15 s after opening a transaction in the Explorer; a repeat seven minutes later was instant. The way back, LEZ to L1, was not run: the app says LEZ doesn't allow withdrawals yet."
+session: none

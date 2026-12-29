@@ -1,0 +1,109 @@
+# Run record: j19 See your modules' metrics on dashboards, command-line branch, on Linux, logosctl 0.4.0, proposal P-025.
+run: 2026-12-29-j19-node-health-linux
+journey: j19-node-health
+backfilled: false
+scenario: j19@1
+brief:
+- tools/brief.py j19-node-health mx-cli-expose --platform linux
+- tools/brief.py j19-node-health mx-cli-scrape --platform linux
+personas:
+- explorer-builder
+- contributor
+personas_by: agent 2026-12-29
+started: 2026-12-29T17:32+01:00
+finished: 2026-12-29T17:52+01:00
+tester:
+  kind: agent
+  id: khidr lane (proposal P-025)
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: linux
+  version: Omarchy (Arch-based), machine khidr
+  arch: x86_64
+  display: none for the node; headless browser 1280x700 for the Prometheus pages
+  isolation: own empty HOME for the node, Prometheus in the run's own folder; no Basecamp running
+  start_method: terminal (logosctl AppImage)
+  driver: terminal commands
+build:
+  basecamp: none (command-line node)
+  logosctl: {version: 0.4.0, file: logosctl-x86_64.AppImage, sha256: b76445c7677198c1f926ff6e5161b3ab665a12531ed2dd0d5f1c5bc660117de0, commit: fab1aa7}
+  prometheus: {version: 3.17.0, file: prometheus-3.17.0.linux-amd64.tar.gz}
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-29T16:21:45Z'
+    fetched: 2026-12-29T17:40+01:00
+  website: {url: "https://docs.logos.co/run-a-node/expose-node-metrics", fetched: "2026-12-29T17:32+01:00"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-29T17:51+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "not recorded"  # no logs/basecamp*.log in this profile
+    modules:
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241"}
+      delivery_module: {version: "0.4.2", type: "core", name: "Delivery Module", root_hash: "e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e"}
+      libp2p_module: {version: "1.1.2", type: "core", name: "libp2p Networking", root_hash: "d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298"}
+      membership_allocation_client_module: {version: "0.3.5", type: "core", root_hash: "868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089"}
+      openmetrics: {version: "0.1.3", type: "core", root_hash: "2135e301788f0e073f3f5fb43e5c2adf9ff766f7ae07220d8d46168dec206bb2"}
+      rln_lez_module: {version: "6.3.2", type: "core", name: "RLN LEZ Module", root_hash: "977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb"}
+      rln_module: {version: "0.20.3", type: "core", name: "RLN Module", root_hash: "9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a"}
+      storage_module: {version: "3.2.0", type: "core", name: "Storage Module", root_hash: "0d84acdf2195967cec8af2892a4f9a5ccf60f5fb39fb9862cc02ce94e50c6bf0"}
+    apps: {}  # none installed
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+    catalog: "not recorded"
+steps:
+  mx-cli-expose:
+    scenario: j19.mx-cli-expose@1
+    checked: 2026-12-29T17:50+01:00
+    readiness:
+      preconditions_met: true
+      note: the node came from the guide's steps 1 to 8 in the same session; Blockchain was still Bootstrapping, Storage and Delivery were running
+    variants: [V1]
+    task:
+      result: completed-with-docs
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      Steps 1 to 5 worked as written on the guide's own port, 9464. openmetrics 0.1.3 took 51 s to install and loaded without a restart, start answered 1, /health said ok, and /metrics had 348 metric families
+      from all three modules, ending in # EOF. ss showed 0.0.0.0:9464, as the guide warns; the computer's firewall refused the port from its local network.
+    evidence:
+    - https://docs.logos.co/run-a-node/expose-node-metrics
+    - evidence/2026-12-29/j19-node-health-linux/mx-cli-run-01-node.txt
+    - evidence/2026-12-29/j19-node-health-linux/mx-cli-expose-02-endpoint.txt
+    deviations: Run as a normal user with its own HOME instead of root and a logos system user, so the evidence writes <home> for /var/lib/logos-node; no port opened on the firewall. The firewall rule for a second host was not
+      needed. Installing the node's four packages first took 15 min 35 s, 13 of them for delivery_module and what it needs, with nothing on screen meanwhile; that belongs to Run a node from the command line, not judged here.
+  mx-cli-scrape:
+    scenario: j19.mx-cli-scrape@1
+    checked: 2026-12-29T17:51+01:00
+    readiness:
+      preconditions_met: true
+      note: Prometheus 3.17.0 on the same computer, started with its own default prometheus.yml
+    variants: [V1]
+    task:
+      result: completed-with-docs
+      minutes: 2
+      dead_ends: 0
+    checks:
+      findable: {value: pass}
+      installs: {value: pass}
+      works: {value: pass}
+      understandable: {value: pass}
+      documented: {value: pass}
+      leads-on: {value: pass}
+    actual: >-
+      Step 6 now gives the whole scrape job, so the friction of 2026-12-09 (an empty block) is gone. Pasted under the default file's scrape_configs key with 127.0.0.1 as the address, it passed promtool, loaded on
+      a reload, and the target was up. up answered 1 and count by module listed Blockchain (58 series), Storage (397) and Delivery (711). A second scrape_configs key is refused, as the guide says.
+    evidence:
+    - https://docs.logos.co/run-a-node/expose-node-metrics
+    - evidence/2026-12-29/j19-node-health-linux/mx-cli-scrape-03-prometheus.txt
+    - evidence/2026-12-29/j19-node-health-linux/mx-cli-scrape-04-target-up.png
+    - evidence/2026-12-29/j19-node-health-linux/mx-cli-scrape-05-series-by-module.png
+    deviations: Prometheus listened on 127.0.0.1 only. Prometheus on another host and step 7 (start with systemd) not run.
+session: none

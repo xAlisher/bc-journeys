@@ -1,0 +1,52 @@
+Expose Logos node metrics to Prometheus, steps 1 to 5, as written, on 2026-12-29 (own HOME instead of /var/lib/logos-node).
+
+### 17:49:25 Step 1: install and load openmetrics
+$ logosctl package install openmetrics --version 0.1.3 --root-hash 2135e301... --yes
+{"status":"ok","changes":[{"name":"openmetrics","toVersion":"0.1.3","action":"install"}]}
+
+real	0m51.015s
+user	0m0.027s
+sys	0m0.033s
+$ logosctl module load openmetrics
+{"dependencies_loaded":[],"module":"openmetrics","status":"ok","version":"0.1.3"}
+### 17:50:17 Step 2: Blockchain metrics
+$ logosctl call blockchain_module collectOpenMetricsText
+{"status":"ok","chars":6024}
+TYPE lines: 24
+### 17:50:18 Step 3: endpoint
+$ logosctl call openmetrics start @config.json
+{"method":"start","module":"openmetrics","result":1,"status":"ok"}
+$ logosctl call openmetrics getInfo
+{"method":"getInfo","module":"openmetrics","result":"{\"modules\":[{\"format\":\"text\",\"name\":\"blockchain_module\"},{\"format\":\"data\",\"name\":\"storage_module\"},{\"format\":\"text\",\"name\":\"delivery_module\"}],\"port\":9464,\"running\":true}","status":"ok"}
+### 17:50:18 Step 4: check
+$ curl http://127.0.0.1:9464/health
+ok
+
+$ curl -s http://127.0.0.1:9464/metrics | grep -E '<the guide's pattern>'
+# TYPE consensus_peers_connected gauge
+consensus_peers_connected{module="blockchain_module",otel_scope_name="logos-blockchain-node"} 129
+# TYPE consensus_tip_height gauge
+consensus_tip_height{module="blockchain_module",otel_scope_name="logos-blockchain-node"} 2572
+# HELP kad_routing_table_peers total peers in routing table
+# TYPE kad_routing_table_peers gauge
+kad_routing_table_peers{module="delivery_module"} 0.0
+# HELP libp2p_peers total connected peers
+# TYPE libp2p_peers gauge
+libp2p_peers{module="delivery_module"} 13.0
+# HELP logos_storage_kad_routing_table_peers total peers in routing table
+# TYPE logos_storage_kad_routing_table_peers gauge
+logos_storage_kad_routing_table_peers{module="storage_module"} 47.0
+# HELP logos_storage_libp2p_peers total connected peers
+# TYPE logos_storage_libp2p_peers gauge
+logos_storage_libp2p_peers{module="storage_module"} 63.0
+# HELP logos_storage_repostore_bytes_used storage repostore bytes used
+# TYPE logos_storage_repostore_bytes_used gauge
+logos_storage_repostore_bytes_used{module="storage_module"} 444334890.0
+families: 348; last line: # EOF
+     58 module="blockchain_module"
+    696 module="delivery_module"
+    377 module="storage_module"
+### 17:50:19 Step 5: listening address
+$ ss -lntp | grep ':9464'
+LISTEN 0.0.0.0:9464
+### 17:50:19 done

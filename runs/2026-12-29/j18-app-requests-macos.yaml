@@ -1,0 +1,316 @@
+# Run record: j18 Answer a request from another app on macOS, Basecamp 0.4.2 released build (proposal P-002).
+run: 2026-12-29-j18-app-requests-macos
+journey: j18-app-requests
+backfilled: false
+scenario: j18@1 (draft)
+brief:
+- tools/brief.py j18-app-requests ir-start --platform macos
+- tools/brief.py j18-app-requests ir-link-pick --platform macos
+- tools/brief.py j18-app-requests ir-choose --platform macos
+- tools/brief.py j18-app-requests ir-remember --platform macos
+- tools/brief.py j18-app-requests ir-auto --platform macos
+personas:
+- explorer-builder
+- private-money
+personas_by: agent 2026-12-29
+started: 2026-12-29T17:05+01:00
+finished: 2026-12-29T17:46+01:00
+tester:
+  kind: agent
+  id: m1 lane, proposal P-002
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+note: >-
+  Asked for because remembering the provider choice, and a message on every automatic switch, were merged on 2026-12-23
+  (logos-basecamp#630). They are on master only: 0.4.2 (2026-12-11) is still the newest release and has neither. This run is of 0.4.2.
+environment:
+  os: macos
+  version: macOS 26.5.1 (25F80), machine m1
+  arch: arm64 (Apple M1)
+  display: the Mac's own screen, 1920x1080 points; Basecamp window 1600x900
+  isolation: >-
+    fresh Basecamp profile with its own HOME and --user-dir; one Basecamp at a time. The saved wallet and node paths of LEZ App and
+    Blockchain live in the macOS preferences, outside the profile, so they were set aside for the run and put back after it.
+  start_method: macOS open (LaunchServices) on a copy of the released app, with its own profile
+  driver: screen-position clicks and keys (CGEvent), screenshots; links sent to the running Basecamp as the system's open-URL event
+build:
+  basecamp:
+    version: 0.4.2
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-aarch64.dmg (126,617,330 bytes)
+    sha256: f1778e2db6678d7916fb3f190dec296f6677f740f8857163491bb013761a7660 (the .dmg; matches the release)
+    commit: 12e35064e0342d8be94341efe8768a4fcddb9f19
+    note: >-
+      Ran on a copy of the released app dragged out of the same .dmg on 2026-12-15 (signature valid, notarized). The versions
+      below read the log of the first of the two starts; the second start's first lines had already been rotated away.
+  catalog:
+    index: https://github.com/logos-co/logos-modules-release/releases/download/index/index.json
+    generated: '2026-12-29T14:20:39Z'
+    fetched: 2026-12-29T17:19+01:00
+  website: not used
+  versions: |
+    # Read by tools/versions.py at 2026-12-29T17:48+01:00 from the profile's installed manifests and its newest log.
+    # basecamp: the last Basecamp that ran on this profile (its log), not necessarily the one installed now.
+    basecamp:
+      version: "0.4.2"
+      build: "portable build"
+      started: "2026-12-29 17:02:09"
+      log: "logs/basecamp.log"
+      commits:
+        logos-basecamp: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+        logos-nix: "7c1eb8bc390546f32aaf134866a1c7db8e9311cc"
+        logos-cpp-sdk: "05e14426d73e798d4e000e1e8e47372b0fb40f37"
+        logos-module: "a6ac9bd1fd291df3d024898616e286096fb4048d"
+        logos-liblogos: "af19e519c9b579a1dab86e8dc3960925fc28b526"
+        logos-package-manager: "88fd48e985fb566b2dfd50b1a5b69b3264a7125e"
+        logos-package-manager-module: "a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
+        logos-package-downloader-module: "7a0131ed98e8128b5ceafd1f86f684fa7a392773"
+        logos-storage-module: "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        logos-capability-module: "0edae0eed8f7475f8e48e0202388f968865b2736"
+        logos-modules-state-module: "726c4b755e78bd8ac131fb57a37294da11e03e7b"
+        logos-package: "4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c"
+        logos-package-manager-ui: "11ab4734d2ffd19540e3e6168033bfbfcb070665"
+        logos-app-manager-ui: "7433d517b3582de33edbd08af2b1eadd9f78add9"
+        logos-design-system: "0d1210c960b1722b4e2944b7db6a2298304dd187"
+        basecamp-installer-common: "b0b7c42cbedb4509339d99f98f433968b91987b6"
+        logos-view-module-runtime: "9b8201cc0f516c3b836e2099e6ba2b001023932d"
+        logos-qt-mcp: "89d1d498d37700ccdc864fe93cd98ec840f95ffb"
+        nix-bundle-logos-module-install: "4ebf721f3558919aa932ba250a93a7d62e932d47"
+        nix-bundle-dir: "66d7f61792c4be0b7e3e6b9890dc1d58f52a4beb"
+        nix-bundle-appimage: "677e6fce32369016a405d4129d2d0598d35d03ba"
+        nix-bundle-macos-app: "3cf5c5941a791c1935acecfb4761f42941115b90"
+    modules:
+      beacon_api_module: {version: "0.2.1", type: "core", root_hash: "04d4a0677748783d31e43d524675341d44d4b6b0a6fb9e6a47a285db923bc8fc", source: "logos:logos.test:zDvZRwzkwwmkAsxW5szyC4Wd2E2nKSkvq6UhpzpfYf9Fu2tmqZmR"}
+      blockchain_module: {version: "0.4.4", type: "core", name: "Blockchain Module", root_hash: "c7f2db8f8ba3e06d4ebb8b48ed0e311663ba94459a4f409c023a89ccc4874241", source: "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.4/blockchain_module-0.4.4.lgx"}
+      eth_rpc_module: {version: "0.2.1", type: "core", root_hash: "5fa232f304ca6c8a495a9e52c4bdfb59bf2d4207d3b31c956953cae09da094c9", source: "logos:logos.test:zDvZRwzm59vYoHCXbvkGGnQgBtxWJxbvweHTReGfce5e8veiKh8C"}
+      eth_wallet_backend: {version: "0.2.1", type: "core", name: "Ethereum Wallet Backend", root_hash: "2529954f6e7f62b7ea42e69b6ed5ec026468262589978f2f1f2bdff27c9e6860", source: "logos:logos.test:zDvZRwzkyMJzp6ZZZCX3F9KGfCS5JZ7BUh1EkjyKaukQPa1MXBkP"}
+      evm_assets_module: {version: "0.2.1", type: "core", name: "EVM Assets", root_hash: "ce7712d5aca8af7b6be7b475e4919758ef0d082fe13e552f2ed8ce12996fe2c7", source: "logos:logos.test:zDvZRwzm4g2D4US1gfrRo5jsw12hjwiQz8J65jxucTw7fLVuL7PF"}
+      fee_module: {version: "0.2.1", type: "core", name: "EVM Fee Estimator", root_hash: "3171e96522c9f171b4281c6ea1fceb5aa969ef84efbbc1b2b5d13b188fa9901e", source: "logos:logos.test:zDvZRwzmBMXZHeDQuyiB3RRFBgnGYkWZehLajuiKTaeoEpFErzFF"}
+      keycard_module: {version: "0.2.1", type: "core", root_hash: "e680012e18c735f5d133b5db931b19f746e7b2cc66cda50af4c18b9f7aeae960", source: "logos:logos.test:zDvZRwzmDgXDeQftMgtUKR1ZojCXhc4yMC5iUNiiTkT6o6FbUNXd"}
+      keycard_shell_module: {version: "0.2.1", type: "core", root_hash: "95119fa2127806fce1f73337a0744b9dfcd75478ccc1258f40a117c1f6456edb", source: "logos:logos.test:zDvZRwzm7HuHjLNmtrKNBmG8CG7Lp7jM57U4JVs3TrMxMLagJbme"}
+      keystore_module: {version: "0.2.2", type: "core", root_hash: "d23448be0403dcf06e06b8e21ca973805e3cd411482acd7958381c5e07306d7c", source: "logos:logos.test:zDvZRwzkx8qUkd1vtFJ9uHcY8gKKQZgdEAmSBTcSRZckkrgJHh6W"}
+      lez_core: {version: "0.8.1", type: "core", name: "LEZ Core Module", root_hash: "7b48f2a27d48069c8ff32be707ccafc652409af53ee350cf168ab8f239d4738c", source: "logos:logos.test:zDvZRwzmBXKdCYQHRgyBwhJJK4ToRB8oYpiFYfrFajHNfP8AWbsn"}
+      signer_manager_module: {version: "0.2.2", type: "core", root_hash: "b39e07a7ef8d054afb69f8c243c11bd089fd90ae81992c27485bd28f9d627e01", source: "logos:logos.test:zDvZRwzkwnWBWMqjqCzoqisqtGyCzEGFkyFXeVVafHfwNk5JxQRp"}
+      token_list_module: {version: "0.2.1", type: "core", root_hash: "a2ca45513bc25574f0f818fd91983bbf02502abe3403487f1efc71cff3e95823", source: "logos:logos.test:zDvZRwzm6UR5epXhfrUttD2sNnBRaejt1ycaQnUyHR8cYtJhYhJJ"}
+      tx_sender_module: {version: "0.2.1", type: "core", name: "EVM Transaction Sender", root_hash: "c40a59e2305fcf704b9c6ee80f89243ebe29fdb9ad4a36062b03dbe236ab9748", source: "logos:logos.test:zDvZRwzm7x38Pu1FbR6wdxoJzzSF3TtvN8uboFoUpuENCwirPL8H"}
+      verified_proxy_module: {version: "0.2.2", type: "core", name: "Verified Proxy Module", root_hash: "ac05278878936b1e183b2d95e09f6be0f7bb9f72681553f897a543273d753035", source: "logos:logos.test:zDvZRwzm4RyrUXZ6fjmndPw3WbtMcQWgjfwrGMfTFAcmAxhtaaw8"}
+    apps:
+      blockchain_ui: {version: "0.4.4", type: "ui_qml", name: "Blockchain", root_hash: "353d457a205e0c9d2058659ee8f5874504083f06ea982963f6f260829ecafd3f", source: "logos:logos.test:zDvZRwzmBMkcv3N3L9LPTM4yBrPLRgpznE7EFM3T9wHiKkqQguGy"}
+      eth_wallet_ui: {version: "0.2.1", type: "ui_qml", name: "Ethereum Wallet", root_hash: "66030149af57d148011e7ba839c8032896b2093c7e63a488af4701834cb82b1a", source: "logos:logos.test:zDvZRwzkxEp5n9o3Nd2DTxG6TDzUULWwqxntvaFTdi2232uDexD3"}
+      evm_keystore_ui: {version: "0.2.1", type: "ui_qml", name: "Keystore", root_hash: "84b2349f1bea36bf955c7b94b34c6bb6a5bd52727fdd4b01edbdfe4cb1d68a6c", source: "logos:logos.test:zDvZRwzkycqB2DbpQBXhjyLoe9vcifEgZbXPmJds8wX8okhFghft"}
+      keycard_ui: {version: "0.2.1", type: "ui_qml", name: "Keycard", root_hash: "eab5ec4ccc64d460c262b23528e0fc3d2c3363d5bd930933fbd03e7ae4e1ffd1", source: "logos:logos.test:zDvZRwzm3iAyX9exo6bt7hNeNW2cVKW8xJ6CrdVXj217dkZSxMbS"}
+      lez_wallet_ui: {version: "1.5.0", type: "ui_qml", name: "LEZ App", root_hash: "3984b10c25bd35e03c0459fc3a853f5d4ad74b75e66daf860d5793cd9f10ca5b", source: "logos:logos.test:zDvZRwzm5dJPyqZFeeDYrGY5F96bfQzupcsDM4ZXHdiXTZws3o2t"}
+    bundled:  # came with Basecamp, read from its install folder
+      modules:
+        capability_module: {version: "1.0.0", type: "core", name: "Capabilities", root_hash: "618d4be8cc386499c4db5d039180509a6c665db4bfe6f2c38651ef492ac1f0b3"}
+        intents_module: {version: "0.1.0", type: "core", name: "Intents", root_hash: "3ee86f8d4fe33888882277e014614ea1c2de3c10db6d59c3c0e77bc17f1cc161"}
+        modules_state: {version: "0.1.0", type: "core", name: "Module State", root_hash: "9d694b06616e80b4c6831ff9549a41ebf305e51ba94f28de252f55deec2d3239"}
+        package_downloader: {version: "1.0.0", type: "core", name: "Package Downloader", root_hash: "b62943887e19f826cc02ce3806d9b14dfbd9cf47649d3a467e8469e47fd6a633"}
+        package_manager: {version: "1.0.0", type: "core", name: "Package Manager", root_hash: "bf210381f0a128e23e143259504c70b0ba51610a5005e53d5e1a84de8d7f4588"}
+        storage_module: {version: "3.1.1", type: "core", name: "Storage Module", root_hash: "d26a6d0bf836f29a1a8042d5c26e617d2c0383f024245d5595ac88c16ebbd168"}
+      apps:
+        app_manager_ui: {version: "1.0.0", type: "ui_qml", name: "App Manager", root_hash: "f959d0d4f67c6998eb556fb2ca36ce98f5739342194fa1bdd81c64ad0ec2ace0"}
+        package_manager_ui: {version: "1.0.0", type: "ui_qml", name: "Package Manager", root_hash: "8487b9db0c5d427c36383fcbc36d8e644d50247f3957be373802cb5b6f02d98a"}
+    catalog:  # the first catalog read logged in the newest log
+      url: "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json"
+      packages: 77
+      logged_after: "2026-12-29 17:03:18"  # time of the last timestamped log line before it
+steps:
+  ir-start:
+    scenario: j18.ir-start@1 (draft)
+    checked: 2026-12-29T17:45+01:00
+    readiness:
+      preconditions_met: true
+      note: LEZ App 1.5.0 and Blockchain 0.4.4 from the catalog, both signed by Logos; a new testnet wallet in LEZ App; no node set up in Blockchain
+    variants:
+    - V1
+    task:
+      result: completed
+      minutes: 3
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        actual: The question reads 'LEZ App wants to blockchain.bridge.', the raw name of the request.
+      documented:
+        value: pass
+      leads-on:
+        value: friction
+        rules:
+        - UX-FLOW-01
+        actual: >-
+          With no node set up, Open leads to Blockchain's first page (Quick start, Advanced), which says nothing of the bridge, while
+          LEZ App says 'Opened in the Blockchain app: choose the amount there and confirm'.
+    waits:
+      install_lez_app: about 6 min (LEZ App, its core module and the Blockchain module)
+      install_blockchain: 2 min 18 s
+    actual: >-
+      LEZ App, Bridge, L1 → LEZ, Bridge in Blockchain app brought up 'Use this app?' with Blockchain at once. After Open and Quick start the
+      request was still there: Blockchain went straight to Wallet, Bridge with To set to Account 9oiq. The form then said both 'The
+      node is still catching up.' and 'Couldn't confirm the LEZ channel: The node is not running.', with Retry off, for the two and a half
+      minutes watched.
+    evidence:
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-01-lez-app-bridge-button.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-02-use-this-app.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-03-blockchain-first-run-no-word-of-bridge.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-04-lez-app-says-opened.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-05-bridge-filled-in-after-quick-start.png
+    - https://docs.logos.co/basecamp/basecamp-link-reference
+    note: >-
+      The 2026-12-10 macOS check used Ethereum Wallet, whose only way in is an unlabeled icon; this one follows the task card (bridge to
+      LEZ), as on Linux on 2026-12-24. Documented goes from friction to pass: the docs now cover the bridge from LEZ App and Basecamp's 'Use this
+      app?' question. LEZ App opens Bridge on LEZ → L1, the direction it says is not allowed yet.
+    deviations: >-
+      No tokens were bridged (new wallet, node still catching up). Not tried: the same button after Blockchain is updated in a running
+      Basecamp, which did nothing on Linux on 2026-12-24.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/610
+      checks:
+      - understandable
+  ir-link-pick:
+    scenario: j18.ir-link-pick@1 (draft)
+    checked: 2026-12-29T17:45+01:00
+    readiness:
+      preconditions_met: false
+      note: Keystore and Keycard both answer evm.accounts.manage, but no package in the catalog (77) lets a web link ask for anything
+    variants:
+    - V1
+    task:
+      result: not completed
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable:
+        value: unchecked
+      installs:
+        value: unchecked
+      works:
+        value: block
+        rules:
+        - none-fits
+        none_fits: no rule covers a feature that no catalog app has turned on
+        actual: basecamp://intent/evm.accounts.manage opens no chooser, although two installed apps answer that request; the log says not_declared.
+      understandable:
+        value: block
+        rules:
+        - UX-ERR-01
+        actual: Nothing appears on screen, in two tries. A malformed link does get a notice, 'Link could not be opened'.
+      documented:
+        value: friction
+        rules:
+        - UX-DOC-01
+        actual: The link reference says failures show in Basecamp as 'Link could not be opened'; for this failure nothing shows.
+      leads-on:
+        value: block
+        rules:
+        - UX-FLOW-01
+        actual: The person stays where they were, with no way on.
+    actual: >-
+      Sent to the one running Basecamp from its home screen. A control link, basecamp://intent/basecamp.repositories.manage, opened Settings,
+      Package Repositories, so links do arrive. Same result as on 2026-12-10 with 0.4.1.
+    evidence:
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-10-app-request-link-nothing-shown.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-11-malformed-link-notice.png
+    - https://docs.logos.co/basecamp/basecamp-link-reference
+    deviations: The link was sent to Basecamp directly, not clicked on a web page.
+  ir-choose:
+    scenario: j18.ir-choose@1 (draft)
+    checked: 2026-12-29T17:40+01:00
+    readiness:
+      preconditions_met: true
+      note: Ethereum Wallet 0.2.1 asks; Keystore 0.2.1 and Keycard 0.2.1 answer; all from the catalog, signed by Logos
+    variants:
+    - V1
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+    checks:
+      findable:
+        value: pass
+      installs:
+        value: pass
+      works:
+        value: pass
+      understandable:
+        value: friction
+        rules:
+        - UX-WORD-01
+        - UX-NAV-02
+        actual: >-
+          'Ethereum Wallet wants to evm.accounts.manage.' doesn't say what the choice is for. Esc doesn't close the question; Cancel does.
+      documented:
+        value: pass
+      leads-on:
+        value: pass
+    waits:
+      install_ethereum_wallet: about 19 min (17:14:42 to about 17:34, 13 packages)
+      install_keystore: 78 s (15.9 MB)
+      install_keycard: 84 s (15.6 MB)
+    actual: >-
+      'Choose an app' lists Keystore and Keycard by name, with their package ids, Details and Cancel, and says Ethereum Wallet is signed by
+      Logos. Choosing Keystore opened Keystore, choosing Keycard opened Keycard, Cancel went back.
+    evidence:
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-06-choose-an-app.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-07-keystore-opened.png
+    - https://docs.logos.co/basecamp/basecamp-link-reference
+    note: >-
+      Better than on 2026-12-10: Keycard is listed by its name, no longer 'keycard_ui', and the asking app is signed. The packages came from
+      Logos Storage at one to two minutes each; the same Keystore file took 2 s from GitHub on the same Mac.
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/610
+      checks:
+      - understandable
+  ir-remember:
+    scenario: j18.ir-remember@1 (draft)
+    checked: 2026-12-29T17:40+01:00
+    readiness:
+      preconditions_met: true
+      note: straight after ir-choose, with Keystore chosen once
+    variants:
+    - V1
+    task:
+      result: not completed
+      minutes: 1
+      dead_ends: 1
+    checks:
+      findable:
+        value: block
+        rules:
+        - none-fits
+        none_fits: the option doesn't exist in this release; no rule covers a missing feature
+        actual: The question has no 'only this time' or 'always' choice, and Settings has no section for such choices.
+      installs:
+        value: unchecked
+      works:
+        value: block
+        rules:
+        - none-fits
+        none_fits: the option doesn't exist in this release; no rule covers a missing feature
+        actual: Nothing is remembered. 20 s after Keystore was chosen, the same request brought up the same question.
+      understandable:
+        value: unchecked
+      documented:
+        value: unchecked
+      leads-on:
+        value: unchecked
+    actual: Same as on 2026-12-10 with 0.4.1. The option is merged on master and waits for the next release.
+    evidence:
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-08-asked-again.png
+    - evidence/2026-12-29/j18-app-requests-macos/j18-mac-09-settings-no-app-choices.png
+    - https://github.com/logos-co/logos-basecamp/pull/630
+    asks:
+    - url: https://github.com/logos-co/logos-basecamp/issues/612
+      checks:
+      - findable
+      - works
+not_run:
+  ir-auto: 'Behind ir-remember: 0.4.2 remembers nothing, so no app can answer by itself and there is no automatic switch to announce.'
+session: none

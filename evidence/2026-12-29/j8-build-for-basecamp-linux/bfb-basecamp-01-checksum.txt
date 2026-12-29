@@ -1,0 +1,14 @@
+$ sha256sum -c LogosBasecamp-Desktop-*.sha256 --ignore-missing
+LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage: OK
+$ sha256sum LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b  LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+
+App menu entry Basecamp wrote on its first start (<home> is the test home):
+[Desktop Entry]
+Type=Application
+Name=Logos Basecamp
+Exec="<home>/Applications/LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage" --uri=%u
+Icon=logos-basecamp
+Terminal=false
+Categories=Utility;
+MimeType=x-scheme-handler/basecamp;

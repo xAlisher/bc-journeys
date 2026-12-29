@@ -1,0 +1,221 @@
+# Run record: j9 Build your first app on Windows 11, 2026-12-29 (released Basecamp 0.4.2, logosctl 0.4.0), as a newcomer
+# following docs.logos.co. WSL2 is not installed on the laptop, and it was not installed for this run. The Linux (WSL2)
+# half of each build ran on a separate Linux machine; everything a person does on Windows itself ran on the laptop.
+# Scenarios are drafts; verdicts provisional until review.
+run: 2026-12-29-j9-first-app-windows
+journey: j9-first-app
+backfilled: false
+scenario: j9@2 (draft)
+brief:
+- tools/brief.py j9-first-app fa-start --platform windows
+- tools/brief.py j9-first-app fa-scaffold --platform windows
+- tools/brief.py j9-first-app fa-core --platform windows
+- tools/brief.py j9-first-app fa-cpp --platform windows
+- tools/brief.py j9-first-app fa-api --platform windows
+personas:
+- explorer-builder
+- platform-builder
+personas_by: agent 2026-12-29
+started: 2026-12-29T16:57+01:00
+tester:
+  kind: agent
+  id: "journey run on okno, 2026-12-29"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: windows
+  version: "Windows 11 Pro 10.0.26300"
+  arch: x86_64
+  machine: "okno, a ThinkPad T14 (i7-1185G7, 16 GB RAM), local user, en-US"
+  display: "1920x1080, the laptop's own screen"
+  start_method: "the installed Basecamp started with its own data folder (--user-dir)"
+  browser: "Edge (version not recorded)"
+  tools: "Windows PowerShell 5.1 in Windows Terminal; logosctl 0.4.0 from install-logosctl.ps1. No WSL, Nix, git, Python or compiler on the laptop."
+  linux_half: "a separate Linux x86_64 machine with Nix 2.34.1, the Logos binary cache and a warm store"
+  driver: "an agent, with Windows UI Automation and mouse and keyboard input over ssh"
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "basecamp-0.4.2-setup.exe (saved under this name on the laptop)"
+    sha256: "ddedbfd0d31f3c4f87d859f50aab303e234382a3f1f79c4f3deb1736eafe7208"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  packages_built:
+  - {name: hello_okno, template: "github:logos-co/logos-module-builder/0.4.0 (default)", output: ".#packages.x86_64-windows.lgx-portable", bytes: 2269725, sha256: "5fd2fee9db0076493fd7ef975cbbd99a372c259993ee7577e103f9616dbb64ca", variant: windows-x86_64}
+  - {name: ui_example, template: "github:logos-co/logos-module-builder/0.4.0#ui-qml-backend", output: ".#packages.x86_64-windows.lgx-portable", bytes: 2148011, sha256: "ca8a84527e7a9ab9640599c2d77560994caa591e0ecfb036420f424cde74b8d2", variant: windows-x86_64}
+  - {name: ui_qml_example, template: "github:logos-co/logos-module-builder/0.4.0#ui-qml", output: ".#packages.x86_64-windows.lgx-portable", bytes: 2521, sha256: "416f03ff95e2799c43d6d6e93e89875d671e0e1c7cad5dbae45d61f2c34452f9", variant: "none (QML only)"}
+  - {name: storage_cli, template: "the code blocks of the Storage module API guide", output: ".#packages.x86_64-windows.lgx-portable", bytes: 2387469, sha256: not recorded, variant: windows-x86_64}
+  modules:   # tools/versions.py on the test profile, 2026-12-29T17:24+01:00
+    hello_okno: {version: "1.0.0", type: "core", name: "Hello Okno", root_hash: "7938da7954e05ab64d18535aad35aead83268c07f70349e09d1814b3e3219bb7"}
+  apps:
+    ui_example: {version: "1.0.0", type: "ui_qml", name: "UI Example", root_hash: "93ff5481e8b577a8281c72a3e3c161d3c9b3709baa50d5cb4d21f22dfff38f7f"}
+    ui_qml_example: {version: "1.0.0", type: "ui_qml", name: "QML UI Example", root_hash: "6cab7642cfdd91c76971c3967ea7028b2b5ed671e8f1e0f67d714c6a1360cc0e"}
+  catalog:
+    index: "Logos Official, generatedAt 2026-12-29T14:20:39Z"
+    fetched: "2026-12-29 (time not recorded)"
+    sha256: "142bacbde656a5ccff9059059f6263170dd6bad07747dfef03bbc447a68a92c4"
+  docs:
+    read: "2026-12-29T16:57+01:00"
+    pages:
+    - https://docs.logos.co/build-an-app
+    - https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold
+    - https://docs.logos.co/core/build-modules/build-and-run-a-logos-core-module
+    - https://docs.logos.co/core/build-modules/build-a-logos-cpp-ui-module
+    - https://docs.logos.co/basecamp/install-logos-basecamp
+    - https://docs.logos.co/messaging/chat-module/build-logos-module-that-uses-chat-module-api
+    - https://docs.logos.co/messaging/delivery/use-delivery-module-api-in-app
+    - https://docs.logos.co/storage/build-app/build-cli-app-that-uses-storage-api
+steps:
+  fa-start:
+    scenario: j9.fa-start@1
+    checked: 2026-12-29T17:02+01:00
+    readiness: {preconditions_met: true}
+    task: {result: completed-with-docs, minutes: not recorded, dead_ends: 0}
+    checks:
+      findable:
+        value: friction
+        rules: [UX-NAV-01]
+        actual: "The Start building list still leaves out Scaffold, and on Windows only the core module guide has build steps."
+      installs:
+        value: pass
+        actual: "Nothing installs in this step."
+      works:
+        value: pass
+        actual: "The Platforms table's Windows link opens the Build a Windows package section."
+      understandable:
+        value: pass
+        actual: "The Platforms table now says what works on Windows: Basecamp partly, and building core modules in WSL2. 'In progress' is gone."
+      documented:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: "The guides agree on builder 0.4.0. The Scaffold guide still says 'Unix-only' and does not say whether WSL2 counts."
+      leads-on:
+        value: pass
+        actual: "The core module guide starts from a template command and has its own Windows section."
+    evidence:
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-01-integrate-platforms-table.png
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-02-core-guide-wsl-install-admin-restart.png
+    notes: "Docs read in Edge on the laptop. Changed since 2026-12-09 by logos-docs#859."
+    asks: []
+  fa-scaffold:
+    scenario: j9.fa-scaffold@1
+    checked: 2026-12-29T17:02+01:00
+    readiness: {preconditions_met: false, missing: "Linux or macOS, Nix and Rust: the guide's own prerequisites"}
+    task: {result: failed, minutes: not recorded, dead_ends: 1}
+    checks:
+      findable:
+        value: block
+        rules: [UX-NAV-01]
+        actual: "The guide is for Linux and macOS ('Scaffold is Unix-only'). Its new Windows note sends core module builders to another guide, so there is still no way to do this step on Windows."
+      installs:
+        value: unchecked
+      works:
+        value: unchecked
+      understandable:
+        value: unchecked
+      documented:
+        value: block
+        rules: [UX-DOC-01]
+        actual: "No published page says whether Scaffold works inside WSL2. An open docs change (logos-docs#885) says to run it there."
+      leads-on:
+        value: unchecked
+    evidence:
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-03-scaffold-guide-unix-only.png
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-04-scaffold-guide-windows-note.png
+    deviations: "Scaffold not run: it needs WSL2, which is not on the laptop."
+    asks: []
+  fa-core:
+    scenario: j9.fa-core@1
+    checked: 2026-12-29T17:12+01:00
+    readiness: {preconditions_met: false, missing: "WSL2 with Ubuntu 24.04 and Nix"}
+    variants: ["V2, Windows half only"]
+    task: {result: completed-with-workaround, minutes: not recorded, dead_ends: 1}
+    checks:
+      findable:
+        value: pass
+        actual: "Build a Windows package is a section of the guide, and the Platforms table links to it."
+      installs:
+        value: unchecked
+        actual: "Only part of the tools: install-logosctl.ps1 installed logosctl 0.4.0 in under 25 seconds without administrator rights. WSL2, Ubuntu and Nix were not installed."
+      works:
+        value: pass
+        actual: "The package made with the guide's Windows command installed and loaded on the laptop. Its greet call answered in logosctl and in Basecamp 0.4.2's Module Inspector."
+      understandable:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: "The guide's Basecamp steps still use a development Basecamp built with Nix. A Windows reader gets one sentence that links to another guide for the released one."
+      documented:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: "The guide is now marked Testnet v0.4.0 and describes the argument fields. But it tells Windows readers to use 'logosctl installed by install-logosctl.ps1' with no command or link; its prerequisites give only the Linux and macOS command."
+      leads-on:
+        value: pass
+        actual: "The Windows section ends in install, load and call commands that work."
+    evidence:
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-02-core-guide-wsl-install-admin-restart.png
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-10-basecamp-042-calls-greet.png
+    # 2 more not published: full testnet addresses, keys or home paths are readable in them
+    notes: "Build: 29.6 s on the Linux machine with a warm store, so it says nothing about a first build in WSL2. The guide starts WSL2 with 'wsl --install -d Ubuntu-24.04' in an administrator PowerShell, then a restart, and sometimes a second run. Download sizes: WSL 3.0.5 installer 367,788,032 bytes, Ubuntu 24.04.5 image 388,975,696 bytes. The guide asks for at least 10 GB of disk space. The guide puts the session folder, .logosctl, in the home folder; on Windows it is %LOCALAPPDATA%\\.logosctl. logosctl module show prints 'PID: 0' for a loaded module."
+    deviations: "The build ran on a separate Linux machine, not in WSL2 on the laptop. The guide's development Basecamp part was not run."
+    asks: []
+  fa-cpp:
+    scenario: j9.fa-cpp@1
+    checked: 2026-12-29T17:25+01:00
+    readiness: {preconditions_met: false, missing: "a supported system: the guide lists Linux and macOS"}
+    variants: [V2]
+    task: {result: failed, minutes: not recorded, dead_ends: 1}
+    checks:
+      findable:
+        value: block
+        rules: [UX-NAV-01]
+        actual: "The guide lists Linux and macOS only. Its new Windows note covers core modules, not the UI module this guide builds."
+      installs:
+        value: unchecked
+      works:
+        value: unchecked
+        actual: "The guide's calculator was not built. The template it starts from does work on Windows; see notes."
+      understandable:
+        value: unchecked
+      documented:
+        value: block
+        rules: [UX-DOC-01]
+        actual: "No guide says a UI module can be built for Windows, and the Platforms table says only core modules. The LGX reference has the command, but this guide does not link to it."
+      leads-on:
+        value: unchecked
+    evidence:
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-05-cpp-ui-guide-windows-note.png
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-11-cpp-ui-template-runs-on-windows.png
+    notes: "Beyond the docs: the unchanged ui-qml-backend template (QML view and C++ backend) built with '.#packages.x86_64-windows.lgx-portable' in 34 s on the Linux machine. Released Basecamp 0.4.2 on the laptop installed and opened it, the backend connected, and 40 + 2 gave 42. The QML-only template (ui-qml) also built (4 s), installed and opened. So the gap is in the docs, not in the tools, at least for the templates."
+    deviations: "The guide's own calculator, which needs calc_module and a C library, was not tried for Windows."
+    asks: []
+  fa-api:
+    scenario: j9.fa-api@1
+    checked: 2026-12-29T17:21+01:00
+    readiness: {preconditions_met: false, missing: "a supported system: the Chat, Delivery and Storage API guides list Linux and macOS"}
+    task: {result: failed, minutes: not recorded, dead_ends: 1}
+    checks:
+      findable:
+        value: block
+        rules: [UX-NAV-01]
+        actual: "None of the three API guides has a Windows route. The install guide says to run the Linux AppImage in WSL2 for Chat."
+      installs:
+        value: unchecked
+        actual: "Not clicked. Package Manager offers Chat Module 0.4.1 with Install. In the catalogue, two modules that Chat needs have no Windows build: rln_lez_module 6.3.2 and membership_allocation_client_module 0.3.5."
+      works:
+        value: unchecked
+      understandable:
+        value: unchecked
+      documented:
+        value: block
+        rules: [UX-DOC-01]
+        actual: "The API guides name no Windows route. The install guide's reason is out of date: it says delivery_module has no Windows build, and the catalogue has one (0.4.2)."
+      leads-on:
+        value: unchecked
+    evidence:
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-06-install-guide-apps-on-windows.png
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-07-chat-api-guide-linux-macos-only.png
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-12-chat-module-offered-on-windows.png
+    notes: "Beyond the docs: the Storage API guide's module, made from its own code blocks, builds for Windows with '.#packages.x86_64-windows.lgx-portable' (3 min 9 s, warm store). It was not loaded on Windows. storage_module 3.2.0 has a Windows build in the catalogue."
+    deviations: "No API module was run on Windows. Starting a Storage node there makes Windows ask about network access, which was outside this run."
+    asks:
+    - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/126", checks: [installs]}
+session: none

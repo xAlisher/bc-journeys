@@ -1,0 +1,163 @@
+# Run record: j5 Get your app to people (package, publish-repo, sign) on Windows 11, 2026-12-29, released Basecamp 0.4.2,
+# as a newcomer following "Publish your app in your own catalogue" on docs.logos.co. The page says to run its commands in
+# WSL2 on Windows. WSL2 is not installed on the laptop and was not installed for this run, so those commands ran on a
+# separate Linux machine; installing and trusting ran on the laptop. Nothing was published: no repository, no release.
+# Scenarios are drafts; verdicts provisional until review.
+run: 2026-12-29-j5-publish-app-windows
+journey: j5-publish-app
+backfilled: false
+scenario: j5@2 (draft)
+brief:
+- tools/brief.py j5-publish-app package --platform windows
+- tools/brief.py j5-publish-app publish-repo --platform windows
+- tools/brief.py j5-publish-app sign --platform windows
+personas:
+- explorer-builder
+- platform-builder
+personas_by: agent 2026-12-29
+started: 2026-12-29T17:06+01:00
+tester:
+  kind: agent
+  id: "journey run on okno, 2026-12-29"
+  reviewed_by: not recorded
+  reviewed_on: not recorded
+environment:
+  os: windows
+  version: "Windows 11 Pro 10.0.26300"
+  arch: x86_64
+  machine: "okno, a ThinkPad T14 (i7-1185G7, 16 GB RAM), local user, en-US"
+  display: "1920x1080, the laptop's own screen"
+  start_method: "the installed Basecamp started with its own data folder (--user-dir); downloads set to GitHub only"
+  browser: "none"
+  linux_half: "a separate Linux x86_64 machine with Nix 2.34.1, the Logos binary cache and a warm store"
+  driver: "an agent, with Windows UI Automation and mouse and keyboard input over ssh"
+build:
+  basecamp:
+    version: "0.4.2"
+    file: "basecamp-0.4.2-setup.exe (saved under this name on the laptop)"
+    sha256: "ddedbfd0d31f3c4f87d859f50aab303e234382a3f1f79c4f3deb1736eafe7208"
+    commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"
+  tools:
+    lgx: "0.1.0, from nix build github:logos-co/logos-package#lgx"
+    index_py: "logos-modules-release-tool v1.5"
+  packages_built:
+  - {name: ui_example, template: "github:logos-co/logos-module-builder/0.4.0#ui-qml-backend", output: ".#lgx-portable", bytes: 4077602, sha256: "999100874bbcf34ebb60586e9210e9e774699d5552fff6338322c385505a5699", variant: linux-amd64}
+  - {name: ui_example, template: "the same", output: ".#packages.x86_64-windows.lgx-portable", bytes: 2148011, sha256: "ca8a84527e7a9ab9640599c2d77560994caa591e0ecfb036420f424cde74b8d2", variant: windows-x86_64}
+  - {name: ui_example, made_by: "lgx merge of the two, then lgx sign with a throwaway key", bytes: 6224822, sha256: "31bb4bb5b6f0b005e8fe67545a66ec2488fb26ad4282fd36373e81d4c165d062", variant: "linux-amd64, windows-x86_64"}
+  apps:   # tools/versions.py on the test profile, 2026-12-29T17:24+01:00
+    ui_example: {version: "1.0.0", type: "ui_qml", name: "UI Example", root_hash: "93ff5481e8b577a8281c72a3e3c161d3c9b3709baa50d5cb4d21f22dfff38f7f"}
+  catalog:
+    index: "https://github.com/xAlisher/journeys-test-catalog (public test catalogue from 2026-12-09, read only)"
+    fetched: "2026-12-29T17:13+01:00"
+    sha256: not recorded
+  docs:
+    page: "https://docs.logos.co/core/build-modules/publish-app-in-your-own-catalogue"
+    read: "2026-12-29T16:57+01:00"
+steps:
+  package:
+    scenario: j5.package@1
+    checked: 2026-12-29T17:25+01:00
+    readiness: {preconditions_met: false, missing: "WSL2 with Nix on the laptop"}
+    variants: ["V1 in its Windows form", V3]
+    extensions_hit: ["2a (a refused package names variants only)"]
+    task: {result: completed-with-workaround, minutes: not recorded, dead_ends: 1}
+    checks:
+      findable:
+        value: friction
+        rules: [UX-NAV-01]
+        actual: "For an app with a UI, only the LGX reference names the command for a Windows package. Among the guides, only the core module guide has it."
+      installs:
+        value: pass
+        actual: "The Windows package built in 34 s, on the Linux machine with a warm store."
+      works:
+        value: friction
+        rules: [none-fits]
+        none_fits: "No rule says a refused install must keep the working version."
+        actual: "Released Basecamp installs and opens the Windows package. But installing a Linux-only package over it removed the working app first and then failed, so the app was gone. The next install failed once with 'Permission denied'; a second try worked."
+      understandable:
+        value: friction
+        rules: [UX-ERR-01]
+        actual: "The refusal reads 'Package does not contain variant for platform: windows-x86_64 (package provides: linux-amd64)'. It does not say which command makes a Windows package."
+      documented:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: "The publish guide says to run nix build '.#lgx-portable' inside WSL2 and to 'build one on each platform'. In WSL2 that makes a Linux package only, and Nix does not run on Windows. The Windows command is not on that page."
+      leads-on:
+        value: pass
+        actual: "The publish guide takes the package on to signing and publishing."
+    evidence:
+    - evidence/2026-12-29/j9-first-app-windows/j9-win-11-cpp-ui-template-runs-on-windows.png
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-05-reinstall-with-linux-only-package.png
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-06-failed-reinstall-removed-the-app.png
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-07-reinstall-permission-denied.png
+    notes: "lgx merge joined the Linux and Windows builds into one package without trouble. The LGX reference says manifestVersion is currently 0.6.0; builder 0.4.0 writes 0.7.0. 'Permission denied' was seen once, in the first install after the app had been removed; the cause is not known."
+    deviations: "The builds ran on a separate Linux machine, not in WSL2 on the laptop."
+    asks: []
+  publish-repo:
+    scenario: j5.publish-repo@1
+    checked: 2026-12-29T17:14+01:00
+    readiness: {preconditions_met: false, missing: "an own GitHub repository: nothing public was created in this run"}
+    task: {result: failed, minutes: not recorded, dead_ends: 1}
+    checks:
+      findable:
+        value: pass
+        actual: "The guide is in the docs sidebar under Build modules."
+      installs:
+        value: block
+        rules: [UX-ERR-01]
+        actual: "The test catalogue's app is listed with Install and then fails, because its package has no Windows build. A package made only with this guide's own command in WSL2 has none either."
+      works:
+        value: unchecked
+        actual: "No app from a repository could be opened. The old reason is gone here: Basecamp 0.4.2 read the repository on GitHub at the first try, without curl error 60."
+      understandable:
+        value: friction
+        rules: [UX-ERR-01, UX-ERR-02]
+        actual: "Repository and app show under their own names. But Install is offered for an app that can't install here, and the failure lists platform codes instead of saying 'not available for Windows'."
+      documented:
+        value: friction
+        rules: [UX-DOC-01]
+        actual: "The guide now says to run its commands inside WSL2 on Windows. It does not give the command for a Windows package, so the app you publish can't be installed on Windows."
+      leads-on:
+        value: unchecked
+        actual: "The guide ends with installing from your catalogue. It has no step for sharing a link; other pages were not checked for one."
+    evidence:
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-01-github-repository-added.png
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-02-no-windows-variant-fails.png
+    notes: "Done locally with the guide's tools: index.py build and index.py validate --full passed for the merged, signed package on a local web server. index.py validate-repo and Basecamp both refuse a catalogue that is not on https, so that local catalogue could not be tried in Basecamp. The laptop's certificate store already had ISRG Root X1, so this is no proof for a fresh Windows."
+    deviations: "No repository and no release were created. The installing side used a public test catalogue made for an earlier run, whose app has macOS and Linux builds only."
+    asks:
+    - {url: "https://github.com/logos-co/logos-package-manager-ui/issues/125", checks: [understandable]}
+  sign:
+    scenario: j5.sign@1
+    checked: 2026-12-29T17:25+01:00
+    readiness: {preconditions_met: false, missing: "WSL2 with Nix on the laptop"}
+    variants: [V1]
+    task: {result: completed-with-docs, minutes: not recorded, dead_ends: 0}
+    checks:
+      findable:
+        value: pass
+        actual: "Signing is Steps 1 and 2 of the publish guide."
+      installs:
+        value: pass
+        actual: "lgx was ready in 1 s from the binary cache, on the Linux machine."
+      works:
+        value: pass
+        actual: "Sign and verify succeeded ('Signature is valid'), and Basecamp on Windows showed the signer's name and key."
+      understandable:
+        value: friction
+        rules: [UX-WORD-01]
+        actual: "The dialog names the signer and says what trusting means: later packages install 'without asking from now on'. After Trust & install, Basecamp still asked before the next install of a package from the same signer (2 of 2), only without the warning."
+      documented:
+        value: pass
+        actual: "The guide's signing steps work as written, and it now says to run them inside WSL2 on Windows."
+      leads-on:
+        value: pass
+        actual: "The same guide continues to uploading and publishing the signed package."
+    evidence:
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-03-signed-package-names-signer.png
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-04-signer-trusted-no-warning.png
+    - evidence/2026-12-29/j5-publish-app-windows/j5-win-08-trusted-publishers-lists-signer.png
+    notes: "The repeated question was seen with local .lgx files only. Settings > Trusted Publishers lists the signer and also says its packages 'install without asking'. The guide's lgx merge example names a Linux and a macOS build, not a Windows one."
+    deviations: "lgx ran on a separate Linux machine, not in WSL2 on the laptop. The key was a throwaway made for this run."
+    asks: []
+session: none
