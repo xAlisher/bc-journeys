@@ -286,3 +286,46 @@
   links:
     - url: https://github.com/xAlisher/logos-basecamp/tree/exp-0.4/experiments
       label: "Experiments branch on our logos-basecamp fork"
+
+- id: decision-search-keys-down-up
+  date: "2026-12-28"
+  kind: decision
+  title: "Home search: Down and Up move, every other key keeps typing"
+  body: >-
+    Typing on the home screen starts a search. Down and Up go through the results, Enter opens the
+    marked one, Esc clears. Left and Right stay in the text, so a typo can be fixed without losing the
+    place. In an open pull request, not released yet.
+  scope:
+    - {journey: j0-install-basecamp, step: home-screen}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/pull/698
+      label: "PR: type, arrow keys, Enter"
+
+- id: decision-install-link-one-dialog
+  date: "2026-12-28"
+  kind: decision
+  title: "An install link opens one dialog, whatever its spelling"
+  body: >-
+    A link can name a repository and its apps. All spellings open the same dialog: what gets added,
+    what changes, and the warnings a normal install shows. Nothing happens before one click. In an open
+    pull request, not released yet.
+  scope:
+    - {journey: j7-open-link, step: ol-prefilled}
+    - {journey: j7-open-link, step: ol-confirm}
+  links:
+    - url: https://github.com/logos-co/logos-basecamp/pull/676
+      label: "PR: install apps from a link"
+
+- id: decision-new-package-clears-message
+  date: "2026-12-28"
+  kind: decision
+  title: "A new local package clears the message before it"
+  body: >-
+    After a refused drop, the red message stayed while the next package installed, so the install read
+    as failed. Dropping or picking a new package now clears it first; a new refusal shows its own message.
+    In an open pull request, not released yet.
+  scope:
+    - {journey: j9-first-app, step: fa-load}
+  links:
+    - url: https://github.com/logos-co/logos-package-manager-ui/pull/134
+      label: "PR: a local package clears the message before it"
