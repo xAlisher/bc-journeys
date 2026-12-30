@@ -24,6 +24,34 @@
   "state": "open"
  },
  {
+  "id": "issue-logos-blockchain-ui-152-opened",
+  "date": "2026-12-30",
+  "time": "09:57",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#152 opened",
+  "body": "PR opened: \"fix(bridge): show the account the deposit code pays, and refuse one that doesn't match\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-deposit"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/pull/152",
+    "label": "logos-blockchain-ui#152"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-blockchain-ui-151-filed",
   "date": "2026-12-30",
   "time": "09:53",
