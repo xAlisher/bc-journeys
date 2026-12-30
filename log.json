@@ -1,5 +1,109 @@
 [
  {
+  "id": "issue-logos-blockchain-ui-151-filed",
+  "date": "2026-12-30",
+  "time": "09:53",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#151 filed",
+  "body": "Filed: \"The keystore.yaml saved from Settings can't be restored: the app calls it an older config and offers new keys\". Still open.",
+  "scope": [
+   {
+    "journey": "j24-node-keys",
+    "step": "nk-restore"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/151",
+    "label": "logos-blockchain-ui#151"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-700-filed",
+  "date": "2026-12-30",
+  "time": "08:45",
+  "kind": "issue",
+  "title": "logos-basecamp#700 filed",
+  "body": "Filed: \"After an upgrade on Windows, Logos isn't a trusted publisher: an empty keyring folder is never filled\". Still open.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-data"
+   },
+   {
+    "journey": "j0-install-basecamp",
+    "step": "upgrade-apps"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/700",
+    "label": "logos-basecamp#700"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-blockchain-ui-150-filed",
+  "date": "2026-12-30",
+  "time": "08:45",
+  "kind": "issue",
+  "title": "logos-blockchain-ui#150 filed",
+  "body": "Filed: \"Bridge: the review can show one LEZ account while the deposit goes to another\". Still open.",
+  "scope": [
+   {
+    "journey": "j4-mine-bridge",
+    "step": "bridge"
+   },
+   {
+    "journey": "j20-lez-transfer",
+    "step": "br-deposit"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-blockchain/logos-blockchain-ui/issues/150",
+    "label": "logos-blockchain-ui#150"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
+  "id": "issue-logos-basecamp-701-filed",
+  "date": "2026-12-30",
+  "time": "08:45",
+  "kind": "issue",
+  "title": "logos-basecamp#701 filed",
+  "body": "Filed: \"Trusting a publisher promises installs 'without asking', but Basecamp always asks\". Still open.",
+  "scope": [
+   {
+    "journey": "j5-publish-app",
+    "step": "sign"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/701",
+    "label": "logos-basecamp#701"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-execution-zone-wallet-ui-89-closed",
   "date": "2026-12-29",
   "time": "14:47",
@@ -23634,6 +23738,30 @@
   "source": "github",
   "public_ok": true,
   "state": "merged"
+ },
+ {
+  "id": "issue-logos-basecamp-625-filed",
+  "date": "2026-12-07",
+  "time": "09:40",
+  "kind": "issue",
+  "title": "logos-basecamp#625 filed",
+  "body": "Filed: \"`basecamp.apps.launch` for an app that isn't installed: a load error appears before the install offer, and the offer names the package\". Still open.",
+  "scope": [
+   {
+    "journey": "j23-restore-wallet",
+    "step": "rw-install"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/625",
+    "label": "logos-basecamp#625"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
  },
  {
   "id": "issue-logos-docs-688-filed",
