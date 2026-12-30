@@ -2558,7 +2558,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Open the LEZ Wallet and see your balance",
-  "body": "Checked 2026-12-24 on Basecamp 0.4.2 (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog, signed by Logos: opened unlocked and synced (TESTNET, WALLET · SYNCED, EXPLORER · UP TO DATE), public and p.",
+  "body": "Privacy note, the step still works: the unlock screen prints the wallet file's full path with the computer's user name (LEZ App 1.4.0, macOS, 2026-12-10): https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/91.",
   "scope": [
    {
     "journey": "j20-lez-transfer",

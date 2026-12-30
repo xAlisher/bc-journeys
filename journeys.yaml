@@ -681,7 +681,8 @@ journeys:
               understandable: "Logos-signed updates say 'signed by a publisher you don't trust yet' on the upgraded profile only."
             notes: "On 2026-12-15 0.4.2 opened the 0.4.1 profile straight on the home screen with Storage and Token Lists in the sidebar. The three packages installed under 0.4.1 (storage_ui 3.0.2, token_list_module 0.1.0, token_list_ui 0.1.0, from local files, as 0.4.1 can't read the catalogue on Windows) have the same file hashes before and after, and Token Lists 0.1.0 opens. Still as on rc.2: the upgraded profile's keyring folder stays empty and Settings > Trusted Publishers lists nothing, while the fresh 0.4.2 profile has keyring/logos.json and lists Logos as built in. The guide now says the profile carries over."
             evidence: [evidence/2026-12-15/final042-win/final042-win-00c-041-baseline-three-local-packages.png, evidence/2026-12-15/final042-win/final042-win-46-upgraded-first-window.png, evidence/2026-12-15/final042-win/final042-win-47-upgraded-trusted-publishers.png, evidence/2026-12-15/final042-win/final042-win-43-fresh-trusted-publishers.png, evidence/2026-12-15/final042-win/final042-win-53-token-lists-010-opens-after-upgrade.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/700", label: "After an upgrade, an empty keyring folder is never filled, so Logos isn't a trusted publisher", checks: [works, understandable]}
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:24+01:00
@@ -729,7 +730,8 @@ journeys:
               documented: "Neither the install guide nor the Install and load a module guide says how to update an installed app."
             notes: "On 2026-12-15, after the upgrade, Package Manager's Installed tab reads the catalogue and offers UPGRADE for all four: the bundled Storage Module 3.1.1 -> 3.2.0 (no more DOWNGRADE offer: the catalogue moved to 3.2.0), Storage 3.0.2 -> 3.2.0, token_list_module and Token Lists 0.1.0 -> 0.2.1. Storage was upgraded with the dialog's Upgrade button (it also offers Trust & upgrade): it showed Finding peers, then downloaded from GitHub, and was INSTALLED as 3.2.0 about 1.5 minutes later; it opens on its network setup. On 0.4.1 nothing could be updated on Windows."
             evidence: [evidence/2026-12-15/final042-win/final042-win-48-upgraded-pm-installed.png, evidence/2026-12-15/final042-win/final042-win-49-upgrade-storage-dialog.png, evidence/2026-12-15/final042-win/final042-win-51-upgrade-storage-result-75s.png, evidence/2026-12-15/final042-win/final042-win-52-upgraded-storage-320-opens.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/700", label: "After an upgrade, an empty keyring folder is never filled, so Logos isn't a trusted publisher", checks: [understandable]}
           macos:
             version: "0.4.2"
             checked: 2026-12-15T09:32+01:00
@@ -1253,7 +1255,7 @@ journeys:
         checked: "2026-12-29T18:10+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: friction, documented: friction, leads-on: pass}
         reasons:
-          understandable: "The review doesn't say that a small bridge can take most of the stake out for up to two epochs; the dialog shows a raw request name."
+          understandable: "The review shows a name but no address, nor that a small bridge can take out most of the stake; the dialog shows a raw request name."
           documented: "The guide doesn't say a bridge can take most of the stake out for up to two epochs; the Explorer shows a block, not the transaction."
         notes:
           - "**Rechecked 2026-12-29 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4 and LEZ App 1.5.0, starting in the Blockchain app as in the guide. Run record: runs/2026-12-29/j4-mine-bridge-linux.yaml."
@@ -1271,6 +1273,7 @@ journeys:
         evidence: [evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-11-bridge-from-picked.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-12-use-this-app-choose-account.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-13-receive-a-deposit.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-15-bridge-review-crop.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-17-deposit-submitted-form-still-filled-crop.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-18-explorer-shows-block-not-transaction.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-19-transaction-6-channel-deposit.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-20-lez-balance-before.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-21-lez-credited-within-6-minutes.png, evidence/2026-12-29/j4-mine-bridge-linux/j4-lin-22-total-stake-fell-after-bridging.png, evidence/2026-12-14/j4-linux/j4-lin-09-bridge-section-catching-up.png, evidence/2026-12-14/j4-linux/j4-lin-10-lez-l1-to-lez-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-15-bridge-asks-lez-wallet.png, evidence/2026-12-14/j4-linux/j4-lin-16-lez-wallet-picks-account.png, evidence/2026-12-14/j4-linux/j4-lin-17-bridge-filled-up-to-32-notes.png, evidence/2026-12-14/j4-linux/j4-lin-18-bridge-review-deposit-code.png, evidence/2026-12-14/j4-linux/j4-lin-19-bridging-status-clipped-800px.png, evidence/2026-12-14/j4-linux/j4-lin-27-deposit-submitted-tx.png, evidence/2026-12-14/j4-linux/j4-lin-11-lez-balance-before.png, evidence/2026-12-14/j4-linux/j4-lin-28-lez-credited-8-minutes.png, evidence/2026-12-14/j4-linux/j4-lin-07-lez-wallet-141-signed.png]
         docs: https://docs.logos.co/blockchain/transfer-tokens/bridge-assets-from-logos-blockchain-to-zone-on-basecamp
         asks:
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/150", label: "The review can show one LEZ account while the deposit goes to another; show the address, refuse a mismatch", checks: [understandable]}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
         os:
           macos:
@@ -1329,6 +1332,7 @@ journeys:
         checked: "2026-12-24T18:15+01:00"
         checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: pass, leads-on: pass}
         notes:
+          - "**Privacy note, the step still works:** the unlock screen prints the wallet file's full path with the computer's user name (LEZ App 1.4.0, macOS, 2026-12-10): https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/issues/91."
           - "**Checked 2026-12-24 on Basecamp 0.4.2** (the released AppImage, sha256 22e55a40…, Linux, miner testbed) with LEZ App 1.5.0 and Blockchain app 0.4.4 from the catalog, signed by Logos: opened unlocked and synced (TESTNET, WALLET · SYNCED, EXPLORER · UP TO DATE), public and private accounts with balances. The live guide describes 1.5.0. Run record: runs/2026-12-24/j20-lez-transfer-linux.yaml."
           - "**Understandable, friction -> pass:** the private scan that stopped at block 13153 on 2026-12-14 (LEZ Wallet 1.4.1, wallet-ui#77) did not recur; on 2026-12-23 it caught up in about a minute after unlock."
           - "Before: **Checked 2026-12-14 on Basecamp 0.4.2** (released build, Linux, miner testbed) with LEZ Wallet 1.4.1 from the catalog, signed by Logos, during the Mine tokens and bridge them to LEZ run."
@@ -1444,6 +1448,7 @@ journeys:
           - "Before: On 2026-12-23 (dev build of the same tag) From stayed disabled through the node's hour of prolonged bootstrap (logos-blockchain-ui#136, see Mine tokens and bridge them to LEZ); today the node was online minutes after its start."
         evidence: [evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-06-use-this-app-esc-ignored.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-07-handed-over-while-bootstrapping.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-10-new-handover-shows-last-deposit-submitted.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-12-step-1-of-2.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-13-deposit-submitted.png, evidence/2026-12-29/j20-lez-transfer-linux/j20-lin-15-account-page-credited-by-itself-crop.png, evidence/2026-12-24/j20-linux/j20-rel-14-intent-consent.png, evidence/2026-12-24/j20-linux/j20-rel-15-intent-consent-esc-ignored.png, evidence/2026-12-24/j20-linux/j20-rel-16-bc-bridge-prefilled-guxn.png, evidence/2026-12-24/j20-linux/j20-rel-17-bridge-filled.png, evidence/2026-12-24/j20-linux/j20-rel-18-bridge-review.png, evidence/2026-12-24/j20-linux/j20-rel-19-bridge-step-1-of-2.png, evidence/2026-12-24/j20-linux/j20-rel-20-deposit-submitted-form-armed.png, evidence/2026-12-24/j20-linux/j20-rel-23-guxn-credited-0.01.png]
         asks:
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/150", label: "The review can show one LEZ account while the deposit goes to another; show the address, refuse a mismatch", checks: [understandable]}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/610", label: "Intent chooser: show what an intent does, from its definition, not raw names or app-written labels", checks: [understandable]}
       - id: fa-key
         branch: "Fresh account: send to its initial key"
@@ -1688,6 +1693,7 @@ journeys:
           understandable: "The guide's install link shows 'Couldn't Load App' first; the install offer comes later and covers that error's OK button."
         evidence: [evidence/2026-12-27/j23-linux/j23-lin-03-app-link-error-before-offer.png, evidence/2026-12-27/j23-linux/j23-lin-04-app-link-offer-lands-over-ok.png, evidence/2026-12-27/j23-linux/j23-lin-05-offer-for-an-app-already-installed.png, evidence/2026-12-23/j23-linux/j23-lin-01-lez-app-installed-on-new-profile.png, evidence/2026-12-23/j23-linux/j23-lin-02-setup-create-or-existing.png]
         asks:
+          - {url: "https://github.com/logos-co/logos-basecamp/issues/625", label: "The load error appears before the install offer, which then covers its OK button", checks: [understandable]}
           - {url: "https://github.com/logos-co/logos-basecamp/issues/626", label: "A link to an app that isn't installed: no load error while the install offer is pending", checks: [understandable]}
         notes: "**Checked 2026-12-27 on Basecamp 0.4.2** (released build, Linux) on two fresh profiles, this time through the guide's new Quick install link, basecamp://app/lez_wallet_ui. It works once the catalog has loaded: 'Install an app for this?', then Install App? with the signer, lez_core and the optional Blockchain Module, as the guide says; the install took 3 to 3.5 min. But the link always shows 'Couldn't Load App ... The shared library was not found.' first (the guide says to close it with OK). On a fresh profile Basecamp reads the catalog only when something first needs it, and that first read took 4 to 36 s (it tries Logos Storage, then GitHub): until then the link shows only that error. On a later start the offer came about 6 s after the error, with its Install button on top of the error's OK. A link opened during the install offered the app as 'not installed yet' after it was installed. Installing from Applications is unchanged. Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) on a fresh profile that never had the LEZ App: Applications > LEZ App > Install (signed by Logos, brings lez_core 0.8.1) finished in about 4 minutes and Open shows Set up your wallet. Installing Basecamp itself is its own journey (Install Basecamp)."
       - id: rw-restore
@@ -2295,7 +2301,8 @@ journeys:
               - "Before: **Re-read 2026-12-24** (docs only): the live page 'Publish your app in your own catalogue' (logos-docs#702) is in the docs sidebar under Build modules and in llms.txt, and the C++ UI module guide links it from its next steps; the LGX reference does not. **Findable, friction -> pass.** Documented stays friction for Windows: Nix with flakes is a prerequisite, but nothing says that on Windows means WSL2 (as the 2026-12-09 run used). Run record: runs/2026-12-24/j5-publish-app-windows.yaml."
               - "Before: In WSL2: nix build github:logos-co/logos-package#lgx (7 s, cached), lgx keygen, lgx sign and lgx verify on the Windows package: 'Signature is valid' with a throwaway key. The signed package wasn't installed in Windows Basecamp (time). Scenario j5.sign@1 (draft)."
             evidence: [evidence/2026-12-29/j5-publish-app-windows/j5-win-03-signed-package-names-signer.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-04-signer-trusted-no-warning.png, evidence/2026-12-29/j5-publish-app-windows/j5-win-08-trusted-publishers-lists-signer.png, evidence/2026-12-09/j5-windows/j5-win-02-lgx-sign-verify-in-wsl2.png]
-            asks: []
+            asks:
+              - {url: "https://github.com/logos-co/logos-basecamp/issues/701", label: "The trust text promises installs 'without asking', but Basecamp always asks", checks: [understandable]}
       - id: share-link
         stage: publish
         name: Share one link that installs it

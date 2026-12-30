@@ -194,6 +194,12 @@
   "state": "open",
   "title": "Uptime counts from when the app attached, not from when the node started"
  },
+ "logos-blockchain/logos-blockchain-ui#150": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Bridge: the review can show one LEZ account while the deposit goes to another"
+ },
  "logos-blockchain/logos-blockchain-ui#38": {
   "kind": "issue",
   "labels": [],
@@ -461,6 +467,12 @@
   "state": "open",
   "title": "Learn publisher key revocations without a Basecamp release, and let people decide about apps signed with a revoked key"
  },
+ "logos-co/logos-basecamp#625": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "`basecamp.apps.launch` for an app that isn't installed: a load error appears before the install offer, and the offer names the package"
+ },
  "logos-co/logos-basecamp#626": {
   "kind": "issue",
   "labels": [],
@@ -550,6 +562,18 @@
   "labels": [],
   "state": "open",
   "title": "Welcome search: type, arrow keys, Enter"
+ },
+ "logos-co/logos-basecamp#700": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "After an upgrade on Windows, Logos isn't a trusted publisher: an empty keyring folder is never filled"
+ },
+ "logos-co/logos-basecamp#701": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Trusting a publisher promises installs \"without asking\", but Basecamp always asks"
  },
  "logos-co/logos-bitcoin-wallet-ui#37": {
   "kind": "issue",
