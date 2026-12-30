@@ -599,6 +599,12 @@
   "state": "open",
   "title": "Chat stays in Error until its tab is reopened when another app starts the shared node first"
  },
+ "logos-co/logos-chat-ui#113": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Chat opens with \"Error\" and stays there when its first call is refused; could it try again?"
+ },
  "logos-co/logos-delivery-module#237": {
   "kind": "pr",
   "labels": [],

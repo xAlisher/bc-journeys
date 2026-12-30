@@ -104,6 +104,54 @@
   "state": "open"
  },
  {
+  "id": "status-j1-first-chat-orientation-4",
+  "date": "2026-12-30",
+  "time": null,
+  "kind": "status",
+  "title": "Open the Chat app: Partly checked → Friction",
+  "body": "Status changed from Partly checked to Friction, checked against version 0.4.2. Friction on works, understandable.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "Open the Chat app"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
+  "id": "check-j1-first-chat-orientation-2026-12-30",
+  "date": "2026-12-30",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Open the Chat app",
+  "body": "Starts where Install Basecamp ends, on the home screen.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j1-first-chat.html#orientation",
+    "label": "Open the Chat app"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-30/j1-first-chat-linux/orientation-01-chat-opens-into-error.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-execution-zone-wallet-ui-89-closed",
   "date": "2026-12-29",
   "time": "14:47",

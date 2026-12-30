@@ -788,14 +788,19 @@ journeys:
         personas_by: agent 2026-12-22
         components: [basecamp, chat]
         version: "0.4.2"
-        checked: "2026-12-14T11:06+01:00"
-        checks: {findable: pass, installs: pass, works: pass, understandable: pass, documented: unchecked, leads-on: pass}
+        checked: "2026-12-30T14:52+01:00"
+        checks: {findable: pass, installs: pass, works: friction, understandable: friction, documented: unchecked, leads-on: pass}
+        reasons:
+          works: "In 5 of 20 opens Chat started in Error and stayed there. Closing the tab and opening it again got in, once only at the second try."
+          understandable: "It says Error, Chat not connected and Waiting for connection. Nothing says what failed or that reopening the tab helps."
         notes:
           - "Starts where Install Basecamp ends, on the home screen. A fresh Basecamp has no Chat: the person finds it in Discover Applications, installs it and opens it from the sidebar."
+          - "**Checked 2026-12-30** on Basecamp 0.4.2 (released build, Linux) with Chat 0.4.1, on two computers with a fresh profile each. The first open right after installing showed no Error on either, only Offline. Then ten opens by a click on each, with Basecamp restarted before every one: on a computer with nothing else running 0 of 10 ended in Error, on a busy one that also had Blockchain and Storage installed 5 of 10 did. Chat never recovered by itself in about a minute and a half. Closing the tab and opening Chat again worked at the first try four times out of five, and at the second try once. The log shows Chat's first call to its own module being refused; why one computer fails and the other doesn't is not known."
           - "**Checked 2026-12-14** on Basecamp 0.4.2 (Linux, fresh profile): Discover Applications lists Chat; it shows Signed by Logos, installs from the catalogue with its dependencies and appears in the sidebar. The guide's coverage of this step was not checked."
           - "Until 2026-12-15 this step was 'First launch, know what to do next'; that part belongs to Install Basecamp's home screen step, which carries it."
-        evidence: [evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png, evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png, evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png]
+        evidence: [evidence/2026-12-30/j1-first-chat-linux/orientation-01-chat-opens-into-error.png, evidence/2026-12-14/j0-linux/j0-lin-15-fresh-chat-signed-by-logos.png, evidence/2026-12-14/j0-linux/j0-lin-16-fresh-chat-install-dialog-signed.png, evidence/2026-12-14/j0-linux/j0-lin-17-fresh-chat-installed.png]
         asks:
+          - {url: "https://github.com/logos-co/logos-chat-ui/issues/113", label: "Chat: try again when its first call is refused, instead of staying on Error", checks: [works, understandable]}
         os:
           macos:
             version: "0.4.1"

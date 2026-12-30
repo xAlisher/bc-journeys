@@ -1,0 +1,97 @@
+# Run record: j1 Open the Chat app on Linux, Basecamp 0.4.2 released build, Chat 0.4.1, ten counted opens on each of two computers.
+run: 2026-12-30-j1-first-chat-linux
+journey: j1-first-chat
+backfilled: false
+scenario: none (step scenario below)
+brief: "tools/brief.py j1-first-chat orientation --platform linux"
+personas: [community-member]
+personas_by: agent 2026-12-30
+started: "2026-12-30T12:57+01:00"
+finished: "2026-12-30T14:52+01:00"
+tester: {kind: agent, id: "Chat open count, two Linux computers", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: linux
+  version: "A: Omarchy (Arch-based), machine khidr, 8 cores. B: Ubuntu 24.04, machine wild, 16 cores"
+  arch: x86_64
+  display: "private headless sway 1280x800 on both"
+  isolation: "one fresh profile per computer with its own HOME; no other Basecamp on A; on B other Basecamps and builds ran at the same time"
+  start_method: terminal (AppImage, extract-and-run)
+  driver: screen-position clicks (virtual pointer) and screenshots; what Chat did was read in the log
+build:
+  basecamp:
+    version: "0.4.2"
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+  catalog:
+    index: https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json
+    packages: 77
+    fetched: "2026-12-30T12:58+01:00"
+  versions_a: |
+    # Read by tools/versions.py at 2026-12-30T13:16+01:00 from the profile's installed manifests and its newest log.
+    # Shortened: the build commits other than Basecamp's and the package sources are left out.
+    basecamp: {version: "0.4.2", build: "portable build", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+    modules:
+      chat_module: {version: "0.4.1", root_hash: "05935c0d4c83fe9025798a1f5b9fcd816e12737099aa3f3f62c700a37fde6879"}
+      delivery_module: {version: "0.4.2", root_hash: "e350702db4ea1399ced6eb41a36d1b02712771faeda23e770126d01b265b871e"}
+      libp2p_module: {version: "1.1.2", root_hash: "d39f8d3599c571541b69ded4575dbad21b047fb35531bdc513f79b93a999e298"}
+      membership_allocation_client_module: {version: "0.3.5", root_hash: "868f70965efcd4975387e0186af7353ec47a34ee1da0432e329cc9eb3d66d089"}
+      rln_lez_module: {version: "6.3.2", root_hash: "977829aeeb902383db61858c3cadeeff4bdae0fea1099f277997cfab1a40abeb"}
+      rln_module: {version: "0.20.3", root_hash: "9e0d914b29963cb7cd358cd598712019e8f1535796654c66bd7021b65e8e3e9a"}
+    apps:
+      chat_ui: {version: "0.4.1", root_hash: "a66518ce77ede1d115358082c93e107ec645df95c43a5e96fb22e018d1579468"}
+    bundled:
+      capability_module: {version: "1.0.0", root_hash: "6201874e01d29c18f0fc73cf842b625c7708ebe3b30a093db53245ed57cd59f1"}
+      storage_module: {version: "3.1.1", root_hash: "3eadc6e3beb24f5f6187bbedcdf943ea78e14c994406af30eae8e588b2f517c3"}
+  versions_b: |
+    # Read by tools/versions.py at 2026-12-30T14:31+01:00. Only the versions were kept; the root hashes are not recorded.
+    basecamp: {version: "0.4.2", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+    modules: {chat_module: "0.4.1", delivery_module: "0.4.2", libp2p_module: "1.1.2", membership_allocation_client_module: "0.3.5", rln_lez_module: "6.3.2", rln_module: "0.20.3", blockchain_module: "0.4.4", storage_module: "3.2.0"}
+    apps: {chat_ui: "0.4.1", blockchain_ui: "0.4.4", storage_ui: "3.2.0"}
+    bundled: {capability_module: "1.0.0"}
+opens:
+  method: >-
+    Basecamp restarted before every open with all tabs closed, about 20 s on the home screen, one click on Chat in the sidebar, a screenshot
+    20 s later. On B, Blockchain was opened about 9 s before Chat in every second open.
+  first_open_after_install: "no Error on either computer, but both showed Offline when looked at; not counted below"
+  computer_a: {counted: 10, ended_in_error: 0, load_before_click: "0.7 to 1.9", first_call_refused: "1 of 10, and Basecamp's own retry was accepted"}
+  computer_b: {counted: 10, ended_in_error: 5, load_before_click: "10 to 22", first_call_refused: "6 of 10, and the one retry was accepted once", error_with_blockchain_open: "3 of 5", error_with_nothing_open: "2 of 5"}
+  after_an_error:
+    by_itself: never; each of the five was watched until 83 to 93 s after the click
+    closing_and_reopening_the_tab: worked at the first try in 4 of 5, at the second try in 1 of 5
+  not_known: why the first call is refused, and which difference between the two computers matters (the computer, its load, or the two extra apps)
+steps:
+  orientation:
+    scenario: j1.orientation@2 (draft)
+    checked: "2026-12-30T14:52+01:00"
+    readiness:
+      preconditions_met: true
+      note: a fresh profile at the home screen on both computers; the counted opens came after Chat was installed, with a restart before each
+    variants: [V1]
+    task:
+      result: completed-with-workaround
+      minutes: not recorded
+      dead_ends: 1
+      note: "On B: one dead end (Error) before Chat opened in four of the five failures, two in the fifth. On A: completed, no dead end."
+    checks:
+      findable: {value: pass, actual: "The home screen's Discover Applications lists Chat; once installed, its icon is in the sidebar."}
+      installs: {value: pass, actual: "Chat shows Signed by Logos and installed from the official catalog with its six modules on both computers, with progress shown."}
+      works:
+        value: friction
+        rules: [none-fits]
+        none_fits: "No rule covers an app whose start fails and is not tried again."
+        actual: "In 5 of 20 counted opens, all on computer B, Chat opened into Error and stayed there. Closing the tab and opening it again got in: four times at the first try, once at the second."
+      understandable:
+        value: friction
+        rules: [UX-ERR-01, UX-ERR-02]
+        actual: "The screen says Error, Chat not connected and Waiting for connection..., with New chat greyed out. Nothing says what failed or that reopening the tab helps. It blames the connection, while the log shows Chat's own first call to its module being refused."
+      documented: {value: unchecked}
+      leads-on: {value: pass, actual: "Once Chat is online, New chat is on and the empty screen says to use it to start a conversation. The membership was not checked in these runs."}
+    evidence:
+      - evidence/2026-12-30/j1-first-chat-linux/orientation-01-chat-opens-into-error.png
+    deviations: >-
+      Friction and not block: reopening the tab gets the person in, in four of the five failures before the stop rule (2 dead ends). The Chat
+      guide was read only for the stop rule: it doesn't mention Error, and its entry for 'Waiting for connection...' points at the internet
+      connection. Chat not connected and Waiting for connection also show for some seconds in a good start; only Error marks the failure.
+    asks: [{url: "https://github.com/logos-co/logos-chat-ui/issues/113", checks: [works, understandable]}]
+session: none
