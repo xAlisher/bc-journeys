@@ -206,6 +206,12 @@
   "state": "open",
   "title": "The keystore.yaml saved from Settings can't be restored: the app calls it an older config and offers new keys"
  },
+ "logos-blockchain/logos-blockchain-ui#152": {
+  "kind": "pr",
+  "labels": [],
+  "state": "open",
+  "title": "fix(bridge): show the account the deposit code pays, and refuse one that doesn't match"
+ },
  "logos-blockchain/logos-blockchain-ui#38": {
   "kind": "issue",
   "labels": [],
