@@ -1,0 +1,20 @@
+# Why Chromium's click opened an empty window on Hyprland (2026-12-30, Basecamp 0.4.2, xdg-utils 1.2.1). The test folder is shortened to <home>.
+
+# 1. The entry Basecamp 0.4.2 wrote on its first start (<home>/.local/share/applications/logos-basecamp.desktop), the line that matters:
+Exec="<home>/Downloads/LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage" --uri=%u
+
+# 2. xdg-open traced with XDG_CURRENT_DESKTOP=Hyprland: it finds the entry, keeps the quotes as part of the file name, finds no such program and goes on
+DE=generic
+command='"<home>/Downloads/LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage"'
+command -v '"<home>/Downloads/LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage"'
+
+# 3. In the browser's log after each click: it then tries web browsers, and finds Chromium
+/usr/bin/xdg-open: line 1045: x-www-browser: command not found
+/usr/bin/xdg-open: line 1045: firefox: command not found
+(iceweasel, seamonkey, mozilla, epiphany and konqueror: the same)
+Opening in existing browser session.
+
+# 4. Same entry, with a small script in place of Basecamp that prints what it is given
+XDG_CURRENT_DESKTOP=Hyprland, Exec quoted:     xdg-open: no method available for opening 'basecamp://app/lez_wallet_ui'
+XDG_CURRENT_DESKTOP=Hyprland, Exec not quoted: --uri=%u basecamp://app/lez_wallet_ui     (started, but %u is not filled in)
+XDG_CURRENT_DESKTOP=GNOME, Exec quoted:        --uri=basecamp://app/lez_wallet_ui        (right)

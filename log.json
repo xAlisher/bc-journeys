@@ -151,6 +151,29 @@
   "public_ok": true
  },
  {
+  "id": "status-j7-open-link-ol-click-linux-2",
+  "date": "2026-12-30",
+  "time": null,
+  "kind": "status",
+  "title": "Click a link to an app on a web page (Linux): Works → Friction",
+  "body": "Status changed from Works to Friction, checked against version 0.4.2. Friction on works.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [],
+  "source": "history",
+  "public_ok": true
+ },
+ {
   "id": "check-j1-first-chat-orientation-2026-12-30",
   "date": "2026-12-30",
   "time": null,
@@ -171,6 +194,63 @@
   ],
   "media": [
    "evidence/2026-12-30/j1-first-chat-linux/orientation-01-chat-opens-into-error.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-click-linux-2026-12-30",
+  "date": "2026-12-30",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Click a link to an app on a web page (Linux)",
+  "body": "Released 0.4.2 with Chromium on Linux (2026-12-30): Load app opens the dialog 'Open LEZ Wallet in Basecamp', then Chromium asks 'Open Logos Basecamp?'.",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-click"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-click",
+    "label": "Click a link to an app on a web page"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-30/j7-open-link-linux/ol-click-01-chromium-asks-open-logos-basecamp.png",
+   "evidence/2026-12-30/j7-open-link-linux/ol-click-02-hyprland-empty-window-instead-of-basecamp.png",
+   "evidence/2026-12-30/j7-open-link-linux/ol-click-03-xdg-open-lookup.txt",
+   "evidence/2026-12-30/j7-open-link-linux/ol-click-04-gnome-handover-starts-basecamp.png"
+  ],
+  "source": "yaml",
+  "public_ok": true
+ },
+ {
+  "id": "check-j7-open-link-ol-landing-linux-2026-12-30",
+  "date": "2026-12-30",
+  "time": null,
+  "kind": "check",
+  "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Linux)",
+  "body": "Chromium on Linux without Basecamp (2026-12-30): the dialog's big Open button brings 'Open xdg-open?', then 'No Apps available, find more in Software' (GNOME's handover) or an empty browser window (Hyprland's).",
+  "scope": [
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://xalisher.github.io/bc-journeys/j7-open-link.html#ol-landing",
+    "label": "Land on a page that says what the link does and how to get Basecamp"
+   }
+  ],
+  "media": [
+   "evidence/2026-12-30/j7-open-link-linux/ol-landing-01-dialog-no-basecamp.png",
+   "evidence/2026-12-30/j7-open-link-linux/ol-landing-02-chromium-asks-open-xdg-open.png",
+   "evidence/2026-12-30/j7-open-link-linux/ol-landing-03-no-apps-available-find-more-in-software.png",
+   "evidence/2026-12-30/j7-open-link-linux/ol-landing-04-empty-window-instead-of-basecamp.png",
+   "evidence/2026-12-30/j7-open-link-linux/ol-landing-05-linux-link-downloads-the-appimage.png"
   ],
   "source": "yaml",
   "public_ok": true
@@ -5812,7 +5892,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Click a link to an app on a web page (Linux)",
-  "body": "logos.co/basecamp lists 15 apps under 'Apps you can run today', each card with a Load app → link of the form basecamp://app/<package> and a Guide link: LEZ Wallet, LEZ Explorer, Blockchain, Monero Node, Monero Wallet, Storage, Delivery Demo, Verified Proxy, Chat, Token .",
+  "body": "Released 0.4.2 with Chromium on Linux (2026-12-30): Load app opens the dialog 'Open LEZ Wallet in Basecamp', then Chromium asks 'Open Logos Basecamp?'.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -5837,7 +5917,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Linux)",
-  "body": "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09).",
+  "body": "Chromium on Linux without Basecamp (2026-12-30): the dialog's big Open button brings 'Open xdg-open?', then 'No Apps available, find more in Software' (GNOME's handover) or an empty browser window (Hyprland's).",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -6838,6 +6918,14 @@
    },
    {
     "journey": "j7-open-link",
+    "step": "ol-click"
+   },
+   {
+    "journey": "j7-open-link",
+    "step": "ol-landing"
+   },
+   {
+    "journey": "j7-open-link",
     "step": "ol-setup"
    },
    {
@@ -6847,14 +6935,6 @@
    {
     "journey": "j7-open-link",
     "step": "ol-confirm"
-   },
-   {
-    "journey": "j7-open-link",
-    "step": "ol-click"
-   },
-   {
-    "journey": "j7-open-link",
-    "step": "ol-landing"
    },
    {
     "journey": "j8-build-for-basecamp",
@@ -12564,7 +12644,7 @@
   "time": null,
   "kind": "status",
   "title": "Land on a page that says what the link does and how to get Basecamp (Linux): Blocked → Friction",
-  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on installs.",
+  "body": "Status changed from Blocked to Friction, checked against version 0.4.1. Friction on understandable.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -18988,7 +19068,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Click a link to an app on a web page (Linux)",
-  "body": "logos.co/basecamp lists 15 apps under 'Apps you can run today', each card with a Load app → link of the form basecamp://app/<package> and a Guide link: LEZ Wallet, LEZ Explorer, Blockchain, Monero Node, Monero Wallet, Storage, Delivery Demo, Verified Proxy, Chat, Token .",
+  "body": "Released 0.4.2 with Chromium on Linux (2026-12-30): Load app opens the dialog 'Open LEZ Wallet in Basecamp', then Chromium asks 'Open Logos Basecamp?'.",
   "scope": [
    {
     "journey": "j7-open-link",
@@ -19064,7 +19144,7 @@
   "time": null,
   "kind": "check",
   "title": "Checked: Land on a page that says what the link does and how to get Basecamp (Linux)",
-  "body": "Checked with fresh browser profiles on a Linux system without Basecamp (2026-12-09).",
+  "body": "Chromium on Linux without Basecamp (2026-12-30): the dialog's big Open button brings 'Open xdg-open?', then 'No Apps available, find more in Software' (GNOME's handover) or an empty browser window (Hyprland's).",
   "scope": [
    {
     "journey": "j7-open-link",

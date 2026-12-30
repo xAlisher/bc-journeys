@@ -1,0 +1,138 @@
+# Run record: j7 Open a link to Basecamp on Linux, Chromium, Basecamp 0.4.2 released build: logos.co's Load app dialog with and without Basecamp.
+run: 2026-12-30-j7-open-link-linux
+journey: j7-open-link
+backfilled: false
+scenario: j7@1 (draft)
+brief:
+  - tools/brief.py j7-open-link ol-click --platform linux
+  - tools/brief.py j7-open-link ol-landing --platform linux
+personas: [community-member, evaluator, explorer-builder]
+personas_by: agent 2026-12-30
+started: "2026-12-30T18:38+01:00"
+finished: "2026-12-30T18:50+01:00"
+tester: {kind: agent, id: "khidr lane, j7 ol-click and ol-landing on Linux", reviewed_by: "not recorded", reviewed_on: "not recorded"}
+environment:
+  os: linux
+  version: "Omarchy (Arch-based), machine khidr; xdg-utils 1.2.1"
+  arch: x86_64
+  display: "private headless sway 1280x800, one window shown at a time"
+  browser: "ungoogled-chromium 151.0.7922.137, new browser profile, default settings"
+  isolation: "fresh profile with its own HOME; no other Basecamp ran on the computer"
+  start_method: "terminal for the first start (AppImage, extract-and-run), then the web link"
+  desktops: >-
+    Chromium on Linux gives the link to the system tool xdg-open, which acts differently per desktop. V-hypr: XDG_CURRENT_DESKTOP=Hyprland,
+    this computer's own desktop (the first pass had no desktop name set and did the same). V-gnome: XDG_CURRENT_DESKTOP=GNOME and a private
+    message bus, so xdg-open hands over the way it does on GNOME. Both ran in the headless sway, not in a real Hyprland or GNOME session.
+  driver: screen-position clicks (virtual pointer) and screenshots; the page's text was also read from the rendered page
+build:
+  basecamp:
+    version: "0.4.2"
+    file: LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage
+    sha256: 22e55a40a3c078b2e6653469416c0779d7fc5cc732140b0db3a9cb6340dabb3b
+    commit: 12e3506
+    source: "downloaded in this run with logos.co's Linux link; the checksum matches the release's .sha256 file"
+  catalog:
+    index: https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json
+    packages: 77
+    fetched: "2026-12-30T18:48+01:00"
+  website: {url: "https://logos.co/basecamp", fetched: "2026-12-30T18:38+01:00"}
+  versions: |
+    # Read by tools/versions.py at 2026-12-30T18:49+01:00 from the profile's installed manifests and its newest log.
+    # Shortened: the build commits other than Basecamp's are left out.
+    basecamp: {version: "0.4.2", build: "portable build", started: "2026-12-30 18:48:54", commit: "12e35064e0342d8be94341efe8768a4fcddb9f19"}
+    modules: {}  # none installed
+    apps: {}  # none installed
+    bundled: "not recorded (pass --app <install-dir> to read them)"
+steps:
+  ol-click:
+    scenario: "j7.ol-click@1 (draft, written for macOS)"
+    checked: "2026-12-30T18:49+01:00"
+    readiness:
+      preconditions_met: true
+      note: "Basecamp 0.4.2 installed and opened once, at its home screen; LEZ App not installed"
+    variants: [V2-hypr, V2-gnome]
+    task:
+      result: completed
+      minutes: 1
+      dead_ends: 0
+      note: "V-gnome. On V-hypr the task failed: two clicks, two dead ends, and Basecamp never got the link."
+    checks:
+      findable: {value: pass, actual: "Each of the 15 cards under 'Apps you can run today' has Load app."}
+      installs: {value: pass}
+      works:
+        value: friction
+        rules: [UX-NAV-01]
+        actual: "On Hyprland, Chromium's Open Logos Basecamp opens an empty browser window; Basecamp stays where it was and never gets the link. With GNOME's handover the link arrives."
+      understandable: {value: pass, actual: "The dialog is titled 'Open LEZ Wallet in Basecamp' and Chromium asks 'Open Logos Basecamp?'."}
+      documented: {value: pass, actual: "The Basecamp link reference says what basecamp://app/<name> does; it doesn't mention desktops where it fails."}
+      leads-on: {value: pass, actual: "When the link arrives, Basecamp answers it. When it doesn't, the works check says so."}
+    actual: >-
+      Load app on LEZ Wallet's card opens the dialog 'Open LEZ Wallet in Basecamp' (Runs on macOS and Linux). Its button brings Chromium's
+      'Open Logos Basecamp? https://logos.co wants to open this application.' (Cancel, Open Logos Basecamp, and a box to always allow logos.co).
+      V-hypr, Basecamp running: Open Logos Basecamp opened a new, empty Chromium window, both times (once with no desktop name set, once with
+      Hyprland), and nothing reached Basecamp in the 10 s and 20 s watched. V-gnome, Basecamp closed: it started and its window was in front within 3 s. V-gnome, Basecamp running: Basecamp got the link
+      at once and was asked to come forward, but its window stayed behind the browser in this headless session. In both, Basecamp then said
+      that lez_wallet_ui failed to load and, in the running case, offered to install it: that is the next steps' matter.
+    cause: >-
+      The menu entry Basecamp writes puts its program path in quotes (Exec="..." --uri=%u). On a desktop xdg-open doesn't know (Hyprland,
+      sway), its own fallback keeps the quotes as part of the file name, finds no such program and tries web browsers instead. Taking the
+      quotes away isn't enough: that fallback then starts the program but leaves %u unfilled. The code of 0.4.1 writes the same line.
+    evidence:
+      - evidence/2026-12-30/j7-open-link-linux/ol-click-01-chromium-asks-open-logos-basecamp.png
+      - evidence/2026-12-30/j7-open-link-linux/ol-click-02-hyprland-empty-window-instead-of-basecamp.png
+      - evidence/2026-12-30/j7-open-link-linux/ol-click-03-xdg-open-lookup.txt
+      - evidence/2026-12-30/j7-open-link-linux/ol-click-04-gnome-handover-starts-basecamp.png
+      - https://docs.logos.co/basecamp/basecamp-link-reference
+    note: >-
+      Friction and not block for Linux as a whole, because the link works with GNOME's handover; on V-hypr alone it is a block. The 2026-12-09
+      check used Firefox, which asks with its own dialog; Chromium with Basecamp installed was not checked then. The page calls the app LEZ
+      Wallet, Basecamp's catalog calls it LEZ App. The page also still offers LEZ Explorer, which the catalog calls 'LEZ Explorer (archived)'
+      since 2026-12-17: 'The explorer is now part of the LEZ App.'
+    deviations: >-
+      Firefox (V1's place on Linux) not run: it isn't on this computer. Always allow not tried. Whether a running Basecamp comes to the front on
+      a real GNOME, KDE or Hyprland desktop can't be judged in a headless session. KDE's handover not run.
+    asks: []
+  ol-landing:
+    scenario: none (no scenario file for this step yet)
+    checked: "2026-12-30T18:50+01:00"
+    readiness:
+      preconditions_met: true
+      note: "new HOME, nothing registered for basecamp:// links"
+    variants: [V2-hypr, V2-gnome]
+    task:
+      result: completed
+      minutes: 2
+      dead_ends: 1
+      note: "The dead end is the dialog's own Open button. Get Basecamp, Linux, Save then gave the file."
+    checks:
+      findable: {value: pass, actual: "The dialog asks 'Don't have Basecamp? Get Basecamp', which jumps to Get started with a link per system."}
+      installs: {value: pass, actual: "The Linux link, like every Install Basecamp button on the page, gives the 0.4.2 AppImage itself; the checksum matches the release."}
+      works: {value: pass}
+      understandable:
+        value: friction
+        rules: [UX-ERR-01, UX-WORD-01]
+        actual: "Without Basecamp the dialog's big Open button ends in 'Open xdg-open?' and then 'No Apps available ... Find More in Software' (GNOME's handover) or an empty browser window (Hyprland). Neither says to get Basecamp."
+      documented: {value: pass, actual: "The Basecamp link reference and the install guide say that Basecamp registers the links when it starts."}
+      leads-on: {value: pass, actual: "Get Basecamp leads to the download."}
+    actual: >-
+      Load app opens the same dialog, with 'Don't have Basecamp? Get Basecamp' and 'On Linux, open the AppImage once first to register
+      basecamp:// links.' in small print. The large button, Open LEZ Wallet in Basecamp, brings Chromium's 'Open xdg-open?'. After Open
+      xdg-open, V-gnome shows the system's 'No Apps available. No apps installed that can open "basecamp://app/lez_wallet_ui". You can find
+      more applications in Software'; V-hypr opens an empty browser window. The dialog is still there afterwards. Get Basecamp jumps to Get
+      started, and Linux starts the download of LogosBasecamp-Desktop-v0.4.2-12e350-x86_64.AppImage (111 MB).
+    evidence:
+      - evidence/2026-12-30/j7-open-link-linux/ol-landing-01-dialog-no-basecamp.png
+      - evidence/2026-12-30/j7-open-link-linux/ol-landing-02-chromium-asks-open-xdg-open.png
+      - evidence/2026-12-30/j7-open-link-linux/ol-landing-03-no-apps-available-find-more-in-software.png
+      - evidence/2026-12-30/j7-open-link-linux/ol-landing-04-empty-window-instead-of-basecamp.png
+      - evidence/2026-12-30/j7-open-link-linux/ol-landing-05-linux-link-downloads-the-appimage.png
+      - https://docs.logos.co/basecamp/basecamp-link-reference
+      - https://docs.logos.co/basecamp/install-logos-basecamp
+    note: >-
+      The 2026-12-09 friction on installs (the button opens GitHub's release page) didn't show: in a Linux browser the link is the file. That run
+      read the release page without clicking the button. macOS got the same friction on understandable on 2026-12-27, for Safari's 'address is
+      invalid'. This Chromium build asks where to save each download; that is the browser's setting.
+    deviations: "Firefox not run: it isn't on this computer. On 2026-12-09 a click in Firefox without Basecamp did nothing at all, before the dialog existed."
+    asks:
+      - {url: "https://github.com/logos-co/logos-web/issues/421", checks: [findable, works, leads-on]}
+session: none

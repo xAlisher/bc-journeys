@@ -3838,6 +3838,11 @@
    "date": "2026-12-09",
    "status": "green",
    "version": "0.4.1"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "yellow",
+   "version": "0.4.2"
   }
  ],
  "j7-open-link/ol-click/macos": [
