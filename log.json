@@ -1,5 +1,29 @@
 [
  {
+  "id": "issue-logos-chat-ui-113-filed",
+  "date": "2026-12-30",
+  "time": "13:54",
+  "kind": "issue",
+  "title": "logos-chat-ui#113 filed",
+  "body": "Filed: \"Chat opens with 'Error' and stays there when its first call is refused; could it try again?\". Still open.",
+  "scope": [
+   {
+    "journey": "j1-first-chat",
+    "step": "orientation"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-chat-ui/issues/113",
+    "label": "logos-chat-ui#113"
+   }
+  ],
+  "media": [],
+  "source": "github",
+  "public_ok": true,
+  "state": "open"
+ },
+ {
   "id": "issue-logos-blockchain-ui-151-filed",
   "date": "2026-12-30",
   "time": "09:53",
