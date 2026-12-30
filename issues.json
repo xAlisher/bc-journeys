@@ -200,6 +200,12 @@
   "state": "open",
   "title": "Bridge: the review can show one LEZ account while the deposit goes to another"
  },
+ "logos-blockchain/logos-blockchain-ui#151": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "The keystore.yaml saved from Settings can't be restored: the app calls it an older config and offers new keys"
+ },
  "logos-blockchain/logos-blockchain-ui#38": {
   "kind": "issue",
   "labels": [],
