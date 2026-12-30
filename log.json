@@ -176,6 +176,33 @@
   "public_ok": true
  },
  {
+  "id": "proposal-tabbed-shell-order",
+  "date": "2026-12-30",
+  "time": null,
+  "kind": "proposal",
+  "title": "Proposal: the tabbed shell in small steps, the Settings switch last",
+  "body": "The new shell comes in small pull requests: tab bar, opening and closing tabs, window and keys, restore, app states with a simple home page, a tab in its own window. The switch in Settings comes last, so nobody gets a half finished shell. Open for the maintainers' answer.",
+  "scope": [
+   {
+    "journey": "j0-install-basecamp",
+    "step": "home-screen"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/issues/541#issuecomment-8218831895",
+    "label": "logos-basecamp#541: the order"
+   },
+   {
+    "url": "https://github.com/logos-co/logos-basecamp/pull/702",
+    "label": "Step 1, in review: logos-basecamp#702"
+   }
+  ],
+  "media": [],
+  "source": "fork",
+  "public_ok": true
+ },
+ {
   "id": "issue-logos-execution-zone-wallet-ui-89-closed",
   "date": "2026-12-29",
   "time": "14:47",
