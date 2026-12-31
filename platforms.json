@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T18:22:51Z",
+ "generatedAt": "2026-12-31T06:30:20Z",
  "summary": [
   {
    "platform": "linux-amd64",
@@ -870,7 +870,7 @@
    "name": "bitcoind_module",
    "display": "Bitcoin Node (local)",
    "type": "core",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1809,7 +1809,7 @@
    "name": "verified_proxy_module",
    "display": "Verified Proxy Module",
    "type": "core",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1834,7 +1834,7 @@
    "name": "zakurad_module",
    "display": "Zcash Zakura Node (local)",
    "type": "core",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1934,7 +1934,7 @@
    "name": "zcash_wallet_core_module",
    "display": "Zcash Wallet Core",
    "type": "core",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
@@ -1959,7 +1959,7 @@
    "name": "zebrad_module",
    "display": "Zcash Zebra Node (local)",
    "type": "core",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "platforms": {
     "linux-amd64": {
      "status": "yes",
