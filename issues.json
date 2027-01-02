@@ -212,6 +212,12 @@
   "state": "open",
   "title": "fix(bridge): show the account the deposit code pays, and refuse one that doesn't match"
  },
+ "logos-blockchain/logos-blockchain-ui#153": {
+  "kind": "issue",
+  "labels": [],
+  "state": "open",
+  "title": "Use an existing config: the node wants the old computer's folders, and stops with \"Permission denied\" if it can't make them"
+ },
  "logos-blockchain/logos-blockchain-ui#38": {
   "kind": "issue",
   "labels": [],

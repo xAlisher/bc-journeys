@@ -1807,6 +1807,7 @@ journeys:
           - "Before: **Checked 2026-12-23 on Basecamp 0.4.2** (released build, Linux) with Blockchain app 0.4.4 on a fresh profile, the old profile's node folder moved away to stand for a new machine: Advanced > Use an existing config ('e.g. moving to a new machine'), the backed-up user_config.yaml typed in with keystore.yaml beside it, Start node; the node started at once and Settings shows both files read in place. Its user config names the old profile's state and log folders by absolute path, and the node recreated and used them; on another machine or user name those paths would not exist. Before: Not run on a released build yet. In Blockchain app 0.4.3 (catalog) the first screen's Advanced setup offers Use an existing config: point at a user config (and optionally a deployment config), and the node reads its keys from beside that config. There is no separate keystore import, so the user config and keystore.yaml must sit side by side."
         asks:
           - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/151", label: "Restore from the saved keystore.yaml instead of calling it an older config", checks: [works, understandable, leads-on]}
+          - {url: "https://github.com/logos-blockchain/logos-blockchain-ui/issues/153", label: "Start a restored node in folders on this computer, not the old one's", checks: [works, understandable]}
       - id: nk-same-keys
         stage: network
         name: See the node back with the same stake and rewards
