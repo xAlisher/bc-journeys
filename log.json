@@ -6019,7 +6019,7 @@
   "time": "10:03",
   "kind": "issue",
   "title": "logos-blockchain-ui#132 opened",
-  "body": "PR opened: \"Mining: a plan (stop at a share of stake, optional hours) (#116)\". Still open.",
+  "body": "PR opened: \"Mining: a plan (stop at a balance, optional hours) (#116)\". Still open.",
   "scope": [
    {
     "journey": "j4-mine-bridge",

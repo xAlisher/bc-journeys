@@ -180,7 +180,7 @@
   "kind": "pr",
   "labels": [],
   "state": "open",
-  "title": "Mining: a plan (stop at a share of stake, optional hours) (#116)"
+  "title": "Mining: a plan (stop at a balance, optional hours) (#116)"
  },
  "logos-blockchain/logos-blockchain-ui#136": {
   "kind": "issue",
